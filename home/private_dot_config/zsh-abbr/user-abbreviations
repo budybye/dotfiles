@@ -84,9 +84,9 @@ abbr mib='mise build'
 abbr mig='mise use -g'
 abbr mir='mise registry'
 abbr mip='mise p ls-remote'
-abbr mic='mise cache clean'
+abbr mic='mise prune -y && mise cache clean'
 abbr mil='mise list && mise set'
-abbr miu='mise up && mise prune -y && mise cache clean && mise list && mise v'
+abbr miu='mise up && mise prune -y && mise cache clean && { mise dr; mise list; mise version; }'
 
 # brew
 abbr bi='brew install'
