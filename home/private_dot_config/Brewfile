@@ -315,7 +315,7 @@ cask "orbstack"
 # cask "parallel-client"
 # cask "qbittorrent"
 # cask "qt-creator"
-cask "raycast"
+# cask "raycast"
 # cask "rectangle"
 # cask "recut"
 # cask "raspberry-pi-imager"
@@ -358,6 +358,7 @@ cask "raycast"
 # cask "visual-studio-code"
 # cask "vlc"
 # cask "vnc-viewer"
+cask "vicinae"
 cask "wireshark-app"
 cask "windows-app"
 # cask "warp"
@@ -395,7 +396,7 @@ mas "LogicPro", id: 634148309
 # mas "Microsoft Word", id: 462054704
 # mas "Microsoft PowerPoint", id: 462062816
 
-# mas "RunCat Neo", id: 6757801838
+mas "RunCat Neo", id: 6757801838
 mas "Shazam", id: 897118787
 # mas "LINE", id: 539883307
 # mas "RunCat", id: 1429033973
