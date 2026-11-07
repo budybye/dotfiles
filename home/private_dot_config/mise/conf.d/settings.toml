@@ -48,7 +48,7 @@ raw = false           # true でプラグインを直接 stdin/stdout/stderr に
 # 無人実行は各スクリプトが `-y` を付ける。
 
 # activate_aggressive は false。true だと毎プロンプトで tool の PATH を先頭へ戻し、
-# venv 等がシェル内で足した PATH を潰す。代わりに sheldon defer の git-open が PATH 先頭に残る（tool は 2 番目以降）。
+# venv 等がシェル内で足した PATH を潰す。
 activate_aggressive = false
 
 # mise 本体の自動更新（2026.10.7+）

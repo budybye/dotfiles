@@ -107,7 +107,8 @@ apply = ["defer"]
 # git を開く
 [plugins.git-open]
 github = "paulirish/git-open"
-apply = ["defer"]
+# plugin.zsh は PATH 先頭に prepend するので使わず、末尾 append の PATH テンプレートで足す（mise の tool path を先頭に保つ）
+apply = ["PATH"]
 
 [plugins.enhancd]
 github = 'b4b4r07/enhancd'
