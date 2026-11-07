@@ -3,6 +3,6 @@
   "private": true,
   "dependencies": {
     "@dietrichgebert/ponytail": "https://github.com/DietrichGebert/ponytail",
-    "context-mode": "^2.1.4"
+    "context-mode": "^2.2.1"
   }
 }

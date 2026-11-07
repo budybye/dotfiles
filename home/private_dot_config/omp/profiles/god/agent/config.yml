@@ -1,6 +1,6 @@
-setupVersion: 2
+setupVersion: 3
 modelRoles:
-  smol: anthropic/claude-haiku-5-5:auto
+  smol: anthropic/claude-haiku-5-5:max
   tiny: "@smol"
   commit: "@smol"
   judge: cloudflare-workers-ai/@cf/cloudflare/clef
@@ -9,15 +9,15 @@ modelRoles:
   designer: "@advisor"
   plan: "@advisor"
   slow: "@advisor"
-  advisor: anthropic/claude-opus-5-5:auto
-  default: anthropic/claude-sonnet-5-5:high
+  advisor: magpie/claude/claude-fable-5-2:medium
+  default: magpie/claude/claude-opus-5-5:medium
 defaultThinkingLevel: auto
 advisor:
-  enabled: true
+  enabled: false
   reviewMode: turn
 magicKeywords:
   enabled: true
-autoLearn:
+autolearn:
   enabled: true
 vault:
   enabled: true
@@ -31,7 +31,10 @@ compaction:
   enabled: true
   thresholdPercent: 78
 composer:
-  shape: box
+  shape: pi
+  tokenRate: true
+tui:
+  completeScrollback: true
 theme:
   dark: dark-monokai
   light: titanium
@@ -44,27 +47,19 @@ memory:
 mnemopi:
   noEmbeddings: true
   llmMode: none
+marketplace:
+  autoUpdate: auto
+update:
+  auto: true
 providers:
   anthropic:
     slowMode: auto
     serverSideFallback: true
 retry:
   usageAwareFallback: false
-  fallbackChains:
-    anthropic/claude-fable-5-1:
-      - anthropic/claude-opus-5-5
-    anthropic/claude-opus-5-5:
-      - anthropic/claude-sonnet-5-5
-    anthropic/claude-sonnet-5-5:
-      - anthropic/claude-haiku-5-5
-    anthropic/claude-haiku-5-5:
-      - anthropic-gateway/claude-haiku-5-5
-      - xai-oauth/grok-4.7
 task:
   agentModelOverrides:
-    scout: "@default"
-    sonic: "@default"
+    scout: magpie/claude/claude-sonnet-5-5:auto
+    sonic: magpie/claude/claude-sonnet-5-5:auto
     reviewer: "@advisor"
     security-reviewer: "@advisor"
-marketplace:
-  autoUpdate: auto

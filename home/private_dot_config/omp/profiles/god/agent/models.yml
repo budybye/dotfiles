@@ -1,84 +1,2046 @@
 providers:
-  openai-gateway:
-    baseUrl: https://gateway.ai.cloudflare.com/v1/52b4505d443ffc27a507e90c724da11a/ai/openai/v1
-    apiKey: CLOUDFLARE_API_KEY
-    auth: apiKey
-    api: openai-responses
+  magpie:
+    api: openai-completions
+    apiKey: magpie
+    baseUrl: http://127.0.0.1:3425/v1
+    compat:
+      promptCacheSessionHeader: x-session-affinity
+    headers:
+      User-Agent: omp
     models:
-      - id: gpt-6-luna
-        name: gpt-6-luna
-      - id: gpt-6-sol
-        name: gpt-6-sol
-
-  anthropic-gateway:
-    baseUrl: https://gateway.ai.cloudflare.com/v1/52b4505d443ffc27a507e90c724da11a/ai/anthropic/v1
-    apiKey: CLOUDFLARE_API_KEY
-    auth: apiKey
-    api: anthropic-messages
-    models:
-      - id: claude-opus-5-5
-        name: opus-5.5
-      - id: claude-sonnet-5-5
-        name: sonnet-5.5
-      - id: claude-haiku-5-5
-        name: haiku-5.5
-        
-  sakura:
-    baseUrl: https://gateway.ai.cloudflare.com/v1/52b4505d443ffc27a507e90c724da11a/ai/custom-sakura/v1
-    apiKey: CLOUDFLARE_API_KEY
-    auth: apiKey
-    api: openai-responses
-    models:
-      - id: preview/GLM-5.3-Flash
-        name: Gappy
-        
-  openrouter:
-    baseUrl: https://gateway.ai.cloudflare.com/v1/52b4505d443ffc27a507e90c724da11a/ai/openrouter/v1
-    apiKey: CLOUDFLARE_API_KEY
-    api: openai-responses
-    auth: apiKey
-    models:
-      - id: z-ai/glm-5.3-flash
-        name: glm-5.3-flash
-      - id: z-ai/glm-5.3
-        name: glm-5.3
-      - id: deepseek/deepseek-v4.1-flash
-        name: deepseek-v4.1-flash
-      - id: typesafe/jev-router
-        name: jev-router
-      - id: openrouter/free
-        name: free-model
-
-  # opencode-go:
-  #   baseUrl: https://gateway.ai.cloudflare.com/v1/52b4505d443ffc27a507e90c724da11a/ai/custom-opencode-go/v1
-  #   apiKey: CLOUDFLARE_API_KEY
-  #   auth: apiKey
-  #   api: openai-responses
-  #   models:
-  #     - id: gpt-6-luna
-  #       name: gpt-6-luna
-  #     - id: kimi-k3
-  #       name: kimi-k3
-  #     - id: glm-5.3-flash
-  #       name: glm-5.3-flash
-  # opencode-zen:
-  #   baseUrl: https://gateway.ai.cloudflare.com/v1/52b4505d443ffc27a507e90c724da11a/ai/custom-opencode-zen/v1
-  #   apiKey: CLOUDFLARE_API_KEY
-  #   auth: apiKey
-  #   api: openai-responses
-  #   models:
-  #     - id: muse-spark-1.3-contributor-free
-  #       name: muse-spark-1.3-contributor-free
-
-  # google-ai-studio:
-  #   baseUrl: https://gateway.ai.cloudflare.com/v1/52b4505d443ffc27a507e90c724da11a/ai/google-ai-studio/v1beta
-  #   apiKey: GOOGLE_API_KEY
-  #   auth: apiKey
-  #   headers:
-  #     cf-aig-authorization: "!printf 'Bearer %s' \"$CLOUDFLARE_API_KEY\""
-  #   api: google-generative-ai
-  #   models:
-  #     - id: gemini-3.5-flash
-  #       name: Gemini 3.5 Flash
-  #     - id: gemini-3.1-flash-lite
-  #       name: Gemini 3.1 Flash lite
+      - contextWindow: 1000000
+        cost:
+          cacheRead: 0.03436
+          cacheWrite: 0
+          input: 0.11952
+          output: 0.41831
+        id: auto/glm-5.3-flash
+        input:
+          - text
+          - image
+        maxTokens: 131072
+        name: GLM-5.3-Flash · routing group
+        reasoning: true
+        thinking:
+          efforts:
+            - low
+            - high
+            - max
+          mode: effort
+      - contextWindow: 1000000
+        cost:
+          cacheRead: 0.2
+          cacheWrite: 10
+          input: 8
+          output: 40
+        id: auto/claude-fable-5-2
+        input:
+          - text
+          - image
+        maxTokens: 128000
+        name: Claude Fable 5.2 · routing group
+        reasoning: true
+        thinking:
+          efforts:
+            - low
+            - medium
+            - high
+            - xhigh
+            - max
+          mode: effort
+      - contextWindow: 1000000
+        cost:
+          cacheRead: 0.01
+          cacheWrite: 0.125
+          input: 0.1
+          output: 0.5
+        id: auto/claude-haiku-5-5
+        input:
+          - text
+          - image
+        maxTokens: 128000
+        name: Claude Haiku 5.5 · routing group
+        reasoning: true
+        thinking:
+          efforts:
+            - low
+            - medium
+            - high
+            - xhigh
+            - max
+          mode: effort
+      - contextWindow: 1000000
+        cost:
+          cacheRead: 0.1
+          cacheWrite: 2.5
+          input: 2
+          output: 10
+        id: auto/claude-sonnet-5-5
+        input:
+          - text
+          - image
+        maxTokens: 128000
+        name: Claude Sonnet 5.5 · routing group
+        reasoning: true
+        thinking:
+          efforts:
+            - low
+            - medium
+            - high
+            - xhigh
+            - max
+          mode: effort
+      - contextWindow: 1000000
+        cost:
+          cacheRead: 0.2
+          cacheWrite: 5
+          input: 4
+          output: 20
+        id: auto/claude-opus-5-5
+        input:
+          - text
+          - image
+        maxTokens: 128000
+        name: Claude Opus 5.5 · routing group
+        reasoning: true
+        thinking:
+          efforts:
+            - low
+            - medium
+            - high
+            - xhigh
+            - max
+          mode: effort
+      - contextWindow: 1000000
+        cost:
+          cacheRead: 0.03436
+          cacheWrite: 0
+          input: 0.11952
+          output: 0.41831
+        id: sakura/preview/GLM-5.3-Flash
+        input:
+          - text
+          - image
+        maxTokens: 131072
+        name: GLM-5.3-Flash · sakura
+        reasoning: true
+        thinking:
+          efforts:
+            - low
+            - high
+            - max
+          mode: effort
+      - contextWindow: 1048576
+        cost:
+          cacheRead: 0.003
+          cacheWrite: 0
+          input: 0.15
+          output: 0.6
+        id: sakura/preview/DeepSeek-V4.1-Flash-1017
+        input:
+          - text
+          - image
+        maxTokens: 384000
+        name: DeepSeek V4.1 Flash 1017 · sakura
+        reasoning: true
+        thinking:
+          efforts:
+            - low
+            - high
+            - max
+          mode: effort
+      - contextWindow: 1000000
+        cost:
+          cacheRead: 0.29879
+          cacheWrite: 0
+          input: 1.19516
+          output: 4.18306
+        id: ollama/glm-5.3
+        input:
+          - text
+          - image
+        maxTokens: 131072
+        name: GLM-5.3 · ollama
+        reasoning: true
+        thinking:
+          efforts:
+            - low
+            - high
+            - max
+          mode: effort
+      - contextWindow: 131072
+        id: ollama/gpt-oss:20b
+        input:
+          - text
+          - image
+        maxTokens: 131072
+        name: gpt-oss:20b · ollama
+        reasoning: true
+        thinking:
+          efforts:
+            - low
+            - medium
+            - high
+          mode: effort
+      - contextWindow: 1000000
+        cost:
+          cacheRead: 0.015
+          cacheWrite: 0
+          input: 0.15
+          output: 0.6
+        id: ollama/minimax-m3.1-flash
+        input:
+          - text
+          - image
+        maxTokens: 524288
+        name: MiniMax-M3.1-Flash · ollama
+        reasoning: true
+        thinking:
+          efforts:
+            - low
+            - medium
+            - high
+            - xhigh
+            - max
+          mode: effort
+      - contextWindow: 524288
+        cost:
+          cacheRead: 0.07
+          cacheWrite: 0
+          input: 0.7
+          output: 2.1
+        id: ollama/mistral-large-4
+        input:
+          - text
+          - image
+        maxTokens: 262144
+        name: Mistral Large 4 · ollama
+        reasoning: true
+        thinking:
+          efforts:
+            - low
+            - medium
+            - high
+          mode: effort
+      - contextWindow: 1000000
+        cost:
+          cacheRead: 0.03436
+          cacheWrite: 0
+          input: 0.11952
+          output: 0.41831
+        id: ollama/glm-5.3-flash
+        input:
+          - text
+          - image
+        maxTokens: 131072
+        name: GLM-5.3-Flash · ollama
+        reasoning: true
+        thinking:
+          efforts:
+            - low
+            - high
+            - max
+          mode: effort
+      - contextWindow: 1048576
+        cost:
+          cacheRead: 0.0028
+          cacheWrite: 0
+          input: 0.14
+          output: 0.28
+        id: ollama/mimo-v2.6-flash
+        input:
+          - text
+          - image
+        maxTokens: 131072
+        name: MiMo-V2.6-Flash · ollama
+        reasoning: false
+      - id: ollama/clef:27b
+        input:
+          - text
+          - image
+        name: clef:27b · ollama
+        reasoning: false
+      - contextWindow: 1048576
+        cost:
+          cacheRead: 0.0036
+          cacheWrite: 0
+          input: 0.435
+          output: 0.87
+        id: ollama/mimo-v2.6-pro
+        input:
+          - text
+          - image
+        maxTokens: 131072
+        name: MiMo-V2.6-Pro · ollama
+        reasoning: false
+      - contextWindow: 1048576
+        cost:
+          cacheRead: 0.003
+          cacheWrite: 0
+          input: 0.15
+          output: 0.6
+        id: ollama/deepseek-v4.1-flash
+        input:
+          - text
+          - image
+        maxTokens: 384000
+        name: DeepSeek V4.1 Flash · ollama
+        reasoning: true
+        thinking:
+          efforts:
+            - low
+            - high
+            - max
+          mode: effort
+      - contextWindow: 1048576
+        id: ollama/inkling-2-small
+        input:
+          - text
+          - image
+        maxTokens: 131072
+        name: Inkling 2 Small · ollama
+        reasoning: true
+        thinking:
+          efforts:
+            - minimal
+            - low
+            - medium
+            - high
+            - max
+          mode: effort
+      - contextWindow: 1048576
+        cost:
+          cacheRead: 0.3
+          cacheWrite: 3
+          input: 3
+          output: 15
+        id: ollama/kimi-k3
+        input:
+          - text
+          - image
+        maxTokens: 1048576
+        name: Kimi K3 · ollama
+        reasoning: true
+        thinking:
+          efforts:
+            - low
+            - high
+            - max
+          mode: effort
+      - contextWindow: 1048576
+        id: ollama/muse-spark-open
+        input:
+          - text
+          - image
+        maxTokens: 131072
+        name: Muse Spark Open · ollama
+        reasoning: true
+        thinking:
+          efforts:
+            - low
+            - medium
+            - high
+            - xhigh
+          mode: effort
+      - contextWindow: 131072
+        id: ollama/gpt-oss:120b
+        input:
+          - text
+          - image
+        maxTokens: 131072
+        name: GPT OSS 120B · ollama
+        reasoning: true
+        thinking:
+          efforts:
+            - low
+            - medium
+            - high
+          mode: effort
+      - contextWindow: 1048576
+        id: ollama/beam
+        input:
+          - text
+          - image
+        maxTokens: 131072
+        name: Beam 1.0 501B A23B · ollama
+        reasoning: true
+        thinking:
+          efforts:
+            - low
+            - medium
+            - high
+            - xhigh
+            - max
+          mode: effort
+      - contextWindow: 262144
+        cost:
+          cacheRead: 0.19
+          cacheWrite: 0
+          input: 0.95
+          output: 4
+        id: ollama/kimi-k2.7-code
+        input:
+          - text
+          - image
+        maxTokens: 262144
+        name: Kimi K2.7 Code · ollama
+        reasoning: false
+      - contextWindow: 1048576
+        cost:
+          cacheRead: 0.2
+          cacheWrite: 2
+          input: 2
+          output: 10
+        id: ollama/kimi-k3.1-pro
+        input:
+          - text
+          - image
+        maxTokens: 1048576
+        name: Kimi K3.1 Pro · ollama
+        reasoning: true
+        thinking:
+          efforts:
+            - low
+            - high
+            - max
+          mode: effort
+      - contextWindow: 1048576
+        cost:
+          cacheRead: 0.022
+          cacheWrite: 0
+          input: 0.66
+          output: 1.98
+        id: ollama/deepseek-v4-pro:0813
+        input:
+          - text
+          - image
+        maxTokens: 65536
+        name: DeepSeek V4 Pro 0813 · ollama
+        reasoning: true
+        thinking:
+          efforts:
+            - low
+            - high
+            - max
+          mode: effort
+      - contextWindow: 262144
+        id: ollama/gemma4:31b
+        input:
+          - text
+          - image
+        maxTokens: 262144
+        name: Gemma 4 26B A4B IT · ollama
+        reasoning: true
+        thinking:
+          efforts:
+            - low
+            - medium
+            - high
+            - max
+          mode: effort
+      - contextWindow: 262144
+        id: ollama/nemotron-3-super
+        input:
+          - text
+          - image
+        maxTokens: 65536
+        name: nemotron-3-super · ollama
+        reasoning: false
+      - contextWindow: 1048576
+        cost:
+          cacheRead: 0.06
+          cacheWrite: 0
+          input: 0.3
+          output: 1.2
+        id: ollama/minimax-m3
+        input:
+          - text
+          - image
+        maxTokens: 512000
+        name: MiniMax-M3 · ollama
+        reasoning: false
+      - contextWindow: 131072
+        id: ollama/nemotron-3-ultra
+        input:
+          - text
+          - image
+        maxTokens: 32000
+        name: Nemotron 3 Ultra 550B A55B · ollama
+        reasoning: false
+      - api: anthropic-messages
+        # magpie: points at magpie's local gateway; Disconnect in magpie or `magpie uninstall` undoes it, or remove this entry and pick another model
+        baseUrl: http://127.0.0.1:3425
+        contextWindow: 1000000
+        cost:
+          cacheRead: 0.2
+          cacheWrite: 10
+          input: 8
+          output: 40
+        id: authrophic-cf/claude-fable-5-2
+        input:
+          - text
+          - image
+        maxTokens: 128000
+        name: Claude Fable 5.2 · authrophic-cf
+        reasoning: true
+        thinking:
+          efforts:
+            - low
+            - medium
+            - high
+            - xhigh
+            - max
+          mode: anthropic-adaptive
+      - api: anthropic-messages
+        # magpie: points at magpie's local gateway; Disconnect in magpie or `magpie uninstall` undoes it, or remove this entry and pick another model
+        baseUrl: http://127.0.0.1:3425
+        contextWindow: 1000000
+        cost:
+          cacheRead: 0.01
+          cacheWrite: 0.125
+          input: 0.1
+          output: 0.5
+        id: authrophic-cf/claude-haiku-5-5
+        input:
+          - text
+          - image
+        maxTokens: 128000
+        name: Claude Haiku 5.5 · authrophic-cf
+        reasoning: true
+        thinking:
+          efforts:
+            - low
+            - medium
+            - high
+            - xhigh
+            - max
+          mode: anthropic-adaptive
+      - api: anthropic-messages
+        # magpie: points at magpie's local gateway; Disconnect in magpie or `magpie uninstall` undoes it, or remove this entry and pick another model
+        baseUrl: http://127.0.0.1:3425
+        contextWindow: 1000000
+        cost:
+          cacheRead: 0.1
+          cacheWrite: 2.5
+          input: 2
+          output: 10
+        id: authrophic-cf/claude-sonnet-5-5
+        input:
+          - text
+          - image
+        maxTokens: 128000
+        name: Claude Sonnet 5.5 · authrophic-cf
+        reasoning: true
+        thinking:
+          efforts:
+            - low
+            - medium
+            - high
+            - xhigh
+            - max
+          mode: anthropic-adaptive
+      - api: anthropic-messages
+        # magpie: points at magpie's local gateway; Disconnect in magpie or `magpie uninstall` undoes it, or remove this entry and pick another model
+        baseUrl: http://127.0.0.1:3425
+        contextWindow: 1000000
+        cost:
+          cacheRead: 0.2
+          cacheWrite: 5
+          input: 4
+          output: 20
+        id: authrophic-cf/claude-opus-5-5
+        input:
+          - text
+          - image
+        maxTokens: 128000
+        name: Claude Opus 5.5 · authrophic-cf
+        reasoning: true
+        thinking:
+          efforts:
+            - low
+            - medium
+            - high
+            - xhigh
+            - max
+          mode: anthropic-adaptive
+      - api: openai-responses
+        contextWindow: 8192
+        cost:
+          cacheRead: 0
+          cacheWrite: 0
+          input: 0.5
+          output: 10
+        id: google-cf/gemini-2.5-flash-preview-tts
+        input:
+          - text
+          - image
+        maxTokens: 8192
+        name: Gemini 2.5 Flash Preview TTS · google-cf
+        reasoning: false
+      - api: openai-responses
+        contextWindow: 8192
+        cost:
+          cacheRead: 0
+          cacheWrite: 0
+          input: 1
+          output: 20
+        id: google-cf/gemini-2.5-pro-preview-tts
+        input:
+          - text
+          - image
+        maxTokens: 8192
+        name: Gemini 2.5 Pro Preview TTS · google-cf
+        reasoning: false
+      - api: openai-responses
+        contextWindow: 262144
+        id: cloudflare-ai-gateway/huggingface/Qwen/Qwen3-30B-A3B-Instruct-2507
+        input:
+          - text
+          - image
+        maxTokens: 16384
+        name: huggingface/Qwen/Qwen3-30B-A3B-Instruct-2507 · cloudflare-ai-gateway
+        reasoning: false
+      - api: openai-responses
+        contextWindow: 60000
+        id: cloudflare-ai-gateway/huggingface/meta-llama/Llama-3.2-1B-Instruct
+        input:
+          - text
+          - image
+        maxTokens: 32000
+        name: huggingface/meta-llama/Llama-3.2-1B-Instruct · cloudflare-ai-gateway
+        reasoning: false
+      - api: openai-responses
+        contextWindow: 80000
+        id: cloudflare-ai-gateway/huggingface/meta-llama/Llama-3.2-3B-Instruct
+        input:
+          - text
+          - image
+        maxTokens: 80000
+        name: huggingface/meta-llama/Llama-3.2-3B-Instruct · cloudflare-ai-gateway
+        reasoning: false
+      - api: openai-responses
+        contextWindow: 1048576
+        cost:
+          cacheRead: 0.15
+          cacheWrite: 0
+          input: 3
+          output: 15
+        id: cloudflare-ai-gateway/openrouter/google/gemini-4-neon:batch
+        input:
+          - text
+          - image
+        maxTokens: 65536
+        name: openrouter/google/gemini-4-neon:batch · cloudflare-ai-gateway
+        reasoning: true
+        thinking:
+          efforts:
+            - low
+            - medium
+            - high
+            - xhigh
+          mode: effort
+      - api: openai-responses
+        contextWindow: 1048576
+        cost:
+          cacheRead: 0.15
+          cacheWrite: 0
+          input: 3
+          output: 15
+        id: cloudflare-ai-gateway/google-ai-studio/gemini-4-neon:batch
+        input:
+          - text
+          - image
+        maxTokens: 65536
+        name: google-ai-studio/gemini-4-neon:batch · cloudflare-ai-gateway
+        reasoning: true
+        thinking:
+          efforts:
+            - low
+            - medium
+            - high
+            - xhigh
+          mode: effort
+      - api: openai-responses
+        contextWindow: 1048576
+        cost:
+          cacheRead: 0.15
+          cacheWrite: 0
+          input: 3
+          output: 15
+        id: cloudflare-ai-gateway/google-vertex-ai/gemini-4-neon
+        input:
+          - text
+          - image
+        maxTokens: 65536
+        name: google-vertex-ai/gemini-4-neon · cloudflare-ai-gateway
+        reasoning: true
+        thinking:
+          efforts:
+            - low
+            - medium
+            - high
+            - xhigh
+          mode: effort
+      - api: openai-responses
+        contextWindow: 922000
+        cost:
+          cacheRead: 0.4
+          cacheWrite: 10
+          input: 8
+          output: 40
+        id: cloudflare-ai-gateway/azure-openai/gpt-6.2-astra
+        input:
+          - text
+          - image
+        maxTokens: 128000
+        name: azure-openai/gpt-6.2-astra · cloudflare-ai-gateway
+        reasoning: true
+        thinking:
+          efforts:
+            - low
+            - medium
+            - high
+            - xhigh
+            - max
+          mode: effort
+      - api: openai-responses
+        contextWindow: 922000
+        cost:
+          cacheRead: 0.1
+          cacheWrite: 2.5
+          input: 2
+          output: 10
+        id: cloudflare-ai-gateway/azure-openai/gpt-6.2-sol
+        input:
+          - text
+          - image
+        maxTokens: 128000
+        name: azure-openai/gpt-6.2-sol · cloudflare-ai-gateway
+        reasoning: true
+        thinking:
+          efforts:
+            - low
+            - medium
+            - high
+            - xhigh
+            - max
+          mode: effort
+      - api: openai-responses
+        contextWindow: 983040
+        id: cloudflare-ai-gateway/huggingface/tencent/Hy4-flash
+        input:
+          - text
+          - image
+        maxTokens: 65536
+        name: huggingface/tencent/Hy4-flash · cloudflare-ai-gateway
+        reasoning: true
+        thinking:
+          efforts:
+            - high
+          mode: effort
+      - api: openai-responses
+        contextWindow: 922000
+        id: cloudflare-ai-gateway/aws-bedrock/global.openai.gpt-6.2-astra
+        input:
+          - text
+          - image
+        maxTokens: 128000
+        name: GPT-6.2 Astra (Global) · cloudflare-ai-gateway
+        reasoning: true
+        thinking:
+          efforts:
+            - low
+            - medium
+            - high
+            - xhigh
+            - max
+          mode: effort
+      - api: openai-responses
+        contextWindow: 922000
+        id: cloudflare-ai-gateway/aws-bedrock/us.openai.gpt-6.2-astra
+        input:
+          - text
+          - image
+        maxTokens: 128000
+        name: GPT-6.2 Astra (US) · cloudflare-ai-gateway
+        reasoning: true
+        thinking:
+          efforts:
+            - low
+            - medium
+            - high
+            - xhigh
+            - max
+          mode: effort
+      - api: openai-responses
+        contextWindow: 922000
+        id: cloudflare-ai-gateway/aws-bedrock/us.openai.gpt-6.2-sol
+        input:
+          - text
+          - image
+        maxTokens: 128000
+        name: GPT-6.2 Sol (US) · cloudflare-ai-gateway
+        reasoning: true
+        thinking:
+          efforts:
+            - low
+            - medium
+            - high
+            - xhigh
+            - max
+          mode: effort
+      - api: openai-responses
+        contextWindow: 922000
+        id: cloudflare-ai-gateway/aws-bedrock/openai.gpt-6.2-astra
+        input:
+          - text
+          - image
+        maxTokens: 128000
+        name: aws-bedrock/openai.gpt-6.2-astra · cloudflare-ai-gateway
+        reasoning: true
+        thinking:
+          efforts:
+            - low
+            - medium
+            - high
+            - xhigh
+            - max
+          mode: effort
+      - api: openai-responses
+        contextWindow: 922000
+        id: cloudflare-ai-gateway/aws-bedrock/global.openai.gpt-6.2-sol
+        input:
+          - text
+          - image
+        maxTokens: 128000
+        name: GPT-6.2 Sol (Global) · cloudflare-ai-gateway
+        reasoning: true
+        thinking:
+          efforts:
+            - low
+            - medium
+            - high
+            - xhigh
+            - max
+          mode: effort
+      - api: openai-responses
+        contextWindow: 922000
+        id: cloudflare-ai-gateway/aws-bedrock/openai.gpt-6.2-sol
+        input:
+          - text
+          - image
+        maxTokens: 128000
+        name: aws-bedrock/openai.gpt-6.2-sol · cloudflare-ai-gateway
+        reasoning: true
+        thinking:
+          efforts:
+            - low
+            - medium
+            - high
+            - xhigh
+            - max
+          mode: effort
+      - api: openai-responses
+        contextWindow: 1048576
+        cost:
+          cacheRead: 0.15
+          cacheWrite: 0
+          input: 3
+          output: 15
+        id: cloudflare-ai-gateway/google-ai-studio/gemini-4-neon
+        input:
+          - text
+          - image
+        maxTokens: 65536
+        name: google-ai-studio/gemini-4-neon · cloudflare-ai-gateway
+        reasoning: true
+        thinking:
+          efforts:
+            - low
+            - medium
+            - high
+            - xhigh
+          mode: effort
+      - api: openai-responses
+        contextWindow: 1048576
+        cost:
+          cacheRead: 0.15
+          cacheWrite: 0
+          input: 3
+          output: 15
+        id: cloudflare-ai-gateway/openrouter/google/gemini-4-neon
+        input:
+          - text
+          - image
+        maxTokens: 65536
+        name: openrouter/google/gemini-4-neon · cloudflare-ai-gateway
+        reasoning: true
+        thinking:
+          efforts:
+            - low
+            - medium
+            - high
+            - xhigh
+          mode: effort
+      - api: openai-responses
+        id: cloudflare-ai-gateway/bria/bria/rmbg-3.0
+        input:
+          - text
+          - image
+        name: bria/bria/rmbg-3.0 · cloudflare-ai-gateway
+        reasoning: false
+      - api: openai-responses
+        id: cloudflare-ai-gateway/elevenlabs/elevenlabs/scribe-v3
+        input:
+          - text
+          - image
+        name: elevenlabs/elevenlabs/scribe-v3 · cloudflare-ai-gateway
+        reasoning: false
+      - api: openai-responses
+        id: cloudflare-ai-gateway/klingai/klingai/kling-v3-motion-control
+        input:
+          - text
+          - image
+        name: klingai/klingai/kling-v3-motion-control · cloudflare-ai-gateway
+        reasoning: false
+      - api: openai-responses
+        id: cloudflare-ai-gateway/google-vertex-ai/google/lyria-3
+        input:
+          - text
+          - image
+        name: google-vertex-ai/google/lyria-3 · cloudflare-ai-gateway
+        reasoning: false
+      - api: openai-responses
+        id: cloudflare-ai-gateway/google-vertex-ai/google/lyria-3-pro
+        input:
+          - text
+          - image
+        name: google-vertex-ai/google/lyria-3-pro · cloudflare-ai-gateway
+        reasoning: false
+      - api: openai-responses
+        id: cloudflare-ai-gateway/bytedance/bytedance/seedance-1-pro-fast
+        input:
+          - text
+          - image
+        name: bytedance/bytedance/seedance-1-pro-fast · cloudflare-ai-gateway
+        reasoning: false
+      - api: openai-responses
+        id: cloudflare-ai-gateway/bytedance/bytedance/seedance-1.5-pro
+        input:
+          - text
+          - image
+        name: bytedance/bytedance/seedance-1.5-pro · cloudflare-ai-gateway
+        reasoning: false
+      - contextWindow: 1000000
+        cost:
+          cacheRead: 0.2
+          cacheWrite: 10
+          input: 8
+          output: 40
+        id: claude/claude-fable-5-2
+        input:
+          - text
+          - image
+        maxTokens: 128000
+        name: Claude Fable 5.2 · Claude Code
+        reasoning: true
+        thinking:
+          efforts:
+            - low
+            - medium
+            - high
+            - xhigh
+            - max
+          mode: effort
+      - contextWindow: 1000000
+        cost:
+          cacheRead: 0.01
+          cacheWrite: 0.125
+          input: 0.1
+          output: 0.5
+        id: claude/claude-haiku-5-5
+        input:
+          - text
+          - image
+        maxTokens: 128000
+        name: Claude Haiku 5.5 · Claude Code
+        reasoning: true
+        thinking:
+          efforts:
+            - low
+            - medium
+            - high
+            - xhigh
+            - max
+          mode: effort
+      - contextWindow: 1000000
+        cost:
+          cacheRead: 0.1
+          cacheWrite: 2.5
+          input: 2
+          output: 10
+        id: claude/claude-sonnet-5-5
+        input:
+          - text
+          - image
+        maxTokens: 128000
+        name: Claude Sonnet 5.5 · Claude Code
+        reasoning: true
+        thinking:
+          efforts:
+            - low
+            - medium
+            - high
+            - xhigh
+            - max
+          mode: effort
+      - contextWindow: 1000000
+        cost:
+          cacheRead: 0.2
+          cacheWrite: 5
+          input: 4
+          output: 20
+        id: claude/claude-opus-5-5
+        input:
+          - text
+          - image
+        maxTokens: 128000
+        name: Claude Opus 5.5 · Claude Code
+        reasoning: true
+        thinking:
+          efforts:
+            - low
+            - medium
+            - high
+            - xhigh
+            - max
+          mode: effort
+      - contextWindow: 1000000
+        cost:
+          cacheRead: 0.25
+          cacheWrite: 12.5
+          input: 10
+          output: 50
+        id: claude/claude-fable-5-1
+        input:
+          - text
+          - image
+        maxTokens: 128000
+        name: Claude Fable 5.1 · Claude Code
+        reasoning: true
+        thinking:
+          efforts:
+            - low
+            - medium
+            - high
+            - xhigh
+            - max
+          mode: effort
+      - contextWindow: 1000000
+        cost:
+          cacheRead: 0.5
+          cacheWrite: 6.25
+          input: 5
+          output: 25
+        id: claude/claude-opus-5
+        input:
+          - text
+          - image
+        maxTokens: 128000
+        name: Claude Opus 5 · Claude Code
+        reasoning: true
+        thinking:
+          efforts:
+            - low
+            - medium
+            - high
+            - xhigh
+            - max
+          mode: effort
+      - contextWindow: 1000000
+        cost:
+          cacheRead: 0.2
+          cacheWrite: 2.5
+          input: 2
+          output: 10
+        id: claude/claude-sonnet-5
+        input:
+          - text
+          - image
+        maxTokens: 128000
+        name: Claude Sonnet 5 · Claude Code
+        reasoning: true
+        thinking:
+          efforts:
+            - low
+            - medium
+            - high
+            - xhigh
+            - max
+          mode: effort
+      - contextWindow: 1000000
+        cost:
+          cacheRead: 1
+          cacheWrite: 12.5
+          input: 10
+          output: 50
+        id: claude/claude-fable-5
+        input:
+          - text
+          - image
+        maxTokens: 128000
+        name: Claude Fable 5 · Claude Code
+        reasoning: true
+        thinking:
+          efforts:
+            - low
+            - medium
+            - high
+            - xhigh
+            - max
+          mode: effort
+      - contextWindow: 1000000
+        cost:
+          cacheRead: 0.5
+          cacheWrite: 6.25
+          input: 5
+          output: 25
+        id: claude/claude-opus-4-8
+        input:
+          - text
+          - image
+        maxTokens: 128000
+        name: Claude Opus 4.8 · Claude Code
+        reasoning: true
+        thinking:
+          efforts:
+            - low
+            - medium
+            - high
+            - xhigh
+            - max
+          mode: effort
+      - contextWindow: 1000000
+        cost:
+          cacheRead: 0.5
+          cacheWrite: 6.25
+          input: 5
+          output: 25
+        id: claude/claude-opus-4-7
+        input:
+          - text
+          - image
+        maxTokens: 128000
+        name: Claude Opus 4.7 · Claude Code
+        reasoning: true
+        thinking:
+          efforts:
+            - low
+            - medium
+            - high
+            - xhigh
+            - max
+          mode: effort
+      - contextWindow: 1000000
+        cost:
+          cacheRead: 0.3
+          cacheWrite: 3.75
+          input: 3
+          output: 15
+        id: claude/claude-sonnet-4-6
+        input:
+          - text
+          - image
+        maxTokens: 128000
+        name: Claude Sonnet 4.6 · Claude Code
+        reasoning: true
+        thinking:
+          efforts:
+            - low
+            - medium
+            - high
+            - max
+          mode: effort
+      - contextWindow: 1000000
+        cost:
+          cacheRead: 0.5
+          cacheWrite: 6.25
+          input: 5
+          output: 25
+        id: claude/claude-opus-4-6
+        input:
+          - text
+          - image
+        maxTokens: 128000
+        name: Claude Opus 4.6 · Claude Code
+        reasoning: true
+        thinking:
+          efforts:
+            - low
+            - medium
+            - high
+            - max
+          mode: effort
+      - contextWindow: 200000
+        cost:
+          cacheRead: 0.5
+          cacheWrite: 6.25
+          input: 5
+          output: 25
+        id: claude/claude-opus-4-5
+        input:
+          - text
+          - image
+        maxTokens: 64000
+        name: Claude Opus 4.5 (latest) · Claude Code
+        reasoning: true
+        thinking:
+          efforts:
+            - low
+            - medium
+            - high
+          mode: effort
+      - contextWindow: 200000
+        cost:
+          cacheRead: 0.5
+          cacheWrite: 6.25
+          input: 5
+          output: 25
+        id: claude/claude-opus-4-5-20251101
+        input:
+          - text
+          - image
+        maxTokens: 64000
+        name: Claude Opus 4.5 · Claude Code
+        reasoning: true
+        thinking:
+          efforts:
+            - low
+            - medium
+            - high
+          mode: effort
+      - contextWindow: 200000
+        cost:
+          cacheRead: 0.1
+          cacheWrite: 1.25
+          input: 1
+          output: 5
+        id: claude/claude-haiku-4-5
+        input:
+          - text
+          - image
+        maxTokens: 64000
+        name: Claude Haiku 4.5 (latest) · Claude Code
+        reasoning: false
+      - contextWindow: 200000
+        cost:
+          cacheRead: 0.1
+          cacheWrite: 1.25
+          input: 1
+          output: 5
+        id: claude/claude-haiku-4-5-20251001
+        input:
+          - text
+          - image
+        maxTokens: 64000
+        name: Claude Haiku 4.5 · Claude Code
+        reasoning: false
+      - contextWindow: 200000
+        cost:
+          cacheRead: 0.3
+          cacheWrite: 3.75
+          input: 3
+          output: 15
+        id: claude/claude-sonnet-4-5
+        input:
+          - text
+          - image
+        maxTokens: 64000
+        name: Claude Sonnet 4.5 (latest) · Claude Code
+        reasoning: false
+      - contextWindow: 200000
+        cost:
+          cacheRead: 0.3
+          cacheWrite: 3.75
+          input: 3
+          output: 15
+        id: claude/claude-sonnet-4-5-20250929
+        input:
+          - text
+          - image
+        maxTokens: 64000
+        name: Claude Sonnet 4.5 · Claude Code
+        reasoning: false
+      - api: openai-responses
+        contextWindow: 272000
+        cost:
+          cacheRead: 0.01
+          cacheWrite: 0.125
+          input: 0.1
+          output: 0.5
+        id: codex/gpt-6-luna
+        input:
+          - text
+          - image
+        maxTokens: 128000
+        name: GPT-6-Luna · Codex
+        reasoning: true
+        thinking:
+          efforts:
+            - low
+            - medium
+            - high
+            - xhigh
+            - max
+          mode: effort
+      - api: openai-responses
+        contextWindow: 272000
+        cost:
+          cacheRead: 0.2
+          cacheWrite: 2.5
+          input: 2
+          output: 12
+        id: codex/gpt-5.6-terra
+        input:
+          - text
+          - image
+        maxTokens: 128000
+        name: GPT-5.6-Terra · Codex
+        reasoning: true
+        thinking:
+          efforts:
+            - low
+            - medium
+            - high
+            - xhigh
+            - max
+          mode: effort
+      - api: openai-responses
+        contextWindow: 272000
+        cost:
+          cacheRead: 0.02
+          cacheWrite: 0.25
+          input: 0.2
+          output: 1.2
+        id: codex/gpt-5.6-luna
+        input:
+          - text
+          - image
+        maxTokens: 128000
+        name: GPT-5.6-Luna · Codex
+        reasoning: true
+        thinking:
+          efforts:
+            - low
+            - medium
+            - high
+            - xhigh
+            - max
+          mode: effort
+      - api: openai-images
+        id: codex/gpt-image-2
+        input:
+          - text
+        kind: image
+        name: GPT Image · Codex
+        reasoning: false
+      - api: openai-images
+        id: cloudflare-ai-gateway/pruna/pruna/z-image-turbo
+        input:
+          - text
+        kind: image
+        name: pruna/pruna/z-image-turbo · cloudflare-ai-gateway
+        reasoning: false
+      - api: openai-images
+        id: cloudflare-ai-gateway/pruna/pruna/p-image-edit-lora
+        input:
+          - text
+        kind: image
+        name: pruna/pruna/p-image-edit-lora · cloudflare-ai-gateway
+        reasoning: false
+      - api: openai-images
+        id: cloudflare-ai-gateway/bytedance/bytedance/seedream-5.5
+        input:
+          - text
+        kind: image
+        name: bytedance/bytedance/seedream-5.5 · cloudflare-ai-gateway
+        reasoning: false
+      - api: openai-images
+        id: cloudflare-ai-gateway/minimax/minimax/h3-image-highspeed
+        input:
+          - text
+        kind: image
+        name: minimax/minimax/h3-image-highspeed · cloudflare-ai-gateway
+        reasoning: false
+      - api: openai-images
+        id: cloudflare-ai-gateway/minimax/minimax/h3-image
+        input:
+          - text
+        kind: image
+        name: minimax/minimax/h3-image · cloudflare-ai-gateway
+        reasoning: false
+      - api: openai-images
+        id: cloudflare-ai-gateway/black-forest-labs/black-forest-labs/flux-1.1-pro-ultra
+        input:
+          - text
+        kind: image
+        name: black-forest-labs/black-forest-labs/flux-1.1-pro-ultra · cloudflare-ai-gateway
+        reasoning: false
+      - api: openai-images
+        id: cloudflare-ai-gateway/black-forest-labs/black-forest-labs/flux-1.1-pro
+        input:
+          - text
+        kind: image
+        name: black-forest-labs/black-forest-labs/flux-1.1-pro · cloudflare-ai-gateway
+        reasoning: false
+      - api: openai-images
+        id: cloudflare-ai-gateway/black-forest-labs/black-forest-labs/flux-fill-pro
+        input:
+          - text
+        kind: image
+        name: black-forest-labs/black-forest-labs/flux-fill-pro · cloudflare-ai-gateway
+        reasoning: false
+      - api: openai-images
+        id: cloudflare-ai-gateway/klingai/klingai/kling-v4-image
+        input:
+          - text
+        kind: image
+        name: klingai/klingai/kling-v4-image · cloudflare-ai-gateway
+        reasoning: false
+      - api: openai-images
+        id: cloudflare-ai-gateway/kling/klingai/kling-v4-image
+        input:
+          - text
+        kind: image
+        name: kling/klingai/kling-v4-image · cloudflare-ai-gateway
+        reasoning: false
+      - api: openai-images
+        id: cloudflare-ai-gateway/openai/gpt-image-1.5
+        input:
+          - text
+        kind: image
+        name: openai/gpt-image-1.5 · cloudflare-ai-gateway
+        reasoning: false
+      - api: openai-images
+        id: cloudflare-ai-gateway/openai/chatgpt-image-latest
+        input:
+          - text
+        kind: image
+        name: openai/chatgpt-image-latest · cloudflare-ai-gateway
+        reasoning: false
+      - api: openai-images
+        id: cloudflare-ai-gateway/openai/openai/gpt-image-2.6-sunburst
+        input:
+          - text
+        kind: image
+        name: openai/openai/gpt-image-2.6-sunburst · cloudflare-ai-gateway
+        reasoning: false
+      - api: openai-images
+        id: cloudflare-ai-gateway/openai/openai/gpt-image-2.6-flare
+        input:
+          - text
+        kind: image
+        name: openai/openai/gpt-image-2.6-flare · cloudflare-ai-gateway
+        reasoning: false
+      - api: openai-images
+        id: cloudflare-ai-gateway/klingai/klingai/kling-v3-image
+        input:
+          - text
+        kind: image
+        name: klingai/klingai/kling-v3-image · cloudflare-ai-gateway
+        reasoning: false
+      - api: openai-images
+        id: cloudflare-ai-gateway/black-forest-labs/black-forest-labs/flux-3-image-klein
+        input:
+          - text
+        kind: image
+        name: black-forest-labs/black-forest-labs/flux-3-image-klein · cloudflare-ai-gateway
+        reasoning: false
+      - api: openai-images
+        id: cloudflare-ai-gateway/kling/klingai/kling-v3-image
+        input:
+          - text
+        kind: image
+        name: kling/klingai/kling-v3-image · cloudflare-ai-gateway
+        reasoning: false
+      - api: openai-images
+        id: cloudflare-ai-gateway/google-vertex-ai/gemini-nano-banana-2.1
+        input:
+          - text
+        kind: image
+        name: google-vertex-ai/gemini-nano-banana-2.1 · cloudflare-ai-gateway
+        reasoning: false
+      - api: openai-images
+        id: cloudflare-ai-gateway/google-vertex-ai/gemini-3.1-flash-lite-image
+        input:
+          - text
+        kind: image
+        name: google-vertex-ai/gemini-3.1-flash-lite-image · cloudflare-ai-gateway
+        reasoning: false
+      - api: openai-images
+        id: cloudflare-ai-gateway/google-vertex-ai/google/nano-banana-2.1
+        input:
+          - text
+        kind: image
+        name: google-vertex-ai/google/nano-banana-2.1 · cloudflare-ai-gateway
+        reasoning: false
+      - api: openai-images
+        id: cloudflare-ai-gateway/openrouter/google/gemini-nano-banana-2.1-20261006
+        input:
+          - text
+        kind: image
+        name: openrouter/google/gemini-nano-banana-2.1-20261006 · cloudflare-ai-gateway
+        reasoning: false
+      - api: openai-images
+        id: cloudflare-ai-gateway/google-ai-studio/gemini-nano-banana-2.1
+        input:
+          - text
+        kind: image
+        name: google-ai-studio/gemini-nano-banana-2.1 · cloudflare-ai-gateway
+        reasoning: false
+      - api: openai-images
+        id: cloudflare-ai-gateway/google-ai-studio/gemini-nano-banana-2.1-20261006
+        input:
+          - text
+        kind: image
+        name: google-ai-studio/gemini-nano-banana-2.1-20261006 · cloudflare-ai-gateway
+        reasoning: false
+      - api: openai-images
+        id: cloudflare-ai-gateway/openrouter/google/gemini-nano-banana-2.1
+        input:
+          - text
+        kind: image
+        name: openrouter/google/gemini-nano-banana-2.1 · cloudflare-ai-gateway
+        reasoning: false
+      - api: openai-images
+        id: cloudflare-ai-gateway/azure-openai/gpt-image-2.5-flare
+        input:
+          - text
+        kind: image
+        name: azure-openai/gpt-image-2.5-flare · cloudflare-ai-gateway
+        reasoning: false
+      - api: openai-images
+        id: cloudflare-ai-gateway/azure-openai/gpt-image-2.5-sunburst
+        input:
+          - text
+        kind: image
+        name: azure-openai/gpt-image-2.5-sunburst · cloudflare-ai-gateway
+        reasoning: false
+      - api: openai-images
+        id: cloudflare-ai-gateway/openai/openai/gpt-image-2.5-sunburst
+        input:
+          - text
+        kind: image
+        name: openai/openai/gpt-image-2.5-sunburst · cloudflare-ai-gateway
+        reasoning: false
+      - api: openai-images
+        id: cloudflare-ai-gateway/openai/openai/gpt-image-2.5-flare
+        input:
+          - text
+        kind: image
+        name: openai/openai/gpt-image-2.5-flare · cloudflare-ai-gateway
+        reasoning: false
+      - api: openai-images
+        id: cloudflare-ai-gateway/black-forest-labs/black-forest-labs/flux-1-kontext-pro
+        input:
+          - text
+        kind: image
+        name: black-forest-labs/black-forest-labs/flux-1-kontext-pro · cloudflare-ai-gateway
+        reasoning: false
+      - api: openai-images
+        id: cloudflare-ai-gateway/black-forest-labs/black-forest-labs/flux-1-kontext-max
+        input:
+          - text
+        kind: image
+        name: black-forest-labs/black-forest-labs/flux-1-kontext-max · cloudflare-ai-gateway
+        reasoning: false
+      - api: openai-images
+        id: cloudflare-ai-gateway/xai/xai/grok-imagine-image-2.0
+        input:
+          - text
+        kind: image
+        name: xai/xai/grok-imagine-image-2.0 · cloudflare-ai-gateway
+        reasoning: false
+      - api: openai-images
+        id: cloudflare-ai-gateway/alibaba/alibaba/qwen-image-3.0-pro
+        input:
+          - text
+        kind: image
+        name: alibaba/alibaba/qwen-image-3.0-pro · cloudflare-ai-gateway
+        reasoning: false
+      - api: openai-images
+        id: cloudflare-ai-gateway/google-vertex-ai/gemini-3-pro-image
+        input:
+          - text
+        kind: image
+        name: google-vertex-ai/gemini-3-pro-image · cloudflare-ai-gateway
+        reasoning: false
+      - api: openai-images
+        id: cloudflare-ai-gateway/google-vertex-ai/gemini-3.1-flash-image
+        input:
+          - text
+        kind: image
+        name: google-vertex-ai/gemini-3.1-flash-image · cloudflare-ai-gateway
+        reasoning: false
+      - api: openai-images
+        id: cloudflare-ai-gateway/google-vertex-ai/gemini-2.5-flash-image
+        input:
+          - text
+        kind: image
+        name: google-vertex-ai/gemini-2.5-flash-image · cloudflare-ai-gateway
+        reasoning: false
+      - api: openai-images
+        id: cloudflare-ai-gateway/bytedance/bytedance/seedream-5-pro
+        input:
+          - text
+        kind: image
+        name: bytedance/bytedance/seedream-5-pro · cloudflare-ai-gateway
+        reasoning: false
+      - api: openai-images
+        id: cloudflare-ai-gateway/google-vertex-ai/google/nano-banana-2-lite
+        input:
+          - text
+        kind: image
+        name: google-vertex-ai/google/nano-banana-2-lite · cloudflare-ai-gateway
+        reasoning: false
+      - api: openai-images
+        id: cloudflare-ai-gateway/google-ai-studio/gemini-3.1-flash-lite-image
+        input:
+          - text
+        kind: image
+        name: google-ai-studio/gemini-3.1-flash-lite-image · cloudflare-ai-gateway
+        reasoning: false
+      - api: openai-images
+        id: cloudflare-ai-gateway/google-ai-studio/gemini-3.1-flash-lite-image-20260630
+        input:
+          - text
+        kind: image
+        name: google-ai-studio/gemini-3.1-flash-lite-image-20260630 · cloudflare-ai-gateway
+        reasoning: false
+      - api: openai-images
+        id: cloudflare-ai-gateway/openrouter/google/gemini-3.1-flash-lite-image
+        input:
+          - text
+        kind: image
+        name: openrouter/google/gemini-3.1-flash-lite-image · cloudflare-ai-gateway
+        reasoning: false
+      - api: openai-images
+        id: cloudflare-ai-gateway/openrouter/google/gemini-3.1-flash-lite-image-20260630
+        input:
+          - text
+        kind: image
+        name: openrouter/google/gemini-3.1-flash-lite-image-20260630 · cloudflare-ai-gateway
+        reasoning: false
+      - api: openai-images
+        id: cloudflare-ai-gateway/openai/gpt-image-2
+        input:
+          - text
+        kind: image
+        name: openai/gpt-image-2 · cloudflare-ai-gateway
+        reasoning: false
+      - api: openai-images
+        id: cloudflare-ai-gateway/azure-openai/gpt-image-1
+        input:
+          - text
+        kind: image
+        name: azure-openai/gpt-image-1 · cloudflare-ai-gateway
+        reasoning: false
+      - api: openai-images
+        id: cloudflare-ai-gateway/azure-openai/gpt-image-2
+        input:
+          - text
+        kind: image
+        name: azure-openai/gpt-image-2 · cloudflare-ai-gateway
+        reasoning: false
+      - api: openai-images
+        id: cloudflare-ai-gateway/google-ai-studio/gemini-3-pro-image
+        input:
+          - text
+        kind: image
+        name: google-ai-studio/gemini-3-pro-image · cloudflare-ai-gateway
+        reasoning: false
+      - api: openai-images
+        id: cloudflare-ai-gateway/google-ai-studio/gemini-3-pro-image-20260528
+        input:
+          - text
+        kind: image
+        name: google-ai-studio/gemini-3-pro-image-20260528 · cloudflare-ai-gateway
+        reasoning: false
+      - api: openai-images
+        id: cloudflare-ai-gateway/azure-openai/gpt-image-1.5
+        input:
+          - text
+        kind: image
+        name: azure-openai/gpt-image-1.5 · cloudflare-ai-gateway
+        reasoning: false
+      - api: openai-images
+        id: cloudflare-ai-gateway/google-ai-studio/gemini-3.1-flash-image-20260528
+        input:
+          - text
+        kind: image
+        name: google-ai-studio/gemini-3.1-flash-image-20260528 · cloudflare-ai-gateway
+        reasoning: false
+      - api: openai-images
+        id: cloudflare-ai-gateway/openrouter/google/gemini-3-pro-image
+        input:
+          - text
+        kind: image
+        name: openrouter/google/gemini-3-pro-image · cloudflare-ai-gateway
+        reasoning: false
+      - api: openai-images
+        id: cloudflare-ai-gateway/openrouter/google/gemini-3-pro-image-20260528
+        input:
+          - text
+        kind: image
+        name: openrouter/google/gemini-3-pro-image-20260528 · cloudflare-ai-gateway
+        reasoning: false
+      - api: openai-images
+        id: cloudflare-ai-gateway/openrouter/google/gemini-3.1-flash-image-20260528
+        input:
+          - text
+        kind: image
+        name: openrouter/google/gemini-3.1-flash-image-20260528 · cloudflare-ai-gateway
+        reasoning: false
+      - api: openai-images
+        id: cloudflare-ai-gateway/google-ai-studio/gemini-3.1-flash-image
+        input:
+          - text
+        kind: image
+        name: google-ai-studio/gemini-3.1-flash-image · cloudflare-ai-gateway
+        reasoning: false
+      - api: openai-images
+        id: cloudflare-ai-gateway/openrouter/google/gemini-3.1-flash-image
+        input:
+          - text
+        kind: image
+        name: openrouter/google/gemini-3.1-flash-image · cloudflare-ai-gateway
+        reasoning: false
+      - api: openai-images
+        id: cloudflare-ai-gateway/pruna/pruna/p-image-upscale
+        input:
+          - text
+        kind: image
+        name: pruna/pruna/p-image-upscale · cloudflare-ai-gateway
+        reasoning: false
+      - api: openai-images
+        id: cloudflare-ai-gateway/pruna/pruna/p-image
+        input:
+          - text
+        kind: image
+        name: pruna/pruna/p-image · cloudflare-ai-gateway
+        reasoning: false
+      - api: openai-images
+        id: cloudflare-ai-gateway/pruna/pruna/p-image-edit
+        input:
+          - text
+        kind: image
+        name: pruna/pruna/p-image-edit · cloudflare-ai-gateway
+        reasoning: false
+      - api: openai-images
+        id: cloudflare-ai-gateway/pruna/pruna/p-image-try-on
+        input:
+          - text
+        kind: image
+        name: pruna/pruna/p-image-try-on · cloudflare-ai-gateway
+        reasoning: false
+      - api: openai-images
+        id: cloudflare-ai-gateway/black-forest-labs/black-forest-labs/flux-2-flex
+        input:
+          - text
+        kind: image
+        name: black-forest-labs/black-forest-labs/flux-2-flex · cloudflare-ai-gateway
+        reasoning: false
+      - api: openai-images
+        id: cloudflare-ai-gateway/black-forest-labs/black-forest-labs/flux-2-max
+        input:
+          - text
+        kind: image
+        name: black-forest-labs/black-forest-labs/flux-2-max · cloudflare-ai-gateway
+        reasoning: false
+      - api: openai-images
+        id: cloudflare-ai-gateway/black-forest-labs/black-forest-labs/flux-2-pro-preview
+        input:
+          - text
+        kind: image
+        name: black-forest-labs/black-forest-labs/flux-2-pro-preview · cloudflare-ai-gateway
+        reasoning: false
+      - api: openai-images
+        id: cloudflare-ai-gateway/xai/xai/grok-imagine-image
+        input:
+          - text
+        kind: image
+        name: xai/xai/grok-imagine-image · cloudflare-ai-gateway
+        reasoning: false
+      - api: openai-images
+        id: cloudflare-ai-gateway/xai/xai/grok-imagine-image-quality
+        input:
+          - text
+        kind: image
+        name: xai/xai/grok-imagine-image-quality · cloudflare-ai-gateway
+        reasoning: false
+      - api: openai-images
+        id: cloudflare-ai-gateway/openai/gpt-5.4-image-2
+        input:
+          - text
+        kind: image
+        name: openai/gpt-5.4-image-2 · cloudflare-ai-gateway
+        reasoning: false
+      - api: openai-images
+        id: cloudflare-ai-gateway/openai/gpt-5.4-image-2-20260421
+        input:
+          - text
+        kind: image
+        name: openai/gpt-5.4-image-2-20260421 · cloudflare-ai-gateway
+        reasoning: false
+      - api: openai-images
+        id: cloudflare-ai-gateway/openrouter/openai/gpt-5.4-image-2
+        input:
+          - text
+        kind: image
+        name: openrouter/openai/gpt-5.4-image-2 · cloudflare-ai-gateway
+        reasoning: false
+      - api: openai-images
+        id: cloudflare-ai-gateway/openrouter/openai/gpt-5.4-image-2-20260421
+        input:
+          - text
+        kind: image
+        name: openrouter/openai/gpt-5.4-image-2-20260421 · cloudflare-ai-gateway
+        reasoning: false
+      - api: openai-images
+        id: cloudflare-ai-gateway/openai/openai/gpt-image-2
+        input:
+          - text
+        kind: image
+        name: openai/openai/gpt-image-2 · cloudflare-ai-gateway
+        reasoning: false
+      - api: openai-images
+        id: cloudflare-ai-gateway/google-vertex-ai/google/imagen-4
+        input:
+          - text
+        kind: image
+        name: google-vertex-ai/google/imagen-4 · cloudflare-ai-gateway
+        reasoning: false
+      - api: openai-images
+        id: cloudflare-ai-gateway/google-vertex-ai/google/nano-banana-2
+        input:
+          - text
+        kind: image
+        name: google-vertex-ai/google/nano-banana-2 · cloudflare-ai-gateway
+        reasoning: false
+      - api: openai-images
+        id: cloudflare-ai-gateway/google-vertex-ai/google/nano-banana-pro
+        input:
+          - text
+        kind: image
+        name: google-vertex-ai/google/nano-banana-pro · cloudflare-ai-gateway
+        reasoning: false
+      - api: openai-images
+        id: cloudflare-ai-gateway/alibaba/alibaba/wan-2.6-image
+        input:
+          - text
+        kind: image
+        name: alibaba/alibaba/wan-2.6-image · cloudflare-ai-gateway
+        reasoning: false
+      - api: openai-images
+        id: cloudflare-ai-gateway/openai/openai/gpt-image-1.5
+        input:
+          - text
+        kind: image
+        name: openai/openai/gpt-image-1.5 · cloudflare-ai-gateway
+        reasoning: false
+      - api: openai-images
+        id: cloudflare-ai-gateway/bytedance/bytedance/seedream-5-lite
+        input:
+          - text
+        kind: image
+        name: bytedance/bytedance/seedream-5-lite · cloudflare-ai-gateway
+        reasoning: false
+      - api: openai-images
+        id: cloudflare-ai-gateway/bytedance/bytedance/seedream-4.5
+        input:
+          - text
+        kind: image
+        name: bytedance/bytedance/seedream-4.5 · cloudflare-ai-gateway
+        reasoning: false
+      - api: openai-images
+        id: cloudflare-ai-gateway/bytedance/bytedance/seedream-4.0
+        input:
+          - text
+        kind: image
+        name: bytedance/bytedance/seedream-4.0 · cloudflare-ai-gateway
+        reasoning: false
+      - api: openai-images
+        id: cloudflare-ai-gateway/google-vertex-ai/google/nano-banana
+        input:
+          - text
+        kind: image
+        name: google-vertex-ai/google/nano-banana · cloudflare-ai-gateway
+        reasoning: false
+      - api: openai-images
+        id: cloudflare-ai-gateway/openrouter/google/gemini-3.1-flash-image-preview-20260226
+        input:
+          - text
+        kind: image
+        name: openrouter/google/gemini-3.1-flash-image-preview-20260226 · cloudflare-ai-gateway
+        reasoning: false
+      - api: openai-images
+        id: cloudflare-ai-gateway/google-ai-studio/gemini-3.1-flash-image-preview
+        input:
+          - text
+        kind: image
+        name: google-ai-studio/gemini-3.1-flash-image-preview · cloudflare-ai-gateway
+        reasoning: false
+      - api: openai-images
+        id: cloudflare-ai-gateway/google-ai-studio/gemini-3.1-flash-image-preview-20260226
+        input:
+          - text
+        kind: image
+        name: google-ai-studio/gemini-3.1-flash-image-preview-20260226 · cloudflare-ai-gateway
+        reasoning: false
+      - api: openai-images
+        id: cloudflare-ai-gateway/openrouter/google/gemini-3.1-flash-image-preview
+        input:
+          - text
+        kind: image
+        name: openrouter/google/gemini-3.1-flash-image-preview · cloudflare-ai-gateway
+        reasoning: false
+      - api: openai-images
+        id: cloudflare-ai-gateway/openrouter/black-forest-labs/flux.2-klein-4b
+        input:
+          - text
+        kind: image
+        name: openrouter/black-forest-labs/flux.2-klein-4b · cloudflare-ai-gateway
+        reasoning: false
+      - api: openai-images
+        id: cloudflare-ai-gateway/openrouter/black-forest-labs/flux.2-pro
+        input:
+          - text
+        kind: image
+        name: openrouter/black-forest-labs/flux.2-pro · cloudflare-ai-gateway
+        reasoning: false
+      - api: openai-images
+        id: cloudflare-ai-gateway/openrouter/black-forest-labs/flux.2-flex
+        input:
+          - text
+        kind: image
+        name: openrouter/black-forest-labs/flux.2-flex · cloudflare-ai-gateway
+        reasoning: false
+      - api: openai-images
+        id: cloudflare-ai-gateway/openrouter/black-forest-labs/flux.2-max
+        input:
+          - text
+        kind: image
+        name: openrouter/black-forest-labs/flux.2-max · cloudflare-ai-gateway
+        reasoning: false
+      - api: openai-images
+        id: cloudflare-ai-gateway/openrouter/bytedance-seed/seedream-4.5
+        input:
+          - text
+        kind: image
+        name: openrouter/bytedance-seed/seedream-4.5 · cloudflare-ai-gateway
+        reasoning: false
+      - api: openai-images
+        id: cloudflare-ai-gateway/openrouter/google/gemini-3-pro-image-preview-20251120
+        input:
+          - text
+        kind: image
+        name: openrouter/google/gemini-3-pro-image-preview-20251120 · cloudflare-ai-gateway
+        reasoning: false
+      - api: openai-images
+        id: cloudflare-ai-gateway/google-ai-studio/gemini-3-pro-image-preview-20251120
+        input:
+          - text
+        kind: image
+        name: google-ai-studio/gemini-3-pro-image-preview-20251120 · cloudflare-ai-gateway
+        reasoning: false
+      - api: openai-images
+        id: cloudflare-ai-gateway/openrouter/google/gemini-3-pro-image-preview
+        input:
+          - text
+        kind: image
+        name: openrouter/google/gemini-3-pro-image-preview · cloudflare-ai-gateway
+        reasoning: false
+      - api: openai-images
+        id: cloudflare-ai-gateway/google-ai-studio/gemini-3-pro-image-preview
+        input:
+          - text
+        kind: image
+        name: google-ai-studio/gemini-3-pro-image-preview · cloudflare-ai-gateway
+        reasoning: false
+      - api: openai-images
+        id: cloudflare-ai-gateway/openai/gpt-5-image-mini
+        input:
+          - text
+        kind: image
+        name: openai/gpt-5-image-mini · cloudflare-ai-gateway
+        reasoning: false
+      - api: openai-images
+        id: cloudflare-ai-gateway/openrouter/openai/gpt-5-image-mini
+        input:
+          - text
+        kind: image
+        name: openrouter/openai/gpt-5-image-mini · cloudflare-ai-gateway
+        reasoning: false
+      - api: openai-images
+        id: cloudflare-ai-gateway/openrouter/openai/gpt-5-image
+        input:
+          - text
+        kind: image
+        name: openrouter/openai/gpt-5-image · cloudflare-ai-gateway
+        reasoning: false
+      - api: openai-images
+        id: cloudflare-ai-gateway/openai/gpt-5-image
+        input:
+          - text
+        kind: image
+        name: openai/gpt-5-image · cloudflare-ai-gateway
+        reasoning: false
+      - api: openai-images
+        id: cloudflare-ai-gateway/openrouter/google/gemini-2.5-flash-image
+        input:
+          - text
+        kind: image
+        name: openrouter/google/gemini-2.5-flash-image · cloudflare-ai-gateway
+        reasoning: false
+      - api: openai-images
+        id: cloudflare-ai-gateway/google-ai-studio/gemini-2.5-flash-image
+        input:
+          - text
+        kind: image
+        name: google-ai-studio/gemini-2.5-flash-image · cloudflare-ai-gateway
+        reasoning: false
+      - api: openai-images
+        id: cloudflare-ai-gateway/openrouter/google/gemini-2.5-flash-image-preview:free
+        input:
+          - text
+        kind: image
+        name: openrouter/google/gemini-2.5-flash-image-preview:free · cloudflare-ai-gateway
+        reasoning: false
+      - api: openai-images
+        id: cloudflare-ai-gateway/openrouter/google/gemini-2.5-flash-image-preview
+        input:
+          - text
+        kind: image
+        name: openrouter/google/gemini-2.5-flash-image-preview · cloudflare-ai-gateway
+        reasoning: false
+      - api: openai-images
+        id: cloudflare-ai-gateway/google-ai-studio/gemini-2.5-flash-image-preview
+        input:
+          - text
+        kind: image
+        name: google-ai-studio/gemini-2.5-flash-image-preview · cloudflare-ai-gateway
+        reasoning: false
+      - api: openai-images
+        id: cloudflare-ai-gateway/google-ai-studio/gemini-2.5-flash-image-preview:free
+        input:
+          - text
+        kind: image
+        name: google-ai-studio/gemini-2.5-flash-image-preview:free · cloudflare-ai-gateway
+        reasoning: false
+      - api: openai-images
+        id: cloudflare-ai-gateway/google-ai-studio/gemini-2.0-flash-exp-image-generation
+        input:
+          - text
+        kind: image
+        name: google-ai-studio/gemini-2.0-flash-exp-image-generation · cloudflare-ai-gateway
+        reasoning: false

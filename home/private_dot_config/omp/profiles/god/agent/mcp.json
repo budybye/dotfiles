@@ -1,6 +1,14 @@
 {
   "$schema": "https://raw.githubusercontent.com/can1357/oh-my-pi/main/packages/coding-agent/src/config/mcp-schema.json",
   "mcpServers": {
+    "context7": {
+      "type": "http",
+      "url": "https://mcp.context7.com/mcp"
+    },
+    "kody": {
+      "type": "http",
+      "url": "http://127.0.0.1:3425/mcp/kody"
+    },
     "mise": {
       "command": "mise",
       "args": [
@@ -14,17 +22,32 @@
       "type": "http",
       "url": "https://docs.mcp.cloudflare.com/mcp"
     },
-    "kody": {
-      "type": "http",
-      "url": "https://kody.codes/mcp"
-    },
     "executor": {
       "type": "http",
-      "url": "https://mcp.executor.sh/mcp"
+      "url": "http://127.0.0.1:3425/mcp/executor"
     },
     "bun": {
       "type": "http",
       "url": "https://bun.com/docs/mcp"
+    },
+    "daisyui-blueprint": {
+      "command": "bunx",
+      "args": [
+        "-y",
+        "daisyui-blueprint@latest"
+      ],
+      "env": {
+        "EMAIL": "${DAISYUI_BLUEPRINT_EMAIL}",
+        "LICENSE": "${DAISYUI_BLUEPRINT_LICENSE}"
+      }
+    },
+    "brave-devtools": {
+      "command": "bunx",
+      "args": ["-y", "brave-mcp@latest", "--slim", "--headless"]
+    },
+    "microsandbox": {
+      "command": "bunx",
+      "args": ["-y", "microsandbox-mcp"]
     }
   }
 }
