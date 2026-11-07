@@ -45,7 +45,7 @@ pi = "latest"            # earendil-works/pi (TypeScript)
 # copilot = "latest"
 
 # secrets / config (JS/TS)
-bitwarden = "latest"     # bitwarden/clients (TypeScript)
+"npm:@bitwarden/cli" = "latest"     # bitwarden/clients (TypeScript)
 # dotenvx = "latest"
 # bitwarden-secrets-manager = "latest"
 
@@ -79,13 +79,11 @@ viteplus = "latest"      # Vite+ 統合ツールチェーン（npm:vite-plus）
 "npm:duckduckgo-cli" = "latest" # web
 
 "npm:nx" = "latest"
-# "npm:cf" = "latest"
 "npm:pm2" = "latest"
 "npm:@antfu/ni" = "latest"
 "npm:ndrstnd" = "latest"
 "npm:taze" = "latest" # version
 "npm:@hono/cli" = "latest" # hono docs/test
-# "npm:executor" = "latest" # codemode
 "npm:ccxt-cli" = "latest" # trade
 "npm:mygo-cli" = "latest" # Go 製デスクトップアプリ framework の CLI
 "npm:workers-fetch" = "latest"
@@ -93,19 +91,18 @@ viteplus = "latest"      # Vite+ 統合ツールチェーン（npm:vite-plus）
 "npm:zenn-cli" = "latest"
 "npm:rnsec" = "latest"
 "npm:skills" = "latest" # agent skills
-# "npm:rosie-skills" = "latest" # scan skill
+# "npm:rosie-skills" = "latest" # skills
 "npm:context-mode" = "latest" # コンテキスト節約の MCP サーバ兼 hook
 "npm:greptile" = "latest"
 "npm:@fission-ai/openspec" = "latest"
 "npm:ctx7" = "latest"
 "npm:npkill" = "latest" #
-# "npm:@hey-api/openapi-ts" = "latest" # TypeScript 7 と非互換で起動時にクラッシュ（hey-api/hey-api#4235）
 "npm:react-doctor" = "latest"
 "npm:codeburn" = "latest" # AI コーディングのコスト / トークン集計
 "npm:jj-stack" = "latest"
 "npm:@testsprite/testsprite-cli" = "latest" # test
 "npm:@cyberstrike-io/cyberstrike" = "latest"
-# "npm:console-ninja" = "latest" # npm 版は wrapper が <REPLACE> のままで動かず、正規の ~/.console-ninja/.bin を隠す
+
 # "npm:omp-web" = "latest" 
 # "npm:spynel" = "latest" # agents
 # "npm:specsmd" = "latest" # agents spec
@@ -123,12 +120,14 @@ viteplus = "latest"      # Vite+ 統合ツールチェーン（npm:vite-plus）
 # "npm:docsify-cli" = "latest"
 # "npm:plash" = "latest"
 
+# LSP
 # "npm:pyright" = "latest" # pipx版が正
 "npm:vscode-langservers-extracted" = "latest"
 "npm:typescript-language-server" = "latest" 
 "npm:yaml-language-server" = "latest"
 
 # "github:spicetify/cli" = "latest" # spotify
+#
 # =============================================================================
 # Go — runtime & Go 製 CLI（infra / git / cloud / TUI）
 # =============================================================================
@@ -169,6 +168,7 @@ lazydocker = "latest"
 lazyssh = "latest"
 rclone = "latest" # file sync
 pinact = "latest"
+vhs = "latest"
 jjui = "latest"          # idursun/jjui (Go)
 
 # security / policy / cost / IaC
@@ -198,8 +198,8 @@ auto-doc = "latest"
 # github (Go)
 "go:github.com/cheat/cheat/cmd/cheat" = "latest" # aqua 版は darwin-amd64 のみ配布のため go ビルド
 "github:keploy/keploy" = "latest"
-"github:projectdiscovery/katana" = "latest" # クローラ (crawling)
 
+"github:projectdiscovery/katana" = "latest" # クローラ (crawling)
 "github:jonaslu/ain" = "latest" # curl 
 
 "github:koki-develop/clive" = "latest" # auto command
@@ -215,6 +215,7 @@ auto-doc = "latest"
 "github:pranshuparmar/witr" = "latest" # プロセス / ポートの起源調査（why is this running）
 "github:gcla/termshark" = "latest" # tshark の TUI
 "github:go-gitea/gitea" = "latest" # git系
+"github:yetone/magpie" = "latest" # AI Gateway provider系
 # "github:agent0ai/spynel" = "latest" # 複数コーディングエージェントの管理
 # "github:egoist/mygo" = "latest" # frontend
 # "github:daichirata/hammer" = "latest" # gcloud
@@ -248,6 +249,9 @@ starship = "latest"
 atuin = "latest"
 zellij = "latest"
 zoxide = "latest"
+fnox = "latest"
+mr-boxington = "latest"
+hk = "latest"
 # navi = "latest"        # denisidoro/navi (Rust)
 
 # search / view / edit
@@ -295,7 +299,7 @@ ast-grep = "latest"
 # github (Rust)
 # "github:Dicklesworthstone/pi_agent_rust" = "latest"
 # "github:sharkdp/hyperfine" = "latest"
-# "github:sahenjp/RustXNG" = "latest"  # v0.29.0 から attestation が無く、lock の provenance が downgrade になって mise lock / up が失敗する
+"github:sahenjp/RustXNG" = "latest"  # v0.29.0 から attestation が無く、lock の provenance が downgrade になって mise lock / up が失敗する
 "github:vercel-labs/agent-browser" = "latest" # エージェント向けブラウザ自動化
 "github:vercel-labs/opensrc" = "latest" # context
 "github:rossmacarthur/sheldon" = "latest" # zsh プラグインマネージャ
@@ -309,7 +313,7 @@ ast-grep = "latest"
 "github:pimalaya/himalaya" = "latest" # mail
 "github:vi/websocat" = { version = "latest", rename_exe = "websocat" } # websocket。資産名 websocat.aarch64-apple-darwin のままでは PATH に出ない
 "github:DecapodLabs/decapod" = "latest" # エージェント作業のガバナンス（context / plan）
-"github:meilisearch/meilisearch" = "latest" # search
+# "github:meilisearch/meilisearch" = "latest" # search
 # "github:GyulyVGC/sniffnet" = "latest" # monitor。Linux AppImage を取得して macOS で起動不可
 "github:EasyTier/EasyTier" = "latest" # VPN
 "github:fish-shell/fish-shell" = { version = "latest", os = ["linux"] } # fish 4+ は Rust。macOS の release 資産はソース tarball のみで Linux のみ
@@ -329,7 +333,7 @@ ast-grep = "latest"
 # "cargo:denoland/celld" = "latest" # self-host durable objects
 # "cargo:orhun/kmon" = "latest" 
 # "cargo:cloudflare/boringtun" = "latest" # tunnel
-# "cargo:orhun/duckduckgo-cli" = "latest" # web npm版が正
+
 # "cargo:choose" = "latest" 
 # "cargo:alacritty" = "latest"
 # "cargo:gitlogue" = "latest"
@@ -363,7 +367,7 @@ pipx = "latest"
 conan = { version = "latest", python = "3.14" } # pipx:conan（C/C++ 向けパッケージマネージャ）
 pre-commit = "latest"
 yt-dlp = "latest"
-# claude = "latest"        # anthropics/claude-code（primary: Python）
+claude = "latest"        # anthropics/claude-code（primary: Python）
 
 # github (Python)
 "pipx:pyright" = "latest" # PyPI 版（初回起動時に Node 版を取得）。github: 版は実行ファイルなし
@@ -400,7 +404,6 @@ yt-dlp = "latest"
 "conda:markitdown" = "latest"
 
 # "conda:pdftotext" = "latest" # pdf
-# "conda:openai" = "latest" # ライブラリで CLI なし・他環境から import 不可（graphifyy の依存でもない）
 # "conda:pypdf" = "latest" # 同上
 # "conda:lxml" = "latest" # 同上
 # "conda:defusedxml" = "latest" # 同上
