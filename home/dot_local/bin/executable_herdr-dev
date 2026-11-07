@@ -1,17 +1,16 @@
 #!/usr/bin/env bash
 # herdr-dev — herdr 起動エントリポイント: server 確保 → dev プリセット保証(タブ単位) → attach
 # 使い方: autostart(zlogin / bash_profile)から呼ぶ。herdr 内の shell からの手動実行でも可
-#         (その場合は構築のみで attach しない)。
-# 仕様: プリセット構成要素(tab 102 / Dev / Docs / lazydocker)はタブ単位で冪等に保証される —
-#       閉じられたタブは次回起動時に個別に復活する(プリセット常駐)。workspace も同様。
+# その場合は構築のみで attach しない。
+# 仕様: プリセット構成要素(tab 102 / 103 / 104 / 105)はタブ単位で冪等に保証される —
+# 閉じられたタブは次回起動時に個別に復活する(プリセット常駐)。workspace も同様。
 # 作り直し: herdr workspace close <workspace_id> && herdr-dev
 # server が稼働中の通常起動 = タブ単位の存在保証のみ(既存 pane には触れない)。
 # 自前で server を起動した場合 = snapshot 復元直後(pane は素 shell のみ)なので
 # dev を閉じてコマンド再実行込みで完全再構築する。
 # 応答 ID は herdr 0.9.5 の実機で確認済み: .result.{workspace.workspace_id, tab.tab_id,
 # root_pane.pane_id, pane.pane_id}
-# 環境変数: HERDR_DEV_CWD(dev workspace の cwd。既定 ~/dotfiles)、
-#           HERDR_DEV_DATA(tab 102 の下段で cat.txt を表示する dir。既定 ~/。cat.txt が無ければ下段は作らない)
+# 環境変数: HERDR_DEV_CWD(dev workspace の cwd。既定 ~/dotfiles)
 set -eu
 
 case "${1:-}" in
@@ -19,12 +18,11 @@ case "${1:-}" in
     cat <<'EOF'
 Usage: herdr-dev [-h|--help]
 
-herdr の server を確保し、dev workspace のタブ(102 / Dev / Docs / lazydocker)を
+herdr の server を確保し、dev workspace のタブ(102 / 103 / 104 / 105)を
 足りない分だけ作ってから attach する。herdr 内から実行したときは attach しない。
 
 Environment:
   HERDR_DEV_CWD   dev workspace の cwd(既定 ~/dotfiles。無ければ ~)
-  HERDR_DEV_DATA  tab 102 の下段で cat.txt を表示する dir(既定 ~)
 EOF
     exit 0
     ;;
@@ -34,7 +32,6 @@ command -v herdr >/dev/null 2>&1 || exit 1
 
 DEV_CWD="${HERDR_DEV_CWD:-$HOME/dotfiles}"
 [ -d "$DEV_CWD" ] || DEV_CWD="$HOME"
-DATA_DIR="${HERDR_DEV_DATA:-$HOME}"
 
 server_running() {
   herdr status 2>/dev/null | grep -q 'status: running'
@@ -127,32 +124,37 @@ elif server_running; then
     }
 
     if ! has_tab 102; then
-      P=$(new_tab 102 "$HOME/Music") || return 1
-      herdr pane run "$P" fastfetch
-      if [ -f "$DATA_DIR/cat.txt" ]; then
-        P=$(split_pane "$P" down "$DATA_DIR") || return 1
-        herdr pane run "$P" "cat -- $(printf '%q' "$DATA_DIR/cat.txt")"
+      P=$(new_tab 102 "$HOME") || return 1
+      if command -v fastfetch >/dev/null 2>&1; then
+        herdr pane run "$P" fastfetch
+      fi
+      P=$(split_pane "$P" down "$HOME") || return 1
+      if command -v x >/dev/null 2>&1; then
+        herdr pane run "$P" x
       fi
     fi
 
-    if ! has_tab Dev; then
-      P=$(new_tab Dev "$HOME/Developer") || return 1
+    if ! has_tab 103; then
+      P=$(new_tab 103 "$HOME/Developer") || return 1
+      if command -v magpie >/dev/null 2>&1; then
+        herdr pane run "$P" magpie
+      fi
       PB=$(split_pane "$P" down) || return 1 # 下段(全幅)
       herdr pane split --pane "$P" --direction right >/dev/null # 上段右(素 shell)
       herdr pane split --pane "$PB" --direction right >/dev/null # 下段右(素 shell)
     fi
 
-    if ! has_tab Docs; then
-      P=$(new_tab Docs "$HOME/Developer/docs") || return 1
+    if ! has_tab 104; then
+      P=$(new_tab 104 "$HOME/Developer/docs") || return 1
       herdr agent start pi --kind pi --pane "$P" -- -c
     fi
 
-    # tab「lazydocker」: docker 稼働 + lazydocker 導入時のみ(条件付き)
-    if ! has_tab lazydocker && command -v docker >/dev/null 2>&1 && command -v lazydocker >/dev/null 2>&1 \
+    # tab「105」(lazydocker): docker 稼働 + lazydocker 導入時のみ(条件付き)
+    if ! has_tab 105 && command -v docker >/dev/null 2>&1 && command -v lazydocker >/dev/null 2>&1 \
        && docker info >/dev/null 2>&1; then
-      P=$(new_tab lazydocker "$HOME/Developer") || return 1
+      P=$(new_tab 105 "$HOME/Developer") || return 1
       herdr pane run "$P" lazydocker
-      echo "tab「lazydocker」を作成しました(docker 稼働中)"
+      echo "tab「105」(lazydocker)を作成しました(docker 稼働中)"
     fi
 
     echo "dev プリセットを保証しました($W)"
