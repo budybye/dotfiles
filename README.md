@@ -49,7 +49,7 @@ make doctor
 make help
 ```
 
-`make check` は `chezmoi diff`、`make test` は一時 destination への `chezmoi apply --dry-run`（現在の OS / profile で適用対象の template を描画し、失敗すれば異常終了）、`make verify` は適用先と source の差分検出（差分があれば失敗）を実行します。
+`make check` は `chezmoi diff --exclude=encrypted,externals`、`make status` は `chezmoi status --exclude=encrypted,externals`、`make test` は一時 destination への `chezmoi apply --dry-run --exclude=encrypted,externals`（現在の OS / profile で適用対象の template を描画し、失敗すれば異常終了）、`make verify` は `chezmoi verify --exclude=encrypted,externals` で適用先と source の差分検出（差分があれば失敗）を実行します。
 
 ## Docker
 

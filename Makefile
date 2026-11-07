@@ -63,12 +63,22 @@ apply: ## Apply dotfiles changes
 	chezmoi apply
 	@echo "✓ Changes applied successfully"
 
+apply-no-encrypted: ## Apply dotfiles changes without encrypted files
+	@echo "Applying dotfiles changes without encrypted files..."
+	chezmoi apply --exclude=encrypted
+	@echo "✓ Changes applied successfully (encrypted files excluded)"
+
 ##@ Development
 
-check: ## Check dotfiles configuration
+check: ## Check dotfiles configuration (excludes encrypted/externals)
 	@echo "Checking dotfiles configuration..."
-	chezmoi diff
+	chezmoi diff --exclude=encrypted,externals
 	@echo "✓ Configuration check completed"
+
+status: ## Show chezmoi status (excludes encrypted/externals)
+	@echo "Showing chezmoi status..."
+	chezmoi status --exclude=encrypted,externals
+	@echo "✓ Status check completed"
 
 test: ## Run tests (render templates applicable to this OS/profile via dry-run apply)
 	@echo "Dry-run apply into a temporary destination..."
