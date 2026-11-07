@@ -70,15 +70,13 @@ mise config ls
 
 | Job | 環境 | 検証 |
 | --- | --- | --- |
-| `ubuntu-amd64` | Ubuntu amd64 | `make init`（終了コードのみ） |
-| `ubuntu-arm64` | Ubuntu arm64 | `make init`（終了コードのみ） |
+| `ubuntu` | Ubuntu 26.04（amd64 / arm64） | `make init`（終了コードのみ）。`ci-make-init.sh` で包み、33 分で終わらなければ process の状況を注釈に出して失敗にする |
 | `debian` | Debian 13 の最小 image（docker run） | git・curl・sudo が無い root から `make init`（終了コードのみ。amd64 / arm64） |
 | `darwin` | macOS | `make init`（終了コードのみ） |
 | `lxd` | Ubuntu + LXD | cloud-init、container 起動、OS 情報（cloud-init の終了コードは無視。`make init` は実行しない） |
 | `rpi` | Ubuntu arm64 + LXD | `cloud-init/user-data` の cloud-init、OS 情報（cloud-init の終了コードは無視） |
 | `powershell` | Windows | Scoop で `curl` / `make` / `git` を入れるだけ（chezmoi は実行しない） |
-| `windows-11-arm64` | Windows arm64 | checkout のみ |
-| `wsl2` | Windows | checkout のみ（WSL は使わない） |
+| `windows` | Windows（arm64 / `windows-2025`） | checkout のみ（WSL は使わない） |
 
 OrbStack の job は GitHub-hosted macOS の nested virtualization 制約により現在コメントアウトしています。物理 macOS self-hosted runner を導入した場合だけ復帰します。
 

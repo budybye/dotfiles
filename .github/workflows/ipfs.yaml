@@ -16,11 +16,6 @@ jobs:
     permissions:
       contents: read
     steps:
-      # - name: Checkout
-      #   uses: actions/checkout@v7
-      #   with:
-      #     fetch-depth: 0
-
       - name: Create bare clone
         run: |
           git clone --mirror https://github.com/budybye/dotfiles.git dotfiles
@@ -47,13 +42,6 @@ jobs:
           filebaseKey: ${{ secrets.FILEBASE_KEY }}
           filebaseSecret: ${{ secrets.FILEBASE_SECRET }}
 
-      - name: Verify Git clone through IPFS gateway
-        env:
-          GATEWAY: ${{ secrets.GATEWAY }}
-          IPFS_HASH: ${{ steps.ipfs.outputs.hash }}
-        run: |
-          echo ${{ steps.ipfs.outputs.hash }}
-          # Pinは成功しているが filebase が対応してない？
-          # git clone https://${{ secrets.GATEWAY }}/ipfs/${{ steps.ipfs.outputs.hash }} dotfiles /tmp/dotfiles
-          # test -f /tmp/dotfiles/HEAD
-          # rm -rf /tmp/dotfiles
+      # filebase の gateway 経由の git clone 検証は、Pin は成功しても対応していないようなので行わない
+      - name: Show IPFS hash
+        run: echo "${{ steps.ipfs.outputs.hash }}"
