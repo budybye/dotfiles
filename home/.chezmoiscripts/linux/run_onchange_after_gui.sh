@@ -420,7 +420,7 @@ install_ferdium
 install_ghostty
 install_github_desktop
 install_obsidian
-install_orca
+# install_orca
 # install_openhuman
 # install_opencode
 # install_tabby_terminal
