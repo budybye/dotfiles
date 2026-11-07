@@ -10,6 +10,9 @@ agents:
     #  - "orca-computer-use"
     "xingkongliang/skills-manager":
       - "manage-skills"
+    "superradcompany/skills":
+      - "microsandbox"
+
     "mattpocock/skills":
       - "tdd"
       - "grill-with-docs"
@@ -34,15 +37,13 @@ agents:
       - "triage"
     "rivet-dev/skills":
       - "rivet-actors"
-      - "rivet-agentos" # CRITICAL
+      - "rivet-agentos"
       - "rivet-secure-exec"
       - "rivet-workflows"
-      # - "rivetkit-client-javascript"
-      # - "rivetkit-client-react"
-      # - "rivetkit-client-swift"
-      # - "rivetkit-client-swiftui"
-      # - "multiplayer-game"
-      # - "sandbox-agent"
+      - "rivet-dynamic-apps"
+      - "rivet-sandbox-agent"
+      - "rivet-deploy-image"
+      - "sandbox-agent"
     # "bobmatnyc/claude-mpm-skills":
       # - "drizzle"
       # - "playwright-e2e-testing"
@@ -125,13 +126,13 @@ agents:
       # - "security-best-practices" # CRITICAL
     "anthropics/skills":
       - "doc-coauthoring"
+      - "canvas-design"
       # - "pdf" # CRITICAL
       # - "docx" # CRITICAL
       # - "pptx" # CRITICAL
       # - "xlsx" # CRITICAL
       # - "algorithmic-art"
       # - "brand-guidelines"
-      # - "canvas-design"
       # - "internal-comms"
       # - "web-artifacts-builder"
       # - "webapp-testing"
@@ -139,6 +140,9 @@ agents:
       # - "frontend-design"
       # - "skill-creator"
       # - "claude-api"
+    "anthropics/knowledge-work-plugins":
+      - "data-visualization"
+      - "documentation"
     "claude-office-skills/skills":
       - "chart-designer"
     # "iofficeai/officecli":
@@ -197,6 +201,9 @@ agents:
       - "code-simplification"
     "jackwener/opencli":
       - "opencli-browser"
+      - "opencli-adapter-author"
+      - "opencli-autofix"
+      - "opencli-usage"
     # "hkuds/cli-anything":
     #   - "cli-anything-notebooklm"
     #   - "cli-anything-obsidian"
@@ -230,7 +237,6 @@ agents:
     "antfu/skills":
       - "vite"
       - "vitest"
-      # - "slidev" # CRITICAL
     "voidzero-dev/void":
       - "void"
       - "migrate-cloudflare-to-void"
@@ -282,8 +288,6 @@ agents:
     # - "defuddle"
     # "remotion-dev/skills":
     # - "remotion-best-practices" # CRITICAL
-    # "uinaf/skills:"
-    # - "vite-plus"
     "leonardomso/rust-skills":
       - "rust-skills"
     "jeffallan/claude-skills":
@@ -344,6 +348,14 @@ agents:
       - "alchemy-domain"
       - "alchemy-provider"
 
+    "dietrichgebert/ponytail":
+      - "ponytail"
+      - "ponytail-review"
+      - "ponytail-audit"
+      - "ponytail-debt"
+      - "ponytail-gain"
+      - "ponytail-help"
+    
     "roble3/cc-blender-skill":
       - "blender-animation"
       - "blender-export"
