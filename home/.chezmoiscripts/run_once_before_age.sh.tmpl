@@ -66,9 +66,14 @@ echo "identity: ${identity}..."
 
 if [ ! -f "${identity}" ]; then
   mkdir -p "${HOME}/.config/chezmoi"
+  {{ if stdinIsATTY }}
   echo "Please enter your age passphrase:"
   chezmoi age decrypt --output "${identity}" --passphrase "${key_path}"
   chmod 600 "${identity}"
+  {{ else }}
+  echo "Age identity ${identity} is required, but no TTY is available to prompt for the passphrase." >&2
+  exit 1
+  {{ end }}
 fi
 
 echo "Decrypt-private-key complete."

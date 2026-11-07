@@ -51,7 +51,14 @@ fi
 
 echo "SCRIPT_DIR: ${SCRIPT_DIR}"
 "${CHEZMOI}" --version
-echo "chezmoi init --apply --source=${DOTFILES_DIR}"
+
+# CI / コンテナ / sandbox / 非 TTY では対話を避ける
+CHEZMOI_INIT_FLAGS=()
+if [ -n "${GITHUB_ACTIONS:-}" ] || [ -n "${DOCKER:-}" ] || [ -n "${SANDBOX:-}" ] || [ ! -t 0 ]; then
+  CHEZMOI_INIT_FLAGS+=(--error-on-conflict)
+fi
+
+echo "chezmoi init --apply ${CHEZMOI_INIT_FLAGS[@]+"${CHEZMOI_INIT_FLAGS[@]}"} --source=${DOTFILES_DIR}"
 
 # exec で新たなプロセスを起動して、現在のプロセスを置き換える
-exec "${CHEZMOI}" init --apply "--source=${DOTFILES_DIR}"
+exec "${CHEZMOI}" init --apply ${CHEZMOI_INIT_FLAGS[@]+"${CHEZMOI_INIT_FLAGS[@]}"} "--source=${DOTFILES_DIR}"
