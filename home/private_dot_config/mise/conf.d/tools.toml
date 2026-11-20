@@ -72,13 +72,16 @@ viteplus = "latest"      # Vite+ 統合ツールチェーン（npm:vite-plus）
 # "github:backnotprop/plannotator" = "latest"
 
 # npm
-"npm:pm2" = "latest"
 "npm:defuddle" = "latest"
 "npm:just-scrape" = "latest"
+"npm:@brave/brave-search-cli" = "latest"
+"npm:@jackwener/opencli" = "latest"
+"npm:duckduckgo-cli" = "latest" # web
+
 "npm:nx" = "latest"
 # "npm:cf" = "latest"
+"npm:pm2" = "latest"
 "npm:@antfu/ni" = "latest"
-"npm:@brave/brave-search-cli" = "latest"
 "npm:ndrstnd" = "latest"
 "npm:taze" = "latest" # version
 "npm:@hono/cli" = "latest" # hono docs/test
@@ -94,14 +97,12 @@ viteplus = "latest"      # Vite+ 統合ツールチェーン（npm:vite-plus）
 "npm:context-mode" = "latest" # コンテキスト節約の MCP サーバ兼 hook
 "npm:greptile" = "latest"
 "npm:@fission-ai/openspec" = "latest"
-"npm:@jackwener/opencli" = "latest"
 "npm:ctx7" = "latest"
 "npm:npkill" = "latest" #
 # "npm:@hey-api/openapi-ts" = "latest" # TypeScript 7 と非互換で起動時にクラッシュ（hey-api/hey-api#4235）
 "npm:react-doctor" = "latest"
 "npm:codeburn" = "latest" # AI コーディングのコスト / トークン集計
 "npm:jj-stack" = "latest"
-"npm:duckduckgo-cli" = "latest" # web
 "npm:@testsprite/testsprite-cli" = "latest" # test
 "npm:@cyberstrike-io/cyberstrike" = "latest"
 # "npm:console-ninja" = "latest" # npm 版は wrapper が <REPLACE> のままで動かず、正規の ~/.console-ninja/.bin を隠す
@@ -198,10 +199,12 @@ auto-doc = "latest"
 "go:github.com/cheat/cheat/cmd/cheat" = "latest" # aqua 版は darwin-amd64 のみ配布のため go ビルド
 "github:keploy/keploy" = "latest"
 "github:projectdiscovery/katana" = "latest" # クローラ (crawling)
+
+"github:jonaslu/ain" = "latest" # curl 
+
 "github:koki-develop/clive" = "latest" # auto command
 "github:smallstep/cli" = "latest" # 証明書 / PKI CLI（step）
 "github:fatedier/frp" = "latest" # リバースプロキシ / NAT トンネル
-"github:jonaslu/ain" = "latest" # curl 
 "github:reviewdog/reviewdog" = "latest" # review
 "github:syncthing/syncthing" = "latest" # file sync
 "github:ankitpokhrel/jira-cli" = "latest" # Jira CLI
@@ -293,8 +296,8 @@ ast-grep = "latest"
 # "github:Dicklesworthstone/pi_agent_rust" = "latest"
 # "github:sharkdp/hyperfine" = "latest"
 # "github:sahenjp/RustXNG" = "latest"  # v0.29.0 から attestation が無く、lock の provenance が downgrade になって mise lock / up が失敗する
-"github:vercel-labs/opensrc" = "latest" # context
 "github:vercel-labs/agent-browser" = "latest" # エージェント向けブラウザ自動化
+"github:vercel-labs/opensrc" = "latest" # context
 "github:rossmacarthur/sheldon" = "latest" # zsh プラグインマネージャ
 "github:boborder/lazyxrp" = "latest" # my tools
 "github:orhun/ratty" = "latest" # GPU ターミナルエミュレータ
@@ -393,8 +396,8 @@ yt-dlp = "latest"
 
 # "pipx:cea-sec/miasm" = "latest"
 
-"conda:markitdown" = "latest"
 # "pipx:markitdown-ocr" = "latest"
+"conda:markitdown" = "latest"
 
 # "conda:pdftotext" = "latest" # pdf
 # "conda:openai" = "latest" # ライブラリで CLI なし・他環境から import 不可（graphifyy の依存でもない）
