@@ -136,9 +136,6 @@ elif server_running; then
 
     if ! has_tab 103; then
       P=$(new_tab 103 "$HOME/Developer") || return 1
-      if command -v magpie >/dev/null 2>&1; then
-        herdr pane run "$P" magpie
-      fi
       PB=$(split_pane "$P" down) || return 1 # 下段(全幅)
       herdr pane split --pane "$P" --direction right >/dev/null # 上段右(素 shell)
       herdr pane split --pane "$PB" --direction right >/dev/null # 下段右(素 shell)
