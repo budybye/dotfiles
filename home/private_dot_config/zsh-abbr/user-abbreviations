@@ -86,7 +86,8 @@ abbr mir='mise registry'
 abbr mip='mise p ls-remote'
 abbr mic='mise prune -y && mise cache clean'
 abbr mil='mise list && mise set'
-abbr miu='mise up && mise prune -y && mise cache clean && { mise dr; mise list; mise version; }'
+# for ループ: Python 更新で残る旧 ~uv~<hash> venv を削除（prune は同一バージョンを消さない）。~ はエスケープ必須（extendedglob の除外演算子）
+abbr miu='mise up && mise prune -y && mise cache clean && for d in ~/.local/share/mise/installs/*/*\~uv\~*(N/); do s=${(Q)${${(M)${(f)"$(<${d:h}/.mise.backend.toml)"}:#short = *}#short = }}; w=$(cd ~ && mise where $s 2>/dev/null) && [[ $w != $d ]] && rm -rf $d; done; { mise dr; mise list; mise version; }'
 
 # brew
 abbr bi='brew install'
