@@ -7,7 +7,10 @@
     },
     "kody": {
       "type": "http",
-      "url": "http://127.0.0.1:3425/mcp/kody"
+      "url": "http://127.0.0.1:3425/mcp/kody",
+      "headers": {
+        "Authorization": "Bearer ${MAGPIE_OMP_KEY}"
+      }
     },
     "mise": {
       "command": "mise",
@@ -24,7 +27,10 @@
     },
     "executor": {
       "type": "http",
-      "url": "http://127.0.0.1:3425/mcp/executor"
+      "url": "http://127.0.0.1:3425/mcp/executor",
+      "headers": {
+        "Authorization": "Bearer ${MAGPIE_OMP_KEY}"
+      }
     },
     "bun": {
       "type": "http",
@@ -48,6 +54,15 @@
     "microsandbox": {
       "command": "bunx",
       "args": ["-y", "microsandbox-mcp"]
-    }
+    },
+    "blender": {
+			"command": "uv",
+			"args": [
+				"--directory",
+				"${HOME}/Developer/blender_mcp/mcp",
+				"run",
+				"blender-mcp"
+			]
+		}
   }
 }

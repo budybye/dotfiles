@@ -1,5 +1,17 @@
 {
   "mcpServers": {
+    "blender": {
+      "command": "uv",
+      "args": [
+        "--directory",
+        "/Users/hotmilk/Developer/blender_mcp/mcp",
+        "run",
+        "blender-mcp"
+      ]
+    },
+    "deepwiki": {
+      "url": "https://mcp.deepwiki.com/mcp"
+    },
     "brave-devtools": {
       "command": "bunx",
       "args": [
@@ -17,13 +29,19 @@
       ]
     },
     "executor": {
-      "url": "http://127.0.0.1:3425/mcp/executor"
+      "url": "http://127.0.0.1:3425/mcp/executor",
+      "headers": {
+        "Authorization": "Bearer ${MAGPIE_PI_KEY}"
+      }
     },
     "bun": {
       "url": "https://bun.com/docs/mcp"
     },
     "kody": {
-      "url": "http://127.0.0.1:3425/mcp/kody"
+      "url": "http://127.0.0.1:3425/mcp/kody",
+      "headers": {
+        "Authorization": "Bearer ${MAGPIE_PI_KEY}"
+      }
     },
     "mise": {
       "command": "mise",
