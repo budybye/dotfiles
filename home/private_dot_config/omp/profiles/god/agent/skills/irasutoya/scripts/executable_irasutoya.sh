@@ -1,0 +1,51 @@
+#!/usr/bin/env bash
+# いらすとや検索・取得。Blogger の JSON フィードを使う（HTML は解析しない）。
+#   irasutoya.sh search [-l LABEL]... [-n 25] [-s 1] [QUERY...]
+#   irasutoya.sh get URL [DIR]
+set -eu -o pipefail
+command -v curl >/dev/null || { echo "curl not found" >&2; exit 1; }
+command -v jq >/dev/null || { echo "jq not found" >&2; exit 1; }
+
+FEED=https://www.irasutoya.com/feeds/posts/default
+
+search() {
+  local n=25 start=1 labels=() OPTIND=1 opt q out
+  while getopts l:n:s: opt; do
+    case $opt in
+      l) labels+=("label:$OPTARG") ;;
+      n) n=$OPTARG ;;
+      s) start=$OPTARG ;;
+      *) exit 2 ;;
+    esac
+  done
+  shift $((OPTIND - 1))
+  q="${labels[*]:-} $*"
+  # ponytail: 1 回 100 件まで（フィードは大きい max-results を黙って切ることがある）。-s で順送りする
+  [ "$n" -le 100 ] || { echo "-n は 100 以下" >&2; exit 2; }
+  out=$(curl -fsSL -G "$FEED" --data-urlencode "q=$q" -d alt=json -d "max-results=$n" -d "start-index=$start" |
+    jq -r '.feed.entry[]? | [
+      .title["$t"],
+      (.link[] | select(.rel == "alternate") | .href),
+      ([.category[]?.term] | join(",")),
+      ([.content["$t"] | scan("<a href=\"(https://[^\"]+/)s[0-9]+/([^\"/]+)\"") | .[0] + "s0/" + .[1]] | join(" ")),
+      (.content["$t"] | gsub("<[^>]*>"; " ") | gsub("\\s+"; " ") | ltrimstr(" "))
+    ] | @tsv')
+  [ -z "$out" ] || printf '%s\n' "$out"
+  [ "$(printf '%s\n' "$out" | grep -c .)" -lt "$n" ] || echo "次ページ: -s $((start + n))" >&2
+}
+
+get() {
+  local url=${1:?URL required} dir=${2:-.}
+  url=$(sed -E 's#/s[0-9]+/([^/]+)$#/s0/\1#' <<<"$url")
+  mkdir -p "$dir"
+  curl -fsSL -o "$dir/${url##*/}" "$url"
+  echo "$dir/${url##*/}"
+}
+
+cmd=${1:-}
+[ $# -gt 0 ] && shift
+case $cmd in
+  search) search "$@" ;;
+  get) get "$@" ;;
+  *) echo "usage: $0 search [-l LABEL]... [-n N<=100] [-s START] [QUERY...] | get URL [DIR]" >&2; exit 2 ;;
+esac

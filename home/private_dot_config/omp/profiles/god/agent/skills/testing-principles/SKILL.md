@@ -1,6 +1,6 @@
 ---
 name: testing-principles
-description: Behavior-focused testing guidance for TypeScript/JavaScript tests (Vitest, Jest, Testing Library). Use when writing, reviewing, restructuring, or deleting tests; choosing unit/integration/smoke/E2E boundaries; consolidating over-split suites; or cleaning up low-signal agent-generated tests (magic-number asserts, tiny wrappers, stale bug histories).
+description: Behavior-focused testing guidance for TypeScript/JavaScript tests (Vitest, Jest, Testing Library). Use when writing, reviewing, restructuring, or deleting tests; choosing unit/integration/smoke/E2E boundaries; consolidating over-split suites; auditing a whole suite (全テスト見直し, テスト削減・統合, 過剰モック, 実データでないテストデータ); or cleaning up low-signal agent-generated tests (magic-number asserts, tiny wrappers, stale bug histories).
 ---
 
 # Testing Principles
@@ -71,6 +71,25 @@ When global test setup mocks a side-effect sink (audit log, metrics, analytics),
 When testing the real pipeline, opt out with `vi.unmock()` on the **same module id the setup file registered** — read the setup file or spy module comment for the exact path/alias.
 
 When overriding other exports from that module, declare a local `vi.mock(...)` and route the sink function back through the shared spy so per-test assertions stay consistent.
+
+## Suite audit
+
+Use when asked to review all tests, reduce the test count, or raise suite quality. Goal: **fewer, higher-signal tests that are easier to maintain** — never fewer contracts covered.
+
+1. **Inventory**: list test files by level, count tests, note runtime and flaky or order-dependent ones.
+2. **Classify each test** against the checklist below: keep, merge, rewrite, or delete.
+3. **Apply** in that order. Merge before delete; delete only what no remaining test needs.
+4. **Spot-check**: for 2–3 merged or deleted contracts, break the behavior briefly and confirm a remaining test fails. Revert the break.
+5. **Report**: counts before/after, what merged or was deleted and why, remaining gaps.
+
+| Smell | Fix |
+|---|---|
+| Test data is hand-invented rather than real-shaped (captured payloads, schema-derived, realistic edge values: empty, null, unicode, large) | Build fixtures from real shapes; keep them next to the test |
+| Mocks replace the project's own modules, or the test only asserts on the mock | Replace with the real local boundary (in-memory store, real handler); mock only external or nondeterministic edges |
+| Test mirrors the implementation (call counts, private structure) or code has test-only branches or exports | Assert observable output; remove the test-only code |
+| Same contract proven at several levels, or many near-identical cases | Keep the smallest level that catches the failure; table-drive or fold into one workflow test |
+| Stale: removed feature, bug history without contract value, incidental prose asserts | Delete |
+| Shared mutable state, sleeps, real clock/network | Inject determinism; isolate state |
 
 ## Running tests
 
