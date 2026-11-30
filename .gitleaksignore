@@ -1,0 +1,37 @@
+# 履歴に残る既知の検出（ベースライン）。新しい検出だけを CI で止めるために列挙している。
+# ここに載せることは安全を意味しない。失効（ローテーション）が済むまで、各項目は未対応の事項として扱う。
+# 項目を消すと、その履歴の検出で CI が失敗する。消すのは、履歴を書き換えた後だけ。
+
+# jwt: home/dot_pi/agent/auth.json
+46e731050f014a8f80dd4a1ccfd349f81b612d15:home/dot_pi/agent/auth.json:jwt:5
+cfa4a6361c360252d5ae66cc41d0addc18bfd7b5:home/dot_pi/agent/auth.json:jwt:5
+cfa4a6361c360252d5ae66cc41d0addc18bfd7b5:home/dot_pi/agent/auth.json:jwt:8
+cda8cefbe3739919067df67c5dc98cbba6ed93bf:home/dot_pi/agent/auth.json:jwt:5
+cda8cefbe3739919067df67c5dc98cbba6ed93bf:home/dot_pi/agent/auth.json:jwt:8
+# generic-api-key: .jjconflict-base-0/home/private_dot_config/element/config.json
+43772a6280aef38c1702fc1059a01c958acdf4a3:.jjconflict-base-0/home/private_dot_config/element/config.json:generic-api-key:50
+41ad4d5ef5c671049416db8dbbfa87afbd37d14c:.jjconflict-base-0/home/private_dot_config/element/config.json:generic-api-key:50
+# generic-api-key: .jjconflict-side-0/home/private_dot_config/element/config.json
+43772a6280aef38c1702fc1059a01c958acdf4a3:.jjconflict-side-0/home/private_dot_config/element/config.json:generic-api-key:50
+41ad4d5ef5c671049416db8dbbfa87afbd37d14c:.jjconflict-side-0/home/private_dot_config/element/config.json:generic-api-key:50
+# generic-api-key: .jjconflict-side-1/home/private_dot_config/element/config.json
+43772a6280aef38c1702fc1059a01c958acdf4a3:.jjconflict-side-1/home/private_dot_config/element/config.json:generic-api-key:50
+41ad4d5ef5c671049416db8dbbfa87afbd37d14c:.jjconflict-side-1/home/private_dot_config/element/config.json:generic-api-key:50
+# generic-api-key: home/private_dot_config/ipfs/config
+2b7c8bda93094c2640ece4dea2d9fbcbdedd13cf:home/private_dot_config/ipfs/config:generic-api-key:120
+# npm-access-token: home/private_dot_config/npm/npmrc
+253a61cd0b69fb81a51165a6fa7aa10aaadfd0af:home/private_dot_config/npm/npmrc:npm-access-token:4
+f429ffa84d2decdcca75e232e5c39d88d5f11ffb:home/private_dot_config/npm/npmrc:npm-access-token:4
+99dcc4013946e565547377ef71de1c7a71b577fc:home/private_dot_config/npm/npmrc:npm-access-token:4
+c2e7ac1d06c0fb4afc24fe5b8a390623607db2bc:home/private_dot_config/npm/npmrc:npm-access-token:4
+# generic-api-key: home/private_dot_config/pi/agent/models.json
+69907f1b10ef103275546d93b1bf02376bc7faf5:home/private_dot_config/pi/agent/models.json:generic-api-key:5
+ae12721be446208ddc002e4fb6f28765e04e6017:home/private_dot_config/pi/agent/models.json:generic-api-key:5
+# age-secret-key: key.txt
+6e9868eb350c94d6d3fb94210d62ceb5cfb5a5fc:key.txt:age-secret-key:3
+# generic-api-key: key.txt
+6e9868eb350c94d6d3fb94210d62ceb5cfb5a5fc:key.txt:generic-api-key:2
+# generic-api-key: private_dot_config/element/config.json
+abb1e47ceb749c4898623028446c7422686e1883:private_dot_config/element/config.json:generic-api-key:50
+# generic-api-key: private_dot_config/ipfs/config
+f72a220982bd8ae6364b651218170ee78c12e7c8:private_dot_config/ipfs/config:generic-api-key:121

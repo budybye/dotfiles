@@ -23,10 +23,12 @@ description: directory ファイル情報説明
 │   ├── entrypoint.sh               # コンテナ起動スクリプト
 │   └── run.sh                      # ユーザー作成・認証設定（USER PASSWORD SUDO）
 ├── .github/                        # GitHub設定
+│   ├── dependabot.yml              # GitHub Actions の SHA 固定を週次で更新
 │   ├── release.yml                 # Release note の changelog 分類
 │   └── workflows/                  # GitHub Actions（流れは docs/tech.md「GitHub Actions パイプライン」）
 │       ├── ipfs.yaml               # main push → IPFS ピン
 │       ├── push.yaml               # semver タグ push → GHCR（latest はここだけ）
+│       ├── secrets.yaml            # push → gitleaks で履歴全体を検査（既知は .gitleaksignore）
 │       ├── tag.yaml                # test 成功後 → semver タグ + Release
 │       └── test.yaml               # main push → インストール検証（paths-ignore は docs/** と直下の *.md のみ）
 ├── .vscode/                        # VSCode設定

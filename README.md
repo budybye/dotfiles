@@ -224,6 +224,7 @@ WSL2、Windows、FreeBSD は将来対応予定です。対応範囲と package �
 - `tag.yaml`: test 成功後の SemVer tag と release 作成
 - `push.yaml`: Full、Slim、Dev image の amd64 / arm64 build と GHCR publish
 - `ipfs.yaml`: main push ごとに repo 全体を mirror して IPFS に pin
+- `secrets.yaml`: push ごとに gitleaks で履歴全体を検査（既知の検出は `.gitleaksignore`）
 
 ## Chezmoi の基本操作
 

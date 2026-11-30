@@ -129,6 +129,8 @@ description: 技術スタック パッケージ管理 ライブラリ説明
 - **`push.yaml` は `main` 単独 push では走らない** — `latest` と Release 済みイメージのズレを防ぐ
 - **`schedule`（毎日）** — プラットフォーム・flavor 別の GitHub Actions BuildKit キャッシュ更新のみ。`latest` / semver タグは付けない。concurrency は `scheduled-cache-refresh` で `workflow_dispatch`（main）と分離
 - **`ipfs.yaml`** — `main` push で IPFS ピン（コンテナとは独立）
+- **`secrets.yaml`** — 全 push で gitleaks（バージョンとチェックサム固定）が履歴全体を検査。履歴に残る既知の検出は `.gitleaksignore` に列挙してあり、新しい検出だけが失敗になる。ローカルは `gitleaks git .`
+- **アクションは commit SHA で固定**し、`.github/dependabot.yml` が週次で更新 PR を出す
 - 非 semver タグ（例: `push`）は `tag.yaml` の対象外。リモートに上げないこと
 - **OrbStack smoke test** — GitHub-hosted macOS の nested virtualization 制約により、`test.yaml` の job は現在コメントアウト中。物理 macOS self-hosted runner 導入時に復帰する
 
