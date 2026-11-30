@@ -361,7 +361,7 @@ ast-grep = "latest"
 # =============================================================================
 # Python — runtime / packaging / linters / agent CLIs
 # =============================================================================
-python = "latest"
+python = ["latest", "3.14"]
 # 実装は Rust だが Python エコシステムとしてここへ
 uv = "latest"
 ruff = "latest"
@@ -384,6 +384,7 @@ claude = "latest"        # anthropics/claude-code（primary: Python）
 "pipx:observal-cli" = "latest"
 "pipx:graphifyy" = { version = "latest", python = "3.14" } # tree-sitter の cp315 wheel 待ち
 "pipx:trafilatura" = "latest"
+# "pipx:xbridge-cli" = "latest"
 # "pipx:speedtest-cli" = "latest" # st go版がある
 # "pipx:thefuck" = "latest" # uv tool install --python 3.11 thefuck しないとエラー
 # "pipx:ragas" = "latest" # RAG
