@@ -1,0 +1,7 @@
+version: 2
+updates:
+  # SHA 固定したアクションを、タグ付きの更新 PR で追従させる
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
