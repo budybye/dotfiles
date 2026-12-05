@@ -13,6 +13,9 @@ agents:
     "superradcompany/skills":
       - "microsandbox"
 
+    "GoogleChrome/modern-web-guidance":
+      - "modern-web-guidance"
+
     "mattpocock/skills":
       - "tdd"
       - "grill-with-docs"
