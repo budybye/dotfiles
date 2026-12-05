@@ -110,6 +110,7 @@ description: 技術スタック パッケージ管理 ライブラリ説明
 - **task**（Taskfile / make 代替。導入のみで `Taskfile.yml` は無く、実体は Makefile）
 - **pre-commit**
 - **pi / oh-my-pi（omp）**（コーディングエージェント。設定は `private_dot_config/pi/`・`omp/`）
+  - pi 拡張 `private_dot_config/pi/agent/extensions/secrets/`: omp の `secrets.enabled` に倣い、モデルへ送る payload 中の秘密値（名前に KEY / TOKEN / SECRET / PASSWORD などを含む 8 文字以上の環境変数と、主要なトークン形式）を `$$NAME_HASH$$` に置換し、`tool_call` の引数で元の値へ戻す。鍵は `~/.config/pi/agent/secret-placeholder.key`（状態ファイル。chezmoi 管理外）。単体テストは `bun test core.test.ts`（`make test` には含まれない）
 - **lumen / octorus**（diff / PR レビュー TUI）
 - **graphify**（コードベース知識グラフ。除外は `.graphifyignore`）
 - **github actions（workflow）** — 下記「GitHub Actions パイプライン」
