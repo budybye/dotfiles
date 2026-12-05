@@ -24,6 +24,14 @@ function loadKey(): string {
 export default function secrets(pi: ExtensionAPI): void {
 	const shroud = new Shroud(loadKey(), process.env);
 
+	// registerProvider の streamSimple のように、自前でストリームを組むプロバイダ
+	// （agy の bridge など）は before_provider_request を通らない。全プロバイダが通る
+	// ここでも伏せる。処理は冪等なので、通る場合に二重にはならない。
+	pi.on("context_with_system", (event) => {
+		const messages = shroud.obfuscateValue(event.messages);
+		return messages === event.messages ? undefined : { messages };
+	});
+
 	// モデルに送る前に伏せる。セッションには元の値が残り、画面にもそのまま出る。
 	pi.on("before_provider_request", (event) => {
 		const payload = shroud.obfuscateValue(event.payload);
