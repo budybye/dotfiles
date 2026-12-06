@@ -83,6 +83,35 @@ tgz() {
   env COPYFILE_DISABLE=1 tar zcvf "$1" --exclude=".DS_Store" "${@:2}"
 }
 
+# tool の init / 補完スクリプトを $XDG_CACHE_HOME/zsh/init/ にキャッシュして source する。
+# `eval "$(tool init zsh)"` は 1 回 0.1〜0.2 秒の外部コマンドで、起動の大半を占めていた。
+# 作り直す条件: 実行ファイルが新しい、または mise の installs に新しい版が入った。
+# （~/.local/bin の tool は mise へのリンクで、実行ファイルの mtime では版の更新を見分けられない）
+# 出力が PATH や設定ファイルを含むもの（mise activate / sheldon source）には使わない。
+# chezmoi apply の後は .chezmoiscripts が消す。失敗したら直接 eval に戻す
+_zsh_cached_eval() {
+  local name=$1 bin=${commands[$2]:A}
+  [[ -n $bin ]] || return 1
+  local dir=${XDG_CACHE_HOME:-$HOME/.cache}/zsh/init
+  local file=$dir/$name.${bin//\//%}.zsh
+  # 全 install の mtime の走査は、シェルごとに 1 回だけ（約 10 ミリ秒）
+  if (( ! $+_zsh_init_newest )); then
+    local -a newest=( ${MISE_DATA_DIR:-$HOME/.local/share/mise}/installs/*/*(Nom[1]) )
+    typeset -g _zsh_init_newest=${newest[1]}
+  fi
+  if [[ ! -s $file || $bin -nt $file || ( -n $_zsh_init_newest && $_zsh_init_newest -nt $file ) ]]; then
+    mkdir -p "$dir"
+    rm -f "$dir"/$name.*.zsh(N)
+    if ! "${@:2}" > "$file.tmp" 2>/dev/null || [[ ! -s $file.tmp ]]; then
+      rm -f "$file.tmp"
+      eval "$("${@:2}")"
+      return
+    fi
+    mv "$file.tmp" "$file"
+  fi
+  source "$file"
+}
+
 # homebrew
 if command -v brew > /dev/null 2>&1; then
   eval "$(/opt/homebrew/bin/brew shellenv)"
@@ -90,22 +119,22 @@ fi
 
 # direnv
 if command -v direnv > /dev/null 2>&1; then
-  eval "$(direnv hook zsh)"
+  _zsh_cached_eval direnv direnv hook zsh
 fi
 
 # starship
 if command -v starship > /dev/null 2>&1; then
-  eval "$(starship init zsh)"
+  _zsh_cached_eval starship starship init zsh
 fi
 
 # zoxide
 if command -v zoxide > /dev/null 2>&1; then
-  eval "$(zoxide init zsh --hook prompt)"
+  _zsh_cached_eval zoxide zoxide init zsh --hook prompt
 fi
 
 # atuin
 if command -v atuin > /dev/null 2>&1; then
-  eval "$(atuin init zsh)"
+  _zsh_cached_eval atuin atuin init zsh
   # fzf の key-bindings.zsh は FZF_CTRL_R_COMMAND が空なら Ctrl-R を張らない。Ctrl-R は atuin に任せる
   # （Ctrl-T / Alt-C は fzf のまま）。vim-mode 後の張り直しは sheldon/plugins.toml の atuin-keys
   export FZF_CTRL_R_COMMAND=
@@ -133,11 +162,11 @@ if command -v wrangler > /dev/null 2>&1; then
 fi
 
 if command -v uv > /dev/null 2>&1; then
-  eval "$(uv generate-shell-completion zsh)"
+  _zsh_cached_eval uv-completion uv generate-shell-completion zsh
 fi
 
 if command -v omp > /dev/null 2>&1; then
-  eval "$(omp completions zsh)"
+  _zsh_cached_eval omp-completion omp completions zsh
 fi
 
 # if command -v taskctl > /dev/null 2>&1; then

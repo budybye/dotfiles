@@ -289,9 +289,14 @@ if command -v bun >/dev/null 2>&1; then
   export PATH="${BUN_INSTALL}/bin:${PATH}"
 fi
 
-if command -v mkcert >/dev/null 2>&1 && [ -f "$(mkcert -CAROOT)/rootCA.pem" ]; then
-  NODE_EXTRA_CA_CERTS="$(mkcert -CAROOT)/rootCA.pem"
-  export NODE_EXTRA_CA_CERTS
+if command -v mkcert >/dev/null 2>&1; then
+  # mkcert -CAROOT は 0.13 秒かかるので 1 回だけ呼ぶ
+  _mkcert_root="$(mkcert -CAROOT)"
+  if [ -f "${_mkcert_root}/rootCA.pem" ]; then
+    NODE_EXTRA_CA_CERTS="${_mkcert_root}/rootCA.pem"
+    export NODE_EXTRA_CA_CERTS
+  fi
+  unset _mkcert_root
 fi
 
 if command -v gpg >/dev/null 2>&1; then

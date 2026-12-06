@@ -50,6 +50,26 @@ chezmoi diff
 mise config ls
 ```
 
+### zsh の起動時間
+
+`.zshrc` / `.profile` / `.zlogin` を変えたら、PATH を最小にした環境で `hyperfine` を使い、前後の値を比べる。`-l -i` は `.zlogout`（`x` の表示で約 1 秒）の時間を含む。
+
+```bash
+E="env -i HOME=$HOME USER=$USER TERM=xterm-256color PATH=/usr/bin:/bin:/usr/sbin:/sbin /bin/zsh"
+hyperfine -N --warmup 3 --runs 12 "$E -i -c exit" "$E -l -i -c exit" "$E -l -c true"
+```
+
+`-l -c exit` は終了コードが 1 になる（`.zprofile` の最後のコマンドの値が残る）ので、計測には `-c true` を使う。
+
+| 日付 | 変更 | `-i -c exit` | `-l -i -c exit` | `-l -c true` |
+|---|---|---|---|---|
+| 2026-12-08 | 変更前（ロード平均 4〜6） | 1.885 s ± 0.090 | 2.941 s ± 0.198 | 約 0.45 s（`time` の参考値） |
+| 2026-12-08 | `eval "$(tool init)"` のキャッシュと `mkcert -CAROOT` の 1 回化（ロード平均 4） | 0.984 s ± 0.056 | 2.072 s ± 0.222 | 0.309 s ± 0.024 |
+
+- キャッシュは `$XDG_CACHE_HOME/zsh/init/`（`.zshrc` の `_zsh_cached_eval`）。実行ファイルが新しいか、mise の installs に新しい版が入ると作り直す。`chezmoi apply` のたびに `.chezmoiscripts/run_after_clear-init-cache.sh` が消す。
+- キャッシュしないもの: `mise activate`（PATH を含む）、`sheldon source`（plugins.toml を含む）、`thefuck --alias`（約 0.06 秒）。
+- 残る遅さ: `atuin init` が出力する `atuin uuid`（約 0.12 秒、シェルごとに必要）、`mise hook-env`、`sheldon source`、`.zlogin` の Node 製の表示。
+
 ## 変更種別ごとの検証
 
 | 変更 | 必須確認 |
