@@ -18,6 +18,15 @@ PATH = 'export PATH="$PATH:{{ dir }}"'
 [plugins.compinit]
 inline = "autoload -Uz compinit && zsh-defer compinit -d \"${XDG_CACHE_HOME:-$HOME/.cache}/zsh/zcompdump-${ZSH_VERSION}\""
 
+# atuin / zoxide の init。以前は .zshrc で先に評価していたので、ほかの defer より前（ここ）に置いて順序を保つ
+# （zoxide → atuin の順も以前と同じ）。zoxide の z は、このあと読み込む zsh-z が上書きする（以前と同じ）。
+# キャッシュは .zshrc の _zsh_cached_eval
+[plugins.zoxide-init]
+inline = "command -v zoxide > /dev/null 2>&1 && zsh-defer _zsh_cached_eval zoxide zoxide init zsh --hook prompt"
+
+[plugins.atuin-init]
+inline = "command -v atuin > /dev/null 2>&1 && zsh-defer _zsh_cached_eval atuin atuin init zsh"
+
 # 高速版シンタックスハイライト
 [plugins.zsh-fast-syntax-highlighting]
 github = "zdharma-continuum/fast-syntax-highlighting"
@@ -75,12 +84,11 @@ use = ["shell/key-bindings.zsh", "shell/completion.zsh"]
 apply = ["defer"]
 
 # fzf は Ctrl-R を atuin に任せる（.zshrc で FZF_CTRL_R_COMMAND を空にしている）。Ctrl-T / Alt-C は fzf のまま
-# vim-mode が viins を上書きした後で atuin のキーを張り直す。ウィジェット名は `atuin init zsh` のもの
+# vim-mode が viins を上書きした後で atuin のキーを張り直す。ウィジェット名は `atuin init zsh` のもの。
+# atuin の init が遅延になったので、ウィジェットの有無の確認も defer の中で行う
 [plugins.atuin-keys]
 inline = """
-if (( $+widgets[atuin-search-viins] )); then
-  zsh-defer -c "bindkey -M viins '^R' atuin-search-viins; bindkey -M viins '^[[A' atuin-up-search-viins; bindkey -M viins '^[OA' atuin-up-search-viins; bindkey -M emacs '^R' atuin-search"
-fi
+zsh-defer -c 'if (( $+widgets[atuin-search-viins] )); then bindkey -M viins "^R" atuin-search-viins; bindkey -M viins "^[[A" atuin-up-search-viins; bindkey -M viins "^[OA" atuin-up-search-viins; bindkey -M emacs "^R" atuin-search; fi'
 """
 
 # 括弧補完

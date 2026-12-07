@@ -65,10 +65,13 @@ hyperfine -N --warmup 3 --runs 12 "$E -i -c exit" "$E -l -i -c exit" "$E -l -c t
 |---|---|---|---|---|
 | 2026-12-08 | 変更前（ロード平均 4〜6） | 1.885 s ± 0.090 | 2.941 s ± 0.198 | 約 0.45 s（`time` の参考値） |
 | 2026-12-08 | `eval "$(tool init)"` のキャッシュと `mkcert -CAROOT` の 1 回化（ロード平均 4） | 0.984 s ± 0.056 | 2.072 s ± 0.222 | 0.309 s ± 0.024 |
+| 2026-12-08 | 上に加えて、uv / omp の補完を fpath のファイルにし、atuin / zoxide を `zsh-defer` で遅延 | 0.727 s ± 0.014 | 1.718 s ± 0.167 | 0.283 s ± 0.019 |
 
 - キャッシュは `$XDG_CACHE_HOME/zsh/init/`（`.zshrc` の `_zsh_cached_eval`）。実行ファイルが新しいか、mise の installs に新しい版が入ると作り直す。`chezmoi apply` のたびに `.chezmoiscripts/run_after_clear-init-cache.sh` が消す。
+- 補完は `$XDG_CACHE_HOME/zsh/completions/_uv`・`_omp`（`_zsh_refresh_completion`）。起動時には作らず、最初のプロンプトの後に更新する。新しい版の補完は次のシェルから効く。`chezmoi apply` では消さない。
+- atuin / zoxide の init は `sheldon/plugins.toml` の `zsh-defer` で、最初のプロンプトの後に評価する（vim-mode・fzf・zsh-z より前の順序は変えない）。
 - キャッシュしないもの: `mise activate`（PATH を含む）、`sheldon source`（plugins.toml を含む）、`thefuck --alias`（約 0.06 秒）。
-- 残る遅さ: `atuin init` が出力する `atuin uuid`（約 0.12 秒、シェルごとに必要）、`mise hook-env`、`sheldon source`、`.zlogin` の Node 製の表示。
+- 残る遅さ: `atuin uuid`（約 0.12 秒、遅延になったが初回のプロンプト直後に走る）、`mise hook-env`、`sheldon source`、`.zlogin` の Node 製の表示。
 
 ## 変更種別ごとの検証
 
