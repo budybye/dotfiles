@@ -33,7 +33,7 @@
 # =============================================================================
 # runtimes / package managers
 bun = "latest"
-node = "latest"
+node = "lts"
 pnpm = "latest"
 # deno = "latest"
 
