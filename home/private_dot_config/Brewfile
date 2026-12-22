@@ -285,7 +285,7 @@ cask "keyclu"
 # cask "macwhisper"
 # cask = "macshot"
 cask "multipass"
-cask "musicbrainz-picard"
+# cask "musicbrainz-picard"
 # cask "mixxx"
 # cask "mp3gain-express"
 # cask "mp3tag"
@@ -304,6 +304,7 @@ cask "orbstack"
 # cask "openhuman"
 # cask "opencode-desktop"
 # cask "stablyai/orca/orca"
+cask "pi-roam"
 # cask "paw"
 # cask "pencil"
 # cask "pokerstars"
@@ -315,6 +316,7 @@ cask "orbstack"
 # cask "parallel-client"
 # cask "qbittorrent"
 # cask "qt-creator"
+# cask "rex-app"
 # cask "raycast"
 # cask "rectangle"
 # cask "recut"
@@ -397,7 +399,7 @@ mas "LogicPro", id: 634148309
 # mas "Microsoft PowerPoint", id: 462062816
 
 mas "RunCat Neo", id: 6757801838
-mas "Shazam", id: 897118787
+# mas "Shazam", id: 897118787
 # mas "LINE", id: 539883307
 # mas "RunCat", id: 1429033973
 # mas "Plash", id: 1494023538
