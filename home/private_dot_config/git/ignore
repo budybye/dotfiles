@@ -99,8 +99,7 @@ sites/*/files
 # agents系
 .claude/settings.local.json
 .pi/sessions
-.claude
-.codex
+.omp
 .atl
 .codegraph
 graphify-out
