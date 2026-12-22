@@ -17,6 +17,8 @@ cda8cefbe3739919067df67c5dc98cbba6ed93bf:home/dot_pi/agent/auth.json:jwt:8
 # generic-api-key: .jjconflict-side-1/home/private_dot_config/element/config.json
 43772a6280aef38c1702fc1059a01c958acdf4a3:.jjconflict-side-1/home/private_dot_config/element/config.json:generic-api-key:50
 41ad4d5ef5c671049416db8dbbfa87afbd37d14c:.jjconflict-side-1/home/private_dot_config/element/config.json:generic-api-key:50
+# generic-api-key: .devcontainer/dev/ipfs/ipfs/config (CI の git でだけ検出され、ローカルでは出ない)
+cb94c61bf6a75a1654bb8a6dbac73d2704c3d38d:.devcontainer/dev/ipfs/ipfs/config:generic-api-key:120
 # generic-api-key: home/private_dot_config/ipfs/config
 2b7c8bda93094c2640ece4dea2d9fbcbdedd13cf:home/private_dot_config/ipfs/config:generic-api-key:120
 # npm-access-token: home/private_dot_config/npm/npmrc
