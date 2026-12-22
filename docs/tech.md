@@ -169,7 +169,7 @@ Mise で管理する主要な言語および関連ツール。
 - **ストレージ**: rclone, sqlite
 - **ビルド**: ninja, conan
 - **開発補助**: just, watchexec, ast-grep, hyperfine, lychee, hadolint, pandoc, ffmpeg, neovim, micro, yazi, cheat
-- **その他**: dust, scooter, coreutils, fastfetch, checkmake, cowsay, topgrade, yt-dlp, termshark, wtf
+- **その他**: dust, scooter, coreutils, fastfetch, checkmake, cowsay, topgrade, yt-dlp, mpv（`github:mpv-player/mpv` の公式 macOS ビルド。conda 版は Lua がなく yt-dlp で再生できない）, termshark, wtf
 
 ## 注意事項
 

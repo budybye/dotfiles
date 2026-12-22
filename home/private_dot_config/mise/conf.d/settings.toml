@@ -6,7 +6,8 @@ minimum_release_age = "3d"
 minimum_release_age_excludes = [
   "github:can1357/oh-my-pi",
   "pi",
-  "node"
+  "node",
+  "viteplus"
 ]
 
 # mise.lock を更新する。グローバル tool の mise.lock は自動作成されないため `mise lock --global` で作る。

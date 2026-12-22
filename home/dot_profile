@@ -568,9 +568,12 @@ if command -v w3m >/dev/null 2>&1; then
   export W3M_DIR="${XDG_CONFIG_HOME}/w3m"
 fi
 
-# agent-browser: config / skills を XDG 配下に移動。target/session ファイルは ~/.agent-browser 固定
+# agent-browser: config を XDG 配下に移動。target/session ファイルは ~/.agent-browser 固定
+# skills は npm パッケージ同梱の skill-data/ を使う（AGENT_BROWSER_SKILLS_DIR で上書きしない）
 if command -v agent-browser >/dev/null 2>&1; then
-  mkdir -p "${XDG_CONFIG_HOME}/agent-browser" "${XDG_DATA_HOME}/agent-browser/skills"
-  export AGENT_BROWSER_CONFIG="${XDG_CONFIG_HOME}/agent-browser/config.json"
-  export AGENT_BROWSER_SKILLS_DIR="${XDG_DATA_HOME}/agent-browser/skills"
+  mkdir -p "${XDG_CONFIG_HOME}/agent-browser"
+  # config.json が無いと agent-browser は全コマンドを exit 1 で終える
+  if [ -f "${XDG_CONFIG_HOME}/agent-browser/config.json" ]; then
+    export AGENT_BROWSER_CONFIG="${XDG_CONFIG_HOME}/agent-browser/config.json"
+  fi
 fi

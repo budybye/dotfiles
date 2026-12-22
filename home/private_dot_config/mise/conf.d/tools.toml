@@ -74,6 +74,7 @@ viteplus = "latest"      # Vite+ 統合ツールチェーン（npm:vite-plus）
 # npm
 "npm:defuddle" = "latest"
 "npm:just-scrape" = "latest"
+"npm:agent-browser" = "latest" # エージェント向けブラウザ自動化。github 版はバイナリのみで skills（skill-data/）が入らない
 "npm:@jackwener/opencli" = "latest"
 "npm:duckduckgo-cli" = "latest" # web
 # "npm:@brave/brave-search-cli" = "latest"
@@ -193,7 +194,7 @@ fzf = "latest"
 checkmake = "latest"
 auto-doc = "latest"
 gitleaks = "latest" # git系
-jactionlint = "latest"
+# jactionlint = "latest" # arbitreになった
 # glow = "latest"
 # sampler = "latest"
 # gum = "latest"
@@ -268,6 +269,7 @@ sd = "latest"
 delta = "latest"
 scooter = "latest"
 hyperfine = "latest"
+arbitre = "latest" # lint
 
 rtk = "latest"           # rtk-ai/rtk (Rust)
 herdr = "latest"    # herdrdev/herdr (Rust)
@@ -277,7 +279,7 @@ herdr = "latest"    # herdrdev/herdr (Rust)
 
 # tasks / install helpers（Rust 製）
 just = "latest"          # コマンドランナー
-watchexec = "latest"     # ファイル変更で再実行
+# watchexec = "latest"     # ファイル変更で再実行
 ubi = "latest"           # GitHub release バイナリ導入（mise の github: と重複）
 topgrade = "latest"      # 一括更新
 
@@ -303,7 +305,6 @@ ast-grep = "latest"
 # "github:Dicklesworthstone/pi_agent_rust" = "latest"
 # "github:sharkdp/hyperfine" = "latest"
 # "github:sahenjp/RustXNG" = "latest" # search
-"github:vercel-labs/agent-browser" = "latest" # エージェント向けブラウザ自動化
 "github:vercel-labs/opensrc" = "latest" # context
 "github:rossmacarthur/sheldon" = "latest" # zsh プラグインマネージャ
 "github:boborder/lazyxrp" = "latest" # my tools
@@ -370,6 +371,9 @@ pipx = "latest"
 conan = "latest" # pipx:conan（C/C++ 向けパッケージマネージャ）
 pre-commit = "latest"
 yt-dlp = "latest"
+# mpv: 短縮名 mpv は conda:mpv（macOS 版は Lua なし。yt-dlp フックが動かず URL と検索を再生できない）なので macOS は公式ビルドを使う
+mpv = { version = "latest", os = ["linux"] }
+"github:mpv-player/mpv" = { version = "latest", os = ["macos"], asset_pattern = "mpv-v*-macos-15-arm.zip", bin_path = "mpv.app/Contents/MacOS", postinstall = "tar xzf \"$MISE_TOOL_INSTALL_PATH/mpv.tar.gz\" -C \"$MISE_TOOL_INSTALL_PATH\" && rm \"$MISE_TOOL_INSTALL_PATH/mpv.tar.gz\"" }
 claude = "latest"        # anthropics/claude-code（primary: Python）
 
 # github (Python)
