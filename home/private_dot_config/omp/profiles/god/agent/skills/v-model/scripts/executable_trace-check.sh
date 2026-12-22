@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# 仕様側で定義された要件 ID が、テスト側から参照されているかを調べる。
+# 仕様側のパスに現れる要件 ID が、テスト側から参照されているかを調べる（ID は単語単位で照合）。
 #   trace-check.sh [-p REGEX] SPEC_PATH... -- TEST_PATH...
 # 未検証の要件（仕様にあるがテストに無い）または孤立参照（テストにあるが仕様に無い）があれば終了コード 1。
 set -eu
@@ -20,7 +20,7 @@ if [ ${#spec[@]} -eq 0 ] || [ ${#tests[@]} -eq 0 ]; then
   exit 2
 fi
 
-ids() { grep -rhoE "$pattern" "$@" 2>/dev/null | sort -u || true; }
+ids() { grep -rhoEw "$pattern" "$@" | sort -u || true; }
 
 defined=$(ids "${spec[@]}")
 referenced=$(ids "${tests[@]}")

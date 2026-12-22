@@ -1,6 +1,6 @@
 # Transports and runtimes
 
-Choose the smallest built-in adapter that fits the deployment. The official [README runtime examples](https://github.com/cloudflare/capnweb/blob/main/README.md) are the source of truth for current signatures.
+Choose the smallest built-in adapter that fits the deployment. The official [server guides](https://capnweb.com/servers/) are the source of truth for current signatures.
 
 ## Selection
 
@@ -52,7 +52,7 @@ import { upgradeWebSocket } from 'hono/cloudflare-workers' // runtime-specific
 app.all('/api', c => newRpcResponse(c, new Api(), { upgradeWebSocket }))
 ```
 
-On Node.js, the upgrade needs `createNodeWebSocket({ app })` from `@hono/node-ws` plus `injectWebSocket(server)` after `serve`; import `upgradeWebSocket` from the adapter matching the deployment target (`hono/cloudflare-workers`, `@hono/node-ws`, Deno equivalent). Standard route middleware (`bearerAuth`, CORS, logging) runs before the RPC route.
+On Node.js, import `serve` and `upgradeWebSocket` from `@hono/node-server` and pass `websocket: { server: new WebSocketServer({ noServer: true }) }` (from `ws`) to `serve`. On Workers, Deno, and Bun, import `upgradeWebSocket` from `hono/cloudflare-workers`, `hono/deno`, or `hono/bun` (Bun also needs `websocket` in the export). Older setups use `@hono/node-ws`; check the installed `@hono/capnweb` README before rewiring. Standard route middleware (`bearerAuth`, CORS, logging) runs before the RPC route.
 
 ## MessagePort
 

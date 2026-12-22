@@ -27,7 +27,7 @@ search() {
       .title["$t"],
       (.link[] | select(.rel == "alternate") | .href),
       ([.category[]?.term] | join(",")),
-      ([.content["$t"] | scan("<a href=\"(https://[^\"]+/)s[0-9]+/([^\"/]+)\"") | .[0] + "s0/" + .[1]] | join(" ")),
+      ([.content["$t"] | scan("<a href=\"(https://[^\"]+(?:/s[0-9]+/[^\"/]+|=s[0-9]+))\"") | .[0] | sub("/s[0-9]+/(?<f>[^/]+)$"; "/s0/\(.f)") | sub("=s[0-9]+$"; "=s0")] | join(" ")),
       (.content["$t"] | gsub("<[^>]*>"; " ") | gsub("\\s+"; " ") | ltrimstr(" "))
     ] | @tsv')
   [ -z "$out" ] || printf '%s\n' "$out"
@@ -35,11 +35,14 @@ search() {
 }
 
 get() {
-  local url=${1:?URL required} dir=${2:-.}
-  url=$(sed -E 's#/s[0-9]+/([^/]+)$#/s0/\1#' <<<"$url")
+  local url=${1:?URL required} dir=${2:-.} name
+  url=$(sed -E 's#/s[0-9]+/([^/]+)$#/s0/\1#; s#=s[0-9]+$#=s0#' <<<"$url")
+  # 旧形式の URL（…/img/a/<id>=sNNN）にはファイル名が無い
+  name=${url##*/}
+  case $name in *.*) ;; *) name=${name%%=*}.png ;; esac
   mkdir -p "$dir"
-  curl -fsSL -o "$dir/${url##*/}" "$url"
-  echo "$dir/${url##*/}"
+  curl -fsSL -o "$dir/$name" "$url"
+  echo "$dir/$name"
 }
 
 cmd=${1:-}

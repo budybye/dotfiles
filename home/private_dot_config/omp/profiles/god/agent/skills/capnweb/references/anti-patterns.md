@@ -1,6 +1,6 @@
 # Anti-patterns and best practices
 
-Use this list during design and review. Each item is a concrete Cap'n Web failure mode, not a generic style preference.
+Use this list when reviewing or auditing Cap'n Web code. Each item is a concrete Cap'n Web failure mode, not a generic style preference.
 
 ## NEVER list
 

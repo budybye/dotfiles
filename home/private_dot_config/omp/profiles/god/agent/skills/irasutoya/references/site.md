@@ -5,10 +5,10 @@
 | 用途 | URL | 備考 |
 | --- | --- | --- |
 | 検索（フィード） | `https://www.irasutoya.com/feeds/posts/default?alt=json&q=…&max-results=N&start-index=M` | スクリプトが使う。`q` は URL エンコード必須（生の日本語だと空応答） |
-| 全記事 | 同上、`q` なし | 総数 25,427 投稿（`max-results=1` の `totalResults`）。最終更新 2026-11-28 |
+| 全記事 | 同上、`q` なし | 総数 25,427 投稿（`max-results=1` の `totalResults`、2026-11 時点） |
 | ラベル | `…/feeds/posts/default/-/猫/物語` | AND。`q` を足すとラベルが無視されるため単独でのみ使う |
 | 検索（HTML） | `/search?q=…` / `/search/label/猫+物語` | 1 ページ 20 件。セット素材が並ぶと一部が欠け、次ページに何も無いのに「次ページ」が出ることがある（公式の既知バグ） |
-| あいまい・英語検索 | `/p/search.html`、Google CSE（`cx=partner-pub-7640247339000071:0803135029`） | JS 描画。エージェント向きではない |
+| あいまい・英語検索 | `/p/search.html`、Google CSE | JS 描画。エージェント向きではない |
 | 分類ページ | `/p/{building,event,figure,food,health,letter,life,nature,others,school,seasons,society,sports,template}.html` | 大分類の入口（下表）。画像一覧ではなくラベル群への導線 |
 | 規約・FAQ・免責 | `/p/terms.html`、`/p/faq.html`、`/2012/01/notice.html` | 要点は `terms.md` |
 | 更新通知 | `https://www.irasutoya.com/feeds/posts/default?alt=rss`（Atom/RSS）、X `@irasutoya` | |
@@ -22,9 +22,9 @@
 `feed.entry[]` の主なキー: `title.$t`、`link[rel=alternate].href`（記事ページ）、`category[].term`（ラベル）、`content.$t`（HTML）、`published` / `updated`。
 
 - `content.$t` は `<a href=".../sNNN/ファイル名.png"><img src=".../s450/…"></a><br />説明文`。`<a>` 側が大きい画像、`<img>` はプレビュー。1 投稿に複数枚あるセット素材は `<a>` が複数（実測で最大 16 枚）。
-- 画像 URL は全期間で `https://blogger.googleusercontent.com/img/b/<id>/sNNN/<name>.png`。`sNNN` は投稿ごとの掲載サイズ（s608〜s1210 など）で、`s0` / `s1600` / `s2000` はいずれも同じ原寸（バイト数一致を確認）。`w300` など縮小は可能。
+- 画像 URL は大半が `https://blogger.googleusercontent.com/img/b/<id>/sNNN/<name>.png`。2022 年頃の一部投稿は `…/img/a/<id>=sNNN`（ファイル名なし）。`sNNN` は投稿ごとの掲載サイズ（s608〜s1210 など）で、どちらの形式も `s0` で原寸になる（`s0` / `s1600` / `s2000` はバイト数一致を確認）。`w300` など縮小は可能。
 - `q` は**タイトルと説明文**が対象。「歩いている」が説明文に効くのはこのため。
-- 並びは新しい順。関連度順ではない。
+- 並びは公開日の新しい順（実測。Blogger の文書上の既定は最終更新順）。関連度順ではない。
 
 ## ページング挙動（罠）
 
@@ -33,7 +33,7 @@
 | `max-results` 上限 | `q` 検索は 500 件返ることを確認。ラベルパス（猫 = 233 件）は `max-results=200/500` でも 150 件で切れる。スクリプトは安全側で 100 件まで |
 | `start-index` で順送り | 100 件ずつ 1→101→201 で 233 件すべて取れる。範囲外は 0 件 |
 | `totalResults` | ラベルのみ・`q` なしでは真の総数（猫 233）。`q` 付きでは**そのページの件数**と同じで総数として使えない |
-| `orderby` / `published-min` / `updated-min` | 試した範囲では効かなかった（並び・件数が変わらない） |
+| `orderby` / `published-min` / `updated-min` | `orderby=updated` は並びが変わる（更新日順）。`published-min` / `updated-min` は、`q` 付きでは件数が変わらなかった（2026-12-04 実測） |
 
 ## ラベル一覧（239）
 

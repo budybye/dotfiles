@@ -5,20 +5,31 @@ description: いらすとや（irasutoya.com）のフリー素材イラストを
 
 # いらすとや
 
-サイトは Blogger 製。**HTML は解析せず、JSON フィードを `scripts/irasutoya.sh` 経由で引く**（検索ページは JS・広告・ページング不具合が絡む）。
+サイトは Blogger 製。**HTML は解析せず、JSON フィードを `scripts/irasutoya.sh` 経由で引く**（検索ページは JS・広告・ページング不具合が絡む）。`scripts/` と `references/` は、この SKILL.md のあるディレクトリからの相対パス。
+
+## 状況の判別
+
+最初に状況を 1 つ決め、報告の 1 行目に書く。
+
+| 状況 | 判別の手がかり | 進め方 |
+| --- | --- | --- |
+| 探して取得 | 「〜のイラストが欲しい」「入れて」「ダウンロードして」 | 下の手順 1〜4 |
+| 利用の確認（レビュー） | 「この使い方で大丈夫？」「規約的に問題ない？」。制作物や画像が既にある | 何も取得・変更しない。規約は予告なく改変されるので、公式の規約と FAQ を取り直してから、画像の出どころ（irasutoya.com か）→ 商用か → 点数 → 禁止用途 の順に判定する |
+| 超過・違反の是正 | 確認で点数の超過や禁止用途が分かった | 点数を減らす案と有償依頼の案を両方示し、利用者に選んでもらう（どちらを優先するかは規約に無い） |
 
 ## 手順
 
 1. 検索: `bash scripts/irasutoya.sh search [-l ラベル]... [-n 件数<=100] [-s 開始位置] [キーワード...]`
    - 出力は 1 投稿 1 行の TSV: `タイトル / ページURL / ラベル(,区切り) / 画像URL(空白区切り, 複数可) / 説明文`
-   - 件数が `-n` に達すると stderr に `次ページ: -s N` を出す。0 件なら何も出ない。
-2. 選ぶ: タイトル・説明文・ラベルを読んで決める。結果は**新しい順で、関連度順ではない**。上位を鵜呑みにしない。
-3. 取得: `bash scripts/irasutoya.sh get 画像URL [保存先ディレクトリ]`（掲載サイズの透過 PNG。ファイル名は元のまま）
-4. 使う前に [references/terms.md](references/terms.md) の要点を確認する。特に商用は **1 制作物 20 点まで**。
+   - 件数が `-n` に達すると stderr に `次ページ: -s N` を出す（ちょうど N 件のときは次ページが空のこともある）。0 件なら何も出ない。ページをまたいだら画像 URL で重複を除く（`-s` はカーソルではなく、ページ間で結果がずれうる）。
+   - フィードが空や JSON 以外を返したら、HTML の解析に切り替えず、仕様変更の可能性として報告する。
+2. 選ぶ: タイトル・説明文・ラベルを読んで決める。結果は**公開日の新しい順（実測）で、関連度順ではない**。上位を鵜呑みにしない。合うものが無ければ、下の「検索のコツ」を 表記ゆれの OR → 動詞の形 → ラベルで絞る → 代用語 の順に全部試してから「無い」と報告する。
+3. 取得: `bash scripts/irasutoya.sh get 画像URL [保存先ディレクトリ]`（掲載サイズの透過 PNG。ファイル名は元のまま。名前の無い URL は `<id>.png`）
+4. 使う前に [references/terms.md](references/terms.md) で用途を商用 / 非商用に分ける。商用なら制作物内の点数を数え、分類と点数（**1 制作物 20 点まで**）をユーザーに報告する。
 
 ## 検索のコツ
 
-出典は公式「検索のコツ」（https://www.irasutoya.com/p/kotsu.html。`kotsu` は「交通」ではなく「コツ」）。件数は 2026-11-30 に実測。
+出典は公式「検索のコツ」（https://www.irasutoya.com/p/kotsu.html）。件数は 2026-11-30 に実測。
 
 | 状況 | やり方 | 実測 |
 | --- | --- | --- |
@@ -46,3 +57,10 @@ description: いらすとや（irasutoya.com）のフリー素材イラストを
 ## 範囲外
 
 イラストの生成・加工方針の決定、LINE スタンプや商品化の相談（規約で不可または有償）。
+
+## 根拠
+
+- 規約: 公式「ご利用について」https://www.irasutoya.com/p/terms.html と「よくあるご質問」https://www.irasutoya.com/p/faq.html。
+- 検索: 公式「検索のコツ」https://www.irasutoya.com/p/kotsu.html。
+- フィード: Google「Blogger API v2.0 Developer's Guide: Protocol」https://developers.google.com/blogger/docs/2.0/developers_guide_protocol と「Google Data APIs Protocol Reference」https://developers.google.com/gdata/docs/2.0/reference（`q` は単語の AND、`-語` で除外、`start-index` はカーソルではない）。
+- 実測だけで文書の裏付けが無いもの: `label:` 検索語、`s0` で原寸になること、並びが公開日の新しい順であること、CDN への直リンクを避ける推奨。挙動が変わったら実測し直す。

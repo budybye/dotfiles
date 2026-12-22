@@ -9,9 +9,9 @@ Write a section or token only from an implementation or design source this sessi
 1. **YAML front matter** (`---` … `---`) — machine-readable tokens. Normative values.
 2. **Markdown body** — `##` sections with rationale. Tokens tell *what*; prose tells *why* / *how*.
 
-If the user asked for `DESIGN.md` but not structure, write only what is seen/operated from evidence. Do not expand into the full schema.
-
 ### Token schema (front matter)
+
+Source of truth: `npx -p @google/design.md designmd spec` (add `--rules` for the lint rules). The schema and section order below are a snapshot of CLI 0.4.0 for when tooling is unavailable; where they differ from the CLI output, the CLI wins.
 
 ```yaml
 version: <string>          # optional; current: "alpha"
@@ -66,7 +66,7 @@ Axes per section (not a stamp TOC — only with evidence):
 ### Checks (when tooling is available)
 
 ```bash
-npx @google/design.md lint DESIGN.md
+npx -p @google/design.md designmd lint DESIGN.md
 ```
 
 Priority findings: `broken-ref` (error), `missing-primary` / `missing-typography` / `contrast-ratio` / `section-order` (warning). Do not invent tokens to silence lints — use `omitted:` with a reason, or leave the token unknown (Unknowns).
