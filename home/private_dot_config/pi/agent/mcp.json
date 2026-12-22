@@ -1,14 +1,5 @@
 {
   "mcpServers": {
-    "blender": {
-      "command": "uv",
-      "args": [
-        "--directory",
-        "/Users/hotmilk/Developer/blender_mcp/mcp",
-        "run",
-        "blender-mcp"
-      ]
-    },
     "deepwiki": {
       "url": "https://mcp.deepwiki.com/mcp"
     },
@@ -29,19 +20,13 @@
       ]
     },
     "executor": {
-      "url": "http://127.0.0.1:3425/mcp/executor",
-      "headers": {
-        "Authorization": "Bearer ${MAGPIE_PI_KEY}"
-      }
+      "url": "https://mcp.executor.sh/mcp"
     },
     "bun": {
       "url": "https://bun.com/docs/mcp"
     },
     "kody": {
-      "url": "http://127.0.0.1:3425/mcp/kody",
-      "headers": {
-        "Authorization": "Bearer ${MAGPIE_PI_KEY}"
-      }
+      "url": "https://kody.codes/mcp"
     },
     "mise": {
       "command": "mise",
@@ -57,17 +42,6 @@
     },
     "context7": {
       "url": "https://mcp.context7.com/mcp"
-    },
-    "daisyui-blueprint": {
-      "command": "bunx",
-      "args": [
-        "-y",
-        "daisyui-blueprint@latest"
-      ],
-      "env": {
-        "EMAIL": "${DAISYUI_BLUEPRINT_EMAIL}",
-        "LICENSE": "${DAISYUI_BLUEPRINT_LICENSE}"
-      }
     }
   }
 }

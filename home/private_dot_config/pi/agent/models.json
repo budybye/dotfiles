@@ -1,13 +1,26 @@
 {
   "providers": {
-    "magpie": {
+    "openrouter-cf": {
+      "baseUrl": "https://gateway.ai.cloudflare.com/v1/52b4505d443ffc27a507e90c724da11a/ai/openrouter/v1",
       "api": "openai-completions",
-      "apiKey": "$MAGPIE_PI_KEY",
-      "baseUrl": "http://127.0.0.1:3425/v1",
-      "compat": {
-        "sendSessionAffinityHeaders": true
-      },
-      "name": "magpie",
+      "apiKey": "$CLOUDFLARE_API_KEY",
+      "models": [
+        {
+          "contextWindow": 200000,
+          "id": "openrouter/free",
+          "input": [
+            "text",
+            "image"
+          ],
+          "name": "Free Models Router · openrouter",
+          "reasoning": false
+        }
+      ]
+    },
+    "sakura": {
+      "baseUrl": "https://gateway.ai.cloudflare.com/v1/52b4505d443ffc27a507e90c724da11a/ai/custom-sakura/v1",
+      "api": "openai-completions",
+      "apiKey": "$CLOUDFLARE_API_KEY",
       "models": [
         {
           "contextWindow": 1000000,
@@ -17,250 +30,7 @@
             "input": 0.11952,
             "output": 0.41831
           },
-          "id": "auto/glm-5.3-flash",
-          "input": [
-            "text",
-            "image"
-          ],
-          "maxTokens": 131072,
-          "name": "GLM-5.3-Flash · routing group",
-          "reasoning": true,
-          "thinkingLevelMap": {
-            "high": "high",
-            "low": "low",
-            "max": "max",
-            "medium": null,
-            "minimal": null,
-            "off": null,
-            "xhigh": null
-          }
-        },
-        {
-          "contextWindow": 1000000,
-          "cost": {
-            "cacheRead": 0.2,
-            "cacheWrite": 10,
-            "input": 8,
-            "output": 40
-          },
-          "id": "auto/claude-fable-5-2",
-          "input": [
-            "text",
-            "image"
-          ],
-          "maxTokens": 128000,
-          "name": "Claude Fable 5.2 · routing group",
-          "promptCache": {
-            "short": 300
-          },
-          "reasoning": true,
-          "thinkingLevelMap": {
-            "high": "high",
-            "low": "low",
-            "max": "max",
-            "medium": "medium",
-            "minimal": null,
-            "off": null,
-            "xhigh": "xhigh"
-          }
-        },
-        {
-          "contextWindow": 1000000,
-          "cost": {
-            "cacheRead": 0.01,
-            "cacheWrite": 0.125,
-            "input": 0.1,
-            "output": 0.5
-          },
-          "id": "auto/claude-haiku-5-5",
-          "input": [
-            "text",
-            "image"
-          ],
-          "maxTokens": 128000,
-          "name": "Claude Haiku 5.5 · routing group",
-          "promptCache": {
-            "short": 300
-          },
-          "reasoning": true,
-          "thinkingLevelMap": {
-            "high": "high",
-            "low": "low",
-            "max": "max",
-            "medium": "medium",
-            "minimal": null,
-            "off": null,
-            "xhigh": "xhigh"
-          }
-        },
-        {
-          "contextWindow": 1000000,
-          "cost": {
-            "cacheRead": 0.1,
-            "cacheWrite": 2.5,
-            "input": 2,
-            "output": 10
-          },
-          "id": "auto/claude-sonnet-5-5",
-          "input": [
-            "text",
-            "image"
-          ],
-          "maxTokens": 128000,
-          "name": "Claude Sonnet 5.5 · routing group",
-          "promptCache": {
-            "short": 300
-          },
-          "reasoning": true,
-          "thinkingLevelMap": {
-            "high": "high",
-            "low": "low",
-            "max": null,
-            "medium": "medium",
-            "minimal": null,
-            "off": null,
-            "xhigh": null
-          }
-        },
-        {
-          "contextWindow": 1000000,
-          "cost": {
-            "cacheRead": 0.2,
-            "cacheWrite": 5,
-            "input": 4,
-            "output": 20
-          },
-          "id": "auto/claude-opus-5-5",
-          "input": [
-            "text",
-            "image"
-          ],
-          "maxTokens": 128000,
-          "name": "Claude Opus 5.5 · routing group",
-          "promptCache": {
-            "short": 300
-          },
-          "reasoning": true,
-          "thinkingLevelMap": {
-            "high": "high",
-            "low": "low",
-            "max": null,
-            "medium": "medium",
-            "minimal": null,
-            "off": null,
-            "xhigh": null
-          }
-        },
-        {
-          "contextWindow": 1048576,
-          "id": "auto/gemini-4-carbon",
-          "input": [
-            "text",
-            "image"
-          ],
-          "maxTokens": 262144,
-          "name": "Gemini 4 Carbon · routing group",
-          "reasoning": true,
-          "thinkingLevelMap": {
-            "high": "high",
-            "low": "low",
-            "max": null,
-            "medium": "medium",
-            "minimal": null,
-            "off": null,
-            "xhigh": null
-          }
-        },
-        {
-          "contextWindow": 1048576,
-          "id": "auto/gemini-4-argon",
-          "input": [
-            "text",
-            "image"
-          ],
-          "maxTokens": 65536,
-          "name": "Gemini 4 Argon · routing group",
-          "reasoning": true,
-          "thinkingLevelMap": {
-            "high": "high",
-            "low": "low",
-            "max": null,
-            "medium": "medium",
-            "minimal": null,
-            "off": null,
-            "xhigh": null
-          }
-        },
-        {
-          "contextWindow": 1048576,
-          "cost": {
-            "cacheRead": 0.15,
-            "cacheWrite": 0,
-            "input": 3,
-            "output": 15
-          },
-          "id": "auto/gemini-4-neon",
-          "input": [
-            "text",
-            "image"
-          ],
-          "maxTokens": 65536,
-          "name": "Gemini 4 Neon · routing group",
-          "reasoning": true,
-          "thinkingLevelMap": {
-            "high": "high",
-            "low": "low",
-            "max": null,
-            "medium": "medium",
-            "minimal": null,
-            "off": null,
-            "xhigh": "xhigh"
-          }
-        },
-        {
-          "contextWindow": 1048576,
-          "cost": {
-            "cacheRead": 0.075,
-            "cacheWrite": 0,
-            "input": 1.5,
-            "output": 7.5
-          },
-          "id": "auto/gemini-4-hydrogen",
-          "input": [
-            "text",
-            "image"
-          ],
-          "maxTokens": 65536,
-          "name": "Gemini 4 Hydrogen · routing group",
-          "reasoning": true,
-          "thinkingLevelMap": {
-            "high": "high",
-            "low": "low",
-            "max": null,
-            "medium": "medium",
-            "minimal": null,
-            "off": null,
-            "xhigh": "xhigh"
-          }
-        },
-        {
-          "id": "openrouter/openrouter/free",
-          "input": [
-            "text",
-            "image"
-          ],
-          "name": "openrouter/free · openrouter",
-          "reasoning": false
-        },
-        {
-          "contextWindow": 1000000,
-          "cost": {
-            "cacheRead": 0.03436,
-            "cacheWrite": 0,
-            "input": 0.11952,
-            "output": 0.41831
-          },
-          "id": "sakura/preview/GLM-5.3-Flash",
+          "id": "preview/GLM-5.3-Flash",
           "input": [
             "text",
             "image"
@@ -286,7 +56,7 @@
             "input": 0.15,
             "output": 0.6
           },
-          "id": "sakura/preview/DeepSeek-V4.1-Flash-1017",
+          "id": "preview/DeepSeek-V4.1-Flash-1017",
           "input": [
             "text",
             "image"
@@ -303,100 +73,15 @@
             "off": "none",
             "xhigh": null
           }
-        },
+        }
+      ]
+    },
+    "authrophic-cf": {
+      "baseUrl": "https://gateway.ai.cloudflare.com/v1/52b4505d443ffc27a507e90c724da11a/ai/anthropic",
+      "api": "anthropic-messages",
+      "apiKey": "$CLOUDFLARE_API_KEY",
+      "models": [
         {
-          "contextWindow": 1000000,
-          "cost": {
-            "cacheRead": 0.03436,
-            "cacheWrite": 0,
-            "input": 0.11952,
-            "output": 0.41831
-          },
-          "id": "ollama/glm-5.3-flash",
-          "input": [
-            "text",
-            "image"
-          ],
-          "maxTokens": 131072,
-          "name": "GLM-5.3-Flash · ollama",
-          "reasoning": true,
-          "thinkingLevelMap": {
-            "high": "high",
-            "low": "low",
-            "max": "max",
-            "medium": null,
-            "minimal": null,
-            "off": null,
-            "xhigh": null
-          }
-        },
-        {
-          "contextWindow": 1048576,
-          "cost": {
-            "cacheRead": 0.003,
-            "cacheWrite": 0,
-            "input": 0.15,
-            "output": 0.6
-          },
-          "id": "ollama/deepseek-v4.1-flash",
-          "input": [
-            "text",
-            "image"
-          ],
-          "maxTokens": 384000,
-          "name": "DeepSeek V4.1 Flash · ollama",
-          "reasoning": true,
-          "thinkingLevelMap": {
-            "high": "high",
-            "low": "low",
-            "max": "max",
-            "medium": null,
-            "minimal": null,
-            "off": null,
-            "xhigh": null
-          }
-        },
-        {
-          "contextWindow": 1048576,
-          "cost": {
-            "cacheRead": 0.2,
-            "cacheWrite": 2,
-            "input": 2,
-            "output": 10
-          },
-          "id": "ollama/kimi-k3.1-pro",
-          "input": [
-            "text",
-            "image"
-          ],
-          "maxTokens": 1048576,
-          "name": "Kimi K3.1 Pro · ollama",
-          "promptCache": {
-            "short": 300
-          },
-          "reasoning": true,
-          "thinkingLevelMap": {
-            "high": "high",
-            "low": "low",
-            "max": "max",
-            "medium": null,
-            "minimal": null,
-            "off": null,
-            "xhigh": null
-          }
-        },
-        {
-          "id": "ollama/clef:27b",
-          "input": [
-            "text",
-            "image"
-          ],
-          "name": "clef:27b · ollama",
-          "reasoning": false
-        },
-        {
-          "api": "anthropic-messages",
-          "baseUrl": "http://127.0.0.1:3425",
           "compat": {
             "forceAdaptiveThinking": true
           },
@@ -407,7 +92,7 @@
             "input": 8,
             "output": 40
           },
-          "id": "authrophic-cf/claude-fable-5-2",
+          "id": "claude-fable-5-2",
           "input": [
             "text",
             "image"
@@ -429,8 +114,6 @@
           }
         },
         {
-          "api": "anthropic-messages",
-          "baseUrl": "http://127.0.0.1:3425",
           "compat": {
             "forceAdaptiveThinking": true
           },
@@ -441,7 +124,7 @@
             "input": 0.1,
             "output": 0.5
           },
-          "id": "authrophic-cf/claude-haiku-5-5",
+          "id": "claude-haiku-5-5",
           "input": [
             "text",
             "image"
@@ -463,8 +146,6 @@
           }
         },
         {
-          "api": "anthropic-messages",
-          "baseUrl": "http://127.0.0.1:3425",
           "compat": {
             "forceAdaptiveThinking": true
           },
@@ -475,7 +156,7 @@
             "input": 2,
             "output": 10
           },
-          "id": "authrophic-cf/claude-sonnet-5-5",
+          "id": "claude-sonnet-5-5",
           "input": [
             "text",
             "image"
@@ -497,8 +178,6 @@
           }
         },
         {
-          "api": "anthropic-messages",
-          "baseUrl": "http://127.0.0.1:3425",
           "compat": {
             "forceAdaptiveThinking": true
           },
@@ -509,7 +188,7 @@
             "input": 4,
             "output": 20
           },
-          "id": "authrophic-cf/claude-opus-5-5",
+          "id": "claude-opus-5-5",
           "input": [
             "text",
             "image"
@@ -529,14 +208,20 @@
             "minimal": null,
             "xhigh": "xhigh"
           }
-        },
+        }
+      ]
+    },
+    "google-cf": {
+      "baseUrl": "https://gateway.ai.cloudflare.com/v1/52b4505d443ffc27a507e90c724da11a/ai/google-ai-studio/v1beta/openai",
+      "api": "openai-completions",
+      "compat": {
+        "supportsStore": false
+      },
+      "apiKey": "$CLOUDFLARE_API_KEY",
+      "models": [
         {
-          "api": "openai-responses",
-          "compat": {
-            "supportsStrictMode": true
-          },
           "contextWindow": 1048576,
-          "id": "google-cf/antigravity-preview-05-2026",
+          "id": "antigravity-preview-05-2026",
           "input": [
             "text",
             "image"
@@ -546,12 +231,8 @@
           "reasoning": false
         },
         {
-          "api": "openai-responses",
-          "compat": {
-            "supportsStrictMode": true
-          },
           "contextWindow": 131072,
-          "id": "google-cf/gemini-2.5-computer-use-preview-10-2025",
+          "id": "gemini-2.5-computer-use-preview-10-2025",
           "input": [
             "text",
             "image"
@@ -561,18 +242,14 @@
           "reasoning": true
         },
         {
-          "api": "openai-responses",
-          "compat": {
-            "supportsStrictMode": true
-          },
           "contextWindow": 1048576,
           "cost": {
-            "cacheRead": 0.1,
+            "cacheRead": 0.2,
             "cacheWrite": 0,
-            "input": 2,
-            "output": 10
+            "input": 4,
+            "output": 20
           },
-          "id": "google-cf/gemini-4-carbon",
+          "id": "gemini-4-carbon",
           "input": [
             "text",
             "image"
@@ -591,18 +268,14 @@
           }
         },
         {
-          "api": "openai-responses",
-          "compat": {
-            "supportsStrictMode": true
-          },
           "contextWindow": 1048576,
           "cost": {
-            "cacheRead": 0.1,
+            "cacheRead": 0.2,
             "cacheWrite": 0,
-            "input": 2,
-            "output": 10
+            "input": 4,
+            "output": 20
           },
-          "id": "google-cf/gemini-4-argon",
+          "id": "gemini-4-argon",
           "input": [
             "text",
             "image"
@@ -621,10 +294,6 @@
           }
         },
         {
-          "api": "openai-responses",
-          "compat": {
-            "supportsStrictMode": true
-          },
           "contextWindow": 1048576,
           "cost": {
             "cacheRead": 0.15,
@@ -632,7 +301,7 @@
             "input": 3,
             "output": 15
           },
-          "id": "google-cf/gemini-4-neon",
+          "id": "gemini-4-neon",
           "input": [
             "text",
             "image"
@@ -651,10 +320,6 @@
           }
         },
         {
-          "api": "openai-responses",
-          "compat": {
-            "supportsStrictMode": true
-          },
           "contextWindow": 1048576,
           "cost": {
             "cacheRead": 0.075,
@@ -662,7 +327,7 @@
             "input": 1.5,
             "output": 7.5
           },
-          "id": "google-cf/gemini-4-hydrogen",
+          "id": "gemini-4-hydrogen",
           "input": [
             "text",
             "image"
@@ -681,10 +346,6 @@
           }
         },
         {
-          "api": "openai-responses",
-          "compat": {
-            "supportsStrictMode": true
-          },
           "contextWindow": 32768,
           "cost": {
             "cacheRead": 0,
@@ -692,7 +353,7 @@
             "input": 0.3,
             "output": 2.5
           },
-          "id": "google-cf/gemini-2.5-flash-image",
+          "id": "gemini-2.5-flash-image",
           "input": [
             "text",
             "image"
@@ -700,10 +361,17 @@
           "maxTokens": 32768,
           "name": "Nano Banana · google-cf",
           "reasoning": false
-        },
+        }
+      ]
+    },
+    "cloudflare-compat": {
+      "baseUrl": "https://gateway.ai.cloudflare.com/v1/52b4505d443ffc27a507e90c724da11a/ai/compat/v1",
+      "api": "openai-responses",
+      "apiKey": "$CLOUDFLARE_API_KEY",
+      "models": [
         {
           "contextWindow": 922000,
-          "id": "cloudflare-ai-gateway/aws-bedrock/global.openai.gpt-6.2-astra",
+          "id": "aws-bedrock/global.openai.gpt-6.2-astra",
           "input": [
             "text",
             "image"
@@ -723,7 +391,7 @@
         },
         {
           "contextWindow": 922000,
-          "id": "cloudflare-ai-gateway/aws-bedrock/global.openai.gpt-6.2-sol",
+          "id": "aws-bedrock/global.openai.gpt-6.2-sol",
           "input": [
             "text",
             "image"
@@ -749,7 +417,7 @@
             "input": 3,
             "output": 15
           },
-          "id": "cloudflare-ai-gateway/google-ai-studio/gemini-4-neon",
+          "id": "google-ai-studio/gemini-4-neon",
           "input": [
             "text",
             "image"
@@ -765,302 +433,6 @@
             "minimal": null,
             "off": null,
             "xhigh": "xhigh"
-          }
-        },
-        {
-          "contextWindow": 1000000,
-          "cost": {
-            "cacheRead": 0.2,
-            "cacheWrite": 10,
-            "input": 8,
-            "output": 40
-          },
-          "id": "claude/claude-fable-5-2",
-          "input": [
-            "text",
-            "image"
-          ],
-          "maxTokens": 128000,
-          "name": "Claude Fable 5.2 · Claude Code",
-          "reasoning": true,
-          "thinkingLevelMap": {
-            "high": "high",
-            "low": "low",
-            "max": "max",
-            "medium": "medium",
-            "minimal": null,
-            "off": null,
-            "xhigh": "xhigh"
-          }
-        },
-        {
-          "contextWindow": 1000000,
-          "cost": {
-            "cacheRead": 0.01,
-            "cacheWrite": 0.125,
-            "input": 0.1,
-            "output": 0.5
-          },
-          "id": "claude/claude-haiku-5-5",
-          "input": [
-            "text",
-            "image"
-          ],
-          "maxTokens": 128000,
-          "name": "Claude Haiku 5.5 · Claude Code",
-          "reasoning": true,
-          "thinkingLevelMap": {
-            "high": "high",
-            "low": "low",
-            "max": "max",
-            "medium": "medium",
-            "minimal": null,
-            "off": null,
-            "xhigh": "xhigh"
-          }
-        },
-        {
-          "contextWindow": 1000000,
-          "cost": {
-            "cacheRead": 0.1,
-            "cacheWrite": 2.5,
-            "input": 2,
-            "output": 10
-          },
-          "id": "claude/claude-sonnet-5-5",
-          "input": [
-            "text",
-            "image"
-          ],
-          "maxTokens": 128000,
-          "name": "Claude Sonnet 5.5 · Claude Code",
-          "reasoning": true,
-          "thinkingLevelMap": {
-            "high": "high",
-            "low": "low",
-            "max": "max",
-            "medium": "medium",
-            "minimal": null,
-            "off": null,
-            "xhigh": "xhigh"
-          }
-        },
-        {
-          "contextWindow": 1000000,
-          "cost": {
-            "cacheRead": 0.2,
-            "cacheWrite": 5,
-            "input": 4,
-            "output": 20
-          },
-          "id": "claude/claude-opus-5-5",
-          "input": [
-            "text",
-            "image"
-          ],
-          "maxTokens": 128000,
-          "name": "Claude Opus 5.5 · Claude Code",
-          "reasoning": true,
-          "thinkingLevelMap": {
-            "high": "high",
-            "low": "low",
-            "max": "max",
-            "medium": "medium",
-            "minimal": null,
-            "off": null,
-            "xhigh": "xhigh"
-          }
-        },
-        {
-          "api": "anthropic-messages",
-          "baseUrl": "http://127.0.0.1:3425",
-          "compat": {
-            "forceAdaptiveThinking": true
-          },
-          "contextWindow": 1048576,
-          "cost": {
-            "cacheRead": 0.15,
-            "cacheWrite": 0,
-            "input": 3,
-            "output": 15
-          },
-          "id": "agy-cli/gemini-4-neon",
-          "input": [
-            "text",
-            "image"
-          ],
-          "maxTokens": 65536,
-          "name": "Gemini 4 Neon · Antigravity (local agy CLI)",
-          "reasoning": true,
-          "thinkingLevelMap": {
-            "high": "high",
-            "low": "low",
-            "max": null,
-            "medium": "medium",
-            "minimal": null,
-            "off": null,
-            "xhigh": "xhigh"
-          }
-        },
-        {
-          "api": "anthropic-messages",
-          "baseUrl": "http://127.0.0.1:3425",
-          "compat": {
-            "forceAdaptiveThinking": true
-          },
-          "contextWindow": 1048576,
-          "cost": {
-            "cacheRead": 0.2,
-            "cacheWrite": 0,
-            "input": 4,
-            "output": 20
-          },
-          "id": "agy-cli/gemini-4-carbon",
-          "input": [
-            "text",
-            "image"
-          ],
-          "maxTokens": 262144,
-          "name": "Gemini 4 Carbon · Antigravity (local agy CLI)",
-          "reasoning": true,
-          "thinkingLevelMap": {
-            "high": "high",
-            "low": "low",
-            "max": null,
-            "medium": "medium",
-            "minimal": null,
-            "off": null,
-            "xhigh": null
-          }
-        },
-        {
-          "api": "anthropic-messages",
-          "baseUrl": "http://127.0.0.1:3425",
-          "compat": {
-            "forceAdaptiveThinking": true
-          },
-          "contextWindow": 1048576,
-          "cost": {
-            "cacheRead": 0.2,
-            "cacheWrite": 0,
-            "input": 4,
-            "output": 20
-          },
-          "id": "agy-cli/gemini-4-argon",
-          "input": [
-            "text",
-            "image"
-          ],
-          "maxTokens": 65536,
-          "name": "Gemini 4 Argon · Antigravity (local agy CLI)",
-          "reasoning": true,
-          "thinkingLevelMap": {
-            "high": "high",
-            "low": "low",
-            "max": null,
-            "medium": "medium",
-            "minimal": null,
-            "off": null,
-            "xhigh": null
-          }
-        },
-        {
-          "api": "anthropic-messages",
-          "baseUrl": "http://127.0.0.1:3425",
-          "compat": {
-            "forceAdaptiveThinking": true
-          },
-          "contextWindow": 1048576,
-          "cost": {
-            "cacheRead": 0.075,
-            "cacheWrite": 0,
-            "input": 1.5,
-            "output": 7.5
-          },
-          "id": "agy-cli/gemini-4-hydrogen",
-          "input": [
-            "text",
-            "image"
-          ],
-          "maxTokens": 65536,
-          "name": "Gemini 4 Hydrogen · Antigravity (local agy CLI)",
-          "reasoning": true,
-          "thinkingLevelMap": {
-            "high": "high",
-            "low": "low",
-            "max": null,
-            "medium": "medium",
-            "minimal": null,
-            "off": null,
-            "xhigh": "xhigh"
-          }
-        },
-        {
-          "api": "anthropic-messages",
-          "baseUrl": "http://127.0.0.1:3425",
-          "compat": {
-            "forceAdaptiveThinking": true
-          },
-          "contextWindow": 1000000,
-          "cost": {
-            "cacheRead": 0.2,
-            "cacheWrite": 5,
-            "input": 4,
-            "output": 20
-          },
-          "id": "agy-cli/claude-opus-5-5",
-          "input": [
-            "text",
-            "image"
-          ],
-          "maxTokens": 64000,
-          "name": "Claude Opus 5.5 · Antigravity (local agy CLI)",
-          "promptCache": {
-            "long": 3600,
-            "short": 300
-          },
-          "reasoning": true,
-          "thinkingLevelMap": {
-            "high": "high",
-            "low": "low",
-            "max": null,
-            "medium": "medium",
-            "minimal": null,
-            "xhigh": null
-          }
-        },
-        {
-          "api": "anthropic-messages",
-          "baseUrl": "http://127.0.0.1:3425",
-          "compat": {
-            "forceAdaptiveThinking": true
-          },
-          "contextWindow": 1000000,
-          "cost": {
-            "cacheRead": 0.1,
-            "cacheWrite": 2.5,
-            "input": 2,
-            "output": 10
-          },
-          "id": "agy-cli/claude-sonnet-5-5",
-          "input": [
-            "text",
-            "image"
-          ],
-          "maxTokens": 64000,
-          "name": "Claude Sonnet 5.5 · Antigravity (local agy CLI)",
-          "promptCache": {
-            "long": 3600,
-            "short": 300
-          },
-          "reasoning": true,
-          "thinkingLevelMap": {
-            "high": "high",
-            "low": "low",
-            "max": null,
-            "medium": "medium",
-            "minimal": null,
-            "xhigh": null
           }
         }
       ]

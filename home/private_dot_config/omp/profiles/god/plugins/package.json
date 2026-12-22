@@ -3,6 +3,7 @@
   "private": true,
   "dependencies": {
     "@dietrichgebert/ponytail": "https://github.com/DietrichGebert/ponytail",
-    "context-mode": "^2.2.1"
+    "context-mode": "^2.2.7",
+    "omp-antigravity-bridge": "github:trozzelle/omp-antigravity-bridge#latest"
   }
 }

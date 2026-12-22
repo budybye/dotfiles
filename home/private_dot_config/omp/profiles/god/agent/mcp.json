@@ -7,10 +7,11 @@
     },
     "kody": {
       "type": "http",
-      "url": "http://127.0.0.1:3425/mcp/kody",
-      "headers": {
-        "Authorization": "Bearer ${MAGPIE_OMP_KEY}"
-      }
+      "url": "https://kody.codes/mcp"
+    },
+    "xrpl-docs": {
+      "type": "http",
+      "url": "https://mcp.xrpledger.ai"
     },
     "mise": {
       "command": "mise",
@@ -27,42 +28,27 @@
     },
     "executor": {
       "type": "http",
-      "url": "http://127.0.0.1:3425/mcp/executor",
-      "headers": {
-        "Authorization": "Bearer ${MAGPIE_OMP_KEY}"
-      }
+      "url": "https://mcp.executor.sh/mcp"
     },
     "bun": {
       "type": "http",
       "url": "https://bun.com/docs/mcp"
     },
-    "daisyui-blueprint": {
+    "brave-devtools": {
       "command": "bunx",
       "args": [
         "-y",
-        "daisyui-blueprint@latest"
-      ],
-      "env": {
-        "EMAIL": "${DAISYUI_BLUEPRINT_EMAIL}",
-        "LICENSE": "${DAISYUI_BLUEPRINT_LICENSE}"
-      }
-    },
-    "brave-devtools": {
-      "command": "bunx",
-      "args": ["-y", "brave-mcp@latest", "--slim", "--headless"]
+        "brave-mcp@latest",
+        "--slim",
+        "--headless"
+      ]
     },
     "microsandbox": {
       "command": "bunx",
-      "args": ["-y", "microsandbox-mcp"]
-    },
-    "blender": {
-			"command": "uv",
-			"args": [
-				"--directory",
-				"${HOME}/Developer/blender_mcp/mcp",
-				"run",
-				"blender-mcp"
-			]
-		}
+      "args": [
+        "-y",
+        "microsandbox-mcp"
+      ]
+    }
   }
 }

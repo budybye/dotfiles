@@ -1,6 +1,6 @@
 {
-  "defaultModel": "antigravity-bridge/gemini-4-neon",
-  "defaultProvider": "magpie",
+  "defaultModel": "gemini-4-neon",
+  "defaultProvider": "antigravity",
   "compaction": {
     "enabled": true,
     "keepRecentTokens": 22000,
@@ -10,9 +10,7 @@
   "enabledModels": [
     "anthropic/claude-opus-5-5",
     "cloudflare-workers-ai/@cf/deepseek-ai/deepseek-v4.1-flash-1017",
-    "cloudflare-ai-gateway/claude-haiku-5-5",
-    "magpie/claude/claude-opus-5-5",
-    "magpie/antigravity-bridge/gemini-4-neon"
+    "cloudflare-ai-gateway/claude-haiku-5-5"
   ],
   "enableInstallTelemetry": false,
   "shellCommandPrefix": "shopt -s expand_aliases\neval \"$(grep '^alias ' ~/.aliases | grep -vE '^alias (rm|cp|mv)=')\"",
@@ -21,10 +19,10 @@
   ],
   "packages": [
     "npm:@gotgenes/pi-anthropic-auth",
+    "npm:@estebanforge/pi-antigravity-bridge",
     "npm:pi-auto-compact",
     "npm:context-mode",
     "npm:@dietrichgebert/ponytail",
-    "npm:pi-skill-threejs-builder",
     "git:github.com/round3ai/skills",
     "git:github.com/michael-denyer/pstack-claude"
   ],
@@ -33,9 +31,10 @@
   ],
   "steeringMode": "all",
   "followUpMode": "all",
-  "lastChangelogVersion": "1.6.0",
+  "lastChangelogVersion": "1.11.0",
   "extensionChangelogVersions": {
-    "{\"source\":\"npm:@gotgenes/pi-anthropic-auth\",\"scope\":\"user\"}": "3.6.0",
-    "{\"source\":\"npm:pi-auto-compact\",\"scope\":\"user\"}": "1.4.0"
+    "{\"source\":\"npm:@gotgenes/pi-anthropic-auth\",\"scope\":\"user\"}": "3.9.0",
+    "{\"source\":\"npm:pi-auto-compact\",\"scope\":\"user\"}": "1.4.0",
+    "{\"source\":\"npm:@estebanforge/pi-antigravity-bridge\",\"scope\":\"user\"}": "1.23.9"
   }
 }

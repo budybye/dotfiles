@@ -5,7 +5,6 @@
     "CLAUDE_CODE_ENABLE_TELEMETRY": "0",
     "CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC": "1"
   },
-  "language": "japanese",
   "permissions": {
     "allow": [
       "Bash(git status *)",
@@ -31,13 +30,6 @@
       "Bash(which *)",
       "Bash(command -v *)"
     ],
-    "ask": [
-      "Bash(chezmoi execute-template *)",
-      "Bash(chezmoi diff *)",
-      "Bash(make check)",
-      "Bash(git push *)",
-      "Bash(jj git push *)"
-    ],
     "deny": [
       "Read(**/.env*)",
       "Read(~/.env*)",
@@ -58,10 +50,19 @@
       "Bash(git reset --hard *)",
       "Bash(chezmoi purge *)",
       "Bash(chezmoi destroy *)"
+    ],
+    "ask": [
+      "Bash(chezmoi execute-template *)",
+      "Bash(chezmoi diff *)",
+      "Bash(make check)",
+      "Bash(git push *)",
+      "Bash(jj git push *)"
     ]
   },
   "statusLine": {
     "type": "command",
     "command": "jq -r '\"[\\(.model.display_name)] \\(.context_window.used_percentage // 0)% context\"'"
-  }
+  },
+  "language": "japanese",
+  "tui": "fullscreen"
 }

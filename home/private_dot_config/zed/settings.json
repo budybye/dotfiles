@@ -1,35 +1,29 @@
-// Zed settings
-//
-// For information on how to configure Zed, see the Zed
-// documentation: https://zed.dev/docs/configuring-zed
-// sakuraAI: https://knowledge.sakura.ad.jp/47768/
-//
-// To see all of Zed's default settings without changing your
-// custom settings, run `zed: open default settings` from the
-// command palette (cmd-shift-p / ctrl-shift-p)
 {
   "cli_default_open_behavior": "new_window",
   "project_panel": {
-    "indent_size": 16.0,
-    "default_width": 200.0,
-    "dock": "left",
+    "indent_size": 16,
+    "default_width": 200,
+    "dock": "left"
   },
   "outline_panel": {
-    "dock": "right",
+    "dock": "right"
   },
   "collaboration_panel": {
-    "dock": "right",
+    "dock": "right"
   },
   "git_panel": {
-    "dock": "left",
+    "dock": "left"
   },
   "agent_servers": {
+    "antigravity-acp": {
+      "type": "registry"
+    },
     "pi-acp": {
       "default_config_options": {
         "model": "openrouter/openrouter"
       },
-      "type": "registry",
-    },
+      "type": "registry"
+    }
   },
   "context_servers": {
     "deepwiki": {
@@ -38,1541 +32,250 @@
     "mcp-server-playwright": {
       "enabled": true,
       "remote": false,
-      "settings": {},
+      "settings": {}
     },
     "bun-docs-mcp": {
       "enabled": true,
       "remote": false,
-      "settings": {},
-    },
+      "settings": {}
+    }
   },
   "telemetry": {
     "diagnostics": false,
-    "metrics": false,
+    "metrics": false
   },
   "confirm_quit": true,
   "language_models": {
     "opencode": {
-      "show_zen_models": false,
+      "show_zen_models": false
     },
     "openai_compatible": {
-      "magpie": {
-        "api_url": "http://127.0.0.1:3425/v1",
+      "cloudflare": {
+        "api_url": "https://gateway.ai.cloudflare.com/v1/52b4505d443ffc27a507e90c724da11a/ai/compat/v1",
         "available_models": [
           {
+            "name": "openrouter/openrouter/free",
+            "display_name": "openrouter/free · openrouter",
+            "max_tokens": 128000,
+            "max_output_tokens": 8192,
             "capabilities": {
-              "chat_completions": true,
-              "images": true,
+              "tools": true,
+              "images": false,
               "parallel_tool_calls": false,
               "prompt_cache_key": false,
-              "tools": true
-            },
-            "display_name": "GLM-5.3-Flash · routing group",
-            "max_output_tokens": 131072,
-            "max_tokens": 1131072,
-            "name": "auto/glm-5.3-flash",
-            "reasoning_effort": "high"
+              "chat_completions": true
+            }
           },
           {
-            "capabilities": {
-              "chat_completions": true,
-              "images": true,
-              "parallel_tool_calls": false,
-              "prompt_cache_key": false,
-              "tools": true
-            },
-            "display_name": "Claude Fable 5.2 · routing group",
-            "max_output_tokens": 128000,
-            "max_tokens": 1128000,
-            "name": "auto/claude-fable-5-2",
-            "reasoning_effort": "high"
-          },
-          {
-            "capabilities": {
-              "chat_completions": true,
-              "images": true,
-              "parallel_tool_calls": false,
-              "prompt_cache_key": false,
-              "tools": true
-            },
-            "display_name": "Claude Haiku 5.5 · routing group",
-            "max_output_tokens": 128000,
-            "max_tokens": 1128000,
-            "name": "auto/claude-haiku-5-5",
-            "reasoning_effort": "high"
-          },
-          {
-            "capabilities": {
-              "chat_completions": true,
-              "images": true,
-              "parallel_tool_calls": false,
-              "prompt_cache_key": false,
-              "tools": true
-            },
-            "display_name": "Claude Sonnet 5.5 · routing group",
-            "max_output_tokens": 128000,
-            "max_tokens": 1128000,
-            "name": "auto/claude-sonnet-5-5",
-            "reasoning_effort": "high"
-          },
-          {
-            "capabilities": {
-              "chat_completions": true,
-              "images": true,
-              "parallel_tool_calls": false,
-              "prompt_cache_key": false,
-              "tools": true
-            },
-            "display_name": "Claude Opus 5.5 · routing group",
-            "max_output_tokens": 128000,
-            "max_tokens": 1128000,
-            "name": "auto/claude-opus-5-5",
-            "reasoning_effort": "high"
-          },
-          {
-            "capabilities": {
-              "chat_completions": true,
-              "images": true,
-              "parallel_tool_calls": false,
-              "prompt_cache_key": false,
-              "tools": true
-            },
-            "display_name": "Gemini 3.8 Flash · routing group",
-            "max_output_tokens": 65536,
-            "max_tokens": 1114112,
-            "name": "auto/gemini-3.8-flash",
-            "reasoning_effort": "high"
-          },
-          {
-            "capabilities": {
-              "chat_completions": true,
-              "images": true,
-              "parallel_tool_calls": false,
-              "prompt_cache_key": false,
-              "tools": true
-            },
-            "display_name": "Gemini 4 Argon · routing group",
-            "max_output_tokens": 65536,
-            "max_tokens": 1114112,
-            "name": "auto/gemini-4-argon",
-            "reasoning_effort": "high"
-          },
-          {
-            "capabilities": {
-              "chat_completions": true,
-              "images": true,
-              "parallel_tool_calls": false,
-              "prompt_cache_key": false,
-              "tools": true
-            },
-            "display_name": "Gemini 4 Hydrogen · routing group",
-            "max_output_tokens": 262144,
-            "max_tokens": 1310720,
-            "name": "auto/gemini-4-hydrogen",
-            "reasoning_effort": "high"
-          },
-          {
-            "capabilities": {
-              "chat_completions": true,
-              "images": true,
-              "parallel_tool_calls": false,
-              "prompt_cache_key": false,
-              "tools": true
-            },
-            "display_name": "Gemini 4 Neon · routing group",
-            "max_output_tokens": 65536,
-            "max_tokens": 1114112,
-            "name": "auto/gemini-4-neon",
-            "reasoning_effort": "high"
-          },
-          {
-            "capabilities": {
-              "chat_completions": true,
-              "images": true,
-              "parallel_tool_calls": false,
-              "prompt_cache_key": false,
-              "tools": true
-            },
-            "display_name": "Free Models Router · openrouter",
-            "max_tokens": 200000,
-            "name": "openrouter/openrouter/free"
-          },
-          {
-            "capabilities": {
-              "chat_completions": true,
-              "images": true,
-              "parallel_tool_calls": false,
-              "prompt_cache_key": false,
-              "tools": true
-            },
+            "name": "custom-sakura/preview/GLM-5.3-Flash",
             "display_name": "GLM-5.3-Flash · sakura",
+            "max_tokens": 1000000,
             "max_output_tokens": 131072,
-            "max_tokens": 1131072,
-            "name": "sakura/preview/GLM-5.3-Flash",
-            "reasoning_effort": "high"
-          },
-          {
+            "reasoning_effort": "low",
             "capabilities": {
-              "chat_completions": true,
+              "tools": true,
               "images": true,
               "parallel_tool_calls": false,
               "prompt_cache_key": false,
-              "tools": true
-            },
+              "chat_completions": true
+            }
+          },
+          {
+            "name": "custom-sakura/preview/DeepSeek-V4.1-Flash-1017",
             "display_name": "DeepSeek V4.1 Flash 1017 · sakura",
-            "max_output_tokens": 384000,
-            "max_tokens": 1432576,
-            "name": "sakura/preview/DeepSeek-V4.1-Flash-1017",
-            "reasoning_effort": "high"
-          },
-          {
-            "capabilities": {
-              "chat_completions": true,
-              "images": true,
-              "parallel_tool_calls": false,
-              "prompt_cache_key": false,
-              "tools": true
-            },
-            "display_name": "Mistral Large 4 · ollama",
-            "max_output_tokens": 262144,
-            "max_tokens": 786432,
-            "name": "ollama/mistral-large-4",
-            "reasoning_effort": "high"
-          },
-          {
-            "capabilities": {
-              "chat_completions": true,
-              "images": true,
-              "parallel_tool_calls": false,
-              "prompt_cache_key": false,
-              "tools": true
-            },
-            "display_name": "Gemma 4 31B IT · ollama",
-            "max_output_tokens": 262144,
-            "max_tokens": 524288,
-            "name": "ollama/gemma4:31b",
-            "reasoning_effort": "high"
-          },
-          {
-            "capabilities": {
-              "chat_completions": true,
-              "images": true,
-              "parallel_tool_calls": false,
-              "prompt_cache_key": false,
-              "tools": true
-            },
-            "display_name": "GLM-5.3-Flash · ollama",
-            "max_output_tokens": 131072,
-            "max_tokens": 1131072,
-            "name": "ollama/glm-5.3-flash",
-            "reasoning_effort": "high"
-          },
-          {
-            "capabilities": {
-              "chat_completions": true,
-              "images": true,
-              "parallel_tool_calls": false,
-              "prompt_cache_key": false,
-              "tools": true
-            },
-            "display_name": "Kimi K3 · ollama",
-            "max_output_tokens": 1048576,
-            "max_tokens": 2097152,
-            "name": "ollama/kimi-k3",
-            "reasoning_effort": "high"
-          },
-          {
-            "capabilities": {
-              "chat_completions": true,
-              "images": true,
-              "parallel_tool_calls": false,
-              "prompt_cache_key": false,
-              "tools": true
-            },
-            "display_name": "Beam 1.0 501B A23B · ollama",
-            "max_output_tokens": 131072,
-            "max_tokens": 1179648,
-            "name": "ollama/beam",
-            "reasoning_effort": "high"
-          },
-          {
-            "capabilities": {
-              "chat_completions": true,
-              "images": true,
-              "parallel_tool_calls": false,
-              "prompt_cache_key": false,
-              "tools": true
-            },
-            "display_name": "Muse Spark Open · ollama",
-            "max_output_tokens": 131072,
-            "max_tokens": 1179648,
-            "name": "ollama/muse-spark-open",
-            "reasoning_effort": "high"
-          },
-          {
-            "capabilities": {
-              "chat_completions": true,
-              "images": true,
-              "parallel_tool_calls": false,
-              "prompt_cache_key": false,
-              "tools": true
-            },
-            "display_name": "Hy4 · ollama",
-            "max_output_tokens": 65536,
             "max_tokens": 1048576,
-            "name": "ollama/hy4",
-            "reasoning_effort": "high"
-          },
-          {
-            "capabilities": {
-              "chat_completions": true,
-              "images": true,
-              "parallel_tool_calls": false,
-              "prompt_cache_key": false,
-              "tools": true
-            },
-            "display_name": "Nemotron 3 Ultra 550B A55B · ollama",
-            "max_output_tokens": 32000,
-            "max_tokens": 163072,
-            "name": "ollama/nemotron-3-ultra",
-            "reasoning_effort": "high"
-          },
-          {
-            "capabilities": {
-              "chat_completions": true,
-              "images": true,
-              "parallel_tool_calls": false,
-              "prompt_cache_key": false,
-              "tools": true
-            },
-            "display_name": "nemotron-3-super · ollama",
-            "max_output_tokens": 65536,
-            "max_tokens": 327680,
-            "name": "ollama/nemotron-3-super",
-            "reasoning_effort": "high"
-          },
-          {
-            "capabilities": {
-              "chat_completions": true,
-              "images": true,
-              "parallel_tool_calls": false,
-              "prompt_cache_key": false,
-              "tools": true
-            },
-            "display_name": "clef:27b · ollama",
-            "max_tokens": 128000,
-            "name": "ollama/clef:27b"
-          },
-          {
-            "capabilities": {
-              "chat_completions": true,
-              "images": true,
-              "parallel_tool_calls": false,
-              "prompt_cache_key": false,
-              "tools": true
-            },
-            "display_name": "Inkling 2 Small · ollama",
-            "max_output_tokens": 131072,
-            "max_tokens": 1179648,
-            "name": "ollama/inkling-2-small",
-            "reasoning_effort": "high"
-          },
-          {
-            "capabilities": {
-              "chat_completions": true,
-              "images": true,
-              "parallel_tool_calls": false,
-              "prompt_cache_key": false,
-              "tools": true
-            },
-            "display_name": "MiniMax-M3 · ollama",
-            "max_output_tokens": 512000,
-            "max_tokens": 1560576,
-            "name": "ollama/minimax-m3",
-            "reasoning_effort": "high"
-          },
-          {
-            "capabilities": {
-              "chat_completions": true,
-              "images": true,
-              "parallel_tool_calls": false,
-              "prompt_cache_key": false,
-              "tools": true
-            },
-            "display_name": "MiMo-V2.6-Pro · ollama",
-            "max_output_tokens": 131072,
-            "max_tokens": 1179648,
-            "name": "ollama/mimo-v2.6-pro",
-            "reasoning_effort": "high"
-          },
-          {
-            "capabilities": {
-              "chat_completions": true,
-              "images": true,
-              "parallel_tool_calls": false,
-              "prompt_cache_key": false,
-              "tools": true
-            },
-            "display_name": "MiniMax-M3.1-Flash · ollama",
-            "max_output_tokens": 512000,
-            "max_tokens": 1560576,
-            "name": "ollama/minimax-m3.1-flash",
-            "reasoning_effort": "high"
-          },
-          {
-            "capabilities": {
-              "chat_completions": true,
-              "images": true,
-              "parallel_tool_calls": false,
-              "prompt_cache_key": false,
-              "tools": true
-            },
-            "display_name": "MiMo-V2.6-Flash · ollama",
-            "max_output_tokens": 131072,
-            "max_tokens": 1179648,
-            "name": "ollama/mimo-v2.6-flash",
-            "reasoning_effort": "high"
-          },
-          {
-            "capabilities": {
-              "chat_completions": true,
-              "images": true,
-              "parallel_tool_calls": false,
-              "prompt_cache_key": false,
-              "tools": true
-            },
-            "display_name": "Kimi K3.1 Pro · ollama",
-            "max_output_tokens": 1048576,
-            "max_tokens": 2097152,
-            "name": "ollama/kimi-k3.1-pro",
-            "reasoning_effort": "high"
-          },
-          {
-            "capabilities": {
-              "chat_completions": true,
-              "images": true,
-              "parallel_tool_calls": false,
-              "prompt_cache_key": false,
-              "tools": true
-            },
-            "display_name": "DeepSeek V4 Pro 0813 · ollama",
-            "max_output_tokens": 65536,
-            "max_tokens": 1114112,
-            "name": "ollama/deepseek-v4-pro:0813",
-            "reasoning_effort": "high"
-          },
-          {
-            "capabilities": {
-              "chat_completions": true,
-              "images": true,
-              "parallel_tool_calls": false,
-              "prompt_cache_key": false,
-              "tools": true
-            },
-            "display_name": "DeepSeek V4.1 Flash · ollama",
             "max_output_tokens": 384000,
-            "max_tokens": 1432576,
-            "name": "ollama/deepseek-v4.1-flash",
-            "reasoning_effort": "high"
-          },
-          {
+            "reasoning_effort": "low",
             "capabilities": {
-              "chat_completions": true,
+              "tools": true,
               "images": true,
               "parallel_tool_calls": false,
               "prompt_cache_key": false,
-              "tools": true
-            },
-            "display_name": "GLM-5.3 · ollama",
-            "max_output_tokens": 131072,
-            "max_tokens": 1131072,
-            "name": "ollama/glm-5.3",
-            "reasoning_effort": "high"
+              "chat_completions": true
+            }
           },
           {
-            "capabilities": {
-              "chat_completions": true,
-              "images": true,
-              "parallel_tool_calls": false,
-              "prompt_cache_key": false,
-              "tools": true
-            },
-            "display_name": "GPT OSS 120B · ollama",
-            "max_output_tokens": 131072,
-            "max_tokens": 262144,
-            "name": "ollama/gpt-oss:120b",
-            "reasoning_effort": "high"
-          },
-          {
-            "capabilities": {
-              "chat_completions": true,
-              "images": true,
-              "parallel_tool_calls": false,
-              "prompt_cache_key": false,
-              "tools": true
-            },
-            "display_name": "gpt-oss:20b · ollama",
-            "max_output_tokens": 131072,
-            "max_tokens": 262144,
-            "name": "ollama/gpt-oss:20b",
-            "reasoning_effort": "high"
-          },
-          {
-            "capabilities": {
-              "chat_completions": true,
-              "images": true,
-              "parallel_tool_calls": false,
-              "prompt_cache_key": false,
-              "tools": true
-            },
-            "display_name": "Kimi K2.7 Code · ollama",
-            "max_output_tokens": 262144,
-            "max_tokens": 524288,
-            "name": "ollama/kimi-k2.7-code",
-            "reasoning_effort": "high"
-          },
-          {
-            "capabilities": {
-              "chat_completions": true,
-              "images": true,
-              "parallel_tool_calls": false,
-              "prompt_cache_key": false,
-              "tools": true
-            },
+            "name": "anthropic/claude-fable-5-2",
             "display_name": "Claude Fable 5.2 · authrophic-cf",
+            "max_tokens": 1000000,
             "max_output_tokens": 128000,
-            "max_tokens": 1128000,
-            "name": "authrophic-cf/claude-fable-5-2",
-            "reasoning_effort": "high"
-          },
-          {
+            "reasoning_effort": "low",
             "capabilities": {
-              "chat_completions": true,
+              "tools": true,
               "images": true,
               "parallel_tool_calls": false,
               "prompt_cache_key": false,
-              "tools": true
-            },
+              "chat_completions": true
+            }
+          },
+          {
+            "name": "anthropic/claude-haiku-5-5",
             "display_name": "Claude Haiku 5.5 · authrophic-cf",
+            "max_tokens": 1000000,
             "max_output_tokens": 128000,
-            "max_tokens": 1128000,
-            "name": "authrophic-cf/claude-haiku-5-5",
-            "reasoning_effort": "high"
-          },
-          {
+            "reasoning_effort": "low",
             "capabilities": {
-              "chat_completions": true,
+              "tools": true,
               "images": true,
               "parallel_tool_calls": false,
               "prompt_cache_key": false,
-              "tools": true
-            },
+              "chat_completions": true
+            }
+          },
+          {
+            "name": "anthropic/claude-sonnet-5-5",
             "display_name": "Claude Sonnet 5.5 · authrophic-cf",
+            "max_tokens": 1000000,
             "max_output_tokens": 128000,
-            "max_tokens": 1128000,
-            "name": "authrophic-cf/claude-sonnet-5-5",
-            "reasoning_effort": "high"
-          },
-          {
+            "reasoning_effort": "low",
             "capabilities": {
-              "chat_completions": true,
+              "tools": true,
               "images": true,
               "parallel_tool_calls": false,
               "prompt_cache_key": false,
-              "tools": true
-            },
+              "chat_completions": true
+            }
+          },
+          {
+            "name": "anthropic/claude-opus-5-5",
             "display_name": "Claude Opus 5.5 · authrophic-cf",
+            "max_tokens": 1000000,
             "max_output_tokens": 128000,
-            "max_tokens": 1128000,
-            "name": "authrophic-cf/claude-opus-5-5",
-            "reasoning_effort": "high"
-          },
-          {
+            "reasoning_effort": "low",
             "capabilities": {
-              "chat_completions": true,
+              "tools": true,
               "images": true,
               "parallel_tool_calls": false,
               "prompt_cache_key": false,
-              "tools": true
-            },
-            "display_name": "Gemini 2.5 Pro Preview TTS · google-cf",
-            "max_output_tokens": 16384,
-            "max_tokens": 24576,
-            "name": "google-cf/gemini-2.5-pro-preview-tts"
+              "chat_completions": true
+            }
           },
           {
-            "capabilities": {
-              "chat_completions": true,
-              "images": true,
-              "parallel_tool_calls": false,
-              "prompt_cache_key": false,
-              "tools": true
-            },
-            "display_name": "Gemma 4 26B A4B IT · google-cf",
-            "max_output_tokens": 32768,
-            "max_tokens": 294912,
-            "name": "google-cf/gemma-4-26b-a4b-it",
-            "reasoning_effort": "high"
-          },
-          {
-            "capabilities": {
-              "chat_completions": true,
-              "images": true,
-              "parallel_tool_calls": false,
-              "prompt_cache_key": false,
-              "tools": true
-            },
-            "display_name": "Gemma 4 31B IT · google-cf",
-            "max_output_tokens": 32768,
-            "max_tokens": 294912,
-            "name": "google-cf/gemma-4-31b-it",
-            "reasoning_effort": "high"
-          },
-          {
-            "capabilities": {
-              "chat_completions": true,
-              "images": true,
-              "parallel_tool_calls": false,
-              "prompt_cache_key": false,
-              "tools": true
-            },
-            "display_name": "Gemini 3.1 Pro Preview · google-cf",
-            "max_output_tokens": 65536,
-            "max_tokens": 1114112,
-            "name": "google-cf/gemini-3.1-pro-preview",
-            "reasoning_effort": "high"
-          },
-          {
-            "capabilities": {
-              "chat_completions": true,
-              "images": true,
-              "parallel_tool_calls": false,
-              "prompt_cache_key": false,
-              "tools": true
-            },
-            "display_name": "Gemini 3.1 Pro Preview Custom Tools · google-cf",
-            "max_output_tokens": 65536,
-            "max_tokens": 1114112,
-            "name": "google-cf/gemini-3.1-pro-preview-customtools",
-            "reasoning_effort": "high"
-          },
-          {
-            "capabilities": {
-              "chat_completions": true,
-              "images": true,
-              "parallel_tool_calls": false,
-              "prompt_cache_key": false,
-              "tools": true
-            },
-            "display_name": "Nano Banana Pro · google-cf",
-            "max_output_tokens": 32768,
-            "max_tokens": 163840,
-            "name": "google-cf/gemini-3-pro-image",
-            "reasoning_effort": "high"
-          },
-          {
-            "capabilities": {
-              "chat_completions": true,
-              "images": true,
-              "parallel_tool_calls": false,
-              "prompt_cache_key": false,
-              "tools": true
-            },
-            "display_name": "Nano Banana Pro · google-cf",
-            "max_output_tokens": 32768,
-            "max_tokens": 163840,
-            "name": "google-cf/nano-banana-pro-preview"
-          },
-          {
-            "capabilities": {
-              "chat_completions": true,
-              "images": true,
-              "parallel_tool_calls": false,
-              "prompt_cache_key": false,
-              "tools": true
-            },
-            "display_name": "Nano Banana 2 · google-cf",
-            "max_output_tokens": 65536,
-            "max_tokens": 131072,
-            "name": "google-cf/gemini-3.1-flash-image",
-            "reasoning_effort": "high"
-          },
-          {
-            "capabilities": {
-              "chat_completions": true,
-              "images": true,
-              "parallel_tool_calls": false,
-              "prompt_cache_key": false,
-              "tools": true
-            },
-            "display_name": "Nano Banana 2 Lite · google-cf",
-            "max_output_tokens": 65536,
-            "max_tokens": 131072,
-            "name": "google-cf/gemini-3.1-flash-lite-image",
-            "reasoning_effort": "high"
-          },
-          {
-            "capabilities": {
-              "chat_completions": true,
-              "images": true,
-              "parallel_tool_calls": false,
-              "prompt_cache_key": false,
-              "tools": true
-            },
-            "display_name": "Nano Banana 2.1 · google-cf",
-            "max_output_tokens": 65536,
-            "max_tokens": 131072,
-            "name": "google-cf/gemini-nano-banana-2.1",
-            "reasoning_effort": "high"
-          },
-          {
-            "capabilities": {
-              "chat_completions": true,
-              "images": true,
-              "parallel_tool_calls": false,
-              "prompt_cache_key": false,
-              "tools": true
-            },
-            "display_name": "Gemini 3.5 Flash Lite · google-cf",
-            "max_output_tokens": 65536,
-            "max_tokens": 1114112,
-            "name": "google-cf/gemini-3.5-flash-lite",
-            "reasoning_effort": "high"
-          },
-          {
-            "capabilities": {
-              "chat_completions": true,
-              "images": true,
-              "parallel_tool_calls": false,
-              "prompt_cache_key": false,
-              "tools": true
-            },
-            "display_name": "Gemini Omni 1.2 Flash · google-cf",
-            "max_output_tokens": 65536,
-            "max_tokens": 196608,
-            "name": "google-cf/gemini-omni-1.2-flash",
-            "reasoning_effort": "high"
-          },
-          {
-            "capabilities": {
-              "chat_completions": true,
-              "images": true,
-              "parallel_tool_calls": false,
-              "prompt_cache_key": false,
-              "tools": true
-            },
-            "display_name": "Gemini 3.5 Transcribe · google-cf",
-            "max_output_tokens": 32768,
-            "max_tokens": 131072,
-            "name": "google-cf/gemini-3.5-transcribe"
-          },
-          {
-            "capabilities": {
-              "chat_completions": true,
-              "images": true,
-              "parallel_tool_calls": false,
-              "prompt_cache_key": false,
-              "tools": true
-            },
-            "display_name": "Gemini 3.8 Flash · google-cf",
-            "max_output_tokens": 65536,
-            "max_tokens": 1114112,
-            "name": "google-cf/gemini-3.8-flash",
-            "reasoning_effort": "high"
-          },
-          {
-            "capabilities": {
-              "chat_completions": true,
-              "images": true,
-              "parallel_tool_calls": false,
-              "prompt_cache_key": false,
-              "tools": true
-            },
-            "display_name": "Gemini 4 Argon · google-cf",
-            "max_output_tokens": 32768,
-            "max_tokens": 1081344,
-            "name": "google-cf/gemini-4-argon",
-            "reasoning_effort": "high"
-          },
-          {
-            "capabilities": {
-              "chat_completions": true,
-              "images": true,
-              "parallel_tool_calls": false,
-              "prompt_cache_key": false,
-              "tools": true
-            },
-            "display_name": "Gemini 4 Carbon · google-cf",
-            "max_output_tokens": 32768,
-            "max_tokens": 1081344,
-            "name": "google-cf/gemini-4-carbon",
-            "reasoning_effort": "high"
-          },
-          {
-            "capabilities": {
-              "chat_completions": true,
-              "images": true,
-              "parallel_tool_calls": false,
-              "prompt_cache_key": false,
-              "tools": true
-            },
-            "display_name": "Gemini 4 Hydrogen · google-cf",
-            "max_output_tokens": 65536,
-            "max_tokens": 1114112,
-            "name": "google-cf/gemini-4-hydrogen",
-            "reasoning_effort": "high"
-          },
-          {
-            "capabilities": {
-              "chat_completions": true,
-              "images": true,
-              "parallel_tool_calls": false,
-              "prompt_cache_key": false,
-              "tools": true
-            },
-            "display_name": "Gemini 4 Neon · google-cf",
-            "max_output_tokens": 65536,
-            "max_tokens": 1114112,
-            "name": "google-cf/gemini-4-neon",
-            "reasoning_effort": "high"
-          },
-          {
-            "capabilities": {
-              "chat_completions": true,
-              "images": true,
-              "parallel_tool_calls": false,
-              "prompt_cache_key": false,
-              "tools": true
-            },
-            "display_name": "Lyria 3 Clip Preview · google-cf",
-            "max_output_tokens": 65536,
-            "max_tokens": 1114112,
-            "name": "google-cf/lyria-3-clip-preview"
-          },
-          {
-            "capabilities": {
-              "chat_completions": true,
-              "images": true,
-              "parallel_tool_calls": false,
-              "prompt_cache_key": false,
-              "tools": true
-            },
-            "display_name": "Lyria 3 Pro Preview · google-cf",
-            "max_output_tokens": 65536,
-            "max_tokens": 1114112,
-            "name": "google-cf/lyria-3-pro-preview"
-          },
-          {
-            "capabilities": {
-              "chat_completions": true,
-              "images": true,
-              "parallel_tool_calls": false,
-              "prompt_cache_key": false,
-              "tools": true
-            },
-            "display_name": "Lyria 3.5 · google-cf",
-            "max_output_tokens": 65536,
-            "max_tokens": 1114112,
-            "name": "google-cf/lyria-3.5"
-          },
-          {
-            "capabilities": {
-              "chat_completions": true,
-              "images": true,
-              "parallel_tool_calls": false,
-              "prompt_cache_key": false,
-              "tools": true
-            },
-            "display_name": "Gemini 3.8 Flash TTS · google-cf",
-            "max_output_tokens": 16384,
-            "max_tokens": 24576,
-            "name": "google-cf/gemini-3.8-flash-tts"
-          },
-          {
-            "capabilities": {
-              "chat_completions": true,
-              "images": true,
-              "parallel_tool_calls": false,
-              "prompt_cache_key": false,
-              "tools": true
-            },
-            "display_name": "Gemini 3.8 Flash Lite TTS · google-cf",
-            "max_output_tokens": 16384,
-            "max_tokens": 24576,
-            "name": "google-cf/gemini-3.8-flash-lite-tts"
-          },
-          {
-            "capabilities": {
-              "chat_completions": true,
-              "images": true,
-              "parallel_tool_calls": false,
-              "prompt_cache_key": false,
-              "tools": true
-            },
-            "display_name": "Gemini Robotics-ER 2 Preview · google-cf",
-            "max_output_tokens": 65536,
-            "max_tokens": 196608,
-            "name": "google-cf/gemini-robotics-er-2-preview",
-            "reasoning_effort": "high"
-          },
-          {
-            "capabilities": {
-              "chat_completions": true,
-              "images": true,
-              "parallel_tool_calls": false,
-              "prompt_cache_key": false,
-              "tools": true
-            },
-            "display_name": "huggingface/Qwen/Qwen3-30B-A3B-Instruct-2507 · cloudflare-ai-gateway",
-            "max_output_tokens": 16384,
-            "max_tokens": 278528,
-            "name": "cloudflare-ai-gateway/huggingface/Qwen/Qwen3-30B-A3B-Instruct-2507"
-          },
-          {
-            "capabilities": {
-              "chat_completions": true,
-              "images": true,
-              "parallel_tool_calls": false,
-              "prompt_cache_key": false,
-              "tools": true
-            },
-            "display_name": "huggingface/meta-llama/Llama-3.2-1B-Instruct · cloudflare-ai-gateway",
-            "max_output_tokens": 32000,
-            "max_tokens": 92000,
-            "name": "cloudflare-ai-gateway/huggingface/meta-llama/Llama-3.2-1B-Instruct"
-          },
-          {
-            "capabilities": {
-              "chat_completions": true,
-              "images": true,
-              "parallel_tool_calls": false,
-              "prompt_cache_key": false,
-              "tools": true
-            },
-            "display_name": "huggingface/meta-llama/Llama-3.2-3B-Instruct · cloudflare-ai-gateway",
-            "max_output_tokens": 131072,
-            "max_tokens": 262144,
-            "name": "cloudflare-ai-gateway/huggingface/meta-llama/Llama-3.2-3B-Instruct"
-          },
-          {
-            "capabilities": {
-              "chat_completions": true,
-              "images": true,
-              "parallel_tool_calls": false,
-              "prompt_cache_key": false,
-              "tools": true
-            },
-            "display_name": "openrouter/google/gemini-4-neon:batch · cloudflare-ai-gateway",
-            "max_output_tokens": 65536,
-            "max_tokens": 1114112,
-            "name": "cloudflare-ai-gateway/openrouter/google/gemini-4-neon:batch",
-            "reasoning_effort": "high"
-          },
-          {
-            "capabilities": {
-              "chat_completions": true,
-              "images": true,
-              "parallel_tool_calls": false,
-              "prompt_cache_key": false,
-              "tools": true
-            },
-            "display_name": "google-ai-studio/gemini-4-neon:batch · cloudflare-ai-gateway",
-            "max_output_tokens": 65536,
-            "max_tokens": 1114112,
-            "name": "cloudflare-ai-gateway/google-ai-studio/gemini-4-neon:batch",
-            "reasoning_effort": "high"
-          },
-          {
-            "capabilities": {
-              "chat_completions": true,
-              "images": true,
-              "parallel_tool_calls": false,
-              "prompt_cache_key": false,
-              "tools": true
-            },
-            "display_name": "google-vertex-ai/gemini-4-neon · cloudflare-ai-gateway",
-            "max_output_tokens": 65536,
-            "max_tokens": 1114112,
-            "name": "cloudflare-ai-gateway/google-vertex-ai/gemini-4-neon",
-            "reasoning_effort": "high"
-          },
-          {
-            "capabilities": {
-              "chat_completions": true,
-              "images": true,
-              "parallel_tool_calls": false,
-              "prompt_cache_key": false,
-              "tools": true
-            },
-            "display_name": "azure-openai/gpt-6.2-astra · cloudflare-ai-gateway",
-            "max_output_tokens": 128000,
-            "max_tokens": 1050000,
-            "name": "cloudflare-ai-gateway/azure-openai/gpt-6.2-astra",
-            "reasoning_effort": "high"
-          },
-          {
-            "capabilities": {
-              "chat_completions": true,
-              "images": true,
-              "parallel_tool_calls": false,
-              "prompt_cache_key": false,
-              "tools": true
-            },
-            "display_name": "azure-openai/gpt-6.2-sol · cloudflare-ai-gateway",
-            "max_output_tokens": 128000,
-            "max_tokens": 1050000,
-            "name": "cloudflare-ai-gateway/azure-openai/gpt-6.2-sol",
-            "reasoning_effort": "high"
-          },
-          {
-            "capabilities": {
-              "chat_completions": true,
-              "images": true,
-              "parallel_tool_calls": false,
-              "prompt_cache_key": false,
-              "tools": true
-            },
-            "display_name": "huggingface/tencent/Hy4-flash · cloudflare-ai-gateway",
-            "max_output_tokens": 65536,
+            "name": "google-ai-studio/antigravity-preview-05-2026",
+            "display_name": "Antigravity Agent Preview · google-cf",
             "max_tokens": 1048576,
-            "name": "cloudflare-ai-gateway/huggingface/tencent/Hy4-flash",
-            "reasoning_effort": "high"
+            "max_output_tokens": 65536,
+            "capabilities": {
+              "tools": true,
+              "images": false,
+              "parallel_tool_calls": false,
+              "prompt_cache_key": false,
+              "chat_completions": true
+            }
           },
           {
+            "name": "google-ai-studio/gemini-2.5-computer-use-preview-10-2025",
+            "display_name": "Gemini 2.5 Computer Use Preview 10-2025 · google-cf",
+            "max_tokens": 131072,
+            "max_output_tokens": 65536,
             "capabilities": {
-              "chat_completions": true,
+              "tools": true,
               "images": true,
               "parallel_tool_calls": false,
               "prompt_cache_key": false,
-              "tools": true
-            },
+              "chat_completions": true
+            }
+          },
+          {
+            "name": "google-ai-studio/gemini-4-carbon",
+            "display_name": "Gemini 4 Carbon · google-cf",
+            "max_tokens": 1048576,
+            "max_output_tokens": 32768,
+            "reasoning_effort": "low",
+            "capabilities": {
+              "tools": true,
+              "images": true,
+              "parallel_tool_calls": false,
+              "prompt_cache_key": false,
+              "chat_completions": true
+            }
+          },
+          {
+            "name": "google-ai-studio/gemini-4-argon",
+            "display_name": "Gemini 4 Argon · google-cf",
+            "max_tokens": 1048576,
+            "max_output_tokens": 32768,
+            "reasoning_effort": "low",
+            "capabilities": {
+              "tools": true,
+              "images": true,
+              "parallel_tool_calls": false,
+              "prompt_cache_key": false,
+              "chat_completions": true
+            }
+          },
+          {
+            "name": "google-ai-studio/gemini-4-neon",
+            "display_name": "Gemini 4 Neon · google-cf",
+            "max_tokens": 1048576,
+            "max_output_tokens": 65536,
+            "reasoning_effort": "low",
+            "capabilities": {
+              "tools": true,
+              "images": true,
+              "parallel_tool_calls": false,
+              "prompt_cache_key": false,
+              "chat_completions": true
+            }
+          },
+          {
+            "name": "google-ai-studio/gemini-4-hydrogen",
+            "display_name": "Gemini 4 Hydrogen · google-cf",
+            "max_tokens": 1048576,
+            "max_output_tokens": 65536,
+            "reasoning_effort": "low",
+            "capabilities": {
+              "tools": true,
+              "images": true,
+              "parallel_tool_calls": false,
+              "prompt_cache_key": false,
+              "chat_completions": true
+            }
+          },
+          {
+            "name": "google-ai-studio/gemini-2.5-flash-image",
+            "display_name": "Nano Banana · google-cf",
+            "max_tokens": 32768,
+            "max_output_tokens": 32768,
+            "capabilities": {
+              "tools": true,
+              "images": true,
+              "parallel_tool_calls": false,
+              "prompt_cache_key": false,
+              "chat_completions": true
+            }
+          },
+          {
+            "name": "aws-bedrock/global.openai.gpt-6.2-astra",
             "display_name": "GPT-6.2 Astra (Global) · cloudflare-ai-gateway",
+            "max_tokens": 922000,
             "max_output_tokens": 128000,
-            "max_tokens": 1050000,
-            "name": "cloudflare-ai-gateway/aws-bedrock/global.openai.gpt-6.2-astra",
-            "reasoning_effort": "high"
-          },
-          {
+            "reasoning_effort": "low",
             "capabilities": {
-              "chat_completions": true,
+              "tools": true,
               "images": true,
               "parallel_tool_calls": false,
               "prompt_cache_key": false,
-              "tools": true
-            },
-            "display_name": "GPT-6.2 Astra (US) · cloudflare-ai-gateway",
-            "max_output_tokens": 128000,
-            "max_tokens": 1050000,
-            "name": "cloudflare-ai-gateway/aws-bedrock/us.openai.gpt-6.2-astra",
-            "reasoning_effort": "high"
+              "chat_completions": false
+            }
           },
           {
-            "capabilities": {
-              "chat_completions": true,
-              "images": true,
-              "parallel_tool_calls": false,
-              "prompt_cache_key": false,
-              "tools": true
-            },
-            "display_name": "GPT-6.2 Sol (US) · cloudflare-ai-gateway",
-            "max_output_tokens": 128000,
-            "max_tokens": 1050000,
-            "name": "cloudflare-ai-gateway/aws-bedrock/us.openai.gpt-6.2-sol",
-            "reasoning_effort": "high"
-          },
-          {
-            "capabilities": {
-              "chat_completions": true,
-              "images": true,
-              "parallel_tool_calls": false,
-              "prompt_cache_key": false,
-              "tools": true
-            },
-            "display_name": "aws-bedrock/openai.gpt-6.2-astra · cloudflare-ai-gateway",
-            "max_output_tokens": 128000,
-            "max_tokens": 1050000,
-            "name": "cloudflare-ai-gateway/aws-bedrock/openai.gpt-6.2-astra",
-            "reasoning_effort": "high"
-          },
-          {
-            "capabilities": {
-              "chat_completions": true,
-              "images": true,
-              "parallel_tool_calls": false,
-              "prompt_cache_key": false,
-              "tools": true
-            },
+            "name": "aws-bedrock/global.openai.gpt-6.2-sol",
             "display_name": "GPT-6.2 Sol (Global) · cloudflare-ai-gateway",
+            "max_tokens": 922000,
             "max_output_tokens": 128000,
-            "max_tokens": 1050000,
-            "name": "cloudflare-ai-gateway/aws-bedrock/global.openai.gpt-6.2-sol",
-            "reasoning_effort": "high"
-          },
-          {
+            "reasoning_effort": "low",
             "capabilities": {
-              "chat_completions": true,
+              "tools": true,
               "images": true,
               "parallel_tool_calls": false,
               "prompt_cache_key": false,
-              "tools": true
-            },
-            "display_name": "aws-bedrock/openai.gpt-6.2-sol · cloudflare-ai-gateway",
-            "max_output_tokens": 128000,
-            "max_tokens": 1050000,
-            "name": "cloudflare-ai-gateway/aws-bedrock/openai.gpt-6.2-sol",
-            "reasoning_effort": "high"
-          },
-          {
-            "capabilities": {
-              "chat_completions": true,
-              "images": true,
-              "parallel_tool_calls": false,
-              "prompt_cache_key": false,
-              "tools": true
-            },
-            "display_name": "google-ai-studio/gemini-4-neon · cloudflare-ai-gateway",
-            "max_output_tokens": 65536,
-            "max_tokens": 1114112,
-            "name": "cloudflare-ai-gateway/google-ai-studio/gemini-4-neon",
-            "reasoning_effort": "high"
-          },
-          {
-            "capabilities": {
-              "chat_completions": true,
-              "images": true,
-              "parallel_tool_calls": false,
-              "prompt_cache_key": false,
-              "tools": true
-            },
-            "display_name": "openrouter/google/gemini-4-neon · cloudflare-ai-gateway",
-            "max_output_tokens": 65536,
-            "max_tokens": 1114112,
-            "name": "cloudflare-ai-gateway/openrouter/google/gemini-4-neon",
-            "reasoning_effort": "high"
-          },
-          {
-            "capabilities": {
-              "chat_completions": true,
-              "images": true,
-              "parallel_tool_calls": false,
-              "prompt_cache_key": false,
-              "tools": true
-            },
-            "display_name": "bria/bria/rmbg-3.0 · cloudflare-ai-gateway",
-            "max_tokens": 128000,
-            "name": "cloudflare-ai-gateway/bria/bria/rmbg-3.0"
-          },
-          {
-            "capabilities": {
-              "chat_completions": true,
-              "images": true,
-              "parallel_tool_calls": false,
-              "prompt_cache_key": false,
-              "tools": true
-            },
-            "display_name": "elevenlabs/elevenlabs/scribe-v3 · cloudflare-ai-gateway",
-            "max_tokens": 128000,
-            "name": "cloudflare-ai-gateway/elevenlabs/elevenlabs/scribe-v3"
-          },
-          {
-            "capabilities": {
-              "chat_completions": true,
-              "images": true,
-              "parallel_tool_calls": false,
-              "prompt_cache_key": false,
-              "tools": true
-            },
-            "display_name": "klingai/klingai/kling-v3-motion-control · cloudflare-ai-gateway",
-            "max_tokens": 128000,
-            "name": "cloudflare-ai-gateway/klingai/klingai/kling-v3-motion-control"
-          },
-          {
-            "capabilities": {
-              "chat_completions": true,
-              "images": true,
-              "parallel_tool_calls": false,
-              "prompt_cache_key": false,
-              "tools": true
-            },
-            "display_name": "google-vertex-ai/google/lyria-3 · cloudflare-ai-gateway",
-            "max_tokens": 128000,
-            "name": "cloudflare-ai-gateway/google-vertex-ai/google/lyria-3"
-          },
-          {
-            "capabilities": {
-              "chat_completions": true,
-              "images": true,
-              "parallel_tool_calls": false,
-              "prompt_cache_key": false,
-              "tools": true
-            },
-            "display_name": "google-vertex-ai/google/lyria-3-pro · cloudflare-ai-gateway",
-            "max_tokens": 128000,
-            "name": "cloudflare-ai-gateway/google-vertex-ai/google/lyria-3-pro"
-          },
-          {
-            "capabilities": {
-              "chat_completions": true,
-              "images": true,
-              "parallel_tool_calls": false,
-              "prompt_cache_key": false,
-              "tools": true
-            },
-            "display_name": "bytedance/bytedance/seedance-1-pro-fast · cloudflare-ai-gateway",
-            "max_tokens": 128000,
-            "name": "cloudflare-ai-gateway/bytedance/bytedance/seedance-1-pro-fast"
-          },
-          {
-            "capabilities": {
-              "chat_completions": true,
-              "images": true,
-              "parallel_tool_calls": false,
-              "prompt_cache_key": false,
-              "tools": true
-            },
-            "display_name": "bytedance/bytedance/seedance-1.5-pro · cloudflare-ai-gateway",
-            "max_tokens": 128000,
-            "name": "cloudflare-ai-gateway/bytedance/bytedance/seedance-1.5-pro"
-          },
-          {
-            "capabilities": {
-              "chat_completions": true,
-              "images": true,
-              "parallel_tool_calls": false,
-              "prompt_cache_key": false,
-              "tools": true
-            },
-            "display_name": "Claude Fable 5.2 · Claude Code",
-            "max_output_tokens": 128000,
-            "max_tokens": 1128000,
-            "name": "claude/claude-fable-5-2",
-            "reasoning_effort": "high"
-          },
-          {
-            "capabilities": {
-              "chat_completions": true,
-              "images": true,
-              "parallel_tool_calls": false,
-              "prompt_cache_key": false,
-              "tools": true
-            },
-            "display_name": "Claude Haiku 5.5 · Claude Code",
-            "max_output_tokens": 128000,
-            "max_tokens": 1128000,
-            "name": "claude/claude-haiku-5-5",
-            "reasoning_effort": "high"
-          },
-          {
-            "capabilities": {
-              "chat_completions": true,
-              "images": true,
-              "parallel_tool_calls": false,
-              "prompt_cache_key": false,
-              "tools": true
-            },
-            "display_name": "Claude Sonnet 5.5 · Claude Code",
-            "max_output_tokens": 128000,
-            "max_tokens": 1128000,
-            "name": "claude/claude-sonnet-5-5",
-            "reasoning_effort": "high"
-          },
-          {
-            "capabilities": {
-              "chat_completions": true,
-              "images": true,
-              "parallel_tool_calls": false,
-              "prompt_cache_key": false,
-              "tools": true
-            },
-            "display_name": "Claude Opus 5.5 · Claude Code",
-            "max_output_tokens": 128000,
-            "max_tokens": 1128000,
-            "name": "claude/claude-opus-5-5",
-            "reasoning_effort": "high"
-          },
-          {
-            "capabilities": {
-              "chat_completions": true,
-              "images": true,
-              "parallel_tool_calls": false,
-              "prompt_cache_key": false,
-              "tools": true
-            },
-            "display_name": "Claude Fable 5.1 · Claude Code",
-            "max_output_tokens": 128000,
-            "max_tokens": 1128000,
-            "name": "claude/claude-fable-5-1",
-            "reasoning_effort": "high"
-          },
-          {
-            "capabilities": {
-              "chat_completions": true,
-              "images": true,
-              "parallel_tool_calls": false,
-              "prompt_cache_key": false,
-              "tools": true
-            },
-            "display_name": "Claude Opus 5 · Claude Code",
-            "max_output_tokens": 128000,
-            "max_tokens": 1128000,
-            "name": "claude/claude-opus-5",
-            "reasoning_effort": "high"
-          },
-          {
-            "capabilities": {
-              "chat_completions": true,
-              "images": true,
-              "parallel_tool_calls": false,
-              "prompt_cache_key": false,
-              "tools": true
-            },
-            "display_name": "Claude Sonnet 5 · Claude Code",
-            "max_output_tokens": 128000,
-            "max_tokens": 1128000,
-            "name": "claude/claude-sonnet-5",
-            "reasoning_effort": "high"
-          },
-          {
-            "capabilities": {
-              "chat_completions": true,
-              "images": true,
-              "parallel_tool_calls": false,
-              "prompt_cache_key": false,
-              "tools": true
-            },
-            "display_name": "Claude Fable 5 · Claude Code",
-            "max_output_tokens": 128000,
-            "max_tokens": 1128000,
-            "name": "claude/claude-fable-5",
-            "reasoning_effort": "high"
-          },
-          {
-            "capabilities": {
-              "chat_completions": true,
-              "images": true,
-              "parallel_tool_calls": false,
-              "prompt_cache_key": false,
-              "tools": true
-            },
-            "display_name": "Claude Opus 4.8 · Claude Code",
-            "max_output_tokens": 128000,
-            "max_tokens": 1128000,
-            "name": "claude/claude-opus-4-8",
-            "reasoning_effort": "high"
-          },
-          {
-            "capabilities": {
-              "chat_completions": true,
-              "images": true,
-              "parallel_tool_calls": false,
-              "prompt_cache_key": false,
-              "tools": true
-            },
-            "display_name": "Claude Opus 4.7 · Claude Code",
-            "max_output_tokens": 128000,
-            "max_tokens": 1128000,
-            "name": "claude/claude-opus-4-7",
-            "reasoning_effort": "high"
-          },
-          {
-            "capabilities": {
-              "chat_completions": true,
-              "images": true,
-              "parallel_tool_calls": false,
-              "prompt_cache_key": false,
-              "tools": true
-            },
-            "display_name": "Claude Sonnet 4.6 · Claude Code",
-            "max_output_tokens": 128000,
-            "max_tokens": 1128000,
-            "name": "claude/claude-sonnet-4-6",
-            "reasoning_effort": "high"
-          },
-          {
-            "capabilities": {
-              "chat_completions": true,
-              "images": true,
-              "parallel_tool_calls": false,
-              "prompt_cache_key": false,
-              "tools": true
-            },
-            "display_name": "Claude Opus 4.6 · Claude Code",
-            "max_output_tokens": 128000,
-            "max_tokens": 1128000,
-            "name": "claude/claude-opus-4-6",
-            "reasoning_effort": "high"
-          },
-          {
-            "capabilities": {
-              "chat_completions": true,
-              "images": true,
-              "parallel_tool_calls": false,
-              "prompt_cache_key": false,
-              "tools": true
-            },
-            "display_name": "Claude Opus 4.5 (latest) · Claude Code",
-            "max_output_tokens": 64000,
-            "max_tokens": 264000,
-            "name": "claude/claude-opus-4-5",
-            "reasoning_effort": "high"
-          },
-          {
-            "capabilities": {
-              "chat_completions": true,
-              "images": true,
-              "parallel_tool_calls": false,
-              "prompt_cache_key": false,
-              "tools": true
-            },
-            "display_name": "Claude Opus 4.5 · Claude Code",
-            "max_output_tokens": 64000,
-            "max_tokens": 264000,
-            "name": "claude/claude-opus-4-5-20251101",
-            "reasoning_effort": "high"
-          },
-          {
-            "capabilities": {
-              "chat_completions": true,
-              "images": true,
-              "parallel_tool_calls": false,
-              "prompt_cache_key": false,
-              "tools": true
-            },
-            "display_name": "Claude Haiku 4.5 (latest) · Claude Code",
-            "max_output_tokens": 64000,
-            "max_tokens": 264000,
-            "name": "claude/claude-haiku-4-5",
-            "reasoning_effort": "high"
-          },
-          {
-            "capabilities": {
-              "chat_completions": true,
-              "images": true,
-              "parallel_tool_calls": false,
-              "prompt_cache_key": false,
-              "tools": true
-            },
-            "display_name": "Claude Haiku 4.5 · Claude Code",
-            "max_output_tokens": 64000,
-            "max_tokens": 264000,
-            "name": "claude/claude-haiku-4-5-20251001",
-            "reasoning_effort": "high"
-          },
-          {
-            "capabilities": {
-              "chat_completions": true,
-              "images": true,
-              "parallel_tool_calls": false,
-              "prompt_cache_key": false,
-              "tools": true
-            },
-            "display_name": "Claude Sonnet 4.5 (latest) · Claude Code",
-            "max_output_tokens": 64000,
-            "max_tokens": 264000,
-            "name": "claude/claude-sonnet-4-5",
-            "reasoning_effort": "high"
-          },
-          {
-            "capabilities": {
-              "chat_completions": true,
-              "images": true,
-              "parallel_tool_calls": false,
-              "prompt_cache_key": false,
-              "tools": true
-            },
-            "display_name": "Claude Sonnet 4.5 · Claude Code",
-            "max_output_tokens": 64000,
-            "max_tokens": 264000,
-            "name": "claude/claude-sonnet-4-5-20250929",
-            "reasoning_effort": "high"
-          },
-          {
-            "capabilities": {
-              "chat_completions": true,
-              "images": true,
-              "parallel_tool_calls": false,
-              "prompt_cache_key": false,
-              "tools": true
-            },
-            "display_name": "Gemini 4 Neon · antigravity-bridge",
-            "max_output_tokens": 65536,
-            "max_tokens": 577536,
-            "name": "antigravity-bridge/gemini-4-neon",
-            "reasoning_effort": "high"
-          },
-          {
-            "capabilities": {
-              "chat_completions": true,
-              "images": true,
-              "parallel_tool_calls": false,
-              "prompt_cache_key": false,
-              "tools": true
-            },
-            "display_name": "Gemini 4 Argon · antigravity-bridge",
-            "max_output_tokens": 65536,
-            "max_tokens": 577536,
-            "name": "antigravity-bridge/gemini-4-argon",
-            "reasoning_effort": "high"
-          },
-          {
-            "capabilities": {
-              "chat_completions": true,
-              "images": true,
-              "parallel_tool_calls": false,
-              "prompt_cache_key": false,
-              "tools": true
-            },
-            "display_name": "Gemini 4 Hydrogen · antigravity-bridge",
-            "max_output_tokens": 262144,
-            "max_tokens": 774144,
-            "name": "antigravity-bridge/gemini-4-hydrogen",
-            "reasoning_effort": "high"
-          },
-          {
-            "capabilities": {
-              "chat_completions": true,
-              "images": true,
-              "parallel_tool_calls": false,
-              "prompt_cache_key": false,
-              "tools": true
-            },
-            "display_name": "Gemini 3.8 Flash · antigravity-bridge",
-            "max_output_tokens": 65536,
-            "max_tokens": 577536,
-            "name": "antigravity-bridge/gemini-3.8-flash",
-            "reasoning_effort": "high"
-          },
-          {
-            "capabilities": {
-              "chat_completions": true,
-              "images": true,
-              "parallel_tool_calls": false,
-              "prompt_cache_key": false,
-              "tools": true
-            },
-            "display_name": "Claude Sonnet 5.5 · antigravity-bridge",
-            "max_output_tokens": 128000,
-            "max_tokens": 640000,
-            "name": "antigravity-bridge/claude-sonnet-5-5",
-            "reasoning_effort": "high"
-          },
-          {
-            "capabilities": {
-              "chat_completions": true,
-              "images": true,
-              "parallel_tool_calls": false,
-              "prompt_cache_key": false,
-              "tools": true
-            },
-            "display_name": "Claude Opus 5.5 · antigravity-bridge",
-            "max_output_tokens": 128000,
-            "max_tokens": 640000,
-            "name": "antigravity-bridge/claude-opus-5-5",
-            "reasoning_effort": "high"
+              "chat_completions": false
+            }
           }
         ]
-      },
-    },
+      }
+    }
   },
   "agent": {
     "sandbox_permissions": {
@@ -1583,26 +286,20 @@
       ]
     },
     "dock": "right",
-    "favorite_models": [
-    ],
+    "favorite_models": [],
     "default_profile": "write",
-    "inline_assistant_model": {
-      "provider": "magpie",
-      "model": "sakura/preview/Kimi-K2.7-Code",
-    },
-    "default_model": {
-      "model": "sakura/preview/DeepSeek-V4.1-Flash-1017",
-      "provider": "magpie"
-    },
     "single_file_review": false,
     "use_modifier_to_send": true,
     "play_sound_when_agent_done": "never",
+    "default_model": {
+      "provider": "cloudflare",
+      "model": "custom-sakura/preview/DeepSeek-V4.1-Flash-1017"
+    }
   },
-  // Imported from VS Code settings.json
   "autosave": {
     "after_delay": {
-      "milliseconds": 1000,
-    },
+      "milliseconds": 1000
+    }
   },
   "format_on_save": "on",
   "formatter": "auto",
@@ -1617,78 +314,85 @@
   "remove_trailing_whitespace_on_save": true,
   "ensure_final_newline_on_save": true,
   "indent_guides": {
-    "enabled": true,
+    "enabled": true
   },
   "minimap": {
     "show": "always",
-    "thumb": "hover",
+    "thumb": "hover"
   },
   "preview_tabs": {
     "enabled": false,
-    "enable_preview_from_file_finder": false,
+    "enable_preview_from_file_finder": false
   },
   "status_bar": {
-    "experimental.show": true,
+    "experimental.show": true
   },
   "file_types": {
-    "Embedded Ruby": ["*.erb"],
+    "Embedded Ruby": [
+      "*.erb"
+    ]
   },
   "node": {
-    "npm_path": "bun",
+    "npm_path": "bun"
   },
   "ui_font_family": "HackGen35 Console NF",
-  "buffer_font_weight": 400.0,
+  "buffer_font_weight": 400,
   "buffer_font_family": "HackGen35 Console NF",
   "icon_theme": "Material Icon Theme",
   "base_keymap": "VSCode",
-  "ui_font_size": 15.0,
-  "buffer_font_size": 16.0,
+  "ui_font_size": 15,
+  "buffer_font_size": 16,
   "buffer_line_height": "comfortable",
   "theme": {
     "mode": "system",
     "light": "Monokai Pro (CE)",
-    "dark": "Kanagawa Dragon - No Italics",
+    "dark": "Kanagawa Dragon - No Italics"
   },
   "edit_predictions": {
     "open_ai_compatible_api": {
-      "api_url": "",
+      "api_url": ""
     },
-    "provider": "zed",
+    "provider": "zed"
   },
   "terminal": {
     "dock": "right",
     "shell": {
       "with_arguments": {
         "program": "/bin/zsh",
-        "args": [],
-      },
+        "args": []
+      }
     },
     "font_size": 12,
-    "copy_on_select": true,
+    "copy_on_select": true
   },
   "lsp": {
     "tailwindcss-language-server": {
       "settings": {
-        "classFunctions": ["cva", "cx"],
+        "classFunctions": [
+          "cva",
+          "cx"
+        ],
         "experimental": {
-          "classRegex": ["(?:cls|className)\\s*[:=]\\s*\"([^\"]*)\""],
-        },
-      },
-    },
+          "classRegex": [
+            "(?:cls|className)\\s*[:=]\\s*\"([^\"]*)\""
+          ]
+        }
+      }
+    }
   },
   "languages": {
     "CSS": {
       "language_servers": [
         "tailwindcss-intellisense-css",
-        "!vscode-css-language-server",
-      ],
+        "!vscode-css-language-server"
+      ]
     },
     "YAML": {
       "hard_tabs": false,
-      "tab_size": 2,
+      "tab_size": 2
     },
     "Markdown": {
-      "remove_trailing_whitespace_on_save": false,
-    },
-  },
+      "remove_trailing_whitespace_on_save": false
+    }
+  }
 }
