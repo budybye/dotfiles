@@ -86,8 +86,7 @@ abbr mir='mise registry'
 abbr mip='mise p ls-remote'
 abbr mic='mise prune -y && mise cache clean'
 abbr mil='mise list && mise set'
-# for ループ: Python 更新で残る旧 ~uv~<hash> venv を削除（prune は同一バージョンを消さない）。~ はエスケープ必須（extendedglob の除外演算子）
-abbr miu='mise up && mise prune -y && mise cache clean && for d in ~/.local/share/mise/installs/*/*\~uv\~*(N/); do s=${(Q)${${(M)${(f)"$(<${d:h}/.mise.backend.toml)"}:#short = *}#short = }}; w=$(cd ~ && mise where $s 2>/dev/null) && [[ $w != $d ]] && rm -rf $d; done; { mise dr; mise list; mise version; }'
+abbr miu='mise up && mise prune -y && mise cache clean && mise dr &&  mise list && mise version'
 
 # brew
 abbr bi='brew install'
@@ -102,7 +101,7 @@ abbr aq='apt search'
 abbr pkg='dpkg'
 
 # cleanup (パッケージマネージャのキャッシュ掃除)
-abbr cleanup='bun pm -g cache rm; pnpm store prune; uv cache prune; npm cache clean --force; deno clean; go clean -cache; mise prune && mise cache clear'
+abbr cleanup='bun pm -g cache rm; pnpm store prune; uv cache prune; npm cache clean --force; go clean -cache; mise prune && mise cache clear'
 
 # ツール系
 abbr sc='shellcheck'

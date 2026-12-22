@@ -348,7 +348,7 @@ if command -v mise >/dev/null 2>&1; then
   alias mip="mi p ls-remote"
   alias mic="mi prune -y && mi cache clean"
   alias mil="mi list && mi set"
-  alias miu="mi up && mic && { mi dr; mil; mi v; }"
+  alias miu='mise up && mise prune -y && mise cache clean && mise dr &&  mise list && mise version'
 fi
 
 # shelcheck
