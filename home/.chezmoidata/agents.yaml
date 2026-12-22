@@ -1,4 +1,5 @@
 agents:
+  # npx skills add https://skills.sh/p/PzP5yAb8IBvF6iZe
   # skills add <owner/repo> -s <skill> -a zed -y -g
   # rosie-skills install <owner/repo> <skill> -a warp -y -g
   skills:
@@ -12,6 +13,20 @@ agents:
       - "manage-skills"
     "superradcompany/skills":
       - "microsandbox"
+    "agents365-ai/365-skills":
+      - "pi-dev-rules"
+      - "pi-durable-dev-rules"
+    # "leonxlnx/taste-skill":
+    # "pbakaus/impeccable":
+    # "k-dense-ai/scientific-agent-skills":
+
+    # "yoshitakagiii/natural-slides":
+    # "paulmil11/decks":
+    # "smixs/visual-story":
+    # "canva-sdks/canva-skills"
+  
+    "slidevjs/slidev":
+      - "slidev"
 
     "GoogleChrome/modern-web-guidance":
       - "modern-web-guidance"
@@ -97,8 +112,8 @@ agents:
       - "react-dev"
       - "react-useeffect"
 
-    "nextlevelbuilder/ui-ux-pro-max-skill":
-      - "ui-ux-pro-max" # CRITICAL
+    # "nextlevelbuilder/ui-ux-pro-max-skill":
+      # - "ui-ux-pro-max" # CRITICAL
     "vercel-labs/skills":
       - "find-skills"
     "vercel-labs/opensrc":
@@ -130,6 +145,7 @@ agents:
     "anthropics/skills":
       - "doc-coauthoring"
       - "canvas-design"
+      - "skill-creator"
       # - "pdf" # CRITICAL
       # - "docx" # CRITICAL
       # - "pptx" # CRITICAL
@@ -141,7 +157,6 @@ agents:
       # - "webapp-testing"
       # - "mcp-builder"
       # - "frontend-design"
-      # - "skill-creator"
       # - "claude-api"
     "anthropics/knowledge-work-plugins":
       - "data-visualization"
@@ -198,7 +213,7 @@ agents:
     "coreyhaines31/marketingskills":
       - "seo-audit"
     "addyosmani/web-quality-skills":
-     - "web-quality-audit"
+      - "web-quality-audit"
     "addyosmani/agent-skills":
       - "code-review-and-quality"
       - "code-simplification"
@@ -218,8 +233,8 @@ agents:
       - "ccxt-cli"
     "dmmulroy/anti-slop":
       - "install-anti-slop"
-    # "dmmulroy/better-result":
-    #   - "adopt-better-result"
+    "dmmulroy/overseer":
+      - "overseer"
     "coderabbitai/skills":
       - "autofix" # high
       - "code-review"
@@ -231,8 +246,8 @@ agents:
       - "find-docs"
     "yusukebe/ax":
       - "ax"
-    "yusukebe/skills":
-      - "hono-inertia"
+    # "yusukebe/skills":
+    #   - "hono-inertia"
     "honojs/skills":
       - "hono"
       - "hono-jsx"
@@ -242,7 +257,6 @@ agents:
       - "vitest"
     "voidzero-dev/void":
       - "void"
-      - "migrate-cloudflare-to-void"
     "maddhruv/absolute":
       - "absolute-audit"
     "alinaqi/maggy":
@@ -308,8 +322,8 @@ agents:
   
     "webpro/skills":
       - "clean-git-repo"
-      - "eval-skill"
       - "optimize-javascript"
+      # - "eval-skill"
 
     "longbridge/gpui-kit/":
       - "gpui-kit"
@@ -320,6 +334,7 @@ agents:
     "wshobson/agents":
       - "monorepo-management"
       - "api-design-principles"
+      - "openapi-spec-generation"
     # - "react-state-management"
     # - "github-actions-templates"
     # - "code-review-excellence"
@@ -440,10 +455,14 @@ agents:
     # url: 
     #  - "https://docs.mcp.cloudflare.com/mcp" 
     #  - "https://bun.com/docs/mcp"
+
+    # oauth:
     #  - "https://kody.codes/mcp"
+    #  - "https://mcp.executor.sh/mcp"
+    #  - "https://mcp.canva.com/mcp"
   
     # command:
-    #  - "context-mode"
+    #  - "deepwiki"
     #  - "mise"
     #  - "context7"
     #  - "brave-mcp"
