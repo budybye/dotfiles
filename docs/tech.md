@@ -40,7 +40,7 @@ description: 技術スタック パッケージ管理 ライブラリ説明
 - **設定**: `home/private_dot_config/mise/conf.d/settings.toml`。`config.toml` は shell alias と hooks のみ
 - **運用**:
   - ほぼ全て `latest` 指定。`lockfile = true`（グローバル tool のロックは `mise lock --global` を実行したマシンにだけ `~/.config/mise/mise.lock` として作られ、リポジトリ管理外。`make init` は `mise i -y` のみなので、新規マシン・CI・Docker には lockfile が無く checksum は照合されない。`lockfile_platforms` は macOS arm64 のみ。検知できるのは lock を作ったマシンでの以降の差し替えのみ）
-  - `minimum_release_age = "12h"`（公開から 12h 未満の版は採用しない。リリース日を返さない `http:` tool には効かない。`node` / `pi` / `oh-my-pi` / `lazyxrp` は除外）
+  - `minimum_release_age = "3d"`（公開から 3d 未満の版は採用しない。リリース日を返さない `http:` tool には効かない。`node` / `pi` / `oh-my-pi` / `viteplus` は除外）
   - `self_update.auto` と `tool_update.global_auto` で本体・グローバル tool を自動更新
   - グローバルの `env_file = '.env'` を設定している（意図的）。cwd と全ての親ディレクトリの `.env` を読み（近い方が勝つ。`mise.toml` は不要）、全ての `[env]` の後に適用して上書きする。trust 確認も変数の絞り込みも無く、`LD_PRELOAD` / `NODE_OPTIONS` 等も通るため、clone した未信頼 repo の `.env` も自動で export される。cwd が `$HOME` 配下なら `~/.env`（`home/encrypted_private_dot_env.age` から chezmoi が配置。age パスフレーズ暗号で公開 repo にあり、守るのはパスフレーズのみ）も読む。mise は dotenv を復号できない。トップレベルの `env_file` キーは deprecated（2027.4.0 で削除予定）だが `[settings]` の形式は対象外。`yes` は設定しない（未信頼の `mise.toml` を自動 trust してしまうため）。リポジトリ直下 `mise.toml` の `[env] _.file = '.env'` はコメントアウト中で何も足さない
   - `activate_aggressive = false`（毎プロンプトで tool の PATH を先頭へ戻さない。venv 等が足した PATH を潰さないため）
@@ -168,7 +168,7 @@ Mise で管理する主要な言語および関連ツール。
 - **ネットワーク**: xh, hurl, curl（システム）
 - **ストレージ**: rclone, sqlite
 - **ビルド**: ninja, conan
-- **開発補助**: just, watchexec, ast-grep, hyperfine, lychee, hadolint, pandoc, ffmpeg, neovim, micro, yazi, cheat
+- **開発補助**: just, ast-grep, hyperfine, lychee, hadolint, pandoc, ffmpeg, neovim, micro, yazi, cheat
 - **その他**: dust, scooter, coreutils, fastfetch, checkmake, cowsay, topgrade, yt-dlp, mpv（`github:mpv-player/mpv` の公式 macOS ビルド。conda 版は Lua がなく yt-dlp で再生できない）, termshark, wtf
 
 ## 注意事項
