@@ -27,15 +27,17 @@ fi
 echo "skills"
 echo "--------------------------------"
 scan_failed=0
+failed_skills=()
 removed_skills=()
 high_skills=()
 # -a zed を指定すると ~/.agents/skills/ にインストールされて symlinkは貼られない
 
 {{- range $repo, $skills := .agents.skills }}
 {{- range $skill := $skills }}
-"${skills_command[@]}" add {{ shellQuote $repo }} -s {{ shellQuote $skill }} -a zed -y -g
-skill_path="${HOME}/.agents/skills/"{{ shellQuote $skill }}
-if [ "$scan_enabled" -eq 1 ]; then
+if ! "${skills_command[@]}" add {{ shellQuote $repo }} -s {{ shellQuote $skill }} -a zed -y -g; then
+  failed_skills+=({{ shellQuote (printf "%s: %s" $repo $skill) }})
+elif [ "$scan_enabled" -eq 1 ]; then
+  skill_path="${HOME}/.agents/skills/"{{ shellQuote $skill }}
   scan_status=0
   scan_output="$(skillspector scan "$skill_path" --no-llm 2>&1)" || scan_status=$?
   printf '%s\n' "$scan_output"
@@ -54,6 +56,11 @@ fi
 
 echo "--------------------------------"
 
+# 配布元の改名や削除は防げない。exit 1 は以降の script を止め、CI やイメージの build も落とすため警告だけにする
+if [ "${#failed_skills[@]}" -gt 0 ]; then
+  echo "skills not installed (check agents.yaml):" >&2
+  printf '  - %s\n' "${failed_skills[@]}" >&2
+fi
 if [ "$scan_enabled" -eq 0 ]; then
   echo "Security scan skipped (skillspector not installed); skills were not checked."
 else
