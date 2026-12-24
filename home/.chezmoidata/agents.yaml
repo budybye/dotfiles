@@ -59,7 +59,6 @@ agents:
       - "rivet-secure-exec"
       - "rivet-workflows"
       - "rivet-dynamic-apps"
-      - "rivet-sandbox-agent"
       - "rivet-deploy-image"
       - "sandbox-agent"
     # "bobmatnyc/claude-mpm-skills":
@@ -178,8 +177,6 @@ agents:
       - "documentation-writer"
     # "ysm-dev/skills":
       # - "web-search" # ImageResize 失敗する
-    "eachlabs/skills":
-      - "3d-model-generation"
     "patricio0312rev/skills":
       - "framer-motion-animator"
     "freshtechbro/claudedesignskills":
@@ -233,10 +230,8 @@ agents:
       - "ccxt-cli"
     "dmmulroy/anti-slop":
       - "install-anti-slop"
-    "dmmulroy/overseer":
-      - "overseer"
     "coderabbitai/skills":
-      - "autofix" # high
+      - "coderabbit-autofix" # high
       - "code-review"
     "lobehub/lobehub": 
       - "i18n"
