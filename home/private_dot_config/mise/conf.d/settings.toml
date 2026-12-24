@@ -10,12 +10,10 @@ minimum_release_age_excludes = [
   "viteplus"
 ]
 
-# mise.lock を更新する。グローバル tool の mise.lock は自動作成されないため `mise lock --global` で作る。
+# ~/.config/mise/mise.lock はリポジトリの mise.lock への symlink。自動更新や `mise up` の結果は
+# リポジトリの差分になるので commit する。全体の作り直しは `mise lock --global`。
 lockfile = true
-# ロック対象は macOS arm64 のみ。mise.lock は ~/.config/mise 直下でリポジトリ管理外のため他 OS の分は使われず、
-# Linux ではその時のプラットフォームが自動で足される。リポジトリで共有するなら linux-x64 / linux-arm64 を足す
-# （2026-11 時点は java latest の linux metadata が無く、足すと `mise lock` / `mise install` が失敗する）。
-lockfile_platforms = ["macos-arm64"]
+lockfile_platforms = ["macos-arm64", "linux-x64", "linux-arm64"]
 
 # true にすると、失敗したインストールの残骸をデバッグ用に保持（旧 always_keep_download は deprecated のため削除）
 always_keep_install = false         # デフォルトでは失敗時に削除

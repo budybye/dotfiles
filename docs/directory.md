@@ -186,7 +186,9 @@ description: directory ファイル情報説明
 │   │   │   ├── conf.d/
 │   │   │   │   ├── settings.toml
 │   │   │   │   └── tools.toml
-│   │   │   └── config.toml         # shell alias と hooks のみ
+│   │   │   ├── config.toml         # shell alias と hooks のみ
+│   │   │   ├── locks/              # mise.lock が参照する pipx 系の依存（配置しない）
+│   │   │   └── mise.lock           # グローバル tool の lock（macOS arm64 / Linux x64・arm64）
 │   │   ├── mise.toml               # mise bootstrap（macOS defaults・apt）
 │   │   ├── mpd/                    # 音楽プレーヤーデーモン
 │   │   │   └── mpd.conf.tmpl

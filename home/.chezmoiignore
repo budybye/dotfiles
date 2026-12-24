@@ -4,6 +4,8 @@
 
 key.txt*
 .config/omp/**/config.yml.lock
+# mise は mise.lock の symlink 先（リポジトリ側）の locks/ を直接読み書きする
+.config/mise/locks
 
 {{ if not .github }}
 .config/gh/**
