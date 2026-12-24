@@ -44,6 +44,7 @@ make check
 make test
 make verify
 make doctor
+make audit
 
 # 利用可能な target を表示
 make help

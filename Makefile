@@ -30,7 +30,7 @@ MP_MEMORY := 8G
 MP_DISK := 42G
 MP_TIMEOUT := 43210
 
-.PHONY: help version init update apply check test completion doctor verify
+.PHONY: help version init update apply check test completion doctor audit verify
 .PHONY: docker-build docker-slim-build docker-pull docker-slim-pull docker-run docker-ghcr-run up down exec logs
 .PHONY: vm-create vm-info vm-stop vm-start ssh
 .PHONY: git-commit git-status age-keygen
@@ -92,6 +92,9 @@ doctor: ## Run chezmoi doctor (health check)
 	@echo "Running chezmoi doctor..."
 	chezmoi doctor
 	@echo "✓ Doctor completed"
+
+audit: ## Check mise tools for known vulnerabilities (fails if any are found)
+	mise audit
 
 verify: ## Verify destination matches chezmoi source (fails on drift)
 	@echo "Verifying destination state..."

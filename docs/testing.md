@@ -24,6 +24,7 @@ make check
 make test
 make verify
 make doctor
+make audit
 ```
 
 - `make check`: `chezmoi diff --exclude=encrypted,externals` で適用差分を確認（暗号化ファイル・external は除外）
@@ -31,6 +32,7 @@ make doctor
 - `make test`: 空の一時 destination に `chezmoi apply --dry-run --exclude=encrypted,externals` を実行する。`--source` や `--config` は渡さないため、chezmoi が既定で使う source（通常 `~/.local/share/chezmoi`。`~/dotfiles` はその symlink）と、この環境の chezmoi 設定（`.chezmoi.toml.tmpl` から生成された data）で、現在の OS / profile で適用対象の template を描画する。作業ツリーが別の場所にあるとそちらは検証されない。暗号化ファイルと external は除外し、描画エラーで失敗する。他 OS・CI・Docker 限定の template は対象外で、CI は `make test` を実行しない
 - `make verify`: `chezmoi verify` で適用先が source と一致するか確認し、差分があれば失敗する（script の構文検証ではない）
 - `make doctor`: Chezmoi の環境診断
+- `make audit`: `mise audit` で導入中の tool の既知の脆弱性を調べ、1 件でもあれば失敗する（修正版が未公開のものも含む。CI では実行しない）
 
 秘密情報が必要な処理は、CI や共有ログへ passphrase・token を出力しません。
 
