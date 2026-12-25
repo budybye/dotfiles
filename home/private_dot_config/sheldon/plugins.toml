@@ -27,11 +27,6 @@ inline = "command -v zoxide > /dev/null 2>&1 && zsh-defer _zsh_cached_eval zoxid
 [plugins.atuin-init]
 inline = "command -v atuin > /dev/null 2>&1 && zsh-defer _zsh_cached_eval atuin atuin init zsh"
 
-# 高速版シンタックスハイライト
-[plugins.zsh-fast-syntax-highlighting]
-github = "zdharma-continuum/fast-syntax-highlighting"
-apply = ["defer"]
-
 # 補完
 [plugins.zsh-completions]
 github = "zsh-users/zsh-completions"
@@ -75,6 +70,13 @@ apply = ["defer"]
 # キーバインドを足す fzf・atuin より先に読み込む（defer は記述順に実行される）
 [plugins.zsh-vim-mode]
 github = "softmoth/zsh-vim-mode"
+apply = ["defer"]
+
+# 高速版シンタックスハイライト。vim-mode より後に読み込む。
+# 先に読むと、端末（Tern）が登録済みの zle-line-finish をラップし、vim-mode の add-zle-hook-widget が
+# そのラッパーをフックに登録して無限再帰になる（azhw:zle-line-finish: maximum nested function level）
+[plugins.zsh-fast-syntax-highlighting]
+github = "zdharma-continuum/fast-syntax-highlighting"
 apply = ["defer"]
 
 # ファイル検索 補完 インストール要
