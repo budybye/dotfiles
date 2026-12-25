@@ -31,10 +31,13 @@
   ],
   "steeringMode": "all",
   "followUpMode": "all",
-  "lastChangelogVersion": "1.11.0",
+  "terminal": {
+    "showTerminalProgress": true
+  },
+  "lastChangelogVersion": "1.12.0",
   "extensionChangelogVersions": {
     "{\"source\":\"npm:@gotgenes/pi-anthropic-auth\",\"scope\":\"user\"}": "3.9.0",
     "{\"source\":\"npm:pi-auto-compact\",\"scope\":\"user\"}": "1.4.0",
-    "{\"source\":\"npm:@estebanforge/pi-antigravity-bridge\",\"scope\":\"user\"}": "1.23.9"
+    "{\"source\":\"npm:@estebanforge/pi-antigravity-bridge\",\"scope\":\"user\"}": "1.24.1"
   }
 }
