@@ -170,21 +170,12 @@ if command -v thefuck >/dev/null 2>&1; then
   eval "$(thefuck --alias)"
 fi
 
-# wrangler の補完は生成に 1.8s 超かかる（Node 起動）ので、初回の補完時まで評価しない
-# 生成された関数名は _wrangler。lazy 側は別名にして生成スクリプトの自動実行を避ける
-if command -v wrangler > /dev/null 2>&1; then
-  _wrangler_lazy() {
-    unfunction _wrangler_lazy
-    eval "$(wrangler complete zsh)"
-    _wrangler "$@"
-  }
-  compdef _wrangler_lazy wrangler
-fi
-
-# uv / omp の補完は fpath のファイルにして、最初のプロンプトの後に更新する
+# uv / omp / cf の補完は fpath のファイルにして、最初のプロンプトの後に更新する
 _zsh_later() { if (( $+functions[zsh-defer] )); then zsh-defer "$@"; else "$@"; fi }
 _zsh_later _zsh_refresh_completion _uv uv uv generate-shell-completion zsh
 _zsh_later _zsh_refresh_completion _omp omp omp completions zsh
+_zsh_later _zsh_refresh_completion _cf cf cf complete zsh
+
 
 # if command -v taskctl > /dev/null 2>&1; then
 #     . <(taskctl completion zsh)

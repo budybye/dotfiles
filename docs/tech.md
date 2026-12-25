@@ -137,7 +137,7 @@ description: 技術スタック パッケージ管理 ライブラリ説明
 
 ### クラウド・インフラ
 
-- **wrangler**（Cloudflare Workers）
+- **cf**（Cloudflare 公式 CLI。Workers のデプロイも行う）
 - **cloudflared**（Cloudflare Tunnel）
 - **caddy**（Web サーバー・リバースプロキシ）
 - **cfssl**（証明書管理）

@@ -94,7 +94,7 @@ README は概要、`docs/` は詳細という責務分離を前提とします�
 - **検索・表示**: [ripgrep](https://github.com/BurntSushi/ripgrep) · [fd](https://github.com/sharkdp/fd) · [bat](https://github.com/sharkdp/bat) · [lsd](https://github.com/lsd-rs/lsd) · [xh](https://github.com/ducaale/xh) · [fx](https://github.com/antonmedv/fx)
 - **フォーマット・Lint**: [Ruff](https://docs.astral.sh/ruff/) · [shellcheck](https://www.shellcheck.net/) · [hadolint](https://github.com/hadolint/hadolint) · [yamlfmt](https://github.com/google/yamlfmt) · [checkmake](https://github.com/checkmake/checkmake)
 - **セキュリティ・シークレット**: [Age](https://age-encryption.org/) · [Bitwarden CLI](https://github.com/bitwarden/clients) · [mkcert](https://github.com/FiloSottile/mkcert) · [Trivy](https://github.com/aquasecurity/trivy) · [Doppler](https://docs.doppler.com/)
-- **クラウド・インフラ**: [Wrangler](https://developers.cloudflare.com/workers/wrangler/) · [cloudflared](https://developers.cloudflare.com/cloudflare-one/connections/connect-apps/) · [Caddy](https://caddyserver.com/) · [cfssl](https://github.com/cloudflare/cfssl) · [rclone](https://rclone.org/) · [infracost](https://www.infracost.io/)
+- **クラウド・インフラ**: [cf](https://developers.cloudflare.com/cf/get-started/) · [cloudflared](https://developers.cloudflare.com/cloudflare-one/connections/connect-apps/) · [Caddy](https://caddyserver.com/) · [cfssl](https://github.com/cloudflare/cfssl) · [rclone](https://rclone.org/) · [infracost](https://www.infracost.io/)
 - **AI・API**: [Stripe CLI](https://stripe.com/docs/stripe-cli) · [Sentry CLI](https://docs.sentry.io/)
 - **DB・データ**: [SQLite](https://www.sqlite.org/) · [yq](https://github.com/mikefarah/yq) · [jq](https://github.com/jqlang/jq)
 - **その他**: [Jujutsu (jj)](https://github.com/martinvonz/jj) · [zoxide](https://github.com/ajeetdsouza/zoxide) · [atuin](https://github.com/atuinsh/atuin) · [lychee](https://lychee.cli.rs/) · [hurl](https://hurl.dev/) · [cheat](https://github.com/cheat/cheat) · [Conan](https://conan.io/) · [Ninja](https://ninja-build.org/) · [pre-commit](https://pre-commit.com/) · [Solidity](https://docs.soliditylang.org/)
@@ -121,7 +121,7 @@ README は概要、`docs/` は詳細という責務分離を前提とします�
 
 - [GitHub CLI](https://cli.github.com/) · [ghq](https://github.com/x-motemen/ghq) · [jq](https://github.com/jqlang/jq) · [fzf](https://github.com/junegunn/fzf) · [zoxide](https://github.com/ajeetdsouza/zoxide)
 - [ripgrep](https://github.com/BurntSushi/ripgrep) · [fd-find](https://github.com/sharkdp/fd) · [bat](https://github.com/sharkdp/bat) · [lsd](https://github.com/lsd-rs/lsd)
-- [Wrangler](https://developers.cloudflare.com/workers/wrangler/) · [cloudflared](https://developers.cloudflare.com/cloudflare-one/connections/connect-apps/) · [websocat](https://github.com/vi/websocat)
+- [cf](https://developers.cloudflare.com/cf/get-started/) · [cloudflared](https://developers.cloudflare.com/cloudflare-one/connections/connect-apps/) · [websocat](https://github.com/vi/websocat)
 - [Conan](https://conan.io/)（C/C++ パッケージマネージャ）
 - [tldr](https://tldr.sh/) · [navi](https://github.com/denisidoro/navi) · [glow](https://github.com/charmbracelet/glow)
 - [thefuck](https://github.com/nvbn/thefuck) · [shellcheck](https://www.shellcheck.net/) · [tree](https://github.com/Old-Man-Programmer/tree)

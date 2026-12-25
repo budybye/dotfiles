@@ -42,7 +42,6 @@ pi = "latest"            # earendil-works/pi (TypeScript)
 serverless = "latest"    # AWS 向けデプロイ framework（npm）
 cloudflare-cf = "latest"
 devcontainer-cli = "latest"
-# wrangler = "latest"
 # graphite = "latest"      # Graphite CLI (TS 系)
 
 # frontend / lint / format / toys

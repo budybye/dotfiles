@@ -386,12 +386,6 @@ if command -v ncmpcpp >/dev/null 2>&1; then
   # https://pkgbuild.com/~jelle/ncmpcpp/
 fi
 
-if command -v wrangler >/dev/null 2>&1; then
-  alias wr="wrangler"
-  alias wrd="wrangler deploy"
-  alias wrs="wrangler secret"
-fi
-
 if command -v warp-cli >/dev/null 2>&1; then
   alias wp="warp-cli"
   alias wpd="wp disconnect"
