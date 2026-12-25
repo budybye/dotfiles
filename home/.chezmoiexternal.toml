@@ -37,7 +37,8 @@
     stripComponents = 1
     refreshPeriod = "168h"
    
-[".local/share/fonts"]
+# 親の fonts を exact にすると、利用者が入れたフォントまで消える
+[".local/share/fonts/HackGen"]
     type = "archive"
     url = "https://github.com/yuru7/HackGen/releases/download/v2.10.0/HackGen_NF_v2.10.0.zip"
     exact = true
