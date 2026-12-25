@@ -47,7 +47,6 @@ PROMPT='%F{green}%n@%m%f:%F{blue}%~ %f%F{yellow}$%f '
 # mise は shims で足りる。`mise activate` は config.toml の enter hook が stdout にバナーを出すので
 # 非対話では呼ばない（対話シェルは .zshrc で activate する）。システムの /usr/bin/jq 等より
 # mise の shims を優先させるため、非対話では shims を PATH 先頭に置く
-# mux の自動起動は .zlogin（.zshrc の後）
 if [[ ! -o interactive ]]; then
   path=(${HOME}/.local/share/mise/shims(N-/) ${path})
   # Vite+ の bin を PATH 先頭に置く。env を source すると PATH の組み替えが遅い（0.6〜1.6 秒）ので、

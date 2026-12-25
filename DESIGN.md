@@ -51,7 +51,7 @@ components:
 
 ## Overview
 
-ghostty(ターミナル) → herdr 0.9.5(マルチプレクサ兼スーパーバイザ/ペイン管理) → pi 1.5.0 / omp 18.16.0(コーディングハーネス)。zellij 0.45.1 は不採用(binary/config は残置、herdr が無い環境のフォールバック起動のみ)。参照として zed(GUI エディタ、変更対象外)。更新: 2026-11-06。
+ghostty(ターミナル) → herdr 0.9.5(マルチプレクサ兼スーパーバイザ/ペイン管理) → pi 1.5.0 / omp 18.16.0(コーディングハーネス)。zellij 0.45.1 は不採用(binary/config は残置)。参照として zed(GUI エディタ、変更対象外)。更新: 2026-11-06。
 
 **消費モデル**: キーは外側の層が「自分のバインドに一致するキー」を消費し、一致しないキーだけを内側に渡す。ghostty は macOS で `Alt+←/→` を `esc:b` / `esc:f` に変換して送るため、内側では `Alt+b` / `Alt+f` として観測される。
 
@@ -59,7 +59,7 @@ ghostty(ターミナル) → herdr 0.9.5(マルチプレクサ兼スーパーバ
 
 **キー設計原則**: 1 キー = 1 所有者(所有権マップ参照)。新ツールはデフォルト優先で導入し、衝突キーだけを退避させる。全逸脱は逸脱リストに記録する。OS レイヤー(karabiner / Raycast / fcitx5 / fusuma)はスタック外だが、突合を入力環境セクションに記録する。
 
-**状態**: 2026-09-22 移行を部分適用 — 起動経路を herdr に一本化(zlogin / bash_profile、zellij は不採用・binary/config は残置)、omp keybinding 上書きを削除して既定復帰(pi の `~/.pi/agent/keybindings.json` は残存するが、`PI_CODING_AGENT_DIR=~/.config/pi/agent` のため pi は読まない)。herdr config は git 復帰後に**現実効値 + 既定値コメントの統合版**へ整理(onboarding=false / kanagawa / default_shell=zsh / non_login / sidebar 28 / prompt_new_tab_name=false / toast off / CJK cursor)。既定の `/bin/zsh` は herdr pane で findcmd SIGABRT のため `default_shell = "zsh"` + `non_login` は意図的維持。herdr integration は pi v9 / omp v10 とも導入済み(chezmoi 追跡ファイルへのシンボリックリンク)。未実施: zellij uninstall・mise/tools.toml・tech.md / directory.md。`stty -ixon` は `setopt no_flow_control` が既存のため不要。
+**状態**: 2026-09-22 移行を部分適用 — 起動経路を herdr に一本化(zellij は不採用・binary/config は残置。shell からの自動起動は 2026-12-29 に廃止)、omp keybinding 上書きを削除して既定復帰(pi の `~/.pi/agent/keybindings.json` は残存するが、`PI_CODING_AGENT_DIR=~/.config/pi/agent` のため pi は読まない)。herdr config は git 復帰後に**現実効値 + 既定値コメントの統合版**へ整理(onboarding=false / kanagawa / default_shell=zsh / non_login / sidebar 28 / prompt_new_tab_name=false / toast off / CJK cursor)。既定の `/bin/zsh` は herdr pane で findcmd SIGABRT のため `default_shell = "zsh"` + `non_login` は意図的維持。herdr integration は pi v9 / omp v10 とも導入済み(chezmoi 追跡ファイルへのシンボリックリンク)。未実施: zellij uninstall・mise/tools.toml・tech.md / directory.md。`stty -ixon` は `setopt no_flow_control` が既存のため不要。
 
 ## Colors
 
@@ -86,7 +86,7 @@ ghostty(ターミナル) → herdr 0.9.5(マルチプレクサ兼スーパーバ
 
 ## Layout
 
-**層構造(現行)**: ghostty ウィンドウ(タイトルバー非表示。起動時の全画面化 `fullscreen` はコメントアウトで未設定)→ herdr(素の `herdr` で起動。前回の workspace は herdr 自身の snapshot で戻る)→ agent ペイン。zellij は不採用で、`layouts/dev.kdl`(5 タブ)は残置のみ(`config.kdl` はコメントのみで `default_layout` 未設定のため、フォールバックの素の `zellij` 起動では読まれない)。
+**層構造(現行)**: ghostty ウィンドウ(タイトルバー非表示。起動時の全画面化 `fullscreen` はコメントアウトで未設定)→ herdr(要るときに `herdr` と打って起動。前回の workspace は herdr 自身の snapshot で戻る)→ agent ペイン。zellij は不採用で、`layouts/dev.kdl`(5 タブ)は残置のみ(`config.kdl` はコメントのみで `default_layout` 未設定のため、素の `zellij` 起動では読まれない)。
 
 **幾何パラメータ**:
 
@@ -118,7 +118,7 @@ ghostty(ターミナル) → herdr 0.9.5(マルチプレクサ兼スーパーバ
 | コンポーネント | 設定ファイル(dotfiles ソース) | テーマ | フォント | キー所有 |
 |---|---|---|---|---|
 | ghostty | `home/private_dot_config/ghostty/config` | Kanagawa Dragon + 独自 bg/fg | HackGen35 Console NF 13pt | plain `ctrl+文字` は消費しない |
-| zellij | `home/private_dot_config/zellij/config.kdl` | 既定(テーマ指定なし) | 端末継承 | 既定のみ(config はコメントのみ。フォールバック起動時は `Ctrl+o/t/p/n/s/h/g/q` + Alt 群が有効) |
+| zellij | `home/private_dot_config/zellij/config.kdl` | 既定(テーマ指定なし) | 端末継承 | 既定のみ(config はコメントのみ。手で起動すると `Ctrl+o/t/p/n/s/h/g/q` + Alt 群が有効) |
 | herdr | `home/private_dot_config/herdr/config.toml` | kanagawa | 端末継承 | `Ctrl+b` prefix のみ(direct キーなし) |
 | starship | `home/private_dot_config/starship/starship.toml` | Kanagawa Dragon パレット | 端末継承 | — |
 | pi | `home/private_dot_config/pi/agent/`(`~/.config/pi/agent`) | dark | 端末継承 | 既定 + `~/.config/pi/agent/keybindings.json`(chezmoi 管理、エディタ移動 6 件を上書き) |
@@ -129,7 +129,7 @@ ghostty(ターミナル) → herdr 0.9.5(マルチプレクサ兼スーパーバ
 
 - **Do**: 1 キー = 1 所有者。所有者でない層は代替キーを使う。新 mux/ツールは**デフォルト優先**で導入し、衝突キーだけを所有権マップに従って退避させる。
 - **Do**: 逸脱は必ず逸脱リストに全件・理由付きで記録する。テーマは kanagawa 系で統一し、monokai はアクセントのみに使う。奥行きは透明度と境界線で表現する。
-- **Don't**: 複数層での同時主張を作らない。`Ctrl+q` = zellij Quit のような破壊的既定を「既定維持原則」の名目で放置して危険を先送りにしない(zellij は現在フォールバック起動時のみ該当。omp の `Ctrl+Q` 解除は `keybindings.yml` 削除で撤回済み。zellij を使う場合は Quit を別キーへ退避)。
+- **Don't**: 複数層での同時主張を作らない。`Ctrl+q` = zellij Quit のような破壊的既定を「既定維持原則」の名目で放置して危険を先送りにしない(zellij は手で起動したときのみ該当。omp の `Ctrl+Q` 解除は `keybindings.yml` 削除で撤回済み。zellij を使う場合は Quit を別キーへ退避)。
 - **Don't**: 層ごとに無関係なテーマを混在させない。記録なきキー変更をしない。
 
 ## 入力環境(OS レイヤー)
@@ -201,17 +201,17 @@ Raycast 起動ルールは karabiner 側に**存在しない**(ホットキー�
 
 ## 所有権マップ(現行: herdr 運用)
 
-各キーの所有者は 1 層のみ。現行の起動経路は ghostty → herdr → pi/omp。zellij は herdr が無い環境のフォールバック起動のみ(下記「zellij フォールバック」)。herdr はユーザー設定の direct キーを持たず(`[keys]` は空)、ghostty は plain `ctrl+文字` を消費しないため、`Ctrl+b` 以外のキーは内側(shell / pi / omp)の既定にそのまま届く。
+各キーの所有者は 1 層のみ。herdr を使うときの経路は ghostty → herdr → pi/omp。mux は shell から自動では起動しない(zellij を手で使うときは下記「zellij」)。herdr はユーザー設定の direct キーを持たず(`[keys]` は空)、ghostty は plain `ctrl+文字` を消費しないため、`Ctrl+b` 以外のキーは内側(shell / pi / omp)の既定にそのまま届く。
 
 | キー | 所有者 | 内側・他層の代替 | 備考 |
 |---|---|---|---|
 | `Ctrl+b` | **herdr prefix** | shell・pi・omp では `Ctrl+b` は**文字左移動**(Emacs 系既定。pi の `tui.editor.cursorLeft` 既定は `left`, `ctrl+b` で、pi の docs/keybindings.md で確認。omp も同名のキー設定を持つが既定値は未確認)。代替は `←`。語左移動は `Alt+b`(omp 既定・pi は keybindings.json で維持) | tmux 既定と同じ prefix(`tmux.conf` は prefix を `Ctrl+q` に変更済み) |
-| `Ctrl+q` | omp followUp(既定 `ctrl+q` / `ctrl+enter`) | tmux フォールバック内では tmux prefix(`C-q`)が消費する。`Ctrl+Enter` で代替できるかは未確認 | zsh は `setopt no_flow_control`(`dot_zshrc:40`)で `Ctrl+s`/`Ctrl+q` の flow control を ZLE 上で無効化済み |
+| `Ctrl+q` | omp followUp(既定 `ctrl+q` / `ctrl+enter`) | tmux 内では tmux prefix(`C-q`)が消費する。`Ctrl+Enter` で代替できるかは未確認 | zsh は `setopt no_flow_control`(`dot_zshrc:40`)で `Ctrl+s`/`Ctrl+q` の flow control を ZLE 上で無効化済み |
 | `Alt+b` / `Alt+f` | omp(語左/語右) | ghostty が `Alt+←/→` を `esc:b` / `esc:f` に変換した先 | pi は `~/.config/pi/agent/keybindings.json` が既定を置換し `alt+f` を外しているため、pi では `Alt+→` / `Alt+f` による語右移動は効かない |
 | `Alt+h/j/k/l/w` | pi(エディタ移動の独自割当) | — | 同上 keybindings.json(下記 pi 節) |
 | その他の `Ctrl+文字` / `Alt+文字` | 内側(shell / pi / omp)の既定 | — | herdr direct キーなし・ghostty 非消費 |
 
-**zellij フォールバック**: `dot_zlogin` は `herdr` → `zellij` → `tmux` の順、`dot_bash_profile` は `herdr` → `zellij` の順に起動する。zellij は既定のまま(`config.kdl` はコメントのみ)なので、フォールバック起動時は zellij 既定の `Ctrl+o/t/p/n/s/h/g/q` と Alt 群が内側のキーを消費する。特に `Ctrl+q` = Quit は shell・pi・omp から押すとセッションごと終了する(既知の危険。通常経路は herdr のため該当しない)。過去に設けていた zellij 側の上書きと、それに合わせた omp `keybindings.yml` 5 件・pi `~/.pi/agent/keybindings.json` 2 件の退避は撤去済みで、現在は存在しない(必要なら git 履歴から復元)。
+**zellij**: 自動では起動しない。既定のまま(`config.kdl` はコメントのみ)なので、手で起動すると zellij 既定の `Ctrl+o/t/p/n/s/h/g/q` と Alt 群が内側のキーを消費する。特に `Ctrl+q` = Quit は shell・pi・omp から押すとセッションごと終了する(既知の危険)。過去に設けていた zellij 側の上書きと、それに合わせた omp `keybindings.yml` 5 件・pi `~/.pi/agent/keybindings.json` 2 件の退避は撤去済みで、現在は存在しない(必要なら git 履歴から復元)。
 
 ## ツール別キーマップ(現行)
 
@@ -256,16 +256,16 @@ Raycast 起動ルールは karabiner 側に**存在しない**(ホットキー�
 | キー | 衝突する層 | 解消 | 状態 |
 |---|---|---|---|
 | `Ctrl+b` | herdr prefix ↔ shell / pi / omp の文字左移動 | herdr に所有権。内側は `←` を使う | **解決(意図的)** |
-| `Ctrl+q` | tmux フォールバックの prefix(`tmux.conf` の `C-q`)↔ omp followUp(`ctrl+q`) | tmux 内では衝突する(`Ctrl+Enter` で代替できるかは未確認)。herdr 運用では衝突なし | **tmux フォールバック時のみ残存(受容)** |
+| `Ctrl+q` | tmux の prefix(`tmux.conf` の `C-q`)↔ omp followUp(`ctrl+q`) | tmux 内では衝突する(`Ctrl+Enter` で代替できるかは未確認)。herdr 運用では衝突なし | **tmux を手で使うときのみ残存(受容)** |
 | `Alt+→` / `Alt+f` | ghostty の `esc:f` 変換 ↔ pi の独自 keybindings(`alt+f` なし) | 未解消。pi では語右移動に `Alt+w` を使う | **受容** |
-| zellij 既定キー全般 | zellij フォールバック起動時のみ内側と衝突 | 上書きなし(撤去済み)。herdr 運用では発生しない | **フォールバック時のみ残存(受容)** |
+| zellij 既定キー全般 | zellij を手で使うときのみ内側と衝突 | 上書きなし(撤去済み)。herdr 運用では発生しない | **手で使うときのみ残存(受容)** |
 | `Ctrl+←/→`(OS) | macOS 側の割当 ↔ omp 語移動 | **未検証**(入力環境 セクション参照)。Ubuntu 側も未確認 | **未検証** |
 
 ## 逸脱リスト(現行)
 
 1. **pi** `~/.config/pi/agent/keybindings.json`: エディタ移動 6 件(hjkl 系 + 語移動)を独自割当。pi 既定の `ctrl+left/right`・`alt+f` を置換して外す(上記)。
 2. **herdr** `config.toml`: `default_shell = "zsh"` + `shell_mode = "non_login"`(既定 `/bin/zsh` は herdr pane で findcmd SIGABRT が出たため意図的維持)、`onboarding = false`、`theme = kanagawa`、`sidebar_width = 28`、`prompt_new_tab_name = false`、toast `delivery = "off"`、`pane_history = false`、`reveal_hidden_cursor_for_cjk_ime = true`。キーバインドの逸脱はなし。
-3. **tmux**(フォールバックの更に後段): prefix を `C-q` に変更し `C-b` を unbind(`tmux.conf`)。
+3. **tmux**(自動では起動しない): prefix を `C-q` に変更し `C-b` を unbind(`tmux.conf`)。
 4. **ghostty**: 独自 bg `#112233` / fg `#D4C69A`(キー逸脱なし)。
 
 逸脱なし(キー): ghostty・omp・zed。omp の `keybindings.yml` 上書き、zellij の上書きはともに撤去済み。
@@ -284,17 +284,17 @@ Raycast 起動ルールは karabiner 側に**存在しない**(ホットキー�
 
 - 原則: 新 mux は**デフォルト優先**で導入し、衝突キーだけを所有権マップに従って退避させる。内側(herdr → pi/omp)の最終キーマップは mux 非依存に設計済みで、可能な限り再編集しない。
 - prefix を変える場合の選定基準: (1) 全層(ghostty / mux / herdr / pi・omp / shell)で未使用 (2) 片手・1 ストローク (3) tmux 互換性 (4) shell の Emacs キーを殺さない。
-- 入替時チェックリスト: 新 mux の既定と衝突一覧を突合。優先確認キー: `Ctrl+b` `Ctrl+q`(tmux フォールバックの prefix と omp followUp) `Ctrl+r` `Ctrl+g` `Ctrl+o` `Ctrl+p` `Alt+b/f`。
+- 入替時チェックリスト: 新 mux の既定と衝突一覧を突合。優先確認キー: `Ctrl+b` `Ctrl+q`(tmux の prefix と omp followUp) `Ctrl+r` `Ctrl+g` `Ctrl+o` `Ctrl+p` `Alt+b/f`。
 
 ## herdr 統合の現状(zellij からの移行)
 
-zellij は 2026-09-22 に不採用化し、herdr を唯一の mux にした(ghostty → zellij → herdr の二重ネストを解消)。zellij は herdr が無い環境のフォールバックとしてのみ残す(binary / `config.kdl` / `layouts/dev.kdl`)。
+zellij は 2026-09-22 に不採用化し、herdr を唯一の mux にした(ghostty → zellij → herdr の二重ネストを解消)。zellij は設定だけ残す(binary / `config.kdl` / `layouts/dev.kdl`)。
 
 **実施済み**:
 
 - herdr 0.9.5 へ更新(`herdr --version` で確認)。
 - herdr integration: pi は v9(`home/private_dot_config/pi/agent/extensions/herdr-agent-state.ts`)、omp は v10(`home/private_dot_config/omp/profiles/god/agent/extensions/herdr-omp-agent-state.ts`)。いずれも chezmoi 追跡済みで、各 extensions dir にシンボリックリンクとして配置済み。
-- 起動経路: `dot_zlogin`(zsh)/ `dot_bash_profile` が素の `herdr` を自動起動(guard に `HERDR_ENV` と、Tern のペインを示す `TERN_PANE` を使用)。dev プリセット構築と server 初回起動時の再構築を担っていた `herdr-dev` は 2026-12-25 に廃止。
+- 起動経路: 手で `herdr` を起動する。ふだんの作業を Tern に移したため、`dot_zlogin` / `dot_bash_profile` からの自動起動は 2026-12-29 に廃止。dev プリセット構築と server 初回起動時の再構築を担っていた `herdr-dev` は 2026-12-25 に廃止。
 - zellij `config.kdl` を既定化(コメントのみ)。omp `keybindings.yml` を削除。
 - `stty -ixon` は不要(`setopt no_flow_control`、`dot_zshrc:40`)。
 

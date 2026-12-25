@@ -25,7 +25,7 @@ skip_global_compinit=1
 # 読み込み順（login + interactive の場合）:
 # ${ZDOTDIR}/.zprofile -> .profile から環境変数と PATH を設定（非対話 login はここまで。mise は shims で足り、.zshrc は読まない）
 # ${ZDOTDIR}/.zshrc -> 対話シェルの設定。対話シェル専用で、最後に .functions（alias・関数）を読み込む。.aliases は bash 用で zsh は読まない
-# ${ZDOTDIR}/.zlogin -> ログインシェルで読み込まれる。herdr などの mux をここで自動起動
+# ${ZDOTDIR}/.zlogin -> 対話のログインシェルで、最後に表示（fortune / figlet）を出す
 # ${ZDOTDIR}/.zlogout -> ログアウト時に読み込まれる
 
 # PATHを設定

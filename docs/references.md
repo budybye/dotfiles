@@ -58,7 +58,7 @@ README は概要、`docs/` は詳細という責務分離を前提とします�
 - [Starship](https://starship.rs/) · [Sheldon](https://sheldon.cli.rs/) · [Fisher](https://github.com/jorgebucaran/fisher)
 - [herdr](https://github.com/herdrdev/herdr)（現行のターミナルマルチプレクサ）
 - [Byobu](https://byobu.co/) · [Tmux](https://github.com/tmux/tmux)
-- [Zellij](https://zellij.dev/)（採用は見送り。herdr が使えない環境のフォールバック起動のみ）
+- [Zellij](https://zellij.dev/)（採用は見送り）
 
 ## パッケージ・ランタイム
 
