@@ -85,8 +85,8 @@ description: 技術スタック パッケージ管理 ライブラリ説明
 - **bash**（互換用）
 - **starship**（プロンプト）
 - **sheldon**（zsh プラグインマネージャー）
-- **zellij**（ターミナルマルチプレクサ。herdr へ切替済み。`herdr-dev` が使えない環境のフォールバックとして `.zlogin` が起動する）
-- **herdr**（ターミナルマルチプレクサ。現行。起動は `executable_herdr-dev`）
+- **zellij**（ターミナルマルチプレクサ。herdr へ切替済み。herdr が無い環境のフォールバックとして `.zlogin` が起動する）
+- **herdr**（ターミナルマルチプレクサ。現行。shell 起動時に素の `herdr` を自動起動）
 - **atuin**（シェル履歴）
 - **zoxide**（スマート cd）
 - **fzf**（ファジー検索）

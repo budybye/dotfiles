@@ -86,7 +86,7 @@ ghostty(ターミナル) → herdr 0.9.5(マルチプレクサ兼スーパーバ
 
 ## Layout
 
-**層構造(現行)**: ghostty ウィンドウ(タイトルバー非表示。起動時の全画面化 `fullscreen` はコメントアウトで未設定)→ herdr ワークスペース「dev」(`executable_herdr-dev` が構築)→ agent ペイン。zellij は不採用で、`layouts/dev.kdl`(5 タブ)は残置のみ(`config.kdl` はコメントのみで `default_layout` 未設定のため、フォールバックの素の `zellij` 起動では読まれない)。
+**層構造(現行)**: ghostty ウィンドウ(タイトルバー非表示。起動時の全画面化 `fullscreen` はコメントアウトで未設定)→ herdr(素の `herdr` で起動。前回の workspace は herdr 自身の snapshot で戻る)→ agent ペイン。zellij は不採用で、`layouts/dev.kdl`(5 タブ)は残置のみ(`config.kdl` はコメントのみで `default_layout` 未設定のため、フォールバックの素の `zellij` 起動では読まれない)。
 
 **幾何パラメータ**:
 
@@ -211,7 +211,7 @@ Raycast 起動ルールは karabiner 側に**存在しない**(ホットキー�
 | `Alt+h/j/k/l/w` | pi(エディタ移動の独自割当) | — | 同上 keybindings.json(下記 pi 節) |
 | その他の `Ctrl+文字` / `Alt+文字` | 内側(shell / pi / omp)の既定 | — | herdr direct キーなし・ghostty 非消費 |
 
-**zellij フォールバック**: `dot_zlogin` は `herdr-dev` → `zellij` → `tmux` の順、`dot_bash_profile` は `herdr-dev` → `zellij` の順に起動する。zellij は既定のまま(`config.kdl` はコメントのみ)なので、フォールバック起動時は zellij 既定の `Ctrl+o/t/p/n/s/h/g/q` と Alt 群が内側のキーを消費する。特に `Ctrl+q` = Quit は shell・pi・omp から押すとセッションごと終了する(既知の危険。通常経路は herdr のため該当しない)。過去に設けていた zellij 側の上書きと、それに合わせた omp `keybindings.yml` 5 件・pi `~/.pi/agent/keybindings.json` 2 件の退避は撤去済みで、現在は存在しない(必要なら git 履歴から復元)。
+**zellij フォールバック**: `dot_zlogin` は `herdr` → `zellij` → `tmux` の順、`dot_bash_profile` は `herdr` → `zellij` の順に起動する。zellij は既定のまま(`config.kdl` はコメントのみ)なので、フォールバック起動時は zellij 既定の `Ctrl+o/t/p/n/s/h/g/q` と Alt 群が内側のキーを消費する。特に `Ctrl+q` = Quit は shell・pi・omp から押すとセッションごと終了する(既知の危険。通常経路は herdr のため該当しない)。過去に設けていた zellij 側の上書きと、それに合わせた omp `keybindings.yml` 5 件・pi `~/.pi/agent/keybindings.json` 2 件の退避は撤去済みで、現在は存在しない(必要なら git 履歴から復元)。
 
 ## ツール別キーマップ(現行)
 
@@ -294,8 +294,7 @@ zellij は 2026-09-22 に不採用化し、herdr を唯一の mux にした(ghos
 
 - herdr 0.9.5 へ更新(`herdr --version` で確認)。
 - herdr integration: pi は v9(`home/private_dot_config/pi/agent/extensions/herdr-agent-state.ts`)、omp は v10(`home/private_dot_config/omp/profiles/god/agent/extensions/herdr-omp-agent-state.ts`)。いずれも chezmoi 追跡済みで、各 extensions dir にシンボリックリンクとして配置済み。
-- `home/dot_local/bin/executable_herdr-dev` による dev workspace の構築(下記)。
-- 起動経路: `dot_zlogin`(zsh)/ `dot_bash_profile` が `herdr-dev` を自動起動(guard に `HERDR_ENV` を使用)。
+- 起動経路: `dot_zlogin`(zsh)/ `dot_bash_profile` が素の `herdr` を自動起動(guard に `HERDR_ENV` と、Tern のペインを示す `TERN_PANE` を使用)。dev プリセット構築と server 初回起動時の再構築を担っていた `herdr-dev` は 2026-12-25 に廃止。
 - zellij `config.kdl` を既定化(コメントのみ)。omp `keybindings.yml` を削除。
 - `stty -ixon` は不要(`setopt no_flow_control`、`dot_zshrc:40`)。
 
@@ -304,28 +303,6 @@ zellij は 2026-09-22 に不採用化し、herdr を唯一の mux にした(ghos
 - `home/private_dot_config/zellij/`(`config.kdl` + `layouts/dev.kdl`)の source 削除と `chezmoi apply`。
 - mise `tools.toml:246` の `zellij = "latest"` 削除と `mise uninstall zellij`。
 - `docs/tech.md` / `docs/directory.md` の zellij 記載の整理。
-
-### dev プリセット(`executable_herdr-dev`)
-
-herdr の永続 server 上に workspace「dev」(cwd 既定 `~/dotfiles`、`HERDR_DEV_CWD` で変更)と 4 タブ + 条件付き lazydocker を構築する。起動エントリは `home/dot_local/bin/executable_herdr-dev`。
-
-| herdr tab | 中身 | 旧 zellij tab(`layouts/dev.kdl`) |
-|---|---|---|
-| 「101」 | btm @`~/dotfiles`(単一ペイン。`workspace create` の root tab を改名) | 「101」 |
-| 「102」 | fastfetch @`~/Music` + `cat ~/cat.txt` @`~/`(上下。cat.txt があるときだけ下段を作る。`HERDR_DEV_DATA` で dir 変更) | 「102」 |
-| 「Dev」 | zsh ×4 @`~/Developer`(2×2) | 「Dev」 |
-| 「Docs」 | pi agent(`agent start pi --kind pi -- -c`)単一ペイン @`~/Developer/docs` | 「Docs」(+「Plan」) |
-| 「lazydocker」(条件付き) | docker daemon 稼働 + lazydocker 導入時のみ作成 | (docker はコメント済) |
-
-挙動:
-
-1. server が未稼働なら `nohup herdr server` で起動し ready を待つ(稼働していれば skip)。
-2. **自前で server を起動した場合(= snapshot 復元直後で pane が素 shell のみ)**は dev workspace を閉じ、btm・fastfetch・cat・pi・lazydocker をコマンド再実行込みで完全に作り直す。`herdr server stop` 後の `herdr-dev` もこの経路。
-3. 既に稼働中の server に対しては、workspace と各プリセットタブの**存在保証のみ**(閉じたタブは次回起動時に個別復活。既存タブの pane 構成には触れない)。
-4. `herdr-dev` を経由せず別経路で server が起動した場合(restore 後に pane が素 shell で復帰)は、btm・fastfetch・cat・lazydocker は再実行されないため手動で再実行する(`workspace close` してから `herdr-dev` でも再構築できる)。detach/reattach は process が継続するので無問題。
-5. herdr 内の shell から手動実行した場合は構築のみで attach しない。`jq` が無い場合はプリセット保証をスキップする。
-
-実装条件: `#!/usr/bin/env bash` + `set -eu`、`command -v herdr` / `jq` ガード。pane/tab/workspace ID は作成応答(`.result.{workspace.workspace_id, tab.tab_id, root_pane.pane_id, pane.pane_id}`)から読み、推測しない。
 
 ### zellij から受容した機能差
 
@@ -341,4 +318,3 @@ herdr の永続 server 上に workspace「dev」(cwd 既定 `~/dotfiles`、`HERD
 - **aliases**: ユーザーメモの話題。シェルエイリアスは zsh が `zsh/dot_functions` と zsh-abbr、bash が `dot_aliases` に定義(未調査・未変更)。mux/キーマップ確定後に別タスクで整理する。
 - **macOS システム**: `Ctrl+←/→` の macOS 側割当は未検証(入力環境 セクション参照)。Ubuntu 側の `Ctrl+←/→` 割当も未確認。
 - **zed**: 既定キーマップの要点は docs 取得失敗のため未確認。zed 内ターミナルを常用するようになったら再確認する。
-- **herdr plugin**: `herdr-dev` を経由せず server が再起動された場合の run-once コマンド(btm/fastfetch/cat/lazydocker)自動再実行が欲しくなったら、herdr plugin(event hooks)で「restore 後に pane run」を実装する。それまで手動再実行。

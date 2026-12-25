@@ -15,16 +15,17 @@ if [ -f "${HOME}/.bashrc" ]; then
 fi
 
 # herdr auto-start — zellij は不採用(2026-09-22)だが herdr が無い環境のフォールバックとして残す(binary/config も残置)
-# IDEターミナル（Cursor/VSCode/Zed/Orca）・herdr 内・非TTY環境ではスキップ
+# IDEターミナル（Cursor/VSCode/Zed/Orca）・Tern・herdr 内・非TTY環境ではスキップ
 if [ "${SHLVL}" = 1 ] && [ -t 0 ] && \
   [ "${TERM_PROGRAM}" != "vscode" ] && \
   [ "${TERM_PROGRAM}" != "Orca" ] && \
   [ "${TERM_PROGRAM}" != "Cursor" ] && \
   [ "${TERM_PROGRAM}" != "herdr" ] && \
   [ -z "${HERDR_ENV:-}" ] && \
+  [ -z "${TERN_PANE:-}" ] && \
   [ "${TERM_PROGRAM}" != "zed" ]; then
-    if command -v herdr-dev >/dev/null 2>&1 && command -v herdr > /dev/null 2>&1; then
-        herdr-dev
+    if command -v herdr > /dev/null 2>&1; then
+        herdr
     elif command -v zellij > /dev/null 2>&1; then
         zellij
     fi

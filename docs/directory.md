@@ -40,7 +40,7 @@ description: directory ファイル情報説明
 │   ├── PANNA.md                    # 般若心経
 │   ├── avatar.png / bg.jpeg / icon.jpg / lisa.jpg / south-park.png  # 画像
 │   ├── bookmarklets.md             # bookmarklet 集
-│   ├── cat.txt                     # herdr-dev と alias x が使う ASCII アート（`~/cat.txt` への配布は未実装）
+│   ├── cat.txt                     # alias x が使う ASCII アート（`~/cat.txt` への配布は未実装）
 │   ├── llms.txt                    # context7 の llms.txt リンク集
 │   └── xrpl-logo.png / xrpl-symbol.jpg  # XRPL のロゴ
 ├── cloud-init/                     # クラウド初期化設定
@@ -84,7 +84,6 @@ description: directory ファイル情報説明
 │   ├── dot_local/                  # ユーザー実行ファイル（XDG準拠）
 │   │   └── bin/
 │   │       ├── executable_applist   # /Applications/app の Chrome アプリから URL 一覧（Markdown）を作る。macOS 専用（darwin 以外では適用しない）
-│   │       ├── executable_herdr-dev # herdr 起動（server 確保 → dev プリセット → attach）
 │   │       ├── executable_jjj     # jj コミット・プッシュ
 │   │       ├── executable_playlist # プレイリスト JSON / 音声取得
 │   │       ├── executable_ssh_setup # SSH セットアップ（明示実行）
