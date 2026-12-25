@@ -95,7 +95,7 @@ description: 技術スタック パッケージ管理 ライブラリ説明
 - **rg**（ripgrep）
 - **lsd**（ls 拡張）
 - **bottom**（システムモニタ）
-- **ghostty / ratty**（ターミナルエミュレータ。ghostty は `mise.toml` / `Brewfile` の cask、ratty は `tools.toml`）
+- **ghostty / ratty**（ターミナルエミュレータ。ghostty は `Brewfile` の cask、ratty は `tools.toml`）
 - **fish**（Linux のみ。`tools.toml` で `os = ["linux"]`）
 
 ### 開発・CI/CD
