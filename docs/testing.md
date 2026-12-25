@@ -88,7 +88,7 @@ hyperfine -N --warmup 3 --runs 12 "$E -i -c exit" "$E -l -i -c exit" "$E -l -c t
 | GitHub Actions workflow | YAML 構文、変更 job の実行、失敗時の log / summary |
 | docs / path rename | 全リンク、実在パス、README / ROADMAP の参照 |
 
-この表の確認は手動です。CI が実行するのは `make init`（`GITHUB_ACTIONS=true` の 1 profile）、LXD の cloud-init 起動、tag / 日次の image build だけです。`bash -n` / `shellcheck` / `lychee` / hadolint / actionlint / secret scan は workflow にも Make target にもありません。
+この表の確認は手動です。CI が実行するのは `make init`（`GITHUB_ACTIONS=true` の 1 profile）、LXD の cloud-init 起動、tag / 日次の image build、push ごとの secret scan（`secrets.yaml` の gitleaks）だけです。`bash -n` / `shellcheck` / `lychee` / hadolint / actionlint は workflow にも Make target にもありません。
 
 ## CI 検証境界
 

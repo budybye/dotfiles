@@ -59,7 +59,7 @@ README.md と docs/ が運用・設計の正本です。
 - [ ] Obsidian vault を git 管理に組み込み、chezmoi / dotfiles リポジトリとの同期境界と運用方針を定義する
 - [ ] macOS / Ubuntu / Windows / WSL / Docker を通したクロスプラットフォーム設計の前提と profile 境界を整理する
 - [ ] 参照リンクと実ファイル構成の定期チェックを自動化(M1 残タスク。実装は M8-5)
-- [ ] 公開 repo に残る平文 passwd と GitHub PAT、secret scan の不在を是正する (M8-1。秘密鍵の暗号文は passphrase を防壁として公開 repo に置き続ける)
+- [ ] 公開 repo に残る平文 passwd と GitHub PAT、pre-commit の secret scan の不在を是正する (M8-1。秘密鍵の暗号文は passphrase を防壁として公開 repo に置き続ける)
 
 ## 中期目標
 
@@ -144,7 +144,7 @@ README.md と docs/ が運用・設計の正本です。
 - [ ] cloud-init の平文 `passwd:` を削除する (`cloud-init/lxd.yaml:14`、`multipass.yaml:16,28`、`template.cfg:16`、`user-data:35`)。`lock_passwd: true` と `ssh_import_id: gh:` に寄せ、RDP 用 password は起動後に `passwd` で設定する。使い回している値は変更する (履歴に残るため、削除だけでは足りない)。公開 GHCR image の既定 `ubuntu:ubuntu` と NOPASSWD sudo は仕様として維持する (この項目の対象外)
 - [x] 秘密鍵と `key.txt` の age 暗号文 (`home/private_dot_ssh/encrypted_private_id_{ed25519,ed25519_boborder,ed25519_dayjobdoor,rsa}.age`、`home/key.txt.age`) は公開 repo に置き続ける (現状維持)。防壁は passphrase の強度だけで、後から取り消せない。記録は `docs/security.md` の脅威表。外す場合は各マシンで `ssh_setup --generate` し、公開鍵だけを template で配る
 - [ ] `.gitignore` に `age.txt`、`*.pem`、`*.key`、`rclone.conf`、`*.local` を足す (現状は `.env`、`.env.*` (`!.env.example`)、`.devcontainer/.env`、`config.yml.lock`、`tmp` のみ)
-- [ ] gitleaks を `.githooks/pre-commit` (staged) と CI (履歴全体) に入れる (現状はどちらも無い)
+- [ ] gitleaks を `.githooks/pre-commit` (staged) に入れる (済: CI は `secrets.yaml` が push ごとに履歴全体を検査する)
 - [ ] repo ルートの `.env` と `.devcontainer/.env` に平文で残る GitHub PAT を revoke・再発行する。root `mise.toml` の `[env]` は既にコメントアウト済みだが、グローバルの `env_file` が repo 内でも `.env` を読むので、`GITHUB_TOKEN="$(gh auth token)"` に寄せれば `.env` 自体が不要になる
 - 完了条件: `git grep -nE '^[[:space:]]*(passwd|plain_text_passwd)[[:space:]]*:' -- cloud-init` が 0 件。`gitleaks git --redact` が通る。PAT を再発行済み
 
@@ -169,7 +169,7 @@ README.md と docs/ が運用・設計の正本です。
 #### M8-4: supply chain とコンテナ (M4)
 
 - [ ] `sheldon/plugins.toml` の 20 plugin に `rev` を付ける (現状 0 件)。更新手順をファイル先頭に書く
-- [ ] Actions の `uses:` 33 件を commit SHA に固定する (現状 0 件)。dependabot (`github-actions`、cooldown 7 日) を足す。`permissions: contents: read` を全 workflow の既定にし (現状は `test.yaml` のみ。`push.yaml` / `ipfs.yaml` は job 単位、`tag.yaml` の job は `contents: write`)、`MISE_GITHUB_TOKEN` は job 全体ではなく必要な step にだけ渡す。checkout に `persist-credentials: false` を付ける
+- [ ] (済: Actions の `uses:` を commit SHA に固定し、dependabot (`github-actions`、週次) を追加) dependabot に cooldown 7 日を足す。`permissions: contents: read` を全 workflow の既定にし (現状は `test.yaml` / `secrets.yaml` のみ。`push.yaml` / `ipfs.yaml` は job 単位、`tag.yaml` の job は `contents: write`)、`MISE_GITHUB_TOKEN` は job 全体ではなく必要な step にだけ渡す。checkout に `persist-credentials: false` を付ける
 - [ ] `privileged: true` (`.devcontainer/compose.yaml:11`、`devcontainer.json:23`、`Makefile:114,131`) が必要か確認して外す。djd の desktop image は privileged なしで xrdp のログインが通る
 - [ ] `make git-commit` (`git add -A` から `push origin main` まで、`Makefile:193-201`) を廃止する (jj 運用と矛盾する)
 - [ ] jactionlint ([jdx/jactionlint](https://github.com/jdx/jactionlint)。`actionlint` とは別の tool で、`tools.toml` には未導入) と hadolint (`tools.toml` には導入済みだが lint では実行していない) を lint に入れる
