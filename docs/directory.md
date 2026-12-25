@@ -200,7 +200,7 @@ description: directory ファイル情報説明
 │   │   ├── notebooklm/             # NotebookLM 設定
 │   │   │   └── notebooklm-config.json
 │   │   ├── npm/                    # npm設定
-│   │   │   └── npmrc
+│   │   │   └── create_private_npmrc  # 初回だけ置く（npm login がトークンを書くため、リンクにしない）
 │   │   ├── nvim/                   # Neovim設定
 │   │   │   ├── colors/
 │   │   │   │   └── monokai.vim
