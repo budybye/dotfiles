@@ -33,6 +33,14 @@ fi
 SCRIPT_DIR="$(cd -P -- "$(dirname -- "$(command -v -- "$0")")" && pwd -P)"
 DOTFILES_DIR="${HOME}/dotfiles"
 
+# 古い chezmoi は .chezmoiversion を読む前に未知のフラグで止まるため、先に版を比べる（番号の無い dev build は比べない）
+MIN_VERSION="$(cat "${SCRIPT_DIR}/home/.chezmoiversion")"
+CHEZMOI_VERSION="$("${CHEZMOI}" --version | sed -n 's/^chezmoi version v\{0,1\}\([0-9][0-9.]*\).*/\1/p')"
+if [ -n "${CHEZMOI_VERSION}" ] && [ "$(printf '%s\n' "${MIN_VERSION}" "${CHEZMOI_VERSION}" | sort -V | head -n 1)" != "${MIN_VERSION}" ]; then
+  echo "chezmoi ${CHEZMOI_VERSION} is too old; ${MIN_VERSION} or later is required. Update it (e.g. 'chezmoi upgrade', or the package manager that installed it) and run again." >&2
+  exit 1
+fi
+
 if [ -e "${DOTFILES_DIR}" ]; then
   EXISTING_DIR="$(cd -P -- "${DOTFILES_DIR}" && pwd -P)" || {
     echo "${DOTFILES_DIR} is not a directory or valid symlink." >&2
