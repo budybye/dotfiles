@@ -17,17 +17,6 @@
 "http:coderabbit".checksum_url = 'https://cli.coderabbit.ai/releases/{{ version }}/SHA256SUMS'
 "http:coderabbit".checksum_expr = '"sha256:" + split(filter(split(body, "\n"), # endsWith("  ./" + filename))[0], " ")[0]'
 
-# cursor CLI（agent）。公式 install.sh の代替。VERSION ファイルが無いので版は install.sh 内の lab/<版>/ から正規表現で取る。
-# 展開直下に同梱の node / rg があり、そのままだと mise の node / rg を PATH で奪うため、bin/ に agent と cursor-agent の symlink だけ作って公開する。
-# checksum は非公開。`mise lock --global` が計算した値を lockfile で照合する（初回は無検証）。
-"http:cursor-cli".version = "latest"
-"http:cursor-cli".url = 'https://downloads.cursor.com/lab/{{ version }}/{{ os(macos="darwin") }}/{{ arch() }}/agent-cli-package.tar.gz'
-"http:cursor-cli".version_list_url = "https://cursor.com/install"
-"http:cursor-cli".version_regex = 'lab/(\d{4}\.\d{2}\.\d{2}-[0-9a-f]+)/'
-"http:cursor-cli".strip_components = 1
-"http:cursor-cli".bin_path = "bin"
-"http:cursor-cli".postinstall = 'mkdir -p "$MISE_TOOL_INSTALL_PATH/bin" && ln -sf ../cursor-agent "$MISE_TOOL_INSTALL_PATH/bin/cursor-agent" && ln -sf ../cursor-agent "$MISE_TOOL_INSTALL_PATH/bin/agent"'
-
 # =============================================================================
 # JavaScript / TypeScript — runtimes / npm CLIs / agent tooling
 # =============================================================================
@@ -51,9 +40,9 @@ pi = "latest"            # earendil-works/pi (TypeScript)
 
 # cloud / SaaS / DX (JS/TS)
 serverless = "latest"    # AWS 向けデプロイ framework（npm）
-wrangler = "latest"
 cloudflare-cf = "latest"
 devcontainer-cli = "latest"
+# wrangler = "latest"
 # graphite = "latest"      # Graphite CLI (TS 系)
 
 # frontend / lint / format / toys

@@ -46,7 +46,7 @@ description: 技術スタック パッケージ管理 ライブラリ説明
   - `activate_aggressive = false`（毎プロンプトで tool の PATH を先頭へ戻さない。venv 等が足した PATH を潰さないため）
   - 慣習的バージョンファイル（`.nvmrc` 等）は node / python / ruby / go のみ有効。`legacy_version_file` / `asdf_compat` は廃止済みで使わない
   - バックエンド: `cargo.binstall = true`、`pypi.uvx = true`、`npm.package_manager = "bun"`
-  - `http:` バックエンド: `http:coderabbit` / `http:cursor-cli`（公式 `install.sh` の代替）。coderabbit は `releases/latest/VERSION` で版を解決し `checksum_expr` で `SHA256SUMS` を照合、cursor-cli は `install.sh` 内の版を正規表現で取り、checksum 非公開のため lockfile 初回計算値で照合（初回は無検証）、同梱 `node` / `rg` を隠すため `postinstall` で `bin/` に `agent` / `cursor-agent` を作る。どちらも署名検証とリリース日（`minimum_release_age`）は効かない。対象は macOS / Linux（x64・arm64）で、Windows は `.chezmoiignore` が `.config/**` を配置しないため対象外。`make init` と devcontainer ビルドは 1 回あたり約 225 MB（cursor-cli 183 MB・coderabbit 41 MB）のダウンロードが増え、一過性の失敗で `mise i -y` が非 0 になっても `run_onchange_after_cli.sh.tmpl` は `|| echo` で続行し、残りのツールは入る（`mise install` の再実行で復旧）
+  - `http:` バックエンド: `http:coderabbit`（公式 `install.sh` の代替）。coderabbit は `releases/latest/VERSION` で版を解決し `checksum_expr` で `SHA256SUMS` を照合。署名検証とリリース日（`minimum_release_age`）は効かない。対象は macOS / Linux（x64・arm64）で、Windows は `.chezmoiignore` が `.config/**` を配置しないため対象外。`make init` と devcontainer ビルドは 1 回あたり約 41 MBのダウンロードが増え、一過性の失敗で `mise i -y` が非 0 になっても `run_onchange_after_cli.sh.tmpl` は `|| echo` で続行し、残りのツールは入る（`mise install` の再実行で復旧）
   - Rust は `rust.cargo_home` / `rust.rustup_home` を XDG（`~/.local/share`）に固定
   - mise 本体の導入元は `run_once_before_age.sh.tmpl`・`darwin/run_onchange_after_bootstrap.sh.tmpl`・`linux/run_onchange_after_cli.sh.tmpl`（`install.sh` は mise を入れない）
 

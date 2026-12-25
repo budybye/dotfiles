@@ -78,7 +78,7 @@ README.md と docs/ が運用・設計の正本です。
   - [ ] `packages.yaml` と `mise.toml` `[bootstrap.packages]` の entry の package parity 表を作り、必要 package が正本ちょうど1行に存在することを確認する
   - [ ] macOS の `Brewfile` と `mise.toml` の `brew:` / `brew-cask:` の重複を解消する (一覧を一本化するか、どちらかを正本に決める。現状は Brewfile だけにある cask 9 件 (`blender` / `cloudflare-warp` / `github` / `multipass` / `nani` / `onyx` / `raycast` / `windows-app` / `wireshark-app`) と formula 4 件 (`bash-completion` / `hashcat` / `ttyd` / `vegeta`) は bootstrap が入れない。逆に `mise.toml` だけにある有効な `brew:` / `brew-cask:` は無い。`mpd` / `mpc` / `ncmpcpp` / `orca` / `tradingview` は `Brewfile` と `mise.toml` の両方でコメントアウト済みで、`bcf` の削除対象ではない)
   - [ ] Linux bootstrap を CLI と GUI (xfce4, xrdp, pipewire 等) に分離し、CLI-only (slim image / minimal profile) には desktop stack を入れない。CI と Docker Full image は GUI まで検証するので `gui.sh` を実行する (意図的。Full image は Dockerfile が xfce4 / xrdp を先に入れ、`gui.sh` の追加 package は `light-locker` / `xscreensaver` を要求しないので RDP に影響しない)
-  - [ ] zed の curl installer を冪等な Mise task へ移し、`packages.yaml` の未使用の `curl:` を削除する（coderabbit は `http:coderabbit`、cursor は `http:cursor-cli` として `tools.toml` へ移行済み）
+  - [ ] zed の curl installer を冪等な Mise task へ移し、`packages.yaml` の未使用の `curl:` を削除する（coderabbit は `http:coderabbit`として `tools.toml` へ移行済み）
   - [ ] Docker CE apt repo 導入を Mise task 化する（`act` は `tools.toml` で導入済みで、curl 経路は存在しない）
 - [ ] 重複する Chezmoi install script を段階的に縮退
   - [ ] 縮退は parity 表と CLI/GUI 分離の完了後、baseline 監査 (M4) と security review の後に行う (darwin bootstrap / linux cli・gui script は早期 exit guard から)
