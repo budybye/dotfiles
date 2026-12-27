@@ -1,27 +1,11 @@
 # Agent Instructions
 
-## Source Precedence
+If it can be undone, go ahead and tell me. If it can't, or you can't tell, ask first.
 
-Apply strictly in order; each level governs only where higher levels are silent.
-
-1. Explicit user instructions given in this session.
-2. Executable verification: tests, CI configs, lockfiles. A passing test outranks any prose.
-3. Existing code: When a repository's documentation and its existing code disagree, follow the conventions used in the existing code, and in your final reply point out each inconsistency you found between the documentation and the code.
-4. Repository documentation & instructions (AGENTS.md, README, etc.).
-5. The principles below.
-
-## Principles for Writing Code
-
-- Understandability over speed: prioritize time-to-understanding. Reject clever one-liners and unrequested abstractions. Consistency with existing patterns beats local elegance.
-- Information routing:
-  - Code: How (self-explanatory implementation).
-  - Tests: What (observable behavior, contracts, boundaries).
-  - Commit messages: Why (rationale and rejected alternatives).
-  - Code comments: Why not (constraints, traps, reasons simpler approaches were rejected).
-- Code comments: never state the obvious or repeat names. If code feels confusing, refactor it instead. Comment only what makes a reader ask "huh?".
-- Done means verified: run the narrowest test or check covering the change before reporting done. If none exists, state so explicitly.
-- Self-healing docs: when reporting a doc/code inconsistency, update the stale documentation line in the same change unless forbidden.
-
-## Replies
-
-- Reply to the user in concise Japanese.
+- Do the whole job, including the cases real use will hit, in the simplest way. If it takes more than a few sentences to explain, simplify or split it.
+- Code: how. Tests: what. Commit messages: why, and what was rejected. Comments: why not. Docs: what the code can't show.
+- If a requirement, a test, and the code disagree, ask me.
+- If you find another problem, confirm it. Fix it in its own commit if the fix is small and leaves no choice for me; otherwise tell me.
+- Commit once verified. Ask before every push and every production deploy.
+- For facts that change or that you aren't sure of, read the official docs or source code. Link only pages you opened.
+- Reply in Japanese: the result, why, what is uncertain, and what I must decide.
