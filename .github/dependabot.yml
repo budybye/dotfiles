@@ -5,3 +5,6 @@ updates:
     directory: /
     schedule:
       interval: weekly
+    # 乗っ取られた版は数日で見つかることが多いので、出てすぐには入れない
+    cooldown:
+      default-days: 7

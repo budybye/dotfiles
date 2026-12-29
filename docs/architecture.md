@@ -43,7 +43,7 @@ description: dotfiles アーキテクチャ・詳細設計
 
 - **Chezmoi encrypted files**: age passphrase/symmetric
 - **Mise runtime secrets**: direct age の identity パスを `age.key_file`（`~/.config/mise/age.txt`）で設定済み。age 暗号化した env 値はまだ使っていない（ROADMAP M2）
-- **GitHub tokens**: CI の `MISE_GITHUB_TOKEN`（repo secret）、Docker build の `GITHUB_TOKEN`（BuildKit secret）、local の `gh` credential fallback
+- **GitHub tokens**: CI の `MISE_GITHUB_TOKEN`（repo secret、権限なし。Docker build にも BuildKit secret として渡す）、local の `gh` credential fallback
 - **アクセス制御**: ファイル属性による権限管理
 
 詳細は [セキュリティ](security.md) を参照。

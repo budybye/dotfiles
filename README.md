@@ -94,7 +94,7 @@ make docker-slim-build
 make up
 ```
 
-GitHub Actions では workflow の `secrets.GITHUB_TOKEN` を BuildKit secret として渡します。token を `.env`、Dockerfile の `ARG` / `ENV`、image layer に保存しないでください。`.env` と `.devcontainer/.env` は `.gitignore` 済み（追跡されるのは `.env.example` のみ）ですが、平文のため使いません。ルートの `mise.toml` の `[env] _.file = '.env'` はコメントアウトしてありますが、グローバルの `env_file = '.env'`（`mise/conf.d/settings.toml`）が cwd と全ての親ディレクトリの `.env` を、trust 確認も変数の絞り込みも無しで読み込みます。token を要求するのは `make docker-build` / `docker-slim-build`（これらに依存する `docker-run` を含む）で、`MISE_GITHUB_TOKEN` も `GITHUB_TOKEN` も無いと失敗します。`docker-pull` / `docker-slim-pull` / `docker-ghcr-run` は要求しません。
+GitHub Actions では repo secret の `MISE_GITHUB_TOKEN` を BuildKit secret として渡します。workflow の `secrets.GITHUB_TOKEN` は image を公開できるので、外部のツールを動かす build には渡しません。token を `.env`、Dockerfile の `ARG` / `ENV`、image layer に保存しないでください。`.env` と `.devcontainer/.env` は `.gitignore` 済み（追跡されるのは `.env.example` のみ）ですが、平文のため使いません。ルートの `mise.toml` の `[env] _.file = '.env'` はコメントアウトしてありますが、グローバルの `env_file = '.env'`（`mise/conf.d/settings.toml`）が cwd と全ての親ディレクトリの `.env` を、trust 確認も変数の絞り込みも無しで読み込みます。token を要求するのは `make docker-build` / `docker-slim-build`（これらに依存する `docker-run` を含む）で、`MISE_GITHUB_TOKEN` も `GITHUB_TOKEN` も無いと失敗します。`docker-pull` / `docker-slim-pull` / `docker-ghcr-run` は要求しません。
 
 ### GitHub token の差し替え
 

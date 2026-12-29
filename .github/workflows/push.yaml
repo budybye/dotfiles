@@ -13,6 +13,10 @@ on:
     - cron: "20 16 * * *"
       timezone: "Asia/Tokyo"
 
+# 書き込みは、要る job だけに足す
+permissions:
+  contents: read
+
 concurrency:
   # schedule は main と別グループ — workflow_dispatch / tag push がキャッシュ更新をキャンセルしない
   group: ${{ github.workflow }}-${{ github.event_name == 'schedule' && 'scheduled-cache-refresh' || github.ref }}
@@ -66,6 +70,7 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           ref: ${{ github.sha }}
+          persist-credentials: false
       # - name: Set up QEMU
       #   uses: docker/setup-qemu-action@v3
       - name: Docker meta
@@ -109,8 +114,9 @@ jobs:
           annotations: ${{ steps.meta.outputs.annotations }}
           push: ${{ github.event_name != 'schedule' }}
           outputs: ${{ github.event_name != 'schedule' && format('type=image,name={0},push-by-digest=true,name-canonical=true,push=true', env.REGISTRY_IMAGE) || '' }}
+          # GITHUB_TOKEN は packages: write を持つ。外部のツールを大量に動かす build には、権限なしの PAT を渡す
           secrets: |
-            github_token=${{ secrets.GITHUB_TOKEN }}
+            github_token=${{ secrets.MISE_GITHUB_TOKEN }}
 
       - name: Set digest
         if: github.event_name != 'schedule'
@@ -167,6 +173,7 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           ref: ${{ github.sha }}
+          persist-credentials: false
       - name: Set up Docker Buildx
         uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4
         with:
@@ -182,7 +189,7 @@ jobs:
       - name: Build devcontainer
         uses: devcontainers/ci@513af61f4de4f75d37e4438f184ba4358f0fc1ca # v0.3
         env:
-          MISE_GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }} # devcontainer.json の build secret が読む名前
+          MISE_GITHUB_TOKEN: ${{ secrets.MISE_GITHUB_TOKEN }} # devcontainer.json の build secret が読む。上と同じ理由で権限なし
           DOTFILES_REF: ${{ github.ref_name }}
           DOTFILES_REV: ${{ github.sha }}
         with:

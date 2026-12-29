@@ -169,7 +169,7 @@ README.md と docs/ が運用・設計の正本です。
 #### M8-4: supply chain とコンテナ (M4)
 
 - [x] `sheldon/plugins.toml` の 19 plugin を `rev` で固定した。更新は `sheldon-bump` (手順はファイル先頭)
-- [ ] (済: Actions の `uses:` を commit SHA に固定し、dependabot (`github-actions`、週次) を追加) dependabot に cooldown 7 日を足す。`permissions: contents: read` を全 workflow の既定にし (現状は `test.yaml` / `secrets.yaml` のみ。`push.yaml` は job 単位、`tag.yaml` の job は `contents: write`)、`MISE_GITHUB_TOKEN` は job 全体ではなく必要な step にだけ渡す。checkout に `persist-credentials: false` を付ける
+- [x] Actions の `uses:` を commit SHA に固定し、dependabot (週次、cooldown 7 日) で追う。全 workflow の既定を `contents: read` にし、`MISE_GITHUB_TOKEN` は要る step にだけ渡す。checkout は資格情報を残さない (タグを push する `tag.yaml` だけ残す)。image の build には `GITHUB_TOKEN` でなく権限なしの PAT を渡す
 - [ ] `privileged: true` (`.devcontainer/compose.yaml:11`、`devcontainer.json:23`、`Makefile:114,131`) が必要か確認して外す。djd の desktop image は privileged なしで xrdp のログインが通る
 - [x] `make git-commit` (`git add -A` から `push origin main` まで) を廃止した (jj 運用と矛盾し、作業中のトークンまで公開しうる)
 - [ ] jactionlint ([jdx/jactionlint](https://github.com/jdx/jactionlint)。`actionlint` とは別の tool で、`tools.toml` には未導入) と hadolint (`tools.toml` には導入済みだが lint では実行していない) を lint に入れる

@@ -15,7 +15,7 @@ description: dotfiles セキュリティ — 脅威モデルとレビューチ�
 | age 暗号化済み identity（通常の source ファイル） | `home/key.txt.age` | **スクリプト** | `encrypted_*` ではなく、`.chezmoiignore` の `key.txt*` で deploy 対象外の平文名ファイル。chezmoi は処理せず、`run_once_before_age.sh.tmpl`（`age` が true のときのみ）が `chezmoi age decrypt --passphrase` で `~/.config/chezmoi/key.txt` に復号する。復号後の identity を使う設定・script は repo 内に無い |
 | Chezmoi passphrase | encrypted dotfile の復号 | **ユーザー** | `chezmoi apply` / `chezmoi decrypt` 時に手動入力。`run_once_before_age.sh.tmpl` は `key.txt.age` を passphrase で復号し、平文 identity `~/.config/chezmoi/key.txt`（`600`）を生成する（`.chezmoi.toml.tmpl` の `[age]` はこの identity を参照しない） |
 | Mise direct-age | ランタイム API キー（age 暗号化した env 値は未使用、ROADMAP M2） | **mise** | `~/.config/mise/age.txt`（raw identity、Chezmoi と分離） |
-| GitHub token | Mise の公開 GitHub metadata 取得 | **外部 credential** | CI の `MISE_GITHUB_TOKEN`（repo secret）、Docker build の `GITHUB_TOKEN`（BuildKit secret）、local の `gh` credential fallback |
+| GitHub token | Mise の公開 GitHub metadata 取得 | **外部 credential** | CI の `MISE_GITHUB_TOKEN`（repo secret、権限なし。Docker build にも BuildKit secret として渡す）、local の `gh` credential fallback |
 | CI / Docker | secrets、private key | **テンプレート境界** | `GITHUB_ACTIONS=true`、`DOCKER=true`、encrypted files ignore |
 
 **原則:** Chezmoi は passphrase/symmetric のファイル暗号化を維持。Mise direct-age は runtime env 専用。両者の passphrase/key は共用しない。

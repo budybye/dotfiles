@@ -9,14 +9,19 @@ on:
     branches:
       - main
 
+permissions:
+  contents: read
+
 concurrency:
   group: ${{ github.workflow }}-${{ github.event.workflow_run.head_branch || github.ref }}
-  cancel-in-progress: true
+  # 途中で止めると、タグだけ付いてリリースやイメージが無い状態になる
+  cancel-in-progress: false
 
 jobs:
   release:
     if: ${{ github.event.workflow_run.conclusion == 'success' }}
     runs-on: ubuntu-26.04
+    timeout-minutes: 10
     permissions:
       contents: write # リリースを作成するために必要
       actions: write # push.yaml を workflow_dispatch で起動するために必要
@@ -26,6 +31,8 @@ jobs:
         with:
           ref: ${{ github.event.workflow_run.head_sha }}
           fetch-depth: 0
+          # 下の step がタグを push するので、資格情報を残す
+          persist-credentials: true
 
       - name: Create tag and release
         env:
@@ -51,7 +58,7 @@ jobs:
             new_tag="${major}.${minor}.$((patch + 1))"
             echo "新しいタグ: ${new_tag}"
 
-            if git ls-remote --tags origin "refs/tags/${new_tag}" | grep -q .; then
+            if [ -n "$(git ls-remote --tags origin "refs/tags/${new_tag}")" ]; then
               echo "タグ ${new_tag} は既にリモートに存在する（GHCR ビルドのみ再実行）"
             else
               git config --global user.email "github-actions[bot]@users.noreply.github.com"
