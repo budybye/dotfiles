@@ -1,0 +1,94 @@
+#!/usr/bin/env python3
+# MISE description="文書のリンク、見出し、パス、make / mise run のコマンド名が実在するかを調べる"
+"""外部 URL は調べない。ROADMAP の済んだ項目 (`- [x]`) は、消した物の記録なので対象外。"""
+import os
+import re
+import subprocess
+import sys
+from pathlib import Path
+from urllib.parse import unquote
+
+ROOT = Path(sys.argv[1] if len(sys.argv) > 1 else Path(__file__).parents[2]).resolve()
+os.chdir(ROOT)
+DOCS = [Path(p) for p in ("README.md", "AGENTS.md", "DESIGN.md", "ROADMAP.md")] + sorted(Path("docs").glob("*.md"))
+SHELL_FENCES = {"sh", "bash", "zsh", "shell", "console"}
+
+
+def lines(path):
+    """(行番号, 行, fence の言語。fence の外は None)"""
+    fence = None
+    for n, line in enumerate(path.read_text().splitlines(), 1):
+        if m := re.match(r"\s*(?:```|~~~)(\w*)", line):
+            fence = m[1] if fence is None else None
+        else:
+            yield n, line, fence
+
+
+def slugs(path):
+    """GitHub が見出しに付けるアンカー"""
+    seen = {}
+    for _, line, fence in lines(path):
+        if fence is None and (m := re.match(r"#{1,6}\s+(.+?)\s*#*$", line)):
+            text = re.sub(r"\[([^\]]*)\]\([^)]*\)", r"\1", m[1])
+            slug = re.sub(r"[^\w\- ]", "", text.lower()).replace(" ", "-")
+            seen[slug] = seen.get(slug, -1) + 1
+            yield f"{slug}-{seen[slug]}" if seen[slug] else slug
+
+
+def git(*args):
+    return subprocess.run(["git", *args], capture_output=True, text=True).stdout
+
+
+def mise_tasks():
+    yield from re.findall(r'^\[tasks\."?([^\]"]+)"?\]', Path("mise.toml").read_text(), re.M)
+    for p in Path("mise-tasks").rglob("*"):
+        if p.is_file():
+            yield ":".join(p.relative_to("mise-tasks").parts)
+
+
+targets = set(re.findall(r"^([a-z][\w-]*):", Path("Makefile").read_text(), re.M))
+tasks = set(mise_tasks())
+# 今ある名前に加え、過去にあった名前も見る。消した物への言及を見つけるため (CI は fetch-depth: 0)。
+roots = {p.name for p in Path(".").iterdir()} | {
+    p.split("/")[0] for p in git("-c", "core.quotePath=false", "log", "--name-only", "--format=").splitlines()
+}
+errors = []
+
+for doc in DOCS:
+    for n, line, fence in lines(doc):
+        if re.match(r"\s*- \[x\]", line):
+            continue
+
+        def report(message):
+            errors.append(f"{doc}:{n}: {message}")
+
+        code = re.findall(r"`([^`]+)`", line) if fence is None else []
+        if fence is None:
+            for link in re.findall(r"\]\(([^)\s]+)[^)]*\)", re.sub(r"`[^`]*`", "", line)):
+                if re.match(r"[a-z]+:", link):
+                    continue
+                path, _, anchor = unquote(link).partition("#")
+                target = doc.parent / path if path else doc
+                if not target.exists():
+                    report(f"リンク先が無い: {link}")
+                elif anchor and target.suffix == ".md" and anchor not in slugs(target):
+                    report(f"見出しが無い: {link}")
+            for token in " ".join(code).split():
+                token = re.sub(r":\d[\d,:-]*$", "", token.strip("'\"(),;、。").removeprefix("./"))
+                if "/" not in token or token.split("/")[0] not in roots or re.search(r"[*<>{}\[\]|=@$…]", token):
+                    continue
+                # chezmoi の起点は home/ (.chezmoiroot) なので、そこからの書き方も認める
+                if not Path(token).exists() and not Path("home", token).exists() and not git("check-ignore", token):
+                    report(f"パスが無い: {token}")
+        elif fence in SHELL_FENCES:
+            code = [re.sub(r"(^|\s)#.*", "", line)]
+        for span in code:
+            for name in re.findall(r"(?<![\w./-])make ((?!-)[\w-]+)(?![\w*=-])", span):
+                if name not in targets:
+                    report(f"make のターゲットが無い: {name}")
+            for name in re.findall(r"(?<![\w./-])mise run ((?!-)[\w:-]+)(?![\w*:-])", span):
+                if name not in tasks:
+                    report(f"mise のタスクが無い: {name}")
+
+print(*errors, sep="\n", file=sys.stderr)
+sys.exit(bool(errors))

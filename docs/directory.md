@@ -27,6 +27,7 @@ description: directory ファイル情報説明
 │   ├── release.yml                 # Release note の changelog 分類
 │   └── workflows/                  # GitHub Actions（流れは docs/tech.md「GitHub Actions パイプライン」）
 │       ├── push.yaml               # semver タグ push → GHCR（latest はここだけ）
+│       ├── lint.yaml               # push → 文書のリンク・パス・コマンド名を検査
 │       ├── secrets.yaml            # push → gitleaks で履歴全体を検査（既知は .gitleaksignore）
 │       ├── tag.yaml                # test 成功後 → semver タグ + Release
 │       └── test.yaml               # main push → インストール検証（paths-ignore は docs/** と直下の *.md のみ）
@@ -299,6 +300,7 @@ description: directory ファイル情報説明
 ├── .chezmoiroot                    # Chezmoiルート設定
 ├── .editorconfig                   # エディタ設定
 ├── .gitignore                      # Git除外設定
+├── mise-tasks/                     # mise task の本体（lint/docs = `mise run lint:docs`）
 ├── mise.toml                       # mise task（help のみ。.env を読む [env] はコメントアウト中）
 ├── install.sh                      # 初期インストールスクリプト
 ├── Makefile                        # ビルド・管理スクリプト
@@ -345,7 +347,7 @@ description: directory ファイル情報説明
 
 - `home/`: ホームディレクトリ設定ファイル（chezmoi ソース状態）
 - `.chezmoiroot`: Chezmoi ルートディレクトリマーカー（`home`を指す）
-- `mise.toml`（ルート）: mise task 定義（`help` のみ）。`.env` を読む `[env] _.file = '.env'` はコメントアウト中
+- `mise.toml`（ルート）: mise task 定義（`help` のみ。`lint:docs` は `mise-tasks/lint/docs`）。`.env` を読む `[env] _.file = '.env'` はコメントアウト中
 
 ### Chezmoi 設定ファイル
 

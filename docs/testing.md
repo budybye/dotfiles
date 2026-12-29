@@ -25,6 +25,7 @@ make test
 make verify
 make doctor
 make audit
+mise run lint:docs
 ```
 
 - `make check`: `chezmoi diff --exclude=encrypted,externals` で適用差分を確認（暗号化ファイル・external は除外）
@@ -33,6 +34,7 @@ make audit
 - `make verify`: `chezmoi verify` で適用先が source と一致するか確認し、差分があれば失敗する（script の構文検証ではない）
 - `make doctor`: Chezmoi の環境診断
 - `make audit`: `mise audit` で導入中の tool の既知の脆弱性を調べ、1 件でもあれば失敗する（修正版が未公開のものも含む。CI では実行しない）
+- `mise run lint:docs`: 文書のリンク、見出し、パス、コマンド名が実在するか調べる（CI の `lint.yaml` と同じ）
 
 秘密情報が必要な処理は、CI や共有ログへ passphrase・token を出力しません。
 

@@ -237,7 +237,7 @@ Raycast 起動ルールは karabiner 側に**存在しない**(ホットキー�
 | `tui.editor.cursorWordLeft` | `alt+left` + `alt+b` |
 | `tui.editor.cursorWordRight` | `alt+right` + `alt+w` |
 
-- 設定値は既定を**置換**する。pi 既定(`docs/keybindings.md`)は `cursorWordLeft = alt+left, ctrl+left, alt+b` / `cursorWordRight = alt+right, ctrl+right, alt+f` なので、`ctrl+left/right` と `alt+f` による語移動は現在使えない。ghostty は `Alt+→` を `esc:f`(`Alt+f`)として送るため、`cursorWordRight` に `alt+f` を足さない限り pi では `Alt+→` でも語右移動しない。
+- 設定値は既定を**置換**する。pi 既定(pi 本体の `keybindings.md`)は `cursorWordLeft = alt+left, ctrl+left, alt+b` / `cursorWordRight = alt+right, ctrl+right, alt+f` なので、`ctrl+left/right` と `alt+f` による語移動は現在使えない。ghostty は `Alt+→` を `esc:f`(`Alt+f`)として送るため、`cursorWordRight` に `alt+f` を足さない限り pi では `Alt+→` でも語右移動しない。
 - `~/.pi/agent/keybindings.json`(`app.editor.external = alt+e` / `app.message.dequeue = alt+q` の 2 件)は chezmoi 管理外の残存ファイル。`PI_CODING_AGENT_DIR=~/.config/pi/agent`(`dot_profile`)のため pi は読まず、実効なし(削除しても挙動は変わらない)。
 
 ### omp(`keybindings.yml` なし)

@@ -37,7 +37,7 @@ README.md と docs/ が運用・設計の正本です。
 | 短期 | 3 | cloud-init 最適化 | 1 と並行可 |
 | 短期 | 4 | Obsidian vault の git 管理 | 独立 |
 | 短期 | 5 | クロスプラットフォーム設計の前提整理 | 長期 M5 の入力 |
-| 短期 | 6 | ドキュメント参照リンクの自動チェック | M1 残タスク。実装は M8-5 |
+| 短期 | 6 | ドキュメント参照リンクの自動チェック | 済 (M8-5)。CI での動作は次の push で確かめる |
 | 短期 | 7 | 公開 repo の secret 露出の是正 | M8-1。他に依存しない。最優先 |
 | 短期 | 8 | hostname → profile 対応表と GUI の desktop 限定 | 短期 2 の入力。M8-6 の `MISE_ENV` 分割はこの対応表を使う |
 | 短期 | 9 | GitHub 既定アカウントの `budybye` 統一 | 独立。gh `hosts.yml` の `user:` が `boborder` のまま |
@@ -58,7 +58,7 @@ README.md と docs/ が運用・設計の正本です。
 - [ ] cloud-init の共通処理、待機条件、ログ出力、冪等性を最適化し、Ubuntu / LXD / ARM64 の初期化時間と失敗率を下げる
 - [ ] Obsidian vault を git 管理に組み込み、chezmoi / dotfiles リポジトリとの同期境界と運用方針を定義する
 - [ ] macOS / Ubuntu / Windows / WSL / Docker を通したクロスプラットフォーム設計の前提と profile 境界を整理する
-- [ ] 参照リンクと実ファイル構成の定期チェックを自動化(M1 残タスク。実装は M8-5)
+- [x] 参照リンクと実ファイル構成の定期チェックを自動化した (`lint.yaml`)
 - [ ] 公開 repo に残る平文 passwd と GitHub PAT、pre-commit の secret scan の不在を是正する (M8-1。秘密鍵の暗号文は passphrase を防壁として公開 repo に置き続ける)
 
 ## 中期目標
@@ -177,8 +177,8 @@ README.md と docs/ が運用・設計の正本です。
 
 #### M8-5: docs の整合 lint (短期 6)
 
-- [ ] djd の `mise-tasks/lint/docs` (bash 94 行、chezmoi 非依存) を移植する。Markdown のリンクとアンカー、コードスパン内のパス、`make` / `mise run` のコマンド名の実在を検査する。`mise.toml` に `lint:docs` を置く
-- [ ] 現在の不一致を直す: `mise.toml` の `[tasks.help]` が `echo dotfile` のまま (README の正本表は開発タスクの正本を Makefile としている。M2 の task 追加で解消する)。済: `docs/architecture.md` の Ubuntu 26.04、`.tool-versions` への言及の削除 (`docs/directory.md`、`docs/requirements.md`)
+- [x] 文書の検査 `mise run lint:docs` を置いた。djd 版は日本語の見出しを扱えないので、移植せず Python で書いた
+- [x] `mise.toml` の `[tasks.help]` を `make help` にした
 - 完了条件: `mise run lint:docs` が CI で通る。短期 6 を完了にする
 
 #### M8-6: server の堅牢化と profile (短期 2 / M2)

@@ -5,5 +5,5 @@
 
 [tasks.help]
 description = 'help command'
-run = "echo dotfile"
+run = "make help"
 alias = 'h' # `mise h or mise run h`
