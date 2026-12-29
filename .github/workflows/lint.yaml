@@ -1,5 +1,5 @@
-name: Lint docs
-# 文書のリンク、見出し、パス、コマンド名が実在するかを調べる。test.yaml は文書だけの push では動かないので分ける。
+name: Lint
+# 導入せずに分かる誤りを、どの branch の push でも調べる。test.yaml は main と手動だけで、文書だけの push では動かない。
 on:
   push:
 
@@ -20,3 +20,27 @@ jobs:
           fetch-depth: 0 # 消した名前への言及も見つける
           persist-credentials: false
       - run: python3 mise-tasks/lint/docs # mise を入れずに済むよう、直接動かす
+
+  code:
+    runs-on: ubuntu-26.04
+    timeout-minutes: 10
+    env:
+      MISE_TRUSTED_CONFIG_PATHS: ${{ github.workspace }}
+      # 各 task が使う tool だけを入れる
+      MISE_TASK_RUN_AUTO_INSTALL: "true"
+      MISE_GITHUB_TOKEN: ${{ secrets.MISE_GITHUB_TOKEN }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - uses: jdx/mise-action@7e2b3c3d1450331892809a84e22e30e3f52c1e92 # v5.5.0
+        with:
+          version: 2026.12.21
+          install: false
+      - run: mise run lint:workflows
+      - run: mise run lint:shell
+      - name: cloud-init
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq --no-install-recommends cloud-init netplan.io
+          mise run lint:cloud-init

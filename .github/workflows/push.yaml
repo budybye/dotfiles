@@ -99,7 +99,8 @@ jobs:
 
       - name: Build and push by digest
         id: build
-        uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7
+        # cache を書けるのは main の schedule とタグだけで、PR の workflow は無い
+        uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7 # arbitre ignore=cache-poisoning
         with:
           context: .devcontainer
           file: .devcontainer/${{ matrix.flavor.dockerfile }}

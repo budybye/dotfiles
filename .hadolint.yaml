@@ -1,0 +1,6 @@
+failure-threshold: warning
+ignored:
+  - DL3008 # apt の版は固定しない。base image と build した日で決まり、古い版は archive から消える
+  - DL3002 # 最後が root なのは、entrypoint が利用者を作り、xrdp を起動するため
+  - DL3003 # WORKDIR に替えると、clone した directory が後の段の作業場所になる
+  - DL4006 # pipe は printf から base64 への 1 か所だけ

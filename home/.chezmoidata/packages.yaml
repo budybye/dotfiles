@@ -134,7 +134,7 @@ packages:
       - "Docker.DockerDesktop"
       - "Brave.Brave"
       - "twpayne.chezmoi"
-      - "fastfetch"
+      - "Fastfetch-cli.Fastfetch"
       - "jj-vcs.jj"
       - "ZedIndustries.Zed"
     scoop:

@@ -1,7 +1,8 @@
 name: Tag and Release
 # test workflow が main で成功したときだけタグとリリースを作成する
 on:
-  workflow_run:
+  # main の push で成功した test だけを受ける。artifact も event の中身も使わない
+  workflow_run: # arbitre ignore=dangerous-triggers
     workflows:
       - Run Test install dotfiles
     types:
@@ -19,7 +20,8 @@ concurrency:
 
 jobs:
   release:
-    if: ${{ github.event.workflow_run.conclusion == 'success' }}
+    # test.yaml は手でも動かせるので、push で始まったものだけをリリースする
+    if: ${{ github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event == 'push' }}
     runs-on: ubuntu-26.04
     timeout-minutes: 10
     permissions:

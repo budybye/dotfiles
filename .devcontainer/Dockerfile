@@ -45,7 +45,7 @@ RUN apt-get install -y \
     dbus-x11 \
     xorgxrdp \
     xrdp && \
-    apt remove -y light-locker xscreensaver
+    apt-get remove -y light-locker xscreensaver
 
 # 必須パッケージをインストール
 RUN apt-get install -y \

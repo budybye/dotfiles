@@ -7,24 +7,22 @@ config:
     locale: ja_JP.utf8
     hostname: vm
     fqdn: vm.lxd
-    system_info:
-      distro: ubuntu
-      default_user:
-        name: budybye
-        home: /home/budybye
-        shell: /bin/bash
-        sudo: ["ALL=(ALL) NOPASSWD:ALL"]
-        groups: [users,adm,staff,sudo,ssl-cert,xrdp]
-        # パスワードは置かない。RDP を使う時は、起動後に `sudo passwd <利用者>` で決める
-        lock_passwd: true
+    # image が作る既定の利用者を置き換える
+    user:
+      name: budybye
+      shell: /bin/bash
+      sudo: ["ALL=(ALL) NOPASSWD:ALL"]
+      groups: [users,adm,staff,sudo,ssl-cert,xrdp]
+      # パスワードは置かない。RDP を使う時は、起動後に `sudo passwd <利用者>` で決める
+      lock_passwd: true
     groups: [users,adm,sudo,ssl-cert,xrdp]
-    ssh_import_id:
-    - gh:budybye
+    # ssh_import_id は使わない。GitHub の匿名の上限（60 回/時）に当たると、起動全体が失敗になる
+    ssh_authorized_keys:
+    - ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIC9+qnJxEuf/eJrpeGWahUpYh38PVHt+X9nZslctV/en budybye
     ssh_pwauth: false
     package_upgrade: true
     package_update: true
     packages:
-    - ssh-import-id
     - openssh-server
     - gnupg
     - wget

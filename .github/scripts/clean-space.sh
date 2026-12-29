@@ -2,9 +2,12 @@
 # GitHub-hosted の Ubuntu runner の容量を空ける(make init が容量を使い切るため)
 #   clean-space.sh        docker image と、大きい不要 directory を消す
 #   clean-space.sh full   さらに /opt の一部と、不要な apt package も消す(ubuntu-amd64 用)
-# act ではホストの docker に対して prune が走り、ホストのイメージが消えるので何もしない
+# 手元の docker のイメージまで消えるので、GitHub の runner 以外（act、自前の runner、手動の実行）では何もしない
 set -eu
-[ -n "${ACT:-}" ] && exit 0
+if [ "${RUNNER_ENVIRONMENT:-}" != github-hosted ] || [ -n "${ACT:-}" ]; then
+  echo "GitHub の runner ではないので、何もしない"
+  exit 0
+fi
 
 df -h
 docker image prune --all --force || true

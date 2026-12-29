@@ -1,0 +1,26 @@
+#!/usr/bin/env bash
+#MISE description="cloud-init/ の設定を公式の schema で調べる（cloud-init が入った Linux で動かす）"
+set -euo pipefail
+cd "$(dirname "$0")/../.."
+tmp="$(mktemp -d)"
+trap 'rm -rf "$tmp"' EXIT
+
+# lxd.yaml は LXD の profile なので、中の user-data だけを取り出す。PyYAML は cloud-init の依存で必ずある
+/usr/bin/python3 -c 'import sys, yaml; print(yaml.safe_load(open(sys.argv[1]))["config"]["user.user-data"])' \
+  cloud-init/lxd.yaml >"$tmp/lxd.yaml"
+
+failed=0
+check() { # check <表示名> <schema の種類> <file>
+  # 非推奨の書き方は警告だけで終了コード 0 になるので、出力も見る
+  if out="$(cloud-init schema -t "$2" -c "$3" 2>&1)" && ! grep -qiE 'deprecat|invalid' <<<"$out"; then
+    echo "ok   $1"
+  else
+    echo "FAIL $1"
+    printf '%s\n' "$out"
+    failed=1
+  fi
+}
+for f in cloud-init/{multipass.yaml,orbstack.yaml,template.cfg,user-data}; do check "$f" cloud-config "$f"; done
+check cloud-init/lxd.yaml cloud-config "$tmp/lxd.yaml"
+check cloud-init/network-config network-config cloud-init/network-config
+exit "$failed"

@@ -1,0 +1,2 @@
+# 改行は LF にそろえる。Windows で checkout しても shell script が動くようにするため
+* text=auto eol=lf

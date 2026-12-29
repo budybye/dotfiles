@@ -2,7 +2,6 @@
 hostname: rpi
 manage_etc_hosts: true
 packages:
-- ssh-import-id
 - avahi-daemon
 - pkg-config
 - apt-transport-https
@@ -22,8 +21,6 @@ apt:
     };
 package_update: true
 package_upgrade: true
-package_autoremove: true
-package_cleanup: true
 # package_reboot_if_required: true
 
 users:
@@ -33,16 +30,12 @@ users:
   shell: /bin/bash
   # パスワードは置かない。sudo と RDP に要るので、起動後に ubuntu で入り `sudo passwd budybye` で決める
   lock_passwd: true
-  # top-level の ssh_import_id は default user にしか適用されないため、ユーザーごとに指定する
-  ssh_import_id:
-  - gh:budybye
-  # GitHub の回数制限で ssh_import_id が失敗しても入れるように、公開鍵を直接書く
+  # top-level の ssh_authorized_keys は default user にしか適用されないため、ユーザーごとに指定する
+  # ssh_import_id は使わない。GitHub の匿名の上限（60 回/時）に当たると、起動全体が失敗になる
   ssh_authorized_keys:
   - &key ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIC9+qnJxEuf/eJrpeGWahUpYh38PVHt+X9nZslctV/en budybye
 
 # default user (ubuntu) 用
-ssh_import_id:
-- gh:budybye
 ssh_authorized_keys:
 - *key
 ssh_pwauth: false
@@ -56,7 +49,6 @@ runcmd:
 keyboard:
   model: pc105
   layout: jp
-  variant:
   options: ctrl:nocaps
 
 # On first boot, set the (default) ubuntu user's password to "ubuntu" and

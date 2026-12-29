@@ -6,6 +6,8 @@ on:
     paths-ignore:
       - "docs/**"
       - "*.md"
+  # branch で試す: gh workflow run test.yaml --ref <branch>
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -62,7 +64,7 @@ jobs:
           docker run --rm \
             -e GITHUB_ACTIONS -e MISE_GITHUB_TOKEN \
             -v "${PWD}:/src" -w /src \
-            debian:trixie-slim \
+            debian:trixie-slim@sha256:faa19aad47c2bab02ff384beff2e98af8a452d6a089015a639b502e123d48979 \
             bash -c 'apt-get update -qq && apt-get install -y -qq git make ca-certificates && make init'
 
   darwin:
@@ -121,9 +123,7 @@ jobs:
           lxc profile create dev && \
           lxc profile edit dev < cloud-init/lxd.yaml
           lxc launch ubuntu:26.04 ubuntu -p default -p dev
-          lxc exec ubuntu -- cloud-init status --wait || true
-          lxc exec ubuntu -- tail -8 /var/log/cloud-init.log
-          lxc exec ubuntu -- cat /home/budybye/.ssh/authorized_keys || true
+          bash .github/scripts/ci-cloud-init.sh ubuntu budybye
           lxc exec ubuntu -- ls -la /home/budybye/dotfiles
           lxc exec ubuntu -- sh -c 'echo "$SHELL"'
           lxc exec ubuntu -- cat /etc/os-release
@@ -144,7 +144,6 @@ jobs:
       - name: Launch container
         run: |
           lxc launch ubuntu:26.04 rpi --config=user.user-data="$(cat cloud-init/user-data)"
-          lxc exec rpi -- cloud-init status --wait || true
-          lxc exec rpi -- tail -8 /var/log/cloud-init.log
+          bash .github/scripts/ci-cloud-init.sh rpi budybye
           lxc exec rpi -- cat /etc/os-release
           lxc config set core.https_address :8443

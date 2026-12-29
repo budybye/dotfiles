@@ -8,36 +8,31 @@ keyboard:
 hostname: vm
 fqdn: vm.local
 groups: [users,sudo,adm,ssl-cert,xrdp,docker]
-system_info:
-  default_user:
-    distro: ubuntu
-    name: ubuntu
-    # パスワードは置かない。RDP を使う時は、起動後に `sudo passwd <利用者>` で決める
-    lock_passwd: true
-    home: /home/ubuntu
-    uid: 1000
-    gid: 1000
-    groups: [users,sudo,adm,ssl-cert,xrdp,docker]
-    shell: /bin/bash
-    sudo: ["ALL=(ALL) NOPASSWD:ALL"]
+# image が作る既定の利用者（users の default）に足す設定
+user:
+  name: ubuntu
+  # パスワードは置かない。RDP を使う時は、起動後に `sudo passwd <利用者>` で決める
+  lock_passwd: true
+  groups: [users,sudo,adm,ssl-cert,xrdp,docker]
+  shell: /bin/bash
+  sudo: ["ALL=(ALL) NOPASSWD:ALL"]
 
 users:
 - default
 - name: budybye
   # パスワードは置かない。sudo と RDP に要るので、起動後に ubuntu で入り `sudo passwd budybye` で決める
   lock_passwd: true
-  home: /home/budybye
   uid: 1024
-  gid: 1024
   groups: [users,sudo,adm,ssl-cert,xrdp,docker]
   shell: /usr/bin/zsh
-  ssh_import_id:
-  - gh:budybye
-  
+  # ssh_import_id は使わない。GitHub の匿名の上限（60 回/時）に当たると、起動全体が失敗になる
+  ssh_authorized_keys:
+  - &key ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIC9+qnJxEuf/eJrpeGWahUpYh38PVHt+X9nZslctV/en budybye
+
 ssh_pwauth: false
-# default user (ubuntu) に github の ssh key を登録する。budybye は users 側の ssh_import_id で別途登録
-ssh_import_id:
-- gh:budybye
+# default user (ubuntu) 用。budybye は users 側で別に登録する
+ssh_authorized_keys:
+- *key
 
 apt:
   sources:
@@ -110,8 +105,6 @@ apt:
 
 package_update: true
 package_upgrade: true
-package_autoremove: true
-package_cleanup: true
 # package_reboot_if_required: true
 snap:
   commands:
@@ -121,13 +114,12 @@ packages:
 - binfmt-support
 - docker-ce
 - docker-ce-cli
-- docker-compose
+- docker-compose-plugin
 - containerd.io
 - jq
-- qemu-user-static
+- qemu-user-binfmt
 - skopeo
 
-- ssh-import-id
 - avahi-daemon
 - openssh-server
 - lsb-release

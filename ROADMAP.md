@@ -22,7 +22,7 @@ README.md と docs/ が運用・設計の正本です。
 - Chezmoi がテンプレート、設定、暗号化ファイル、OS・host 分岐を管理する。これを mise に移し、chezmoi をなくす (M2。未着手)
 - Mise がツール、Linux (apt) と macOS (brew / brew-cask) の package bootstrap、macOS defaults を持つ。darwin の bootstrap script は `mise bootstrap packages apply --manager brew` / `--manager brew-cask` で適用し、`brew bundle` と mas はコメントアウト中。`Brewfile` は `bf` / `bcf` / `bb` だけが読む別の一覧で、`mise.toml` と重複して内容が一致しない
 - Makefile は既存利用者と CI の互換入口として維持する
-- GitHub Actions の `test.yaml` は複数 OS で `make init` を実行し、LXD で cloud-init を起動する (`powershell` / `windows-11-arm64` / `wsl2` は package 導入または checkout のみ。`lxd` / `rpi` は cloud-init の終了コードを無視する)。Docker image の build と GHCR 公開は `push.yaml` (SemVer tag push と手動実行。日次の schedule は BuildKit cache の更新のみ) が行い、`test.yaml` は image を build しない
+- GitHub Actions の `test.yaml` は複数 OS で `make init` を実行し、LXD で cloud-init を起動する (`powershell` / `windows` は package 導入または checkout のみ)。Docker image の build と GHCR 公開は `push.yaml` (SemVer tag push と手動実行。日次の schedule は BuildKit cache の更新のみ) が行い、`test.yaml` は image を build しない
 - SemVer git tag がリリースバージョンの単一ソースである
 
 ## 目標の優先順位
@@ -87,14 +87,14 @@ chezmoi をなくし、package、OS 設定、tool、dotfiles、復号を mise �
 
 #### M2-1: 検証の土台を直す (段階 0)
 
-- [ ] `test.yaml` に `workflow_dispatch` を足し、branch でも動かせるようにする
-- [ ] `lxd` と `rpi` の `cloud-init status --wait || true` から `|| true` を外し、`systemctl is-active xrdp` も見る。先に `ssh_import_id` を `ssh_authorized_keys` に替える。GitHub の匿名の上限 (60 回/時) に当たると、鍵の取得だけで失敗するため
-- [ ] cloud-init の schema 不適合を直し、`cloud-init schema -c` を CI に足す: `multipass.yaml` と `template.cfg` の `home` / `gid`、3 file の `package_autoremove` / `package_cleanup`、`template.cfg` の `health-check` と `snap.commands`、`user-data` の空の `variant`、`network-config` の `eth0` の位置。`lxd.yaml` の `home` も同じ
-- [ ] `clean-space.sh` を GitHub の runner だけで動かす (今は `ACT` だけを見るので、別の道具で手元で動かすと Docker image が消える)
-- [ ] `arbitre` を `lint.yaml` に足し、今の 3 件を直すか、理由を書いて除く: `push.yaml` の cache、`tag.yaml` の `workflow_run`、`test.yaml` の `debian:trixie-slim` (digest で固定)
-- [ ] `hadolint` と `shellcheck` を lint に足す
-- [ ] `packages.yaml` の WinGet の `fastfetch` を `Fastfetch-cli.Fastfetch` に直す。`.gitattributes` に `* text=auto eol=lf` を書く
-- 完了条件: `test.yaml` を branch で動かして全 job が成功する。cloud-init の file を 1 つ壊すと失敗する
+- [x] `test.yaml` に `workflow_dispatch` を足し、branch でも動かせるようにした。`tag.yaml` は push で始まった test だけを受ける
+- [x] `lxd` と `rpi` の `cloud-init status --wait` の失敗と警告を job の失敗にし、xrdp と SSH の公開鍵も見る (`.github/scripts/ci-cloud-init.sh`)。`ssh_import_id` は、GitHub の匿名の上限で失敗するので `ssh_authorized_keys` に替えた
+- [x] cloud-init の 5 file の schema 不適合を直し、`mise run lint:cloud-init` を CI に足した。Ubuntu 26.04 に無い `docker-compose` と `qemu-user-static` も、`docker-compose-plugin` と `qemu-user-binfmt` に替えた
+- [x] `clean-space.sh` を GitHub の runner だけで動かす
+- [x] `arbitre`、`hadolint`、`shellcheck` を `lint.yaml` に足した
+- [x] WinGet の `fastfetch` を `Fastfetch-cli.Fastfetch` に直し、`.gitattributes` に `* text=auto eol=lf` を書いた
+- [ ] branch で `test.yaml` と `lint.yaml` を動かし、全 job が成功することを見る
+- 完了条件: `test.yaml` を branch で動かして全 job が成功する。cloud-init の file を 1 つ壊すと失敗する (手元で確認済み)
 
 #### M2-2: 版を固定する (段階 1)
 
@@ -123,7 +123,7 @@ chezmoi をなくし、package、OS 設定、tool、dotfiles、復号を mise �
 - [ ] Windows の 2 種類の runner で、checkout を `--config-dir home/private_dot_config/mise` で指定して `--dry-run` を実行する。設計文書の `--from` の手順は、M2-6 の後でだけ使える
 - 完了条件: `debian:trixie-slim` の root と `ubuntu:26.04` の一般ユーザーで、`install.sh` が 2 回続けて成功する。存在しない package を足した branch で `test.yaml` が失敗する
 
-#### M2-4: RDP、SSH、Docker、`.env` を安全にする (段階 1)
+#### M2-4: RDP、SSH、Docker を安全にする (段階 1)
 
 - [ ] `config.rdp.toml` と `tasks/setup/rdp` を置く: TLS だけ、root 不可、汎用の転送 session を消す。xrdp の再起動は設定が変わったときだけ。RDP で接続中なら後に回す
 - [ ] 音は apt の `pipewire-module-xrdp` と `pulseaudio-utils` にし、PulseAudio の module の build をやめる
@@ -133,7 +133,6 @@ chezmoi をなくし、package、OS 設定、tool、dotfiles、復号を mise �
 - [ ] Docker の公開 port を `127.0.0.1` に限る。`ip` に加えて `default-network-opts` も書く。前者だけでは compose の network に効かない
 - [ ] apt に `--force-confold` を設定する。`xrdp.ini` を書き換えた後の更新が、質問で止まるため
 - [ ] desktop container から `privileged` を外す (Dev Container は Docker in Docker のため残す)。container ごとに xrdp の TLS 鍵を作り直す。`privileged` が無いと Brave などは sandbox を作れず起動しないので、Full image の menu の項目にだけ `--no-sandbox` を付ける
-- [ ] `env_file = '.env'` を、`~/.env` だけを読む設定に替える。clone しただけの repo の `.env` を読まない
 - [ ] `tests/desktop.sh`: 別 container から RDP でログインし、XFCE、Brave の起動、`xrdp-sink` / `xrdp-source`、`/sec:rdp` と root の拒否、ログアウト後に daemon が残らないことを見る
 - [ ] `tests/server.sh`: systemd のある container か VM で、`authorized_keys` が無いと `10-dotfiles.conf` を書かずに失敗すること、鍵だけの SSH、`3389` の範囲、公開 port、再起動後の service を見る。先に読まれる sshd の設定でパスワードを許すと、適用が失敗することも見る
 - 完了条件: 2 つの test が CI で成功し、対照 (`security_layer=negotiate`、パスワードを許す設定) では失敗する

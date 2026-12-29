@@ -66,7 +66,7 @@ if [ -n "${GITHUB_ACTIONS:-}" ] || [ -n "${DOCKER:-}" ] || [ -n "${SANDBOX:-}" ]
   CHEZMOI_INIT_FLAGS+=(--error-on-conflict)
 fi
 
-echo "chezmoi init --apply ${CHEZMOI_INIT_FLAGS[@]+"${CHEZMOI_INIT_FLAGS[@]}"} --source=${DOTFILES_DIR}"
+echo "chezmoi init --apply ${CHEZMOI_INIT_FLAGS[*]-} --source=${DOTFILES_DIR}"
 
 # exec で新たなプロセスを起動して、現在のプロセスを置き換える
 exec "${CHEZMOI}" init --apply ${CHEZMOI_INIT_FLAGS[@]+"${CHEZMOI_INIT_FLAGS[@]}"} "--source=${DOTFILES_DIR}"

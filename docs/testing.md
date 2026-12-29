@@ -26,6 +26,8 @@ make verify
 make doctor
 make audit
 mise run lint:docs
+mise run lint:workflows
+mise run lint:shell
 ```
 
 - `make check`: `chezmoi diff --exclude=encrypted,externals` で適用差分を確認（暗号化ファイル・external は除外）
@@ -34,7 +36,12 @@ mise run lint:docs
 - `make verify`: `chezmoi verify` で適用先が source と一致するか確認し、差分があれば失敗する（script の構文検証ではない）
 - `make doctor`: Chezmoi の環境診断
 - `make audit`: `mise audit` で導入中の tool の既知の脆弱性を調べ、1 件でもあれば失敗する（修正版が未公開のものも含む。CI では実行しない）
-- `mise run lint:docs`: 文書のリンク、見出し、パス、コマンド名が実在するか調べる（CI の `lint.yaml` と同じ）
+- `mise run lint:docs`: 文書のリンク、見出し、パス、コマンド名が実在するか調べる
+- `mise run lint:workflows`: workflow を arbitre、Dockerfile を hadolint で調べる
+- `mise run lint:shell`: 追跡している shell script を shellcheck で調べる。`.tmpl` と zsh の file は対象外
+- `mise run lint:cloud-init`: `cloud-init/` を公式の schema で調べる。非推奨の書き方も失敗にする。cloud-init と netplan が入った Linux で動かす（macOS では動かない）
+
+`lint:*` は、CI の `lint.yaml` が全 branch の push で動かすものと同じです。
 
 秘密情報が必要な処理は、CI や共有ログへ passphrase・token を出力しません。
 
@@ -90,19 +97,19 @@ hyperfine -N --warmup 3 --runs 12 "$E -i -c exit" "$E -l -i -c exit" "$E -l -c t
 | GitHub Actions workflow | YAML 構文、変更 job の実行、失敗時の log / summary |
 | docs / path rename | 全リンク、実在パス、README / ROADMAP の参照 |
 
-この表の確認は手動です。CI が実行するのは `make init`（`GITHUB_ACTIONS=true` の 1 profile）、LXD の cloud-init 起動、tag / 日次の image build、push ごとの secret scan（`secrets.yaml` の gitleaks）だけです。`bash -n` / `shellcheck` / `lychee` / hadolint / actionlint は workflow にも Make target にもありません。
+この表の確認は手動です。CI が実行するのは `make init`（`GITHUB_ACTIONS=true` の 1 profile）、LXD の cloud-init 起動、tag / 日次の image build、push ごとの lint（`lint.yaml`）と secret scan（`secrets.yaml` の gitleaks）だけです。外部 URL の検査（`lychee`）は workflow にも Make target にもありません。
 
 ## CI 検証境界
 
-`.github/workflows/test.yaml` は main push だけで動き（`pull_request` なし）、`paths-ignore` の `docs/**` と repo 直下の `*.md`（`README.md` など）の変更だけでは動きません。`*` は `/` を含まないため、それ以外の場所の `*.md`（`home/` 配下の `AGENTS.md` など）の変更では動きます。主な job は次の境界を検証します。
+`.github/workflows/test.yaml` は main push と手動（`gh workflow run test.yaml --ref <branch>`）で動き（`pull_request` なし。手動の実行はリリースしない）、`paths-ignore` の `docs/**` と repo 直下の `*.md`（`README.md` など）の変更だけでは動きません。`*` は `/` を含まないため、それ以外の場所の `*.md`（`home/` 配下の `AGENTS.md` など）の変更では動きます。主な job は次の境界を検証します。
 
 | Job | 環境 | 検証 |
 | --- | --- | --- |
 | `ubuntu` | Ubuntu 26.04（amd64 / arm64） | `make init`（終了コードのみ）。`ci-make-init.sh` で包み、33 分で終わらなければ process の状況を注釈に出して失敗にする |
 | `debian` | Debian 13 の最小 image（docker run） | git・curl・sudo が無い root から `make init`（終了コードのみ。amd64 / arm64） |
 | `darwin` | macOS | `make init`（終了コードのみ） |
-| `lxd` | Ubuntu + LXD | cloud-init、container 起動、OS 情報（cloud-init の終了コードは無視。`make init` は実行しない） |
-| `rpi` | Ubuntu arm64 + LXD | `cloud-init/user-data` の cloud-init、OS 情報（cloud-init の終了コードは無視） |
+| `lxd` | Ubuntu + LXD | cloud-init が警告なしで終わる、xrdp が動く、SSH の公開鍵がある（`.github/scripts/ci-cloud-init.sh`。`make init` は実行しない） |
+| `rpi` | Ubuntu arm64 + LXD | `cloud-init/user-data` で同じ検査 |
 | `powershell` | Windows | Scoop で `curl` / `make` / `git` を入れるだけ（chezmoi は実行しない） |
 | `windows` | Windows（arm64 / `windows-2025`） | checkout のみ（WSL は使わない） |
 

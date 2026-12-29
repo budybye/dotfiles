@@ -31,7 +31,7 @@ except urllib.error.HTTPError as e:
 PY
 )
 
-if echo "$RESPONSE" | grep -q '<code>429</code>'; then
+if grep -q '<code>429</code>' <<<"$RESPONSE"; then
   echo "NDLサーチAPIが混雑しています（429）。数分待って再実行してください。" >&2
   exit 2
 fi
