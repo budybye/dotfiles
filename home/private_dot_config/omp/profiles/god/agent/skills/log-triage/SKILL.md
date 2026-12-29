@@ -9,11 +9,11 @@ description: 貼り付けられたエラーログ・スタックトレース・�
 
 ## 状況の判別
 
-最初に状況を 1 つ決め、報告の 1 行目に書く。
+最初に状況を 1 つ決める。
 
 | 状況 | 判別の手がかり | 最初の一手 | 編集 |
 | --- | --- | --- | --- |
-| 本番の障害 | 本番の URL、5xx の多発、利用者への影響。「本番」「落ちた」 | 被害を止める（ロールバックか機能の無効化）のが先。ログを保全してから原因を追う [SRE-TROUBLESHOOT] | 戻す操作を先に |
+| 本番の障害 | 本番の URL、5xx の多発、利用者への影響。「本番」「落ちた」 | 原因の究明より、被害を止めるのが先 [SRE-TROUBLESHOOT]。ログを保全し、戻す操作（ロールバックか機能の無効化）のコマンドと影響を示して、実行してよいか聞く。返事を待つ間に、読み取りだけで原因を追う | 本番に触る操作は承認後 |
 | 初回の失敗 | ログが貼られ、指示が 0〜1 行 | 下の手順 1〜8 | する |
 | 修正後の再発 | 「まだ失敗」「直っていない」 | 前回の仮説と結果を読み返し、前提（実行している版・環境・読んだファイル）を確かめてから手順 1 へ。棄却した仮説は引き継ぐ [DEBUGGING-BOOK] | する |
 | レビュー（原因だけ） | 「原因だけ」「調べて」「直さないで」 | 手順 1〜4 で止め、原因・根拠・修正案を報告する | しない |
@@ -65,4 +65,4 @@ description: 貼り付けられたエラーログ・スタックトレース・�
 
 ## 根拠
 
-角括弧の ID は出典を指す。主な土台は、Google *Site Reliability Engineering* 12 章 Effective Troubleshooting [SRE-TROUBLESHOOT]、Zeller *The Debugging Book* [DEBUGGING-BOOK]、Zeller と Hildebrandt の Delta Debugging [DELTA-DEBUGGING]、`git bisect` の公式文書 [GIT-BISECT]。題名・URL・各規則との対応は [references/sources.md](references/sources.md) にあり、根拠を問われたときと、規則の例外を判断するときに読む。
+角括弧の ID は [references/sources.md](references/sources.md) の出典を指す。根拠を問われたときと、規則の例外を判断するときに読む。

@@ -14,7 +14,7 @@ t-wada（和田卓人）さんの考え方に基づく、テスト設計・実�
 
 ## 状況の判別
 
-最初に、依頼の言葉とコードの状態から開始点を 1 つ決め、報告の 1 行目に書く。
+最初に、依頼の言葉とコードの状態から開始点を 1 つ決める。
 
 | 状況 | 判別の手がかり | 開始点 |
 | --- | --- | --- |
@@ -48,10 +48,10 @@ t-wada（和田卓人）さんの考え方に基づく、テスト設計・実�
 ## 完了条件
 
 - 新しい期待振る舞いのRedは未実装の振る舞いで失敗し、バグ修正の回帰テストは既存欠陥で失敗することを確認した。
-- Characterization Testの通過を失敗扱いせず、Greenでは最短の実装に留めた。
+- Characterization Testの通過を失敗扱いせず、Green ではテストが求める範囲だけを実装した。
 - Refactor 後もテストが通り、公開される振る舞いが変わっていない。
 - テストリストを更新し、次にRedにする 1 件を選んだ（残りが無ければ完了）。
 
 ## 根拠
 
-角括弧の ID は出典を指す。主な土台は、Kent Beck「Canon TDD」と和田卓人による翻訳 [CANON-TDD]、Kent Beck 著・和田卓人 訳『テスト駆動開発』[TDDBE]、和田卓人「自動テストとテスト駆動開発、その全体像」[TWADA-OVERVIEW]、Michael Feathers の Characterization Testing [CHARACTERIZATION]。題名・URL・各規則との対応は [references/sources.md](references/sources.md) にあり、根拠を問われたときと、規則の例外を判断するときに読む。
+角括弧の ID は [references/sources.md](references/sources.md) の出典を指す。根拠を問われたときと、規則の例外を判断するときに読む。

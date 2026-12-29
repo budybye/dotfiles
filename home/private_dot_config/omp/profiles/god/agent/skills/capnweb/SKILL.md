@@ -9,7 +9,7 @@ Use Cap'n Web as an object-capability RPC layer for JavaScript runtimes. The off
 
 ## Situation
 
-Decide one situation from the request wording and the repository state, and state it in the first line of your reply.
+Decide one situation from the request wording and the repository state.
 
 | Situation | Signals | First move | Edits | Read |
 | --- | --- | --- | --- | --- |
@@ -53,4 +53,4 @@ Load a reference only when its route matches the task. For API design or integra
 
 ## Grounds
 
-Bracketed IDs name sources. The main ones are the official Cap'n Web documentation [CW-SECURITY, CW-CONCEPTS, CW-TRANSPORTS, CW-PROTOCOL], the repository and CHANGELOG [CW-REPO], the Cap'n Proto RPC documentation on promise pipelining [CAPNP-RPC], and Mark Miller's object-capability thesis [ROBUST-COMPOSITION]. Titles, URLs, and the rule-to-source map are in [references/sources.md](references/sources.md); read it when asked why a rule holds or when the installed version behaves differently. In a finding, cite the evidence (`path:line`) and the source ID; say "convention" when a rule has none.
+Bracketed IDs point to [references/sources.md](references/sources.md). Read it when asked why a rule holds or when the installed version behaves differently. In a finding, cite the evidence (`path:line`) and the source ID; say "convention" when a rule has none.

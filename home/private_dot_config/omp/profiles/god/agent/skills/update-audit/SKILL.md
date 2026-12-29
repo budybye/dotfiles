@@ -9,7 +9,7 @@ description: 依存とツールチェーンを「なるべく全て最新」に�
 
 ## 状況の判別
 
-最初に、依頼の言葉とリポジトリの状態から状況を 1 つ決め、報告の 1 行目に書く。
+最初に、依頼の言葉とリポジトリの状態から状況を 1 つ決める。
 
 | 状況 | 判別の手がかり | 最初の一手 | 編集 |
 | --- | --- | --- | --- |
@@ -70,4 +70,4 @@ description: 依存とツールチェーンを「なるべく全て最新」に�
 
 ## 根拠
 
-角括弧の ID は出典を指す。主な土台は、Renovate の Upgrade best practices [RENOVATE]、OpenSSF Scorecard のチェック [SCORECARD]、NIST SSDF の第三者コンポーネントの実践 [SSDF]、Semantic Versioning [SEMVER]。題名・URL・各規則との対応は [references/sources.md](references/sources.md) にあり、根拠を問われたときと、規則の例外を判断するときに読む。
+角括弧の ID は [references/sources.md](references/sources.md) の出典を指す。根拠を問われたときと、規則の例外を判断するときに読む。

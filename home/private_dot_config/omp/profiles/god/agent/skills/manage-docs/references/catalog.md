@@ -1,6 +1,6 @@
 ## Catalog (which files exist, what each owns)
 
-Terms, Placement, and the Router live in `SKILL.md`; this file only names files.
+Terms and routes live in `SKILL.md`; this file only names files.
 
 ### Minimal profile (omission is default)
 
@@ -48,7 +48,7 @@ Add only when:
 | `./DESIGN.md` | What is seen / operated | State, data flow; logo-to-3D headings without source |
 | `./ROADMAP.md` | What / when / how far (**or** issues, one side) | Duplicating requirements; undated horizon buckets |
 | `./docs/archive/` (optional) | Retired docs kept for history | Live intent; second spec source |
-| `README` / `CONTRIBUTING` | Human door; runtime quotes only (see Placement) | Intent source; root scripts copied into every package |
+| `README` / `CONTRIBUTING` | Human door; runtime quotes only (see "Where things live" in `SKILL.md`) | Intent source; root scripts copied into every package |
 
 Diagrams only when they carry the file's job. Duplicate tables: link. Split only per [`bloat.md`](bloat.md); add `guidance.md` only per the Minimal profile.
 
@@ -61,5 +61,5 @@ Diagrams only when they carry the file's job. Duplicate tables: link. Split only
 Keep this block short.
 
 - Read `AGENTS.md` → matching `docs/*` only
-- Intent in `docs/`; runtime in code. Conflict → code; then drift fix or `problems.md`
+- Intent in `docs/`; runtime facts in code. A wrong quote → fix the doc; a requirement that disagrees with the code → ask
 - Requirement add/remove is human except factual drift sync

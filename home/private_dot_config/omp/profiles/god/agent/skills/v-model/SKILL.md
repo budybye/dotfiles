@@ -40,7 +40,7 @@ W の補足: 左の成果物（要件・設計）と、右のテスト設計も�
 
 ## 状況の判別
 
-最初に、依頼の言葉とリポジトリの状態から状況を 1 つ決め、報告の 1 行目に書く。
+最初に、依頼の言葉とリポジトリの状態から状況を 1 つ決める。
 
 | 状況 | 判別の手がかり | 最初の一手 | 編集 | 進め方 |
 | --- | --- | --- | --- | --- |
@@ -133,4 +133,4 @@ bash scripts/trace-check.sh [-p 正規表現] 仕様のパス... -- テストの
 
 ## 根拠
 
-角括弧の ID は出典を指す。主な土台は、NASA Systems Engineering Handbook（検証と妥当性確認の定義、4 つの検証方法、要件の書き方、検証マトリクス）[NASA-SE]、ISTQB Foundation Level シラバス（開発の各活動に対応するテスト活動、早期のレビュー、影響分析）[ISTQB]、Spillner の W モデル [W-MODEL]。題名・URL・各規則との対応は [references/sources.md](references/sources.md) にあり、根拠を問われたときと、規則の例外を判断するときに読む。
+角括弧の ID は [references/sources.md](references/sources.md) の出典を指す。根拠を問われたときと、規則の例外を判断するときに読む。

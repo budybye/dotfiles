@@ -19,7 +19,7 @@ Make surgical edits. Do not restructure paragraphs, reorder arguments, or change
 
 ## Situation
 
-Decide one situation from the request wording and what you were given, and state it in the first line of your reply.
+Decide one situation from the request wording and what you were given.
 
 | Situation | Signals | What you do | Edits |
 | --- | --- | --- | --- |
@@ -41,23 +41,23 @@ No fix verb means Review. In every situation report patterns, never authorship: 
 
 ## The tell catalog
 
-| Tell | Why it erodes trust | Fix |
-| --- | --- | --- |
-| Meta throat-clearing — announcing the point before making it: "It is worth noting that…", "There is a failure mode worth naming…", "Here is the tension." | Wastes the reader's time; signals padding. | Delete the frame. State the thing. |
-| Demonstrative kicker — a vague "This/That + verdict" fragment tacked after a sentence: "That instinct backfires.", "This is where the risk hides.", "That is the whole point." | Formulaic filler rhythm; the "verdict" usually restates the prior sentence. | Cut it, or fold the idea into the sentence; pivot the next sentence with a real transition ("But…"). |
-| Puffery adverbs — genuinely, truly, deeply, structurally, fundamentally. | Intensifiers that add heat, not light. | Delete. If the claim needs the adverb to be true, the claim is weak. |
-| Importance-flagging — "Speed is not a footnote here.", "This matters.", "Make no mistake." | Tells the reader what to feel instead of earning it. | Show the consequence directly. |
-| Clever metaphor flourish — "an authorization bug wearing the costume of a performance optimization." | Reads as a model performing wit. | State it plainly: "an authorization bug." |
-| Grandiose prediction — "will define the next decade", "changes everything", "the future of X". | Overclaiming; lowers credibility in serious writing. | Cut or scope to a concrete, defensible claim. |
-| Rule-of-three reflex — every list padded to three parallel items. | Predictable cadence; the third item is often filler. | Vary list length. Keep two if two is true. |
-| Antithesis overuse — "not X, but Y" as a tic in paragraph after paragraph. | One is rhetoric; five is a template. | Keep the load-bearing one; rewrite the rest as plain statements. |
-| Correlative bloat — "not only… but also", "whether… or". | Scaffolding that inflates simple sentences. | Split or simplify. |
-| Hedged confidence — "It's important to consider…", "One might argue…", "In many ways…". | Sounds authoritative while committing to nothing. | Take the position or cut the sentence. |
-| Section-closing summary — a final sentence that restates what the paragraph just said. | Redundant. A weak signal: typical of older models [WP-SIGNS]. | Delete if it adds nothing. |
-| Trailing participle clause — a sentence ending in ", highlighting…", ", underscoring…", ", reflecting…" [WP-SIGNS, REINHART-2025]. | Adds analysis-sounding commentary with no content. | Cut the clause, or make it a sourced claim of its own. |
-| Vague attribution — "experts say", "observers note", "many believe" [WP-SIGNS]. | Borrows authority from nobody. | Name the source or cut. |
-| Copula avoidance — "serves as", "stands as", "boasts/features/offers" where "is" or "has" would do [WP-SIGNS]. | Inflates plain statements. | Use "is" / "has". |
-| Overused lexicon — shifts with each model generation. Sourced: delve, tapestry, testament, underscore, showcase, pivotal, crucial, intricate, meticulous, commendable, landscape [WP-SIGNS, KOBAK-2025, LIANG-2024, REINHART-2025]. Reported for newer models on weak evidence: leverage, foster, prioritize, multifaceted, dependable, steady, quietly. | Statistically flagged AI vocabulary. A cluster is the signal; a single hit is not [GRAY-2024]. | Swap for plain words or cut. Read the list literally: a synonym of a listed word is not a tell [WP-SIGNS]. Plain-word swaps in references/tells.md — load per the step-2 trigger, not for a single hit. |
+| Tell | Fix |
+| --- | --- |
+| Meta throat-clearing — announcing the point before making it: "It is worth noting that…", "There is a failure mode worth naming…", "Here is the tension." | Delete the frame. State the thing. |
+| Demonstrative kicker — a vague "This/That + verdict" fragment tacked after a sentence: "That instinct backfires.", "This is where the risk hides.", "That is the whole point." | Cut it, or fold the idea into the sentence; pivot the next sentence with a real transition ("But…"). |
+| Puffery adverbs — genuinely, truly, deeply, structurally, fundamentally. | Delete. If the claim needs the adverb to be true, the claim is weak. |
+| Importance-flagging — "Speed is not a footnote here.", "This matters.", "Make no mistake." | Show the consequence directly. |
+| Clever metaphor flourish — "an authorization bug wearing the costume of a performance optimization." | State it plainly: "an authorization bug." |
+| Grandiose prediction — "will define the next decade", "changes everything", "the future of X". | Cut or scope to a concrete, defensible claim. |
+| Rule-of-three reflex — every list padded to three parallel items. | Vary list length. Keep two if two is true. |
+| Antithesis overuse — "not X, but Y" as a tic in paragraph after paragraph. | Keep the load-bearing one; rewrite the rest as plain statements. |
+| Correlative bloat — "not only… but also", "whether… or". | Split or simplify. |
+| Hedged confidence — "It's important to consider…", "One might argue…", "In many ways…". | Take the position or cut the sentence. |
+| Section-closing summary — a final sentence that restates what the paragraph just said. Weak signal: typical of older models [WP-SIGNS]. | Delete if it adds nothing. |
+| Trailing participle clause — a sentence ending in ", highlighting…", ", underscoring…", ", reflecting…" [WP-SIGNS, REINHART-2025]. | Cut the clause, or make it a sourced claim of its own. |
+| Vague attribution — "experts say", "observers note", "many believe" [WP-SIGNS]. | Name the source or cut. |
+| Copula avoidance — "serves as", "stands as", "boasts/features/offers" where "is" or "has" would do [WP-SIGNS]. | Use "is" / "has". |
+| Overused lexicon — shifts with each model generation. Sourced: delve, tapestry, testament, underscore, showcase, pivotal, crucial, intricate, meticulous, commendable, landscape [WP-SIGNS, KOBAK-2025, LIANG-2024, REINHART-2025]. Reported for newer models on weak evidence: leverage, foster, prioritize, multifaceted, dependable, steady, quietly. | A cluster is the signal; a single hit is not [GRAY-2024]. Swap for plain words or cut. Read the list literally: a synonym of a listed word is not a tell [WP-SIGNS]. Plain-word swaps in references/tells.md — load per the step-2 trigger, not for a single hit. |
 
 Structural tells:
 
@@ -102,6 +102,7 @@ The test: could the author defend this choice if asked? If yes, keep it. Slop ca
 ## Guardrails
 
 - Never change facts, numbers, names, citations, or technical claims during a phrasing pass. The accident this guards against is meaning drift: rewording quietly narrows or widens the author's qualifiers ("often" → "always", "some teams" → "teams"). If your rewording changes scope, you changed meaning — revert.
+- A formulaic sentence can still carry a claim. Keep the claim in plain words ("This is not merely a rename, it is a statement about ownership" → "The new name says which team owns it"); delete the sentence only when no claim is left.
 - One tell fixed cleanly beats three fixed clumsily.
 - Very long piece: work section by section, carrying voice notes across sections so rhythm calls stay local.
 - Slop-dense piece: when more than half the sentences carry a tell, phrase-by-phrase edits are the wrong tool — say the piece reads machine-drafted and offer a section-level rewrite instead. A rewrite is bound by the same rules: keep every load-bearing claim and voice marker, pass the author-defense test, and check you did not flatten the piece into uniform short sentences — that only trades one slop shape for another.
@@ -112,4 +113,4 @@ The test: could the author defend this choice if asked? If yes, keep it. Slop ca
 
 ## Grounds
 
-Bracketed IDs name sources. The main ones are Wikipedia's "Signs of AI writing" [WP-SIGNS] and the corpus studies of LLM vocabulary and style [KOBAK-2025, LIANG-2024, REINHART-2025]. Titles, URLs, and the rule-to-source map are in [references/sources.md](references/sources.md); read it when the author asks why something was flagged or when a call is contested. Catalog rows with no ID are editorial convention, and the report says so when asked.
+Bracketed IDs point to [references/sources.md](references/sources.md). Read it when asked why a rule holds or when a rule seems not to fit. Rules listed there as convention have no source.

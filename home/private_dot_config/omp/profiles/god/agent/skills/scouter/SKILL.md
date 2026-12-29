@@ -10,6 +10,7 @@ description: Web 調査の入口（fetch URL / read page / summarize link / YouT
 ## 取得する前に決める
 
 - **欲しいのが 1〜2 項目で、取得先に公開 API がある**なら API を直接叩く。scouter はブラウザ起動や待機を挟むので、本文全体が要らない場面では遅い。例: Bluesky のプロフィールは `public.api.bsky.app/xrpc/app.bsky.actor.getProfile?actor=<handle>`、X のポストは `cdn.syndication.twimg.com/tweet-result?id=<id>&token=a`、arXiv のメタデータは `export.arxiv.org/api/query?id_list=<id>`
+- **HTML の一部（一覧、表、価格など）だけを抜く**なら、本文全体を取らずに `ax` スキルを使う
 - **本文・字幕・文書全体を読む**なら `bin/scouter <url>`
 
 ## scouter の使い方

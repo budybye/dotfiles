@@ -14,6 +14,7 @@ Reached and checked on 2026-12-04. When a rule in the skill and a source disagre
 ## Conventions (no source)
 
 - The source ranking (CI > manifest > comments; code > README).
-- The Router's row order, the one-question fallback, and **blocked** when non-interactive.
+- The order of the routes, the one-question fallback, and stopping when nobody can answer.
+- Asking when a requirement disagrees with the code, instead of letting the code win.
 - Never treating an external URL as a runtime source.
-- Placement by purpose alone. SWE-DOCS also asks each document to name its primary audience.
+- Placing files by purpose alone. SWE-DOCS also asks each document to name its primary audience.
