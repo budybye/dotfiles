@@ -12,8 +12,8 @@ system_info:
   default_user:
     distro: ubuntu
     name: ubuntu
-    lock_passwd: false
-    passwd: ubuntu
+    # パスワードは置かない。RDP を使う時は、起動後に `sudo passwd <利用者>` で決める
+    lock_passwd: true
     home: /home/ubuntu
     uid: 1000
     gid: 1000
@@ -24,8 +24,8 @@ system_info:
 users:
 - default
 - name: budybye
-  lock_passwd: false
-  passwd: budybye
+  # パスワードは置かない。sudo と RDP に要るので、起動後に ubuntu で入り `sudo passwd budybye` で決める
+  lock_passwd: true
   home: /home/budybye
   uid: 1024
   gid: 1024

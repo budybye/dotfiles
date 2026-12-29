@@ -11,12 +11,12 @@ config:
       distro: ubuntu
       default_user:
         name: budybye
-        passwd: budybye
         home: /home/budybye
         shell: /bin/bash
         sudo: ["ALL=(ALL) NOPASSWD:ALL"]
         groups: [users,adm,staff,sudo,ssl-cert,xrdp]
-        lock_passwd: false
+        # パスワードは置かない。RDP を使う時は、起動後に `sudo passwd <利用者>` で決める
+        lock_passwd: true
     groups: [users,adm,sudo,ssl-cert,xrdp]
     ssh_import_id:
     - gh:budybye
