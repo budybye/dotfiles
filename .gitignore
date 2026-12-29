@@ -4,6 +4,13 @@
 .env.*
 !.env.example
 
+# 鍵とローカル専用の設定（暗号化した *.age は対象外）
+age.txt
+*.pem
+*.key
+rclone.conf
+*.local
+
 # omp が実行時に作る lock（symlink 経由で repo に書かれる）
 config.yml.lock
 
