@@ -438,11 +438,6 @@ if command -v byobu >/dev/null 2>&1; then
   export BYOBU_CONFIG_DIR="${XDG_CONFIG_HOME}/byobu"
 fi
 
-if command -v ipfs >/dev/null 2>&1; then
-  mkdir -p "${XDG_CONFIG_HOME}/ipfs"
-  export IPFS_PATH="${XDG_CONFIG_HOME}/ipfs"
-fi
-
 if command -v starship >/dev/null 2>&1; then
   mkdir -p "${XDG_CACHE_HOME}/starship" "${XDG_CONFIG_HOME}/starship"
   export STARSHIP_CONFIG="${XDG_CONFIG_HOME}/starship/starship.toml"

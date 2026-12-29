@@ -411,21 +411,10 @@ if command -v cloudflared >/dev/null 2>&1; then
   fi
 fi
 
-if command -v element-desktop >/dev/null 2>&1; then
-  alias elem="element-desktop"
-fi
-
 if command -v openssl >/dev/null 2>&1; then
   function sec() {
     ENV_FILE="${ENV_FILE:-.env}"
     echo "${1:-SECRET}=$(openssl rand -base64 32)" >> "${ENV_FILE}" && ls
-  }
-fi
-
-# ipfs
-if command -v ipfs >/dev/null 2>&1; then
-  function pin() {
-    ipfs add -r -p -q --cid-version 1 "${@:-${HOME}/data}"
   }
 fi
 

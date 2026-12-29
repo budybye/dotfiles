@@ -26,7 +26,6 @@ description: directory ファイル情報説明
 │   ├── dependabot.yml              # GitHub Actions の SHA 固定を週次で更新
 │   ├── release.yml                 # Release note の changelog 分類
 │   └── workflows/                  # GitHub Actions（流れは docs/tech.md「GitHub Actions パイプライン」）
-│       ├── ipfs.yaml               # main push → IPFS ピン
 │       ├── push.yaml               # semver タグ push → GHCR（latest はここだけ）
 │       ├── secrets.yaml            # push → gitleaks で履歴全体を検査（既知は .gitleaksignore）
 │       ├── tag.yaml                # test 成功後 → semver タグ + Release
@@ -130,8 +129,6 @@ description: directory ファイル情報説明
 │   │   ├── cursor/                 # Cursor 設定
 │   │   │   ├── docs.json
 │   │   │   └── mcp.json
-│   │   ├── element/                # Matrixクライアント
-│   │   │   └── config.json
 │   │   ├── fastfetch/              # システム情報表示
 │   │   │   └── config.jsonc
 │   │   ├── fcitx5/                 # 入力メソッド

@@ -46,11 +46,6 @@
 			"type": "html"
 		},
 		{
-			"name": "ipfs docs",
-			"url": "https://docs.ipfs.tech",
-			"type": "html"
-		},
-		{
 			"name": "XDG Base Directory Specification",
 			"url": "https://specifications.freedesktop.org/basedir-spec/latest",
 			"type": "html"

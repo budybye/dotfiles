@@ -83,19 +83,6 @@ install_cursor() {
   echo "cursor installed."
 }
 
-install_element_desktop() {
-  if command -v element-desktop >/dev/null 2>&1; then
-    echo "element desktop already installed."
-  else
-    $sudo apt-get install -y wget apt-transport-https
-    $sudo wget -O /usr/share/keyrings/element-io-archive-keyring.gpg https://packages.element.io/debian/element-io-archive-keyring.gpg
-    echo "deb [signed-by=/usr/share/keyrings/element-io-archive-keyring.gpg] https://packages.element.io/debian/ default main" | $sudo tee /etc/apt/sources.list.d/element-io.list
-    $sudo apt-get update
-    $sudo apt-get install -y element-desktop
-    echo "element desktop installed."
-  fi
-}
-
 install_ferdium() {
   if command -v ferdium >/dev/null 2>&1; then
     echo "ferdium already installed."
@@ -415,7 +402,6 @@ install_gui
 install_brave_browser
 # install_cursor
 # install_cloudflare_warp # systemd 必須？
-# install_element_desktop
 install_ferdium
 install_ghostty
 install_github_desktop

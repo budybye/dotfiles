@@ -186,8 +186,8 @@ README は概要、`docs/` は詳細という責務分離を前提とします�
 
 ### [optional] Linux デスクトップ・導入済みの補助ツール
 
-- [Element](https://element.io/)（Matrix。`run_onchange_after_gui.sh` が導入）· [Fcitx5](https://github.com/fcitx/fcitx5) · [Fusuma](https://github.com/iberianpig/fusuma)
-- [jjui](https://github.com/idursun/jjui) · [Meilisearch](https://www.meilisearch.com/)（`tools.toml`）· [IPFS](https://ipfs.io/)（`ipfs.yaml` が履歴の mirror を pin）
+- [Fcitx5](https://github.com/fcitx/fcitx5) · [Fusuma](https://github.com/iberianpig/fusuma)
+- [jjui](https://github.com/idursun/jjui) · [Meilisearch](https://www.meilisearch.com/)（`tools.toml`）
 
 ### [optional] 未導入（設定ではコメントアウト中・導入設定なし）
 

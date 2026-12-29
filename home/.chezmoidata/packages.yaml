@@ -120,7 +120,6 @@ packages:
       # - "ferdium"
       # - "chromium"
       # - "clipboard"
-      # - 'element-desktop'
       # - "bruno"
       # - "microk8s"
       # - 'bitwarden'

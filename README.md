@@ -180,7 +180,7 @@ WSL2、Windows、FreeBSD は将来対応予定です。対応範囲と package �
 - `home/.chezmoidata/`: OS、package、環境差分のデータ
 - `home/private_dot_config/mise/`: Mise の tool 設定
 - `.devcontainer/`: Dockerfile、Compose、Dev Container 設定
-- `.github/workflows/`: test、release、GHCR build、IPFS pin workflow
+- `.github/workflows/`: test、release、GHCR build、secret scan の workflow
 - `docs/`: 設計、運用、セキュリティ、トラブルシューティング
 
 ## ドキュメント
@@ -224,7 +224,6 @@ WSL2、Windows、FreeBSD は将来対応予定です。対応範囲と package �
 - `test.yaml`: main push 後の install test
 - `tag.yaml`: test 成功後の SemVer tag と release 作成
 - `push.yaml`: Full、Slim、Dev image の amd64 / arm64 build と GHCR publish
-- `ipfs.yaml`: main push ごとに repo 全体を mirror して IPFS に pin
 - `secrets.yaml`: push ごとに gitleaks で履歴全体を検査（既知の検出は `.gitleaksignore`）
 
 ## Chezmoi の基本操作

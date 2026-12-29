@@ -116,7 +116,7 @@ README.md と docs/ が運用・設計の正本です。
 - [x] mise の `lockfile = true` (`lockfile_platforms = ["macos-arm64"]`、グローバル tool は `mise lock --global`) を有効化
 - [x] グローバルの mise `yes` を削除し `activate_aggressive = false` にした。`env_file = '.env'` は意図的に復活させた (cwd と全ての親ディレクトリの `.env` を trust 確認・変数の絞り込み無しで読むため、未信頼 repo の `.env` も効く)。root `mise.toml` の `[env] _.file = '.env'` はコメントアウトしてあり何も足さない
 - [x] claude `settings.json` の `permissions.allow` を read-only・開発ループのコマンドに絞り、`ask` (git push、`chezmoi execute-template`) と `deny` (secret・破壊的操作) を追加
-- [x] `home/private_dot_config/ipfs/` を tree から削除した (PrivKey は公開 git 履歴と `ipfs.yaml` の pin に残る。M8-1)
+- [x] `home/private_dot_config/ipfs/` を tree から削除した (PrivKey は公開 git 履歴と過去の IPFS pin に残る。`ipfs.yaml` も廃止した)
 
 ### M6: Mise 最適化と軽量化
 
@@ -169,7 +169,7 @@ README.md と docs/ が運用・設計の正本です。
 #### M8-4: supply chain とコンテナ (M4)
 
 - [ ] `sheldon/plugins.toml` の 20 plugin に `rev` を付ける (現状 0 件)。更新手順をファイル先頭に書く
-- [ ] (済: Actions の `uses:` を commit SHA に固定し、dependabot (`github-actions`、週次) を追加) dependabot に cooldown 7 日を足す。`permissions: contents: read` を全 workflow の既定にし (現状は `test.yaml` / `secrets.yaml` のみ。`push.yaml` / `ipfs.yaml` は job 単位、`tag.yaml` の job は `contents: write`)、`MISE_GITHUB_TOKEN` は job 全体ではなく必要な step にだけ渡す。checkout に `persist-credentials: false` を付ける
+- [ ] (済: Actions の `uses:` を commit SHA に固定し、dependabot (`github-actions`、週次) を追加) dependabot に cooldown 7 日を足す。`permissions: contents: read` を全 workflow の既定にし (現状は `test.yaml` / `secrets.yaml` のみ。`push.yaml` は job 単位、`tag.yaml` の job は `contents: write`)、`MISE_GITHUB_TOKEN` は job 全体ではなく必要な step にだけ渡す。checkout に `persist-credentials: false` を付ける
 - [ ] `privileged: true` (`.devcontainer/compose.yaml:11`、`devcontainer.json:23`、`Makefile:114,131`) が必要か確認して外す。djd の desktop image は privileged なしで xrdp のログインが通る
 - [x] `make git-commit` (`git add -A` から `push origin main` まで) を廃止した (jj 運用と矛盾し、作業中のトークンまで公開しうる)
 - [ ] jactionlint ([jdx/jactionlint](https://github.com/jdx/jactionlint)。`actionlint` とは別の tool で、`tools.toml` には未導入) と hadolint (`tools.toml` には導入済みだが lint では実行していない) を lint に入れる
