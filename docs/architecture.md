@@ -105,7 +105,6 @@ Makefile は dotfiles、開発環境（Docker / Multipass）、関連インフ�
 - `make age-keygen`: Mise direct-age 用の raw identity を `~/.config/mise/age.txt` に生成する。Chezmoi の passphrase とは別物で、既存ファイルがある場合は上書きせずに失敗する。Chezmoi encrypted files の passphrase は `chezmoi apply` 時に手動入力する
 - `make clean`: `clean-docker` に加え、`.git` と `.jj` を除くリポジトリ配下の `*.tmp` / `*.log` を削除する
 - `make clean-docker`: 未使用のコンテナ・イメージ・ボリュームを prune する（ボリュームも消える）
-- `make git-commit`: `git add -A` → コミット → `git push origin main` を行う。jj 運用では使わない
 
 ## 開発ワークフロー
 

@@ -171,7 +171,7 @@ README.md と docs/ が運用・設計の正本です。
 - [ ] `sheldon/plugins.toml` の 20 plugin に `rev` を付ける (現状 0 件)。更新手順をファイル先頭に書く
 - [ ] (済: Actions の `uses:` を commit SHA に固定し、dependabot (`github-actions`、週次) を追加) dependabot に cooldown 7 日を足す。`permissions: contents: read` を全 workflow の既定にし (現状は `test.yaml` / `secrets.yaml` のみ。`push.yaml` / `ipfs.yaml` は job 単位、`tag.yaml` の job は `contents: write`)、`MISE_GITHUB_TOKEN` は job 全体ではなく必要な step にだけ渡す。checkout に `persist-credentials: false` を付ける
 - [ ] `privileged: true` (`.devcontainer/compose.yaml:11`、`devcontainer.json:23`、`Makefile:114,131`) が必要か確認して外す。djd の desktop image は privileged なしで xrdp のログインが通る
-- [ ] `make git-commit` (`git add -A` から `push origin main` まで、`Makefile:193-201`) を廃止する (jj 運用と矛盾する)
+- [x] `make git-commit` (`git add -A` から `push origin main` まで) を廃止した (jj 運用と矛盾し、作業中のトークンまで公開しうる)
 - [ ] jactionlint ([jdx/jactionlint](https://github.com/jdx/jactionlint)。`actionlint` とは別の tool で、`tools.toml` には未導入) と hadolint (`tools.toml` には導入済みだが lint では実行していない) を lint に入れる
 - 完了条件: `git grep -nE 'uses: .*@v[0-9]'` が 0 件。`jactionlint .github/workflows/*.yaml` が通る
 

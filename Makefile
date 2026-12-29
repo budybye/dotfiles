@@ -33,7 +33,7 @@ MP_TIMEOUT := 43210
 .PHONY: help version init update apply check test completion doctor audit verify
 .PHONY: docker-build docker-slim-build docker-pull docker-slim-pull docker-run docker-ghcr-run up down exec logs
 .PHONY: vm-create vm-info vm-stop vm-start ssh
-.PHONY: git-commit git-status age-keygen
+.PHONY: git-status age-keygen
 .PHONY: clean-docker clean-vm clean list-vms list-containers system-info
 
 ##@ General
@@ -206,17 +206,6 @@ ssh: ## SSH into Multipass VM
 	ssh $(MP_VM)
 
 ##@ Git Operations
-
-git-commit: ## Add, commit, and push changes
-	@echo "Committing and pushing changes..."
-	git add -A
-	git status
-	@read -p "Enter commit message: " msg; \
-	if [ -z "$$msg" ]; then \
-		echo "Aborted: commit message is required"; exit 1; \
-	fi; \
-	git commit -m "$$msg" && git push origin main
-	@echo "✓ Changes pushed successfully"
 
 git-status: ## Show git status
 	@echo "Git Status:"

@@ -192,4 +192,4 @@ Mise で管理する主要な言語および関連ツール。
 - キーバインドは各アプリ設定と [DESIGN.md](../DESIGN.md)（キー所有権と配色の表）を正本とし、terminal → multiplexer → shell の順で競合を解消する。
 - skill manager は一つを project owner にし、複数 manager に同名 skill を登録しない。認証情報は lock/report に保存しない。
 
-VCS 運用で未了の項目は `ROADMAP.md` M8-4 の `make git-commit` 廃止のみ（M2 は Mise / Chezmoi 移行で VCS を含まない）。ツール・package の実値は Mise / Chezmoi data / Aqua の設定ファイルを参照する。
+ツール・package の実値は Mise / Chezmoi data / Aqua の設定ファイルを参照する。
