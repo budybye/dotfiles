@@ -1,0 +1,79 @@
+lockfileVersion: '9.0'
+
+settings:
+  autoInstallPeers: true
+  excludeLinksFromLockfile: false
+
+importers:
+
+  .:
+    dependencies:
+      mygo-cli:
+        specifier: 0.11.1
+        version: 0.11.1
+
+packages:
+
+  '@egoist/mygo-cli-darwin-arm64@0.11.1':
+    resolution: {integrity: sha512-aVfQEB3QFM0B38GEYaNX5PfevYRGHapfGPhi7IqSmqOowa89yJKkDljbdEIjgf2fdlnkTeJT4a8zURNoJsTubQ==}
+    cpu: [arm64]
+    os: [darwin]
+
+  '@egoist/mygo-cli-darwin-x64@0.11.1':
+    resolution: {integrity: sha512-nkCR0jJ1m7KFEq9ysSEoPyfRHVekjVZWwdtFbOQe3pDF2ml8RGP5OdQJpyqqVKbDEdM66zko9K28ZQEbZ8ab2Q==}
+    cpu: [x64]
+    os: [darwin]
+
+  '@egoist/mygo-cli-linux-arm64@0.11.1':
+    resolution: {integrity: sha512-tZcqXULc4dJfd1x+XGP/I0b9ivZhYH/Lx/kAw3prRkCMqzaG0okl5ihx7SHhG9mn5w2uVZmRa2L4Y8r3GRvGSg==}
+    cpu: [arm64]
+    os: [linux]
+
+  '@egoist/mygo-cli-linux-x64@0.11.1':
+    resolution: {integrity: sha512-HLpTgn383ojVmE+Z6Z+ZwARPDsapV0ExMchcgasxp013nIC0mdtm3bb+T0GffKmQxb/npZc+Tfu+/FQ+Ob/Ctg==}
+    cpu: [x64]
+    os: [linux]
+
+  '@egoist/mygo-cli-win32-arm64@0.11.1':
+    resolution: {integrity: sha512-f/s/DTsZa3cqNnvBWMkMwTyPZe6pUcR96BklCCrT3BG/gbKiKUWLVrvMY7ENtejy+BWhhkdkduuwA8+qWfU/QA==}
+    cpu: [arm64]
+    os: [win32]
+
+  '@egoist/mygo-cli-win32-x64@0.11.1':
+    resolution: {integrity: sha512-CHad2QJfhaTpZn7k6GKm2QARpFhNnUO8PcsKYcQ0zGjO5gZQ+okLYBGXEaqQ68kHEo/HHIuJsabb/Y+jS92x0w==}
+    cpu: [x64]
+    os: [win32]
+
+  mygo-cli@0.11.1:
+    resolution: {integrity: sha512-ZDuBMmrbD1hD1SNrZxWVm+xUR3ikd2HfouquSf5Vlbb16wtau2tz/ObOc++21usx7sKG6kAlyn0ZLvUKIt1IJg==}
+    engines: {node: '>=18'}
+    hasBin: true
+
+snapshots:
+
+  '@egoist/mygo-cli-darwin-arm64@0.11.1':
+    optional: true
+
+  '@egoist/mygo-cli-darwin-x64@0.11.1':
+    optional: true
+
+  '@egoist/mygo-cli-linux-arm64@0.11.1':
+    optional: true
+
+  '@egoist/mygo-cli-linux-x64@0.11.1':
+    optional: true
+
+  '@egoist/mygo-cli-win32-arm64@0.11.1':
+    optional: true
+
+  '@egoist/mygo-cli-win32-x64@0.11.1':
+    optional: true
+
+  mygo-cli@0.11.1:
+    optionalDependencies:
+      '@egoist/mygo-cli-darwin-arm64': 0.11.1
+      '@egoist/mygo-cli-darwin-x64': 0.11.1
+      '@egoist/mygo-cli-linux-arm64': 0.11.1
+      '@egoist/mygo-cli-linux-x64': 0.11.1
+      '@egoist/mygo-cli-win32-arm64': 0.11.1
+      '@egoist/mygo-cli-win32-x64': 0.11.1

@@ -1,0 +1,24 @@
+lockfileVersion: '9.0'
+
+settings:
+  autoInstallPeers: true
+  excludeLinksFromLockfile: false
+
+importers:
+
+  .:
+    dependencies:
+      context-mode:
+        specifier: 2.2.25
+        version: 2.2.25
+
+packages:
+
+  context-mode@2.2.25:
+    resolution: {integrity: sha512-a8lO+69zUDNNSV9nBNj2MJxJFdOmORTiBVyTzNKt6LHf8C6/Y3ILuSo7eKNHZ4eNTryTCGcSUVR2/jczmpXmjA==}
+    engines: {node: '>=24.15.0'}
+    hasBin: true
+
+snapshots:
+
+  context-mode@2.2.25: {}

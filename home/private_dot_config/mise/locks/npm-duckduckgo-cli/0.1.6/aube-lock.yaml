@@ -1,0 +1,81 @@
+lockfileVersion: '9.0'
+
+settings:
+  autoInstallPeers: true
+  excludeLinksFromLockfile: false
+
+importers:
+
+  .:
+    dependencies:
+      duckduckgo-cli:
+        specifier: 0.1.6
+        version: 0.1.6
+
+packages:
+
+  '@duckduckgo-cli/darwin-arm64@0.1.6':
+    resolution: {integrity: sha512-mZvGP0Efh5mTftPatYwhC8hfTZG+nKJ8REzCHHfegmTDQP3j8hoBEoy8keW3IabTcnuEjU3uOPD5XwK72lx4qA==}
+    cpu: [arm64]
+    os: [darwin]
+
+  '@duckduckgo-cli/darwin-x64@0.1.6':
+    resolution: {integrity: sha512-dZCnorztVdJR/8BvlqmuQdanHzTogEt1L6ONS7mYXS11rOuVulWPbOJ1Hq+uoFbo3cGzHOl3aLSAG8JG+4qvSw==}
+    cpu: [x64]
+    os: [darwin]
+
+  '@duckduckgo-cli/linux-arm64-gnu@0.1.6':
+    resolution: {integrity: sha512-i7J3Fw7+BRU5n76ji3hwzy3MvVrAtidLpvoU9aXUjisiiyMFIhHAmPFyyst3ZYAaWdhXwqJBHq+0J2ABO4ESVQ==}
+    cpu: [arm64]
+    os: [linux]
+    libc: [glibc]
+
+  '@duckduckgo-cli/linux-x64-gnu@0.1.6':
+    resolution: {integrity: sha512-Pot3L3KuHHi1jcZFTfma8LkLb4QQ2+5jC+UlN7BA1h6oh32Z/XvN2vIBghXY69I2e+ACPRhFIxqhD6yLpAhzHg==}
+    cpu: [x64]
+    os: [linux]
+    libc: [glibc]
+
+  '@duckduckgo-cli/win32-arm64@0.1.6':
+    resolution: {integrity: sha512-SS/AJcTcrSi0OSfBqkc3zAeE6/EpMvKEKSeqL45WQPQbvdAKOFMAKB3e+rvKWZjjnu+oPc0zxdqAhp/ZpyxVqA==}
+    cpu: [arm64]
+    os: [win32]
+
+  '@duckduckgo-cli/win32-x64@0.1.6':
+    resolution: {integrity: sha512-59YmXBUUzHcLzhjUFp3XHwCYIeEDEmWLUDt/VkJx9CFXf2oJc+6Tjdk0kvy9pwX8o121zcme3xwF1WCMFHfyCg==}
+    cpu: [x64]
+    os: [win32]
+
+  duckduckgo-cli@0.1.6:
+    resolution: {integrity: sha512-xjfa6IqlIoNpAUSCFo49G34MsVLomu/1j1XlIx4pd5eN+2r7JF1DjtSRFL4jVXVI+PuejT1OyOyqxKS7V0UtUQ==}
+    engines: {node: '>=18'}
+    hasBin: true
+
+snapshots:
+
+  '@duckduckgo-cli/darwin-arm64@0.1.6':
+    optional: true
+
+  '@duckduckgo-cli/darwin-x64@0.1.6':
+    optional: true
+
+  '@duckduckgo-cli/linux-arm64-gnu@0.1.6':
+    optional: true
+
+  '@duckduckgo-cli/linux-x64-gnu@0.1.6':
+    optional: true
+
+  '@duckduckgo-cli/win32-arm64@0.1.6':
+    optional: true
+
+  '@duckduckgo-cli/win32-x64@0.1.6':
+    optional: true
+
+  duckduckgo-cli@0.1.6:
+    optionalDependencies:
+      '@duckduckgo-cli/darwin-arm64': 0.1.6
+      '@duckduckgo-cli/darwin-x64': 0.1.6
+      '@duckduckgo-cli/linux-arm64-gnu': 0.1.6
+      '@duckduckgo-cli/linux-x64-gnu': 0.1.6
+      '@duckduckgo-cli/win32-arm64': 0.1.6
+      '@duckduckgo-cli/win32-x64': 0.1.6

@@ -10,8 +10,8 @@ minimum_release_age_excludes = [
   "viteplus"
 ]
 
-# ~/.config/mise/mise.lock はリポジトリの mise.lock への symlink。自動更新や `mise up` の結果は
-# リポジトリの差分になるので commit する。全体の作り直しは `mise lock --global`。
+# ~/.config/mise/mise.lock はリポジトリの mise.lock への symlink。`mise up` の結果は
+# リポジトリの差分になる。版を上げるのは週 1 回の bump.yaml で、各マシンは lock の版を入れるだけ。
 lockfile = true
 lockfile_platforms = ["macos-arm64", "linux-x64", "linux-arm64"]
 
@@ -49,13 +49,13 @@ raw = false           # true でプラグインを直接 stdin/stdout/stderr に
 # venv 等がシェル内で足した PATH を潰す。
 activate_aggressive = false
 
-# mise 本体の自動更新（2026.10.7+）
-self_update.auto = true
-# self_update.check_duration = "7d"
+# mise 本体も tool も、各マシンで勝手に上げない。マシンごとに版がずれ、lock の差分が出続けるため。
+# 本体の下限は config.toml の min_version で、足りなければ install.sh が入れ直す。
+self_update.auto = false
 
-# グローバル tool の自動更新（24h ごと）。minimum_release_age で新着を寝かせてから採用。
-tool_update.global_auto = true
-# cache_prune_age = "14d"
+tool_update.global_auto = false
+# 展開済みの tool と同じ中身の archive が、既定では 30 日残る。消すのは apply の後の `mise cache prune`
+cache_prune_age = "1d"
 # gpg_verify = false
 
 # not_found_auto_install = true # `MISE_NOT_FOUND_AUTO_INSTALL`
@@ -96,7 +96,7 @@ rust.rustup_home = "~/.local/share/rustup"
 # package manager
 cargo.binstall = true
 pypi.uvx = true                # バックエンドを uv で実行
-npm.package_manager = "bun"    # バックエンドを bun で実行
+npm.package_manager = "aube"   # 依存まで lock できるのは aube だけ（mise に内蔵）
 
 [[env]]
 _.path = [

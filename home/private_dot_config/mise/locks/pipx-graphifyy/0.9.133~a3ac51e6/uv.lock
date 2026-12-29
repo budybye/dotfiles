@@ -3,7 +3,7 @@ revision = 5
 requires-python = "==3.14.*"
 
 [options]
-exclude-newer = "2026-12-23T23:34:10.646412Z"
+exclude-newer = "2026-12-26T16:50:55.967175Z"
 
 [[package]]
 name = "graphifyy"

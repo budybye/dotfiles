@@ -1,3 +1,6 @@
+# 全マシンの mise の下限。CI と揃える（mise run lint:config）
+min_version = "2026.12.18"
+
 [shell_alias]
 gs = "git status"
 gc = "git commit"

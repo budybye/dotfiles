@@ -1,0 +1,7 @@
+{
+  "name": "mise-npm-install",
+  "private": true,
+  "dependencies": {
+    "@cyberstrike-io/cyberstrike": "2.0.0"
+  }
+}

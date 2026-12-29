@@ -57,6 +57,29 @@ else
   ln -s "${SCRIPT_DIR}" "${DOTFILES_DIR}"
 fi
 
+# mise が無いか min_version より古いと、全ての mise が止まるので、ここで入れる
+MIN_MISE="$(sed -n 's/^min_version = "\(.*\)"$/\1/p' "${SCRIPT_DIR}/home/private_dot_config/mise/config.toml")"
+[ -n "${MIN_MISE}" ] || { echo "min_version is missing in home/private_dot_config/mise/config.toml." >&2; exit 1; }
+export PATH="${HOME}/.local/bin:${PATH}"
+mise_is_new_enough() {
+  local have
+  have="$(cd / && mise --version 2>/dev/null | awk '{ print $1; exit }')"
+  [ -n "${have}" ] && [ "$(printf '%s\n' "${MIN_MISE}" "${have}" | sort -V | head -n 1)" = "${MIN_MISE}" ]
+}
+if ! mise_is_new_enough; then
+  # pipe で sh に渡さない。途中で切れた script を実行しないため
+  MISE_INSTALLER="$(mktemp)"
+  if command -v curl >/dev/null 2>&1; then
+    curl -fsSL --proto '=https' --tlsv1.2 https://mise.run -o "${MISE_INSTALLER}"
+  else
+    wget -qO "${MISE_INSTALLER}" https://mise.run
+  fi
+  MISE_VERSION="v${MIN_MISE}" sh "${MISE_INSTALLER}"
+  rm -f "${MISE_INSTALLER}"
+  hash -r
+  mise_is_new_enough || { echo "mise ${MIN_MISE} or later could not be installed (another older mise may come first in PATH: $(command -v mise || echo none))." >&2; exit 1; }
+fi
+
 echo "SCRIPT_DIR: ${SCRIPT_DIR}"
 "${CHEZMOI}" --version
 

@@ -2893,6 +2893,7 @@ url_api = "https://api.github.com/repos/anthropics/claude-code/releases/assets/9
 
 [[tools.cloudflare-cf]]
 version = "1.4.0"
+aube = { path = "locks/cloudflare-cf/1.4.0", digest = "sha256:a99e86fc888f6f9f978a0e584b50e84cde8d6b21d6857ac8a58938e09059291d" }
 backend = "npm:cf"
 specifiers = ["latest"]
 
@@ -2946,7 +2947,7 @@ provenance = "github-attestations"
 version = "2.36.0"
 backend = "pypi:conan"
 specifiers = ["latest"]
-uv = { path = "locks/conan/2.36.0", digest = "sha256:da8465bb237ac7734b0634900dad70ad9474910fa31ddbb5ec34deb08c35f9af" }
+uv = { path = "locks/conan/2.36.0", digest = "sha256:9c7bd19c4fe5affce89336689bd5ffe7663f7d2abdd77bcafbf1c9f990c98257" }
 
 [[tools."conda:ffmpeg"]]
 version = "9.1.0"
@@ -3687,6 +3688,7 @@ url_api = "https://api.github.com/repos/dandavison/delta/releases/assets/9016628
 
 [[tools.devcontainer-cli]]
 version = "0.93.0"
+aube = { path = "locks/devcontainer-cli/0.93.0", digest = "sha256:152728f296347b41b073f09024c7d83ff29ad6071c3e1bac3463706d23c1ab75" }
 backend = "npm:@devcontainers/cli"
 specifiers = ["latest"]
 
@@ -3942,26 +3944,26 @@ url = "https://github.com/git-lfs/git-lfs/releases/download/v3.8.1/git-lfs-darwi
 url_api = "https://api.github.com/repos/git-lfs/git-lfs/releases/assets/666388058"
 
 [[tools."github:DecapodLabs/decapod"]]
-version = "0.203.3"
+version = "0.203.5"
 backend = "github:DecapodLabs/decapod"
 specifiers = ["latest"]
 
 [tools."github:DecapodLabs/decapod"."platforms.linux-arm64"]
-checksum = "sha256:5cb1f7fc0bf1e35d0825bfc327e0d1b7fad90e079b7ffc9371cc1fbc8ab0bfb7"
+checksum = "sha256:8269d79c7c70aa09801fee489bd287e09d9808fc8e9ad65705bf2776b944d0a4"
 checksum_source = "mise-versions"
-url = "https://github.com/DecapodLabs/decapod/releases/download/v0.203.3/decapod-aarch64-unknown-linux-gnu.tar.xz"
-url_api = "https://api.github.com/repos/DecapodLabs/decapod/releases/assets/943032208"
+url = "https://github.com/DecapodLabs/decapod/releases/download/v0.203.5/decapod-aarch64-unknown-linux-gnu.tar.xz"
+url_api = "https://api.github.com/repos/DecapodLabs/decapod/releases/assets/944615899"
 
 [tools."github:DecapodLabs/decapod"."platforms.linux-x64"]
-checksum = "sha256:88eb3754c203b20d89f9dce7f6233880ddec1fa75295995bf6a6884bce16daeb"
+checksum = "sha256:150969d36290e15ae7ddd31c53266e2f0d8f0ce7c6f6712ad531ef00640b4c74"
 checksum_source = "mise-versions"
-url = "https://github.com/DecapodLabs/decapod/releases/download/v0.203.3/decapod-x86_64-unknown-linux-gnu.tar.xz"
-url_api = "https://api.github.com/repos/DecapodLabs/decapod/releases/assets/943032272"
+url = "https://github.com/DecapodLabs/decapod/releases/download/v0.203.5/decapod-x86_64-unknown-linux-gnu.tar.xz"
+url_api = "https://api.github.com/repos/DecapodLabs/decapod/releases/assets/944615940"
 
 [tools."github:DecapodLabs/decapod"."platforms.macos-arm64"]
-checksum = "sha256:34f4b8361ce6fa588de7a03514a11b3f46d8df4a7b0b40146ece83e7105fd371"
-url = "https://github.com/DecapodLabs/decapod/releases/download/v0.203.3/decapod-aarch64-apple-darwin.tar.xz"
-url_api = "https://api.github.com/repos/DecapodLabs/decapod/releases/assets/943032213"
+checksum = "sha256:9b27b5b5b569eaaee6f0161015fb7cf0fa18c53f49990e38e3e17da6c1b719be"
+url = "https://github.com/DecapodLabs/decapod/releases/download/v0.203.5/decapod-aarch64-apple-darwin.tar.xz"
+url_api = "https://api.github.com/repos/DecapodLabs/decapod/releases/assets/944615895"
 
 [[tools."github:EasyTier/EasyTier"]]
 version = "2.7.2"
@@ -4250,27 +4252,26 @@ url_api = "https://api.github.com/repos/go-gitea/gitea/releases/assets/898246998
 provenance = "github-attestations"
 
 [[tools."github:iofficeai/officecli"]]
-version = "1.0.166"
+version = "1.0.167"
 backend = "github:iofficeai/officecli"
 specifiers = ["latest"]
 
 [tools."github:iofficeai/officecli"."platforms.linux-arm64"]
-checksum = "sha256:32f97bb909cf591696789e718cb437373bb74b5095dae104ea9d858fcd284f9e"
+checksum = "sha256:c90042589a2c94a03797bbacbcec79141434fec8940fa970a153d95ce19f446e"
 checksum_source = "mise-versions"
-url = "https://github.com/iOfficeAI/OfficeCLI/releases/download/v1.0.166/officecli-linux-arm64"
-url_api = "https://api.github.com/repos/iOfficeAI/OfficeCLI/releases/assets/921849051"
+url = "https://github.com/iOfficeAI/OfficeCLI/releases/download/v1.0.167/officecli-linux-arm64"
+url_api = "https://api.github.com/repos/iOfficeAI/OfficeCLI/releases/assets/945441059"
 
 [tools."github:iofficeai/officecli"."platforms.linux-x64"]
-checksum = "sha256:bb1ca1f22ea3b10be89a305e285f00e2469d2fe83b7f41a3fcd6625e26b44712"
+checksum = "sha256:9ed340e1ca20cb4a99f6d970777d835d01b4f5860dbf48c03551b521912f2505"
 checksum_source = "mise-versions"
-url = "https://github.com/iOfficeAI/OfficeCLI/releases/download/v1.0.166/officecli-linux-x64"
-url_api = "https://api.github.com/repos/iOfficeAI/OfficeCLI/releases/assets/921849060"
+url = "https://github.com/iOfficeAI/OfficeCLI/releases/download/v1.0.167/officecli-linux-x64"
+url_api = "https://api.github.com/repos/iOfficeAI/OfficeCLI/releases/assets/945441056"
 
 [tools."github:iofficeai/officecli"."platforms.macos-arm64"]
-checksum = "sha256:d5ab604d33670a299af6e72e473eaae9c3509bdf81b71782b6f3ca22eae3417b"
-checksum_source = "mise-versions"
-url = "https://github.com/iOfficeAI/OfficeCLI/releases/download/v1.0.166/officecli-mac-arm64"
-url_api = "https://api.github.com/repos/iOfficeAI/OfficeCLI/releases/assets/921849064"
+checksum = "sha256:1853bbdd313d5b01854ace3a92bccf460f6c9e22290567a8cc2b240242a3093e"
+url = "https://github.com/iOfficeAI/OfficeCLI/releases/download/v1.0.167/officecli-mac-arm64"
+url_api = "https://api.github.com/repos/iOfficeAI/OfficeCLI/releases/assets/945441063"
 
 [[tools."github:jnsahaj/lumen"]]
 version = "2.32.0"
@@ -5834,186 +5835,223 @@ url = "https://nodejs.org/dist/v26.15.1/node-v26.15.1-darwin-arm64.tar.gz"
 
 [[tools."npm:@antfu/ni"]]
 version = "30.7.0"
+aube = { path = "locks/npm-antfu-ni/30.7.0", digest = "sha256:de26637f275928bba0509ebf2b42ffaa17d933790fd13f82f4d3d1fe20fea658" }
 backend = "npm:@antfu/ni"
 specifiers = ["latest"]
 
 [[tools."npm:@bitwarden/cli"]]
 version = "2026.11.2"
+aube = { path = "locks/npm-bitwarden-cli/2026.11.2", digest = "sha256:54698a17012e07f1a9c8273694150369329cbb83161843bfd9a097da9962b54c" }
 backend = "npm:@bitwarden/cli"
 specifiers = ["latest"]
 
 [[tools."npm:@cyberstrike-io/cyberstrike"]]
 version = "2.0.0"
+aube = { path = "locks/npm-cyberstrike-io-cyberstrike/2.0.0", digest = "sha256:33e4f7f05beae26d3d9fab7818cfe95c64d7fe443e868befdaf24284f8046fb7" }
 backend = "npm:@cyberstrike-io/cyberstrike"
 specifiers = ["latest"]
 
 [[tools."npm:@fission-ai/openspec"]]
 version = "2.4.2"
+aube = { path = "locks/npm-fission-ai-openspec/2.4.2", digest = "sha256:1dc7517bab9c6b64dab05baaba8e53ea073dd2dff84288920760544be0d84da2" }
 backend = "npm:@fission-ai/openspec"
 specifiers = ["latest"]
 
 [[tools."npm:@google/design.md"]]
 version = "0.5.0"
+aube = { path = "locks/npm-google-design-md/0.5.0", digest = "sha256:3e630d141c2804c3f6ee8ae6c4991b50f7f04d1c99ebd3d24d795c2dd2996112" }
 backend = "npm:@google/design.md"
 specifiers = ["latest"]
 
 [[tools."npm:@hono/cli"]]
 version = "next"
+aube = { path = "locks/npm-hono-cli/next", digest = "sha256:f9eed9159f6a1741e7516341ac5a687bd107f996e7625d8ff8fab97d33215321" }
 backend = "npm:@hono/cli"
 specifiers = ["next"]
 
 [[tools."npm:@jackwener/opencli"]]
 version = "2.2.0"
+aube = { path = "locks/npm-jackwener-opencli/2.2.0", digest = "sha256:1f4c57445f261d328e085e51c4420c237e8704def5a078186fdf3d0b57b42beb" }
 backend = "npm:@jackwener/opencli"
 specifiers = ["latest"]
 
 [[tools."npm:@testsprite/testsprite-cli"]]
 version = "1.0.0"
+aube = { path = "locks/npm-testsprite-testsprite-cli/1.0.0", digest = "sha256:3fe421ebe093db9a9630bfddaa4094d3fbd02fdc66c5e8db0f4b88ea5b33eef6" }
 backend = "npm:@testsprite/testsprite-cli"
 specifiers = ["latest"]
 
 [[tools."npm:agent-browser"]]
 version = "0.45.1"
+aube = { path = "locks/npm-agent-browser/0.45.1", digest = "sha256:9abfff86600d1185c20bd9908b127a19179cbc61decc2d30f440079b920b45e5" }
 backend = "npm:agent-browser"
 specifiers = ["latest"]
 
 [[tools."npm:ccxt-cli"]]
 version = "1.0.1"
+aube = { path = "locks/npm-ccxt-cli/1.0.1", digest = "sha256:0a2db5a57e6a226fd3923f9370bb2166b711d7756099cc75b57647c35e95df56" }
 backend = "npm:ccxt-cli"
 specifiers = ["latest"]
 
 [[tools."npm:codeburn"]]
 version = "0.9.29"
+aube = { path = "locks/npm-codeburn/0.9.29", digest = "sha256:6f3626cf50298f606f8f8e2e6a7bdb583b69e407afc766b1d45c7033d2e7c6df" }
 backend = "npm:codeburn"
 specifiers = ["latest"]
 
 [[tools."npm:context-mode"]]
 version = "2.2.25"
+aube = { path = "locks/npm-context-mode/2.2.25", digest = "sha256:432f7ef8e835294ce5e2f3e0c375bd8f6266b3a54300334f5cc2402f2b99f75c" }
 backend = "npm:context-mode"
 specifiers = ["latest"]
 
 [[tools."npm:cowsay"]]
 version = "1.6.0"
+aube = { path = "locks/npm-cowsay/1.6.0", digest = "sha256:a3d33a4008430f4266bc233cbb7df31e3923ba59ed41aab062bf639c4e84b95e" }
 backend = "npm:cowsay"
 specifiers = ["latest"]
 
 [[tools."npm:ctx7"]]
 version = "0.13.9"
+aube = { path = "locks/npm-ctx7/0.13.9", digest = "sha256:91022b7f518511c747e70413d065cc4f563dbd87d117a6dc2fe46e2a4ac2d375" }
 backend = "npm:ctx7"
 specifiers = ["latest"]
 
 [[tools."npm:defuddle"]]
 version = "0.19.13"
+aube = { path = "locks/npm-defuddle/0.19.13", digest = "sha256:ca1d0330877c9b57f0296bc172b7c6ad02371f4b418f90156c21e2c5c47c771e" }
 backend = "npm:defuddle"
 specifiers = ["latest"]
 
 [[tools."npm:duckduckgo-cli"]]
 version = "0.1.6"
+aube = { path = "locks/npm-duckduckgo-cli/0.1.6", digest = "sha256:3570050312e582110f7d8bc11b364a3de83839f08a6dbb237594c518e61fe5d5" }
 backend = "npm:duckduckgo-cli"
 specifiers = ["latest"]
 
 [[tools."npm:figlet"]]
 version = "1.13.2"
+aube = { path = "locks/npm-figlet/1.13.2", digest = "sha256:5e081749037cae9b4e20df169ea44164c3f02a0a4d9f6d358160a1dd64e441e9" }
 backend = "npm:figlet"
 specifiers = ["latest"]
 
 [[tools."npm:fortune-cli"]]
 version = "1.0.1"
+aube = { path = "locks/npm-fortune-cli/1.0.1", digest = "sha256:db7833671730eceee8646a31afb9e3ca509de7f59de6732a0fb5e466015f574a" }
 backend = "npm:fortune-cli"
 specifiers = ["latest"]
 
 [[tools."npm:greptile"]]
 version = "4.1.0"
+aube = { path = "locks/npm-greptile/4.1.0", digest = "sha256:829018e07a22e20a7ab1a112a5d6438e203e1e72e382fd1c0b2965c9c389b8fe" }
 backend = "npm:greptile"
 specifiers = ["latest"]
 
 [[tools."npm:jj-stack"]]
 version = "1.2.1"
+aube = { path = "locks/npm-jj-stack/1.2.1", digest = "sha256:b103a5c433110dea07a42b0b54616abc262c38b4031ada96d4a7ad94776d39fe" }
 backend = "npm:jj-stack"
 specifiers = ["latest"]
 
 [[tools."npm:just-scrape"]]
 version = "1.1.0"
+aube = { path = "locks/npm-just-scrape/1.1.0", digest = "sha256:21dd54abebc85f2e27cf459a099f5bd3b895fef29718a63ef0ea424530114735" }
 backend = "npm:just-scrape"
 specifiers = ["latest"]
 
 [[tools."npm:localflare"]]
 version = "0.5.0"
+aube = { path = "locks/npm-localflare/0.5.0", digest = "sha256:9105bc2ea9119840ff3258cca63131b116fd6125006e4312f6d5cdebf2051c17" }
 backend = "npm:localflare"
 specifiers = ["latest"]
 
 [[tools."npm:lolcatjs"]]
 version = "2.4.3"
+aube = { path = "locks/npm-lolcatjs/2.4.3", digest = "sha256:6c44365351f5c563fe9fa179d589bb4832c1d22115793c779675d66eb80383ea" }
 backend = "npm:lolcatjs"
 specifiers = ["latest"]
 
 [[tools."npm:mygo-cli"]]
 version = "0.11.1"
+aube = { path = "locks/npm-mygo-cli/0.11.1", digest = "sha256:ae30aa834384c59816c3676387c0b72da564487c3566820967db2393125378ab" }
 backend = "npm:mygo-cli"
 specifiers = ["latest"]
 
 [[tools."npm:ndrstnd"]]
 version = "0.2.0"
+aube = { path = "locks/npm-ndrstnd/0.2.0", digest = "sha256:d4fbafddc71fe167f6bbd7bf1c572ffda6adbb84b16b9367da5d4d0da5bb6b18" }
 backend = "npm:ndrstnd"
 specifiers = ["latest"]
 
 [[tools."npm:npkill"]]
 version = "1.0.0"
+aube = { path = "locks/npm-npkill/1.0.0", digest = "sha256:ebd4966c54d6731d88230324af96aacbbe61832eaa5d784c606e0e74ee919ee8" }
 backend = "npm:npkill"
 specifiers = ["latest"]
 
 [[tools."npm:nx"]]
 version = "24.2.1"
+aube = { path = "locks/npm-nx/24.2.1", digest = "sha256:4cd3e11325f660eddb42c4d27be5f83f00ab36bd1626d9ced12aab93ef4ce515" }
 backend = "npm:nx"
 specifiers = ["latest"]
 
 [[tools."npm:pm2"]]
 version = "7.1.4"
+aube = { path = "locks/npm-pm2/7.1.4", digest = "sha256:956a5feeb3323ed653452bf825b66a09a7d0d7872246fcb6e415f07ff723021f" }
 backend = "npm:pm2"
 specifiers = ["latest"]
 
 [[tools."npm:react-doctor"]]
 version = "0.9.23"
+aube = { path = "locks/npm-react-doctor/0.9.23", digest = "sha256:0d6de8ae4441071ce411d1053f9dca5cf378cc154e4329b04c87242567e6d48a" }
 backend = "npm:react-doctor"
 specifiers = ["latest"]
 
 [[tools."npm:rnsec"]]
 version = "1.4.0"
+aube = { path = "locks/npm-rnsec/1.4.0", digest = "sha256:97815e2735a29c20c542e54d63952bba65b547469f317bfe92309d5fe74128ec" }
 backend = "npm:rnsec"
 specifiers = ["latest"]
 
 [[tools."npm:skills"]]
 version = "1.12.2"
+aube = { path = "locks/npm-skills/1.12.2", digest = "sha256:f0110215c0d216df161291c26dbd8caa54c596994caec089561e8b74c37c2f7a" }
 backend = "npm:skills"
 specifiers = ["latest"]
 
 [[tools."npm:taze"]]
 version = "21.4.0"
+aube = { path = "locks/npm-taze/21.4.0", digest = "sha256:97661b4d127ef06324510dcfc0dbb0ce4f30c0a2b08f500764403a20bc20e709" }
 backend = "npm:taze"
 specifiers = ["latest"]
 
 [[tools."npm:typescript-language-server"]]
 version = "6.1.0"
+aube = { path = "locks/npm-typescript-language-server/6.1.0", digest = "sha256:f86c7cfd9fe629ca833f239e754750b6d0cf1dd9524941638366bcaca28b85fe" }
 backend = "npm:typescript-language-server"
 specifiers = ["latest"]
 
 [[tools."npm:vscode-langservers-extracted"]]
 version = "4.10.0"
+aube = { path = "locks/npm-vscode-langservers-extracted/4.10.0", digest = "sha256:d69e532dcdb586d1e15ca48b5e4ecfdf1cb8a44fea5d7999931e7e4437d30877" }
 backend = "npm:vscode-langservers-extracted"
 specifiers = ["latest"]
 
 [[tools."npm:workers-fetch"]]
 version = "0.0.3"
+aube = { path = "locks/npm-workers-fetch/0.0.3", digest = "sha256:1a7886c0a0bad775699658d6b2dffb67ca71f48d505c78c2b55cb536a7f528fc" }
 backend = "npm:workers-fetch"
 specifiers = ["latest"]
 
 [[tools."npm:yaml-language-server"]]
 version = "2.0.0"
+aube = { path = "locks/npm-yaml-language-server/2.0.0", digest = "sha256:7afd6e9118828b1dab05c8f25c70927834a8ec7aeca967893b6e64d27262e420" }
 backend = "npm:yaml-language-server"
 specifiers = ["latest"]
 
 [[tools."npm:zenn-cli"]]
 version = "0.5.20"
+aube = { path = "locks/npm-zenn-cli/0.5.20", digest = "sha256:465d1bfc012ec1901c7eaec647596ea3f35c1762b70b156e782041d0d57fddec" }
 backend = "npm:zenn-cli"
 specifiers = ["latest"]
 
@@ -6117,7 +6155,7 @@ url_api = "https://api.github.com/repos/pypa/pipx/releases/assets/906592225"
 version = "0.9.133"
 backend = "pipx:graphifyy"
 specifiers = ["latest"]
-uv = { path = "locks/pipx-graphifyy/0.9.133~a3ac51e6", digest = "sha256:002860b2eb254b5dc3285c1599d35e0b24f70a6e02b641c606782f5fc732a694" }
+uv = { path = "locks/pipx-graphifyy/0.9.133~a3ac51e6", digest = "sha256:f07c135ca629950a42e543afa143cc39f325606ef734f5e30a0d4435dce7ccc8" }
 
 [tools."pipx:graphifyy".options]
 python = "3.14"
@@ -6460,6 +6498,7 @@ url_api = "https://api.github.com/repos/getsentry/sentry-cli/releases/assets/847
 
 [[tools.serverless]]
 version = "4.50.0"
+aube = { path = "locks/serverless/4.50.0~7d67f37b", digest = "sha256:1d91b5e23363e9e54aaf34df4dae78387ea2d09281c8622f4412850328d4491f" }
 backend = "npm:serverless"
 specifiers = ["latest"]
 
@@ -6738,6 +6777,7 @@ provenance = "cosign"
 
 [[tools.viteplus]]
 version = "1.12.0"
+aube = { path = "locks/viteplus/1.12.0", digest = "sha256:a4bffeebc79dce401ed72cc11575ccedfc9ced8e65a701e0b062af23a9dd01b7" }
 backend = "npm:vite-plus"
 specifiers = ["latest"]
 

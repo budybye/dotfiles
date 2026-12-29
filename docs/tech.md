@@ -39,13 +39,13 @@ description: 技術スタック パッケージ管理 ライブラリ説明
 - **ツール定義**: `home/private_dot_config/mise/conf.d/tools.toml`（有効 193 / コメントアウト 165（2026-11-01 時点）。実数は `mise ls`。コメントアウト行は再有効化用に残す。macOS で動かない `ttyd` / `fish-shell` は `os = ["linux"]` で Linux のみ）
 - **設定**: `home/private_dot_config/mise/conf.d/settings.toml`。`config.toml` は shell alias と hooks のみ
 - **運用**:
-  - ほぼ全て `latest` 指定。`lockfile = true`（`~/.config/mise/mise.lock` は `home/private_dot_config/mise/mise.lock` への symlink で、pipx 系の依存は隣の `locks/` に入る。新規マシン・CI・Docker も lock の版を入れ、checksum があるものは照合する。対象は `lockfile_platforms` の macOS arm64 / Linux x64・arm64。自動更新や `mise up` はリポジトリの差分になるので commit する）
+  - ほぼ全て `latest` 指定。`lockfile = true`（`~/.config/mise/mise.lock` は `home/private_dot_config/mise/mise.lock` への symlink で、pipx 系と npm 系の依存は隣の `locks/` に入る。新規マシン・CI・Docker も lock の版を入れ、checksum があるものは照合する。対象は `lockfile_platforms` の macOS arm64 / Linux x64・arm64。自動更新や `mise up` はリポジトリの差分になるので commit する）
   - `minimum_release_age = "3d"`（公開から 3d 未満の版は採用しない。リリース日を返さない `http:` tool には効かない。`node` / `pi` / `oh-my-pi` / `viteplus` は除外）
-  - `self_update.auto` と `tool_update.global_auto` で本体・グローバル tool を自動更新
+  - mise 本体と tool は、各マシンでは自動更新しない。週 1 回の `bump.yaml`（手元では `mise run bump`）が版を上げる PR を作る。mise 本体の下限は `config.toml` の `min_version` で、足りなければ `install.sh` が入れ直す
   - グローバルの `env_file = '.env'` を設定している（意図的）。cwd と全ての親ディレクトリの `.env` を読み（近い方が勝つ。`mise.toml` は不要）、全ての `[env]` の後に適用して上書きする。trust 確認も変数の絞り込みも無く、`LD_PRELOAD` / `NODE_OPTIONS` 等も通るため、clone した未信頼 repo の `.env` も自動で export される。cwd が `$HOME` 配下なら `~/.env`（`home/encrypted_private_dot_env.age` から chezmoi が配置。age パスフレーズ暗号で公開 repo にあり、守るのはパスフレーズのみ）も読む。mise は dotenv を復号できない。トップレベルの `env_file` キーは deprecated（2027.4.0 で削除予定）だが `[settings]` の形式は対象外。`yes` は設定しない（未信頼の `mise.toml` を自動 trust してしまうため）。リポジトリ直下 `mise.toml` の `[env] _.file = '.env'` はコメントアウト中で何も足さない
   - `activate_aggressive = false`（毎プロンプトで tool の PATH を先頭へ戻さない。venv 等が足した PATH を潰さないため）
   - 慣習的バージョンファイル（`.nvmrc` 等）は node / python / ruby / go のみ有効。`legacy_version_file` / `asdf_compat` は廃止済みで使わない
-  - バックエンド: `cargo.binstall = true`、`pypi.uvx = true`、`npm.package_manager = "bun"`
+  - バックエンド: `cargo.binstall = true`、`pypi.uvx = true`、`npm.package_manager = "aube"`（依存まで lock できる）
   - `http:` バックエンド: `http:coderabbit`（公式 `install.sh` の代替）。coderabbit は `releases/latest/VERSION` で版を解決し `checksum_expr` で `SHA256SUMS` を照合。署名検証とリリース日（`minimum_release_age`）は効かない。対象は macOS / Linux（x64・arm64）で、Windows は `.chezmoiignore` が `.config/**` を配置しないため対象外。`make init` と devcontainer ビルドは 1 回あたり約 41 MBのダウンロードが増え、一過性の失敗で `mise i -y` が非 0 になっても `run_onchange_after_cli.sh.tmpl` は `|| echo` で続行し、残りのツールは入る（`mise install` の再実行で復旧）
   - Rust は `rust.cargo_home` / `rust.rustup_home` を XDG（`~/.local/share`）に固定
   - mise 本体の導入元は `run_once_before_age.sh.tmpl`・`darwin/run_onchange_after_bootstrap.sh.tmpl`・`linux/run_onchange_after_cli.sh.tmpl`（`install.sh` は mise を入れない）

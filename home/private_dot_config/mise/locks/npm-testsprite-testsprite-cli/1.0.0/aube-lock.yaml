@@ -1,0 +1,58 @@
+lockfileVersion: '9.0'
+
+settings:
+  autoInstallPeers: true
+  excludeLinksFromLockfile: false
+
+importers:
+
+  .:
+    dependencies:
+      '@testsprite/testsprite-cli':
+        specifier: 1.0.0
+        version: 1.0.0
+
+packages:
+
+  '@llmcode/yamux-ts@0.0.2':
+    resolution: {integrity: sha512-x2PQJHHVrmAjfRTftjCzjCKp7snEWP8ySZTXaCWDDbVSDv+DQpb9vnniTe33lBQvimLBqmLfxUh7giYmmyUu0A==}
+
+  '@testsprite/testsprite-cli@1.0.0':
+    resolution: {integrity: sha512-A8YtrPftFvodrxzVWxWp5jN1n8bn3IVbT/G6GdhBfsanzOmMoNQOVnQ4LjZHNCcNT9kUx6/lu6X4B4xCV1Coww==}
+    engines: {node: ^20.19.0 || ^22.13.0 || >=24}
+    hasBin: true
+
+  commander@12.1.0:
+    resolution: {integrity: sha512-Vw8qHK3bZM9y/P10u3Vib8o/DdkvA2OtPtZvD871QKjy74Wj1WSKFILMPRPSdUSx5RFK1arlJzEtA4PkFgnbuA==}
+    engines: {node: '>=18'}
+
+  undici@7.30.5:
+    resolution: {integrity: sha512-i3Q7zyqV+qOwVSWUtILr0mXTQt0oUevFobbyCKiQ2MZKgYufbel4+RtdTcfvFt89g0kIaLkTzuYsNZNrUNnwHA==}
+    engines: {node: '>=20.18.1'}
+
+  valibot@1.6.0:
+    resolution: {integrity: sha512-r8Cpu38zehdfONp8KbtWDDAFR3S3sklmSm0hAn61yC5WUKJvMr4LTds+c3kQqkjw4bKliHlo29doqZk0mbiTXQ==}
+    peerDependencies:
+      typescript: '>=5'
+    peerDependenciesMeta:
+      typescript:
+        optional: true
+
+snapshots:
+
+  '@llmcode/yamux-ts@0.0.2': {}
+
+  '@testsprite/testsprite-cli@1.0.0':
+    dependencies:
+      '@llmcode/yamux-ts': 0.0.2
+      commander: 12.1.0
+      undici: 7.30.5
+      valibot: 1.6.0
+    transitivePeerDependencies:
+      - typescript
+
+  commander@12.1.0: {}
+
+  undici@7.30.5: {}
+
+  valibot@1.6.0: {}

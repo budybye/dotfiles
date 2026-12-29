@@ -1,0 +1,32 @@
+lockfileVersion: '9.0'
+
+settings:
+  autoInstallPeers: true
+  excludeLinksFromLockfile: false
+
+importers:
+
+  .:
+    dependencies:
+      serverless:
+        specifier: 4.50.0
+        version: 4.50.0
+
+packages:
+
+  serverless@4.50.0:
+    resolution: {integrity: sha512-alDNhVOvIaEmIV4Ec7ZI4bqm5GZdw206dLKEbgvW1QjnhwbjzHJm1TUsu/hs3ckPbnVvIpklZudEf7aSj2hceA==}
+    engines: {node: '>=18.17.0'}
+    hasBin: true
+
+  undici@6.29.2:
+    resolution: {integrity: sha512-C+UmjyhIX6k9Mtr3VtxoPU6FmxV44MSEX/y/TSJG67OkAAYdrCUyBf9V9WGGejinKm/x3vj9CYCTmF5NV0cq2w==}
+    engines: {node: '>=18.17'}
+
+snapshots:
+
+  serverless@4.50.0:
+    dependencies:
+      undici: 6.29.2
+
+  undici@6.29.2: {}
