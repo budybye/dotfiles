@@ -106,7 +106,7 @@ abbr cleanup='bun pm -g cache rm; pnpm store prune; uv cache prune; npm cache cl
 # ツール系
 abbr sc='shellcheck'
 
-abbr sss='sheldon lock --update'
+abbr sss='sheldon-bump'
 
 abbr ss='starship explain'
 

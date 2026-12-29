@@ -168,7 +168,7 @@ README.md と docs/ が運用・設計の正本です。
 
 #### M8-4: supply chain とコンテナ (M4)
 
-- [ ] `sheldon/plugins.toml` の 20 plugin に `rev` を付ける (現状 0 件)。更新手順をファイル先頭に書く
+- [x] `sheldon/plugins.toml` の 19 plugin を `rev` で固定した。更新は `sheldon-bump` (手順はファイル先頭)
 - [ ] (済: Actions の `uses:` を commit SHA に固定し、dependabot (`github-actions`、週次) を追加) dependabot に cooldown 7 日を足す。`permissions: contents: read` を全 workflow の既定にし (現状は `test.yaml` / `secrets.yaml` のみ。`push.yaml` は job 単位、`tag.yaml` の job は `contents: write`)、`MISE_GITHUB_TOKEN` は job 全体ではなく必要な step にだけ渡す。checkout に `persist-credentials: false` を付ける
 - [ ] `privileged: true` (`.devcontainer/compose.yaml:11`、`devcontainer.json:23`、`Makefile:114,131`) が必要か確認して外す。djd の desktop image は privileged なしで xrdp のログインが通る
 - [x] `make git-commit` (`git add -A` から `push origin main` まで) を廃止した (jj 運用と矛盾し、作業中のトークンまで公開しうる)

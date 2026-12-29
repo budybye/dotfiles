@@ -1,9 +1,12 @@
 # ~/.config/sheldon/plugins.toml
+# プラグインは対話シェルの中で動き、~/.env の値も読める。作者の最新版が勝手に動かないように rev で固定する。
+# 更新: `sheldon-bump` が rev を最新にして差分の URL を出す。中身を見てから `sheldon lock`。やめる時は `jj restore`。
 shell = "zsh"
 
 # 遅延読み込み
 [plugins.zsh-defer]
 github = "romkatv/zsh-defer"
+rev = "53a26e287fbbe2dcebb3aa1801546c6de32416fa"
 apply = ["source"]
 
 # 遅延読み込みのテンプレート apply で defer を使用する
@@ -30,46 +33,54 @@ inline = "command -v atuin > /dev/null 2>&1 && zsh-defer _zsh_cached_eval atuin 
 # 補完
 [plugins.zsh-completions]
 github = "zsh-users/zsh-completions"
+rev = "bb0a038d1f15020cfe5236e6979cf917bb004791"
 dir = "src"
 apply = ["fpath"]
 
 # コマンド履歴
 [plugins.zsh-autosuggestions]
 github = "zsh-users/zsh-autosuggestions"
+rev = "85919cd1ffa7d2d5412f6d3fe437ebdbeeec4fc5"
 use = ["{{ name }}.zsh"]
 apply = ["defer"]
 
 # 非同期
 [plugins.async]
 github = "mafredri/zsh-async"
+rev = "ee1d11b68c38dec24c22b1c51a45e8a815a79756"
 use = ["{{ name }}.zsh"]
 apply = ["defer"]
 
 # cd
 [plugins.autojump]
 github = "wting/autojump"
+rev = "ee21082751da739c65fe0ec2d02ca95d4266aebc"
 dir = "bin"
 apply = ["PATH", "defer"]
 
 # z の代わり
 [plugins.zsh-z]
 github = "agkozak/zsh-z"
+rev = "7f8ff4df11b50a14e3666c7cd212baa399c9b92a"
 apply = ["defer"]
 
 # 略語展開
 [plugins.zsh-abbr]
 github = "olets/zsh-abbr"
+rev = "ddd0b1b739c4924e7f47d8e34283f113d5ba26cf"
 apply = ["defer"]
 
 # ナビゲーションツール n-cd
 [plugins.zsh-navigation-tools]
 github = "z-shell/zsh-navigation-tools"
+rev = "0bab1b99041719d35e44e29d9a0dfd3d3b61cf61"
 apply = ["defer"]
 
 # vim モード。`bindkey -v` で viins の Ctrl-R / 上矢印を上書きするので、
 # キーバインドを足す fzf・atuin より先に読み込む（defer は記述順に実行される）
 [plugins.zsh-vim-mode]
 github = "softmoth/zsh-vim-mode"
+rev = "7db6c2c8fced78ea2131a4c5236a901a0a2ae2f5"
 apply = ["defer"]
 
 # 高速版シンタックスハイライト。vim-mode より後に読み込む。
@@ -77,11 +88,13 @@ apply = ["defer"]
 # そのラッパーをフックに登録して無限再帰になる（azhw:zle-line-finish: maximum nested function level）
 [plugins.zsh-fast-syntax-highlighting]
 github = "zdharma-continuum/fast-syntax-highlighting"
+rev = "4672ad5dd9ad68a7effc1476d65afb7c584ce2b3"
 apply = ["defer"]
 
 # ファイル検索 補完 インストール要
 [plugins.fzf]
 github = "junegunn/fzf"
+rev = "1ae21f2e1d85d7a9f1065bb4f2ac1ab38df90c45"
 use = ["shell/key-bindings.zsh", "shell/completion.zsh"]
 apply = ["defer"]
 
@@ -96,41 +109,49 @@ zsh-defer -c 'if (( $+widgets[atuin-search-viins] )); then bindkey -M viins "^R"
 # 括弧補完
 [plugins.zsh-autopair]
 github = "hlissner/zsh-autopair"
+rev = "449a7c3d095bc8f3d78cf37b9549f8bb4c383f3d"
 apply = ["defer"]
 
 # npm グローバルインストール履歴
 [plugins.zsh-npm-global-recorder]
 github = "yanskun/zsh-npm-global-recorder"
+rev = "4fb4bb64d4d70a7c07f101e7f65f9538b649fe42"
 apply = ["defer"]
 
 # マルチツール fzf deno 必須
 [plugins.zeno]
 github = "yuki-yano/zeno.zsh"
+rev = "f6ed8fc16cc32dc110fa4f77a50386624067fbe2"
 use = ["{{ name }}.zsh"]
 apply = ["defer"]
 
 # fzf で git 操作
 [plugins.forgit]
 github = "wfxr/forgit"
+rev = "89f87ae137b49df5f5888d1657809f778d131f65"
 apply = ["defer"]
 
 # git を開く
 [plugins.git-open]
 github = "paulirish/git-open"
+rev = "63c0e77aaf18b72c839b1113c1e2f9514413643b"
 # plugin.zsh は PATH 先頭に prepend するので使わず、末尾 append の PATH テンプレートで足す（mise の tool path を先頭に保つ）
 apply = ["PATH"]
 
 [plugins.enhancd]
 github = 'b4b4r07/enhancd'
+rev = "ddec5b2d3f69c758ad4922a2a5584eb0885e5b6d"
 use=["init.sh"]
 apply = ["defer"]
 
 [plugins.blackbox]
 github = "StackExchange/blackbox"
+rev = "41e42341080742f6a1a1e0a91495f9849e669070"
 apply = ["defer"]
 
 # 翻訳
 [plugins.translate-shell]
 github = "soimort/translate-shell"
+rev = "dc67af4e66ca7b33381e5013204d954c86a6fe37"
 use = ["translate-shell.plugin.zsh"]
 apply = ["defer"]

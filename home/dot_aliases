@@ -358,7 +358,7 @@ fi
 
 # sheldon
 if command -v sheldon >/dev/null 2>&1; then
-  alias sss="sheldon lock --update"
+  alias sss="sheldon-bump"
 fi
 
 if command -v starship >/dev/null 2>&1; then
