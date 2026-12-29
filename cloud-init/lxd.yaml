@@ -15,7 +15,6 @@ config:
       groups: [users,adm,staff,sudo,ssl-cert,xrdp]
       # パスワードは置かない。RDP を使う時は、起動後に `sudo passwd <利用者>` で決める
       lock_passwd: true
-    groups: [users,adm,sudo,ssl-cert,xrdp]
     # ssh_import_id は使わない。GitHub の匿名の上限（60 回/時）に当たると、起動全体が失敗になる
     ssh_authorized_keys:
     - ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIC9+qnJxEuf/eJrpeGWahUpYh38PVHt+X9nZslctV/en budybye

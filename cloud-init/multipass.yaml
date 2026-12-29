@@ -7,7 +7,6 @@ keyboard:
   options: ctrl:nocaps
 hostname: vm
 fqdn: vm.local
-groups: [users,sudo,adm,ssl-cert,xrdp,docker]
 # image が作る既定の利用者（users の default）に足す設定
 user:
   name: ubuntu
