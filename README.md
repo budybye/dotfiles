@@ -190,6 +190,7 @@ WSL2、Windows、FreeBSD は将来対応予定です。対応範囲と package �
 | [技術スタック](docs/tech.md) | 技術選定と設定の正本 |
 | [ディレクトリ構成](docs/directory.md) | Chezmoi の配置と命名規則 |
 | [セキュリティ](docs/security.md) | age、SSH、secret、CI |
+| [mise への移行](docs/mise-migration.md) | chezmoi をなくす移行の設計。終わったら消す |
 | [環境差の注意点](docs/problems.md) | platform 差分と troubleshooting |
 | [参考文献](docs/references.md) | 公式 docs と repository |
 | [ROADMAP](ROADMAP.md) | 目標と進捗 |
