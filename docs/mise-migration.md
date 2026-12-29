@@ -91,12 +91,9 @@ tool_update.global_auto = false
 npm.package_manager = "aube"      # 依存まで lock できるのは aube だけ
 task.run_auto_install = false     # 小さな task で全 tool の導入が始まるのを防ぐ
 cache_prune_age = "1d"            # 展開済みの tool と同じ中身の archive が、既定では 30 日残る
-
-[env]
-_.file = "~/.env"                 # env_file = '.env' の代わり。~/.env だけを読む
 ```
 
-今の `env_file = '.env'` は、clone しただけの repo の `.env` も承認なしで読む。元の計画は `paranoid = ["env_files"]` で止める案だったが、採らない。承認は中身に結び付くので、`.env` を編集するたびに `mise trust` が要り、それまでその directory では mise 経由の tool が全て失敗する。`~/.env` だけを名指しにすれば、未知の `.env` は読まれず、承認も要らない (macOS の試作で確認)。project の `.env` が要る所では、その project の `mise.toml` に `[env] _.file = ".env"` を書く。
+`env_file = '.env'` は変えない。clone しただけの repo の `.env` も読むが、project の `.env` が何もせずに効くことを優先する (2026-12-29 に決定)。採らなかった案は 2 つ。承認制の `paranoid = ["env_files"]` は、`.env` を編集するたびに `mise trust` が要り、それまでその directory では mise 経由の tool が全て失敗する。`~/.env` だけを名指しで読む案は、project ごとに設定が要る。
 
 ### `conf.d/dotfiles.unix.toml`
 
@@ -522,7 +519,7 @@ echo "巻き戻し完了"
 
 ## 採点表
 
-1 項目 1 点。「今」は `9f939af` での値、「根拠」が「実装後」のものは、まだ動かして確かめていない。M2-9 で採点し直し、28 点未満なら `main` に入れない。今は 14 点、試作で確かめた分まで足すと 23 点。
+1 項目 1 点。「今」は `9f939af` での値、「根拠」が「実装後」のものは、まだ動かして確かめていない。M2-9 で採点し直し、28 点未満なら `main` に入れない。今は 14 点、試作で確かめた分まで足すと 22 点。
 
 ### 対応環境
 
@@ -561,7 +558,7 @@ echo "巻き戻し完了"
 | D1 | 秘密情報を暗号化し、履歴を CI で走査する | 1 | 1 | 済 |
 | D2 | RDP は TLS だけ、root 不可、private network だけ。desktop container は `privileged` なし | 0 | 1 | 試作 |
 | D3 | server の SSH は鍵だけ、root 不可。鍵がなければ変更前に止まる | 0 | 1 | 試作 |
-| D4 | 未承認の `.env` を読み込まない | 0 | 1 | 試作 |
+| D4 | 未承認の `.env` を読み込まない | 0 | 0 | 採らない |
 | D5 | Actions を commit SHA で固定する | 1 | 1 | 済 |
 
 ### 保守
@@ -584,7 +581,7 @@ echo "巻き戻し完了"
 | F4 | 既知の問題と対処がある | 1 | 1 | 済 |
 | F5 | 設計の理由がある | 1 | 1 | 済 |
 
-D4 は、上の `~/.env` だけを読む方法で満たす。
+D4 は満たさないと決めた (`env_file` を今のまま使う)。満点は 29 点になる。
 
 ## 元の計画から変えた点
 
@@ -592,7 +589,7 @@ D4 は、上の `~/.env` だけを読む方法で満たす。
 
 | 変えた点 | 理由 |
 | --- | --- |
-| `.env` は `paranoid` でなく `~/.env` の名指しで守る | 編集のたびに承認が要り、それまで tool が全て止まる |
+| `.env` の承認制 (`paranoid`) を入れない | 編集のたびに承認が要り、それまで tool が全て止まる |
 | Docker の `default-network-opts` を足す | `ip` だけでは、compose の network の port が全ての interface に開く |
 | apt の `--force-confold` を足す | `xrdp.ini` を書き換えた後の更新が、質問で止まる |
 | xrdp の再起動は、変わったときだけ。接続中は後に回す | 毎回再起動すると、RDP の中で `make update` したときに画面ごと切れる |
