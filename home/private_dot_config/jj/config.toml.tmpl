@@ -14,3 +14,19 @@ email = "145406603+dayjobdoor@users.noreply.github.com"
 [--scope.user]
 name = "boborder"
 email = "88989797+boborder@users.noreply.github.com"
+
+# jj は Git の hook を動かさないので、送る前の秘密検査をここに置く。
+# 未送信の commit と作業中の変更を全部見る。gitleaks が無い時は送らない。
+[aliases]
+push = ["util", "exec", "--", "bash", "-c", '''
+set -euo pipefail
+new=$(jj log --no-graph -r '(remote_bookmarks()..) ~ root()' -T 'commit_id ++ " "')
+if [ -n "$new" ]; then
+  # gitleaks は中の git が失敗しても 0 で終わるので、エラーの行も見る。
+  if ! out=$(gitleaks git --no-banner --no-color --redact --verbose --gitleaks-ignore-path "$(jj workspace root)" --log-opts="--no-walk ${new% }" "$(jj git root)" 2>&1) || grep -q ' ERR ' <<<"$out"; then
+    printf '%s\n' "$out" "秘密らしきものが見つかったか、検査できなかったので、送りませんでした。" >&2
+    exit 1
+  fi
+fi
+exec jj git push "$@"
+''', "jj-push"]

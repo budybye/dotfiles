@@ -133,4 +133,4 @@ fi
 
 # `bookmark set` は無ければ作る。@- が確定済みのコミット。
 jj bookmark set "${bookmark}" -r @-
-jj git push --remote "${remote}" --bookmark "${bookmark}"
+jj push --remote "${remote}" --bookmark "${bookmark}"

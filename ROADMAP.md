@@ -141,10 +141,10 @@ README.md と docs/ が運用・設計の正本です。
 
 #### M8-1: 公開 repo の secret 露出 (短期 7)
 
-- [ ] cloud-init の平文 `passwd:` を削除する (`cloud-init/lxd.yaml:14`、`multipass.yaml:16,28`、`template.cfg:16`、`user-data:35`)。`lock_passwd: true` と `ssh_import_id: gh:` に寄せ、RDP 用 password は起動後に `passwd` で設定する。使い回している値は変更する (履歴に残るため、削除だけでは足りない)。公開 GHCR image の既定 `ubuntu:ubuntu` と NOPASSWD sudo は仕様として維持する (この項目の対象外)
+- [x] cloud-init の平文 `passwd:` を削除した。鍵だけで入り、RDP 用 password は起動後に `passwd` で設定する (旧い値は履歴に残る)。公開 GHCR image の既定 `ubuntu:ubuntu` と NOPASSWD sudo は仕様として維持する
 - [x] 秘密鍵と `key.txt` の age 暗号文 (`home/private_dot_ssh/encrypted_private_id_{ed25519,ed25519_boborder,ed25519_dayjobdoor,rsa}.age`、`home/key.txt.age`) は公開 repo に置き続ける (現状維持)。防壁は passphrase の強度だけで、後から取り消せない。記録は `docs/security.md` の脅威表。外す場合は各マシンで `ssh_setup --generate` し、公開鍵だけを template で配る
 - [x] `.gitignore` に `age.txt`、`*.pem`、`*.key`、`rclone.conf`、`*.local` を足した
-- [ ] gitleaks を `.githooks/pre-commit` (staged) に入れる (済: CI は `secrets.yaml` が push ごとに履歴全体を検査する)
+- [x] 送る前に gitleaks で検査する `jj push` を置いた (jj は Git の hook を動かさないため、`.githooks` ではなく jj の alias にした。`jj git push` は検査しない。CI は `secrets.yaml` が push ごとに履歴全体を検査する)
 - [ ] repo ルートの `.env` と `.devcontainer/.env` に平文で残る GitHub PAT を revoke・再発行する。root `mise.toml` の `[env]` は既にコメントアウト済みだが、グローバルの `env_file` が repo 内でも `.env` を読むので、`GITHUB_TOKEN="$(gh auth token)"` に寄せれば `.env` 自体が不要になる
 - 完了条件: `git grep -nE '^[[:space:]]*(passwd|plain_text_passwd)[[:space:]]*:' -- cloud-init` が 0 件。`gitleaks git --redact` が通る。PAT を再発行済み
 

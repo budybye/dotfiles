@@ -32,4 +32,4 @@ jj undo
 # git remotes (colocated)
 jj git fetch
 jj bookmark set main -r @-
-jj git push -b main
+jj push -b main   # 秘密を検査してから送る
