@@ -9,7 +9,7 @@ source "${ROOT_DIR}/lib/detect.sh"
 source "${ROOT_DIR}/lib/fetch.sh"
 
 usage() {
-  echo "Usage: scouter <url> [--force yt-dlp|opencli|markitdown|browser|static] [--no-cache]"
+  echo "Usage: scouter <url> [--force yt-dlp|opencli|markitdown|raw|browser|static] [--no-cache]"
 }
 
 URL=""

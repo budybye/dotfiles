@@ -22,10 +22,11 @@ description: Web 調査の入口（fetch URL / read page / summarize link / YouT
 | `config/domains.conf` の `[video]` | `yt-dlp` | タイトル・説明・字幕（ja 優先、なければ en） |
 | `config/domains.conf` の `[auth]` | `opencli` | ログイン済みの手元の Chrome で開いた本文 |
 | 拡張子 pdf/docx/pptx/xlsx、または Content-Type が文書 | `markitdown` | 文書の Markdown |
+| Content-Type が `text/plain`・`text/markdown` | `raw` | 中身をそのまま（`llms.txt` など） |
 | それ以外 | `static` | defuddle の本文。200 文字未満や JS 必須ページなら `browser` に切り替える |
 
 - 長い文書は `bin/scouter <url> > /tmp/<name>.md` に保存し、grep で該当箇所を探してから読む
-- 振り分けが合わないときは `--force <route>`（`yt-dlp|opencli|markitdown|browser|static`）。`--force` を付けるとキャッシュは読まない
+- 振り分けが合わないときは `--force <route>`（`yt-dlp|opencli|markitdown|raw|browser|static`）。`--force` を付けるとキャッシュは読まない
 - 新しいドメインを振り分けたいときは `config/domains.conf` に 1 行足す
 
 ## やってはいけないこと

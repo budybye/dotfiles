@@ -81,6 +81,7 @@ description: directory ファイル情報説明
 │   │   ├── run_once_before_age.sh.tmpl               # key.txt.age を復号
 │   │   ├── run_onchange_after_skills.sh.tmpl         # agents.yaml の skills を導入
 │   │   └── run_onchange_after_vscode.sh.tmpl         # VS Code / Cursor 設定の配置
+│   ├── dot_agents/skills/          # 自作 skill（~/.agents/skills。配布品は agents.yaml）
 │   ├── dot_local/                  # ユーザー実行ファイル（XDG準拠）
 │   │   └── bin/
 │   │       ├── executable_applist   # /Applications/app の Chrome アプリから URL 一覧（Markdown）を作る。macOS 専用（darwin 以外では適用しない）
@@ -207,7 +208,7 @@ description: directory ファイル情報説明
 │   │   │       └── gal.lua
 │   │   ├── omp/                    # oh-my-pi（omp）
 │   │   │   └── profiles/
-│   │   │       └── god/            # agent/（config・models・skills）と plugins/
+│   │   │       └── god/            # agent/（config・models）と plugins/
 │   │   ├── opencode/               # OpenCode
 │   │   │   ├── agents/
 │   │   │   ├── commands/

@@ -36,5 +36,11 @@ detect_route() {
     return
   fi
 
+  # llms.txt や生の Markdown は、本文抽出もブラウザも要らない
+  if [[ "${ct,,}" =~ ^text/(plain|markdown) ]]; then
+    echo raw
+    return
+  fi
+
   echo static
 }

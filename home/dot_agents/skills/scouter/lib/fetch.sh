@@ -53,6 +53,10 @@ fetch_opencli() {
   return "$rc"
 }
 
+fetch_raw() {
+  curl -fsSL --max-time 30 "$1" > "${2}/out.md"
+}
+
 browser_read() {
   agent-browser --session "$1" open "$2" >/dev/null || return
   agent-browser --session "$1" wait --load networkidle >/dev/null || return
@@ -62,6 +66,8 @@ browser_read() {
 fetch_browser() {
   local session="scouter-$$" rc=0
   require agent-browser || return
+  # 指す先が無いと agent-browser は全コマンドを失敗させる
+  [[ -z "${AGENT_BROWSER_CONFIG:-}" || -f "$AGENT_BROWSER_CONFIG" ]] || unset AGENT_BROWSER_CONFIG
   browser_read "$session" "$1" "${2}/out.md" || rc=$?
   agent-browser --session "$session" close >/dev/null 2>&1 || true
   return "$rc"
@@ -94,6 +100,7 @@ run_fetch() {
     yt-dlp) fetch_ytdlp "$url" "$dir" ;;
     opencli) fetch_opencli "$url" "$dir" ;;
     markitdown) fetch_markitdown "$url" "$dir" ;;
+    raw) fetch_raw "$url" "$dir" ;;
     browser) fetch_browser "$url" "$dir" ;;
     static) fetch_static "$url" "$dir" ;;
     *)
