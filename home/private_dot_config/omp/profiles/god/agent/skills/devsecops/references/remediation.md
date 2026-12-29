@@ -17,7 +17,7 @@
 
 | 入力 | 値 | 調べ方 |
 | --- | --- | --- |
-| Exploitation（悪用） | None / Public PoC / Active | CISA KEV に載っていれば Active [KEV]。EPSS は今後 30 日の悪用確率の推定 [EPSS] |
+| Exploitation（悪用） | None / Public PoC / Active | CISA KEV に載っていれば Active [KEV]。公開された PoC があれば Public PoC。EPSS は SSVC の入力ではなく、同じ結論の中で順番を決めるときだけ使う [EPSS] |
 | System Exposure（露出） | Small / Controlled / Open | 外部から到達できるか、その経路が実際に使われるか |
 | Automatable（自動化） | No / Yes | 攻撃の全工程を自動で繰り返せるか |
 | Human Impact（影響） | Low / Medium / High / Very High | 安全と事業への影響の組み合わせ |

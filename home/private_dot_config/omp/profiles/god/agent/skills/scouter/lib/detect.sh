@@ -30,7 +30,7 @@ detect_route() {
   fi
 
   # arxiv.org/pdf/<id> のように拡張子の無い文書 URL を拾う
-  ct=$(curl -sIL --max-time 3 -o /dev/null -w '%{content_type}' "$url" 2>/dev/null || true)
+  ct=$(curl -sIL --max-time 10 -o /dev/null -w '%{content_type}' "$url" 2>/dev/null || true)
   if [[ "${ct,,}" =~ application/pdf|application/vnd\.openxmlformats|application/msword ]]; then
     echo markitdown
     return

@@ -14,6 +14,7 @@ State the situation in one line before the title; for a new song, the same line 
 | **New song** | A topic; no earlier output | Output the title and both blocks |
 | **Revise** | Feedback on a song already written ("faster chorus", "more Japanese in verse 2") | Change only what was named and output the title and both blocks again. Add one plain-language instruction the user can give Suno to edit just that line or section [SUNO-V6] |
 | **Lyrics supplied** | The user pastes lyrics | Keep them word for word; add the tags and the style prompt. If someone else wrote them, say that using them needs that person's permission [SUNO-LYRICS] |
+| **Instrumental** | No vocals wanted (BGM, jingle) | Output the title and the style prompt; put only section tags in the lyrics block and tell the user to turn on Instrumental [SUNO-CUSTOM] |
 
 ## Output
 
@@ -29,15 +30,15 @@ Options, not in the style line [SUNO-VOICE]; set the Variety slider to 0 to keep
 
 ## Rules
 - One short chantable hook; repeat it in every chorus and the outro. If the user gives a phrase, use it word for word.
-- Lines of 6 to 10 syllables, with end rhymes in pairs. Ad-libs and crowd shouts in brackets: (Hey!) (Let's go!).
+- English lines: 6 to 10 syllables, end rhymes in pairs. Ad-libs and crowd shouts in brackets: (Hey!) (Let's go!).
 - Use concrete pictures from the topic, not generic words. Use the genre's slang lightly.
 - Songs about family or kids: warm, age-appropriate, and true to what the user said.
-- Japanese songs: natural Japanese; romaji only if asked.
+- Japanese songs: natural Japanese; match line lengths in morae within a section; end rhyme is optional; romaji only if asked.
 - No artist names, real song titles, brand slogans, or trademarked terms: Suno may refuse to generate them [SUNO-MODERATION].
 - If Suno rejects a line, replace the flagged phrase with a plain one of the same rhythm and keep the rest.
   Example: いただきます -> さあ食べようぜ.
 - Public or company songs: no prices, no market numbers, no claims that could be wrong.
-- Before output, check the hook rule above and that every tag sits on its own line.
+- Before output, check that every tag sits on its own line and that the hook rule holds. For supplied lyrics, change nothing; mention a missing hook in one line after the blocks. An instrumental needs no hook.
 
 ## Defaults
 Given only a topic, choose genre, language (the user's), mood and length yourself. Ask only when there is no topic

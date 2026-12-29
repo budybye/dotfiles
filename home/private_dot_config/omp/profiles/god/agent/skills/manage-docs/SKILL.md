@@ -47,9 +47,9 @@ First match wins. Run only that route: mixing create and sync leaves both wrong.
 | 2 | Prose polish, or a reshuffle nobody asked for | **Stop**: say why and change nothing |
 | 3 | Fix a command, flag, dependency, or install step in an existing README / CONTRIBUTING / docs file | **Sync**, that file |
 | 4 | Merge, dedup, rename, move, or split existing docs | **Reorganize** |
-| 5 | No `docs/` yet: initialize, or add a named docs file | **Bootstrap** |
-| 6 | `docs/` exists and one new topic has a reason (UI → `DESIGN.md`, quality gate → `pattern.md`, threats → `security.md`) | **Add-topic** |
-| 7 | "This change / PR / session shipped" | **Sync**, facts the change touched |
+| 5 | Create one named file that does not exist yet, or cover one new topic with a reason (UI → `DESIGN.md`, quality gate → `pattern.md`, threats → `security.md`), whether or not `docs/` exists | **Add-topic** |
+| 6 | Initialize or set up the docs | **Bootstrap** |
+| 7 | "This change / PR / session shipped" | **Sync**, facts the change touched [DOCS-AS-CODE] |
 | 8 | "Docs feel stale", a release, everything | **Sync**, every fact |
 
 Cannot tell create from sync → ask one question. If nobody can answer, stop and report what is missing instead of guessing a layout.
@@ -60,7 +60,7 @@ Read [`references/catalog.md`](references/catalog.md) in full before creating, n
 
 1. Read every manifest present, the CI, and any README / AGENTS. In a monorepo, separate root from package.
 2. Ask only what those cannot answer, 2–3 questions at a time: owners, and what ships or does not.
-3. Write the default files. Add another only when its condition in the catalog holds. A file without an owner and a source is not created; list it as an Unknown.
+3. Write the default files. Add another only when its condition in the catalog holds. A file without an owner and a source is not created; list it as an Unknown [DIATAXIS, C4].
 
 ## Sync
 

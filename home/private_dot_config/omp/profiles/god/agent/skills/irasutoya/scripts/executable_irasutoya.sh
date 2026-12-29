@@ -9,7 +9,7 @@ command -v jq >/dev/null || { echo "jq not found" >&2; exit 1; }
 FEED=https://www.irasutoya.com/feeds/posts/default
 
 search() {
-  local n=25 start=1 labels=() OPTIND=1 opt q out
+  local n=25 start=1 labels=() OPTIND=1 opt q json out
   while getopts l:n:s: opt; do
     case $opt in
       l) labels+=("label:$OPTARG") ;;
@@ -22,14 +22,16 @@ search() {
   q="${labels[*]:-} $*"
   # ponytail: 1 回 100 件まで（フィードは大きい max-results を黙って切ることがある）。-s で順送りする
   [ "$n" -le 100 ] || { echo "-n は 100 以下" >&2; exit 2; }
-  out=$(curl -fsSL -G "$FEED" --data-urlencode "q=$q" -d alt=json -d "max-results=$n" -d "start-index=$start" |
-    jq -r '.feed.entry[]? | [
+  json=$(curl -fsSL -G "$FEED" --data-urlencode "q=$q" -d alt=json -d "max-results=$n" -d "start-index=$start")
+  # 「0 件」と「仕様変更で読めない」を区別する
+  jq -e '.feed | type == "object"' >/dev/null 2>&1 <<<"$json" || { echo "フィードの形式が想定と違う（空か、仕様変更の可能性）" >&2; exit 3; }
+  out=$(jq -r '.feed.entry[]? | [
       .title["$t"],
       (.link[] | select(.rel == "alternate") | .href),
       ([.category[]?.term] | join(",")),
       ([.content["$t"] | scan("<a href=\"(https://[^\"]+(?:/s[0-9]+/[^\"/]+|=s[0-9]+))\"") | .[0] | sub("/s[0-9]+/(?<f>[^/]+)$"; "/s0/\(.f)") | sub("=s[0-9]+$"; "=s0")] | join(" ")),
       (.content["$t"] | gsub("<[^>]*>"; " ") | gsub("\\s+"; " ") | ltrimstr(" "))
-    ] | @tsv')
+    ] | @tsv' <<<"$json")
   [ -z "$out" ] || printf '%s\n' "$out"
   [ "$(printf '%s\n' "$out" | grep -c .)" -lt "$n" ] || echo "次ページ: -s $((start + n))" >&2
 }

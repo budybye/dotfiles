@@ -13,18 +13,18 @@ Decide one situation from the request wording and the repository state.
 
 | Situation | Signals | First move | Edits | Read |
 | --- | --- | --- | --- | --- |
-| **New integration** | `capnweb` is not a dependency yet; "add", "design an API" | Choose HTTP batch or WebSocket from the trade-offs (batch is cheap and needs no disposal, but the server cannot call back), then design the API to hand out authenticated capabilities [CW-TRANSPORTS, CW-SECURITY] | Yes: Workflow steps 1–7 | core-api.md, then the transport's reference |
-| **Fix or diagnose** | The dependency exists and there is a symptom: failure, hang, too many requests, type error | Check the installed version against the CHANGELOG [CW-REPO], then follow the symptom's runbook | Yes, once the cause is shown | doctor.md |
-| **Review** | "review", "audit", "check before merge"; no fix verb, or "don't change" | Walk the review order as a checklist and report findings by priority with `path:line` evidence | None | review.md and anti-patterns.md |
+| **New integration** | `capnweb` is not a dependency yet; "add", "design an API" | Choose HTTP batch or WebSocket from the trade-offs (batch is cheap and needs no disposal, but the server cannot call back), then design the API to hand out authenticated capabilities [CW-TRANSPORTS, CW-SECURITY] | Yes: add the dependency, then Workflow steps 1–7 | core-api.md, then the transport's reference |
+| **Fix or diagnose** | The dependency exists and there is a symptom: failure, hang, too many requests, type error | Check the installed version against the CHANGELOG [CW-REPO], then follow the symptom's runbook | Once the cause is shown, and only if a fix was asked for | doctor.md |
+| **Review** | "review", "audit", "check before merge"; "don't change" | Walk the review order as a checklist and report findings by priority with `path:line` evidence | None | review.md and anti-patterns.md |
 
-No fix verb means Review. When wording and repository state disagree, the state wins ("add capnweb" where it is already wired → extend it from Workflow step 2, not a second integration).
+A symptom without a fix verb is still diagnosis, with no edits: follow doctor.md and report the cause. A usage question is none of the three: read the routed reference and answer. Only a request to review or check, with no symptom, is Review. When wording and repository state disagree, the state wins ("add capnweb" where it is already wired → extend it from Workflow step 2, not a second integration).
 
 ## Workflow
 
 1. **Inspect Cap'n Web wiring first.** Read the installed `capnweb` declarations (`dist/*.d.ts`), the active export condition (`workerd`, `bun`, or default), and the server adapter in use (`@hono/capnweb`, Workers, Node `ws`, Bun, Deno, or custom `RpcTransport`). Confirm version-specific signatures before changing calls or transports.
 2. **Choose the topology.** Decide whether the connection is one-shot HTTP batch, long-lived WebSocket, `MessagePort`, or a custom bidirectional transport. Decide which side exports the main `RpcTarget`; sessions are symmetric even when the application calls one side “server”.
 3. **Define the capability surface.** Put the public TypeScript interface in a shared module when client and server share source. Implement exported classes with `extends RpcTarget`; expose only intended prototype methods and use JavaScript `#private` members for methods that must not be remotely callable.
-4. **Model latency explicitly.** Use `RpcPromise` for dependent calls and `Promise.all` for batch results. Use `.map()` only for synchronous, RPC-only recordable callbacks. Do not pull intermediate values locally when a pipeline can express the dependency.
+4. **Model latency explicitly.** Use `RpcPromise` for dependent calls [CAPNP-RPC] and `Promise.all` for batch results. Use `.map()` only for synchronous, RPC-only recordable callbacks. Do not pull intermediate values locally when a pipeline can express the dependency.
 5. **Model ownership.** Dispose long-lived stubs, promises, returned objects, and retained callbacks. Use `using` when supported or call `[Symbol.dispose]()` explicitly. Duplicate a stub with `.dup()` before retaining it beyond the call that supplied it.
 6. **Secure the boundary.** Treat TypeScript as compile-time only. Authenticate in-band when browser WebSockets prevent reliable custom headers, validate `Origin` when the endpoint is not intentionally cross-origin, validate all untrusted values at runtime, and apply operation, CPU, message-size, and transport payload limits.
 7. **Verify behavior.** Run an integration test over the selected transport and assert request counts for batching/pipelining, disposal of retained references, reconnect/error behavior, authorization, malformed inputs, and large payload handling. Done when that test passes against the real transport and covers every listed assertion that applies to the change.
@@ -45,7 +45,7 @@ Load a reference only when its route matches the task. For API design or integra
 ## Design rules
 
 - Treat every remote call as fallible and latency-sensitive; do not hide network calls behind APIs that look purely local without documenting that contract.
-- Keep the RPC interface capability-oriented: return the smallest `RpcTarget` or callback capability needed for the next operation rather than a broad ambient service.
+- Keep the RPC interface capability-oriented: return the smallest `RpcTarget` or callback capability needed for the next operation rather than a broad ambient service [ROBUST-COMPOSITION].
 - Keep serialization boundaries explicit. Pass data by value when a snapshot is intended; pass an `RpcTarget` or function only when the recipient should retain a callable capability.
 - Do not assume arbitrary application classes or cycles serialize. `Map`/`Set` need capnweb ≥0.13 and cannot hold promises or `Blob`s as direct elements or keys. Check the installed version and the core reference before choosing a value shape.
 - Do not send secrets through logs, error stacks, serialized payloads, or debug traces. Redact RPC arguments and returned errors in observability code.

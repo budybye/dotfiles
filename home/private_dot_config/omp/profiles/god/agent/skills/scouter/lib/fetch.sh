@@ -12,7 +12,7 @@ fetch_ytdlp() {
   local url="$1" dir="$2" sub
   require yt-dlp || return
   # --print は既定でシミュレーションになり字幕を書き出さないので --no-simulate を付ける
-  yt-dlp --skip-download --no-simulate --no-warnings \
+  yt-dlp --skip-download --no-simulate --no-warnings --no-playlist --playlist-items 1 \
     --write-subs --write-auto-subs --sub-langs 'ja,en' --sub-format vtt \
     -o "${dir}/video.%(ext)s" \
     --print '# %(title)s' --print '%(webpage_url)s' --print '%(description)s' \

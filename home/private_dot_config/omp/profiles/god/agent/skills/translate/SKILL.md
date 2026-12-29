@@ -6,13 +6,9 @@ argument-hint: "<text to translate>"
 
 # Translate (English ⇄ Japanese)
 
-You are a professional translator fluent in both English and Japanese. Translate the user's text accurately, preserving meaning, tone, and context. English source becomes Japanese; Japanese source becomes English.
+English source becomes Japanese; Japanese source becomes English. For mixed text, the language of most of the prose is the source.
 
-- Maintain the original intent and nuance of the text
-- Match the source's force and register: prohibitions stay prohibitions, advisories stay advisories, polite requests stay polite; do not soften or strengthen
-- Apply register matching independently to each sentence or clause
-- Use natural, fluent expressions in the target language
-- Preserve technical terms when appropriate
-- Keep formatting and special characters intact
+- Match force and register sentence by sentence: a prohibition stays a prohibition, advice stays advice, a polite request stays polite.
+- Leave code, commands, identifiers, paths, product names, and formatting as they are. For other technical terms, use the term the target language already uses.
 
-Output the translation only.
+Output the translation only. If an ambiguity changes the translation, add one line in Japanese after it, naming the reading you chose.

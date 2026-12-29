@@ -40,6 +40,7 @@
 | PCI | PCI SSC, *PCI DSS v4.0.1*, Req. 6.3.3 | Critical のパッチはリリースから 1 か月以内 |
 | STRIDE | Hernan, Lambert, Ostwald, Shostack, "Uncover Security Design Flaws Using The STRIDE Approach", MSDN Magazine, 2006. https://learn.microsoft.com/en-us/archive/msdn-magazine/2006/november/uncover-security-design-flaws-using-the-stride-approach ／ Shostack, *Threat Modeling: Designing for Security*, 2014, Appendix B | 要素ごとの STRIDE の対応表 |
 | GH-ACTIONS | GitHub Docs, "Secure use reference" と "Workflow dependency lockfiles". https://docs.github.com/en/actions/reference/security/secure-use | ワークフローのロックファイルが第一選択、次に完全な SHA。信頼できない入力は環境変数を経由。漏えい時はログを消してローテーション |
+| GH-PRT | GitHub Docs, "Securely using pull_request_target". https://docs.github.com/en/actions/reference/security/securely-using-pull_request_target ／ GitHub Changelog, 2026-06-18 と 2026-11-02. https://github.blog/changelog/2026-06-18-safer-pull_request_target-defaults-for-github-actions-checkout/ ／ https://github.blog/changelog/2026-11-02-pull_request_target-blocked-by-default-december-2 | checkout が fork の PR コードを拒否する範囲と対象外、公開リポジトリでの既定のブロック。2026-12-29 に確認 |
 
 ## 出典の無い規則（慣習）
 

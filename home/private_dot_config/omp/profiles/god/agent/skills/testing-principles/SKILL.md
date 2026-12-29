@@ -17,13 +17,15 @@ Decide one situation from the request wording and the repository state.
 | **Change** | Tests exist and must change: failing, flaky, slow, over-split; "fix", "reduce", "consolidate" | Classify the change (below) before touching a test | Yes |
 | **Review** | "review", "audit", "what do you think"; no fix verb, or "don't change" | Suite audit steps 1–2, then report each finding with `path:line` and the rule it breaks | None |
 
-No fix verb means Review. When wording and repository state disagree, the state wins (asked to "add tests" where tests already cover the behavior → Change).
+A request that asks only for an opinion (no verb such as write, add, fix, reduce, consolidate) means Review. When wording and repository state disagree, the state wins (asked to "add tests" where tests already cover the behavior → Change).
 
 Classify a Change first [SWE-BOOK ch. 12]:
 
 - **Pure refactoring** → tests stay unchanged. Having to edit them means they are coupled to the implementation; fix that coupling.
 - **New feature or bug fix** → add tests; existing tests stay unchanged.
 - **Behavior change** → update the tests that pin the old behavior, but only when the request or the spec names the new behavior. If the code merely disagrees with a test, show both and ask which is right.
+- **Over-split, slow, or duplicated suite** → Suite audit below.
+- **Asked to add a test that already exists** → name the covering test with `path:line`; add only what is left uncovered.
 - **Flaky test** → find the root cause (async wait, concurrency, order dependency) and fix it with a condition wait or state cleanup. A rerun, skip, or longer timeout is a workaround, not a fix [FLAKY].
 
 ## Workflow model
@@ -37,7 +39,7 @@ Model each test on a **manual tester's workflow**, not on assertion count.
 
 ## Test-level choice
 
-Choose the smallest level whose failure class covers the risk under test:
+Choose the smallest level whose failure class covers the risk under test [TEST-SIZES]:
 
 | Test level | Failures only this level catches |
 |---|---|
@@ -46,7 +48,7 @@ Choose the smallest level whose failure class covers the risk under test:
 | Smoke / contract | Transport, auth, or session failures invisible in-process |
 | E2E | Browser-only failures: rendering, navigation, real input |
 
-Keep E2E to a few important happy paths. Add a slower test only when its boundary catches a failure the smaller test cannot observe.
+Keep E2E to a few important happy paths [E2E]. Add a slower test only when its boundary catches a failure the smaller test cannot observe.
 
 ## Test design
 
@@ -68,8 +70,6 @@ Read [references/console-and-sinks.md](references/console-and-sinks.md) when a t
 
 Use when asked to review all tests, reduce the test count, or raise suite quality. Goal: **fewer, higher-signal tests that are easier to maintain** — never fewer contracts covered.
 
-If the `full-review` skill is installed, classify with the fuller smell table in its `test-audit.md`. That file defers deletions to a list; when the user asked to reduce tests, apply them as below instead.
-
 1. **Inventory**: list test files by level, count tests, note runtime and flaky or order-dependent ones.
 2. **Classify** each test: keep, merge, rewrite, or delete. Smells: hand-invented (not real-shaped) test data, mocks of your own modules or mock-only assertions, tests mirroring the implementation or test-only code in prod, the same contract proven at several levels, stale bug histories and removed features, shared mutable state / sleeps / real clock or network.
 3. **Apply** (Change only) in that order. Merge before delete; delete only what no remaining test needs.
@@ -87,7 +87,7 @@ Before finishing a test change, verify:
 1. Each test's level is justified by the boundary it observes.
 2. Console and side-effect assertions are made or explicitly allowlisted.
 3. The appropriate project test command ran for the changed boundary; if unavailable, document a targeted substitute.
-4. Each new or rewritten test was seen failing with its behavior broken or absent.
+4. Each new or rewritten test was seen failing with its behavior broken or absent. After a suite audit, the spot-check stands in for merged tests.
 
 ## Grounds
 

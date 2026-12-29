@@ -4,7 +4,7 @@
 
 Swap for plain words or cut. Not banned outright — flagged for scrutiny. If the plain word is worse, keep the original.
 
-Only the words listed as "Sourced" in SKILL.md's lexicon row are tells. Every other entry here is a plain-language suggestion: report it as "plainer wording", never as an AI tell, because a synonym of an overused word is not evidence of anything [WP-SIGNS].
+A word or phrase is a tell only if a catalog row in SKILL.md lists it. Every other entry here is a plain-language suggestion: report it as "plainer wording", never as an AI tell, because a synonym of an overused word is not evidence of anything [WP-SIGNS].
 
 ### Cut outright (filler, cliché, overclaim)
 

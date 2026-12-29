@@ -10,6 +10,8 @@ cd "${1:-.}"
 
 ok() { printf '[ok] %s — %s\n' "$1" "$2"; }
 ng() { printf '[NG] %s — %s\n' "$1" "$2"; }
+# 設定に道具の名前があるだけ。導入手順の抜けや、失敗を無視する設定までは分からない
+said() { printf '[記述あり・動作は未確認] %s — %s\n' "$1" "$2"; }
 
 first() { # 最初に見つかったファイルを返す（無ければ空）
   local f
@@ -39,7 +41,7 @@ if [ -n "$lock" ]; then ok "ロックファイル" "$lock"; else ng "ロック�
 upd=$(first .github/dependabot.yml .github/dependabot.yaml renovate.json renovate.json5 .renovaterc .renovaterc.json .renovaterc.json5 .github/renovate.json .github/renovate.json5 .gitlab/renovate.json .gitlab/renovate.json5)
 if [ -n "$upd" ]; then ok "依存の自動更新" "$upd"; else ng "依存の自動更新" "Dependabot / Renovate の設定が無い"; fi
 vuln=$(mentions 'osv-scanner|trivy|grype|npm audit|pnpm audit|bun audit|yarn npm audit|cargo audit|pip-audit|govulncheck|snyk') || vuln=""
-if [ -n "$vuln" ]; then ok "依存の脆弱性スキャン" "$vuln"; else ng "依存の脆弱性スキャン" "CI に該当コマンドが見当たらない"; fi
+if [ -n "$vuln" ]; then said "依存の脆弱性スキャン" "$vuln"; else ng "依存の脆弱性スキャン" "CI に該当コマンドが見当たらない"; fi
 
 echo "== CI の安全性"
 if [ -z "$ci_files" ]; then
@@ -77,14 +79,20 @@ fi
 echo "== 検出・分析"
 sec=$(first .gitleaks.toml .gitleaksignore .trufflehog.yml) || sec=""
 [ -n "$sec" ] || sec=$(mentions 'gitleaks|trufflehog|detect-secrets') || sec=""
-if [ -n "$sec" ]; then ok "シークレット検知" "$sec"; else ng "シークレット検知" "設定・CI・pre-commit に見当たらない"; fi
+if [ -n "$sec" ]; then said "シークレット検知" "$sec"; else ng "シークレット検知" "設定・CI・pre-commit に見当たらない"; fi
 sast=$(mentions 'codeql|semgrep|sonar|bandit|gosec|brakeman') || sast=""
 [ -n "$sast" ] || sast=$(first .semgrep.yml .semgrep .github/codeql) || sast=""
-if [ -n "$sast" ]; then ok "SAST" "$sast"; else ng "SAST" "見当たらない"; fi
+if [ -n "$sast" ]; then said "SAST" "$sast"; else ng "SAST" "見当たらない"; fi
 iac=$(mentions 'checkov|tfsec|trivy|kics|conftest|opa ') || iac=""
-if [ -n "$iac" ]; then ok "IaC・設定・イメージのスキャン" "$iac"; else ng "IaC・設定・イメージのスキャン" "見当たらない（IaC・コンテナが無ければ対象外）"; fi
+if [ -n "$iac" ]; then said "IaC・設定・イメージのスキャン" "$iac"; else ng "IaC・設定・イメージのスキャン" "見当たらない（IaC・コンテナが無ければ対象外）"; fi
 sbom=$(mentions 'syft|cyclonedx|spdx|cosign|slsa|attest') || sbom=""
-if [ -n "$sbom" ]; then ok "SBOM・署名・出所" "$sbom"; else ng "SBOM・署名・出所" "見当たらない"; fi
+if [ -n "$sbom" ]; then said "SBOM・署名・出所" "$sbom"; else ng "SBOM・署名・出所" "見当たらない"; fi
+
+if [ -n "$ci_files" ]; then
+  # shellcheck disable=SC2086
+  soft=$(printf '%s\n' $ci_files | xargs grep -nHE 'continue-on-error:[[:space:]]*true|--exit-code[= ]0|--exit-zero|--soft-fail|(gitleaks|trufflehog|semgrep|codeql|trivy|grype|osv-scanner|audit|snyk|checkov|govulncheck).*\|\|[[:space:]]*true' 2>/dev/null | cut -d: -f1,2 | head -5 | tr '\n' ' ' || true)
+  if [ -z "$soft" ]; then ok "失敗を無視する検査" "見当たらない"; else ng "失敗を無視する検査" "見つかっても止まらない（観測段階なら意図どおりか確認）: $soft"; fi
+fi
 
 echo "== 秘密情報とプロセス"
 if git rev-parse --git-dir >/dev/null 2>&1; then

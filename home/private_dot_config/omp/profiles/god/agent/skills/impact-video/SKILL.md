@@ -28,7 +28,7 @@ description: 動画（Reels・リール・TikTok・Shorts・YouTube・広告・�
 - 編集: `pacing-audio.md` `deliverables.md`。無音検出・カット位置の算出を含むなら `tooling.md` も
 - 縦型: `platforms.md`。コマンドを求められたら `tooling.md` も
 
-**追加:** 縦型・縦動画・vertical・9:16・Shorts・Reels・リール・ショート・TikTok があれば `platforms.md` も（縦型の意図があるときだけ、その形を使う。ほかは数値だけ）。作る・冒頭で媒体が不明（既定=縦型）なら `platforms.md` も（数値だけ）。2 つ目の意図の分類のファイルも。
+**追加:** 縦型・縦動画・vertical・9:16・Shorts・Reels・リール・ショート・TikTok があれば `platforms.md` も（縦型の意図があるときだけ、その形を使う。ほかは数値だけ）。作る・冒頭で媒体が不明で、既定が縦型になるなら `platforms.md` も（数値だけ）。2 つ目の意図の分類のファイルも。
 
 **読まない**（追加を除く）: 診断で `structure.md` `deliverables.md`、編集で `hooks.md` `structure.md`。
 

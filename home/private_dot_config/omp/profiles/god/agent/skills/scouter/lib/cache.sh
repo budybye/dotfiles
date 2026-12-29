@@ -20,6 +20,8 @@ cache_get() {
 }
 
 cache_put() {
-  mkdir -p "$SCOUTER_CACHE_DIR"
+  mkdir -p "$SCOUTER_CACHE_DIR" && chmod 700 "$SCOUTER_CACHE_DIR"
+  # 掃除に失敗しても、取得した本文は返す
+  find "$SCOUTER_CACHE_DIR" -maxdepth 1 -name '*.md' -type f -mmin "+$((SCOUTER_CACHE_TTL / 60))" -delete 2>/dev/null || true
   cp "$2" "$(cache_file "$1")"
 }

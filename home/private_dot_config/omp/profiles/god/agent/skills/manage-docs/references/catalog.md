@@ -18,6 +18,11 @@ Add only when:
 - Lint/format **gates** beyond the default formatter → `pattern.md` (formatter-only → skip)
 - External review agent reviews PRs → thin `REVIEW.md` (+ let the tool ingest `docs/**` so links resolve). No review agent → skip
 - Rejected technical options exist → `tech.md`
+- Threats, secrets, or permissions someone owns → `security.md`
+- Numbered requirements that tests prove → `testing.md`
+- A known pitfall or an unresolved docs↔code disagreement → `problems.md`
+- Pointers people need before searching → `references.md`
+- Dated milestones that issues do not own → `ROADMAP.md`
 - Forbidden paths overflow architecture → `directory.md`
 - More than ~6 docs files **and** navigation fails → `guidance.md`
 

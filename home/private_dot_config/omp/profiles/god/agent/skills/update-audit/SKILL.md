@@ -13,17 +13,17 @@ description: 依存とツールチェーンを「なるべく全て最新」に�
 
 | 状況 | 判別の手がかり | 最初の一手 | 編集 |
 | --- | --- | --- | --- |
-| レビュー | 「一覧にして」「監査だけ」「まだ更新しないで」。更新の語が無い | lockfile を変えずに、古い依存の一覧と監査を実行して報告する。更新の自動化と固定の有無も見る [SCORECARD] | しない |
-| 修正（追従している） | 更新の語があり、遅れが小さい（major の差が少ない） | 手順 0 から。まとめて上げる | する |
+| レビュー | 「一覧にして」「監査だけ」「まだ更新しないで」。更新・整理・削除の語が無い | lockfile を変えずに、古い依存の一覧と監査を実行して報告する。更新の自動化と固定の有無も見る [SCORECARD] | しない |
+| 修正（追従している） | 更新・整理・削除の語があり、遅れが小さい（major の差が少ない） | 手順 0 から。まとめて上げる | する |
 | 修正（大きく遅れている） | 更新の語があり、major の差が多い、または長く更新されていない | 手順 0 の後、この順に上げる: 重大な脆弱性の修正 → 他の更新を塞いでいる依存 → minor / patch を一括 → major を 1 つずつ → 開発ツール [RENOVATE] | する |
 | 初期設定 | lockfile が無い、または更新の仕組みが一度も無い | lockfile を作ってコミットし、基準線を取ってから、上の修正へ進む | する |
 
-更新の語が無ければレビューとして扱い、lockfile も manifest も変えない。
+更新・整理・削除の語が無ければレビューとして扱い、lockfile も manifest も変えない。整理や削除だけを頼まれたら、手順 0 の後、頼まれた手順（4 か 5）と 6・7 だけを行う。
 
 ## 方針
 
 - 既定は **major を含めて最新**。据え置くものは理由を記録する（互換性が無い、peer 制約、上流が未対応）。
-- プレリリース（beta / rc）は、ユーザーが指定したものだけ [SEMVER]。公開から日の浅い版（目安 3〜14 日）は、セキュリティ修正でない限り採らない [RENOVATE, DEPENDABOT]。
+- プレリリース（beta / rc）は、ユーザーが指定したものだけ [SEMVER]。公開から 7 日未満の版は、セキュリティ修正でない限り採らない（出典の目安は 3〜14 日 [RENOVATE, DEPENDABOT]）。リポジトリに設定があればそれに従い、無ければ更新コマンドに掛ける: npm `--min-release-age=7`、bun `--minimum-release-age=604800`（秒）、uv `--exclude-newer`、pnpm `minimumReleaseAge`（分）、yarn `npmMinimalAgeGate`。掛けられないときは、major と直接の依存だけ公開日を確かめ、残りは確かめていないと報告する。
 - 対象は依存だけでなく、ランタイム・パッケージマネージャ・ツール本体（`packageManager` / `engines`、バージョン管理ツールの設定、`rust-toolchain`、`go` 行など）と、CI のアクション・コンテナイメージの固定値も。
 - 理由が書かれた pin は、理由を読んでから動かす。**SHA やダイジェストでの固定は外さず、固定した値を新しい版へ更新する** [SCORECARD]。削ってよいのは、互換性の回避策として入れた範囲の固定だけ。
 
@@ -47,8 +47,8 @@ description: 依存とツールチェーンを「なるべく全て最新」に�
 | bun | `bun outdated -r` / `bun update --latest -r` | `bun audit` | `overrides` | `knip` |
 | npm | `npm outdated` / `npx taze major -w -r` | `npm audit` | `overrides` | `knip` |
 | pnpm | `pnpm outdated -r` / `pnpm update --latest -r` | `pnpm audit` | `pnpm-workspace.yaml` の `overrides`（旧版は `package.json` の `pnpm.overrides`） | `knip` |
-| yarn（Berry） | `yarn up '*' '@*/*'` | `yarn npm audit -AR` | `resolutions` | `knip` |
-| Rust | `cargo update` / `cargo upgrade --incompatible`（cargo-edit） | `cargo audit` | `[patch]` | `cargo machete` / `cargo udeps` |
+| yarn（Berry） | `npx taze -r`（`-w` なしは読み取りだけ） / `yarn up '*' '@*/*'` | `yarn npm audit -AR` | `resolutions` | `knip` |
+| Rust | `cargo update --dry-run`・`cargo upgrade --dry-run --incompatible` / `--dry-run` を外す（`upgrade` は cargo-edit） | `cargo audit` | `[patch]` | `cargo machete` / `cargo udeps` |
 | Python (uv) | `uv tree --outdated --depth 1` / `uv lock --upgrade` | `uv audit`（experimental。使えなければ `uvx pip-audit`） | `override-dependencies` | `deptry` |
 | Go | `go list -m -u all` / `go get -u ./...` + `go mod tidy` | `govulncheck ./...` | `replace` | `go mod tidy` |
 | ツール本体（mise） | `mise outdated --bump` / `mise up --bump` | — | — | — |

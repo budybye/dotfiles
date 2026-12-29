@@ -30,7 +30,7 @@ description: Web 調査の入口（fetch URL / read page / summarize link / YouT
 
 ## やってはいけないこと
 
-- 公開ページに `--force opencli` を使わない。opencli はユーザーがログインしている実際の Chrome でタブを開くため、閲覧履歴やおすすめ表示に残り、操作中のユーザーの邪魔にもなる。JS 描画が必要なだけなら `--force browser`（隔離されたブラウザ）を使う
+- 公開ページに `--force opencli` を使わない（例外は、下の YouTube のボット確認でユーザーが了承したとき）。opencli はユーザーがログインしている実際の Chrome でタブを開くため、閲覧履歴やおすすめ表示に残り、操作中のユーザーの邪魔にもなる。JS 描画が必要なだけなら `--force browser`（隔離されたブラウザ）を使う
 - `[scouter:fallback]` や `opencli` ルートの結果を、中身を確かめずに本文として扱わない。ログイン画面・Cookie 同意・ボット確認のページは 200 文字を超えて判定をすり抜ける
 - `[scouter:cache] hit` の結果を「最新」と報告しない。最大 10 分前の内容。更新直後のページや価格・件数などは `--no-cache` で取り直す
 - 取得できなかった部分を推測で補わない。取れなかった事実と、そのとき出た `[scouter:*]` 行を報告する
@@ -38,6 +38,9 @@ description: Web 調査の入口（fetch URL / read page / summarize link / YouT
 ## 失敗したとき
 
 - `[scouter:error] X is not installed`: 別ルートを `--force` で試し、無いツールの名前をユーザーに伝える
+- `[scouter:error] empty result`: 文書を Web ページとして開いた可能性が高い。PDF なら `--force markitdown`、それ以外は `--force browser` を試す
 - `opencli` ルートの失敗: Chrome 拡張が未接続のことが多い。`opencli doctor` の `extensionConnected` を確認する
 - 中身がログイン画面: そのサイトで手元の Chrome にログインしてもらい、`--no-cache` で取り直す
+- YouTube の `Sign in to confirm you’re not a bot`: 動画によって出る。`--force opencli` は手元の Chrome を使うので、ユーザーに聞いてから試す
+- プレイリストやチャンネルの URL: 先頭の 1 本しか読まない。動画ごとの URL で取り直す
 - 字幕が `(字幕なし)`: 動画の内容は説明欄からしか分からない。その旨を回答に書く

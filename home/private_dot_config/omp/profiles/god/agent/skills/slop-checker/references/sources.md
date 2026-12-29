@@ -13,7 +13,8 @@ Reached and checked on 2026-12-04. When a rule in the skill and a source disagre
 
 ## Conventions (no source)
 
-- Meta throat-clearing, the demonstrative kicker, the puffery-adverb list, sections that open with a definition, and the "clever metaphor" row. These are editorial judgments.
+- Throat-clearing, the self-asked question, the verdict fragment, the moral after an example, false agency, the imaginary objector, text about the text, the puffery-adverb list, sections that open with a definition, and performed wit. These are editorial judgments. Several were adopted after comparing this skill with two public ones, [humanizer](https://github.com/blader/humanizer) and unslop (Clayton Kim), in 2026-12.
+- Acting in informal text only when two tells meet, and leaving a clean text untouched.
 - The newer-model word list. WP-SIGNS carries it, but its own citation is a single weak source.
 - The staccato-run tell. WP-SIGNS mentions it with a citation-needed mark.
 - The half-the-sentences threshold for offering a rewrite, and the Japanese and Chinese examples.

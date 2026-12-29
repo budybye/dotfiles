@@ -52,9 +52,11 @@ WORK_DIR=$(mktemp -d)
 trap 'rm -rf "$WORK_DIR"' EXIT
 
 run_fetch "$ROUTE" "$URL" "$WORK_DIR"
-if [[ ! -s "${WORK_DIR}/out.md" ]]; then
-  echo "[scouter:error] empty result (route: $ROUTE)" >&2
+# 空白だけの結果も失敗にする（ブラウザで PDF を開くと改行 1 文字だけが返る）
+if ! grep -q '[^[:space:]]' "${WORK_DIR}/out.md" 2>/dev/null; then
+  echo "[scouter:error] empty result (route: $ROUTE)。別の --force を試す" >&2
   exit 1
 fi
-cache_put "$URL" "${WORK_DIR}/out.md"
+# ログインして読んだ内容は /tmp に残さない
+[[ "$ROUTE" == opencli ]] || cache_put "$URL" "${WORK_DIR}/out.md"
 cat "${WORK_DIR}/out.md"
