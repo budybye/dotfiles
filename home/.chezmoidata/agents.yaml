@@ -72,18 +72,18 @@ agents:
       - "agents-sdk"
       - "workers-best-practices"
       - "cf-cli"
-    "cloudflare/workerd":
+    # "cloudflare/workerd":
     # - "test-driven-investigation"
     # - "rust-review"
-      - "dad-jokes"
+      # - "dad-jokes"
     "cloudflare/security-audit-skill":
       - "security-audit" # CRITICAL
     # "cloudflare/kumo":
     #   - "kumo-design"
     "blader/humanizer": 
       - "humanizer" # high
-    "gamedev-skills/awesome-gamedev-agent-skills": 
-      - "fps-shooter"
+    # "gamedev-skills/awesome-gamedev-agent-skills": 
+      # - "fps-shooter"
       
     "xrpl-commons/xrpl-dev-skill":
       - "xrpl-dev"
@@ -101,13 +101,13 @@ agents:
       - "agent-md-refactor"
       - "crafting-effective-readmes"
       - "dependency-updater"
-      - "professional-communication"
-      - "game-changing-features"
+      # - "professional-communication"
+      # - "game-changing-features"
       - "naming-analyzer"
       - "marp-slide"
-      - "database-schema-designer"
-      - "c4-architecture"
-      - "mermaid-diagrams"
+      # - "database-schema-designer"
+      # - "c4-architecture"
+      # - "mermaid-diagrams"
       - "react-dev"
       - "react-useeffect"
 
@@ -135,7 +135,7 @@ agents:
       - "unslop"
     "badlogic/pi-skills":
       - "transcribe"
-      - "youtube-transcript"
+      # - "youtube-transcript"
     # - "brave-search"
     # - "browser-tools"
     # - "vscode"
@@ -157,11 +157,11 @@ agents:
       # - "mcp-builder"
       # - "frontend-design"
       # - "claude-api"
-    "anthropics/knowledge-work-plugins":
-      - "data-visualization"
-      - "documentation"
-    "claude-office-skills/skills":
-      - "chart-designer"
+    # "anthropics/knowledge-work-plugins":
+      # - "data-visualization"
+      # - "documentation"
+    # "claude-office-skills/skills":
+      # - "chart-designer"
     # "iofficeai/officecli":
     #   - "officecli-pptx"
     #   - "officecli-docx"
@@ -177,8 +177,8 @@ agents:
       - "documentation-writer"
     # "ysm-dev/skills":
       # - "web-search" # ImageResize 失敗する
-    "patricio0312rev/skills":
-      - "framer-motion-animator"
+    # "patricio0312rev/skills":
+      # - "framer-motion-animator"
     "freshtechbro/claudedesignskills":
       - "threejs-webgl"
     # "cathrynlavery/diagram-design":
@@ -213,7 +213,7 @@ agents:
       - "web-quality-audit"
     "addyosmani/agent-skills":
       - "code-review-and-quality"
-      - "code-simplification"
+      # - "code-simplification"
     "jackwener/opencli":
       - "opencli-browser"
       - "opencli-adapter-author"
@@ -305,8 +305,8 @@ agents:
     "jeffallan/claude-skills":
       - "rust-engineer"
 
-    "szkocot/andrej-karpathy-skills":
-      - "karpathy-guidelines"
+    # "szkocot/andrej-karpathy-skills":
+      # - "karpathy-guidelines"
     "astro-han/karpathy-llm-wiki":
       - "karpathy-llm-wiki"
 
@@ -320,15 +320,15 @@ agents:
       - "optimize-javascript"
       # - "eval-skill"
 
-    "longbridge/gpui-kit/":
-      - "gpui-kit"
+    # "longbridge/gpui-kit/":
+      # - "gpui-kit"
 
     # "0xinit/cryptoskills": 
       # - "ethers-js"
     
     "wshobson/agents":
-      - "monorepo-management"
-      - "api-design-principles"
+      # - "monorepo-management"
+      # - "api-design-principles"
       - "openapi-spec-generation"
     # - "react-state-management"
     # - "github-actions-templates"
@@ -336,7 +336,7 @@ agents:
     # - "postgresql-table-design"
 
     "sergiodxa/agent-skills":
-      - "owasp-security-check"
+      # - "owasp-security-check"
       - "frontend-testing-best-practices"
     # - "frontend-react-router-best-practices"
     # - "async-best-practices"
@@ -366,8 +366,8 @@ agents:
       - "ponytail-review"
       - "ponytail-audit"
       - "ponytail-debt"
-      - "ponytail-gain"
-      - "ponytail-help"
+      # - "ponytail-gain"
+      # - "ponytail-help"
     
     "roble3/cc-blender-skill":
       - "blender-animation"
