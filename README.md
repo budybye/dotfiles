@@ -86,27 +86,25 @@ Compose の RDP port は localhost に bind します（SSH port の行はコメ
 
 ### Docker build の GitHub token
 
-Docker build は dotfiles を clone して `make init` を実行します。clone 元は作業コピーではなく GitHub 上の `DOTFILES_REF`（既定 `main`）で、未 push の変更は image に入りません。Mise が GitHub の tool metadata を取得するため、local build では `GITHUB_TOKEN` を設定してください。
+Docker build は dotfiles を clone して `make init` を実行します。clone 元は作業コピーではなく GitHub 上の `DOTFILES_REF`（既定 `main`）で、未 push の変更は image に入りません。Mise が GitHub の tool metadata を取得するため、local build には token が要ります。`make` は `~/.env` の `MISE_GITHUB_TOKEN`（権限なし）を渡します。`gh auth token` は repo への書き込み権限を持つので、build には渡しません。
 
 ```sh
-# GitHub CLI の認証済み token を一時的に渡す
-GITHUB_TOKEN="$(gh auth token)" make docker-build
-GITHUB_TOKEN="$(gh auth token)" make docker-slim-build
-GITHUB_TOKEN="$(gh auth token)" make up
+make docker-build
+make docker-slim-build
+make up
 ```
 
-GitHub Actions では workflow の `secrets.GITHUB_TOKEN` を BuildKit secret として渡します。token を `.env`、Dockerfile の `ARG` / `ENV`、image layer に保存しないでください。`.env` と `.devcontainer/.env` は `.gitignore` 済み（追跡されるのは `.env.example` のみ）ですが、平文のため使いません。ルートの `mise.toml` の `[env] _.file = '.env'` はコメントアウトしてありますが、グローバルの `env_file = '.env'`（`mise/conf.d/settings.toml`）が cwd と全ての親ディレクトリの `.env` を、trust 確認も変数の絞り込みも無しで読み込みます。環境変数 `GITHUB_TOKEN` を要求するのは `make docker-build` / `docker-slim-build`（これらに依存する `docker-run` を含む）で、未設定だと失敗します。`docker-pull` / `docker-slim-pull` / `docker-ghcr-run` は要求しません。
+GitHub Actions では workflow の `secrets.GITHUB_TOKEN` を BuildKit secret として渡します。token を `.env`、Dockerfile の `ARG` / `ENV`、image layer に保存しないでください。`.env` と `.devcontainer/.env` は `.gitignore` 済み（追跡されるのは `.env.example` のみ）ですが、平文のため使いません。ルートの `mise.toml` の `[env] _.file = '.env'` はコメントアウトしてありますが、グローバルの `env_file = '.env'`（`mise/conf.d/settings.toml`）が cwd と全ての親ディレクトリの `.env` を、trust 確認も変数の絞り込みも無しで読み込みます。token を要求するのは `make docker-build` / `docker-slim-build`（これらに依存する `docker-run` を含む）で、`MISE_GITHUB_TOKEN` も `GITHUB_TOKEN` も無いと失敗します。`docker-pull` / `docker-slim-pull` / `docker-ghcr-run` は要求しません。
 
 ### GitHub token の差し替え
 
-現状は、スコープなしの classic PAT が次の 4 か所に同じ値で入っています。差し替えるときは全てそろえ、確認してから旧 token を revoke します。
+現状は、スコープなしの classic PAT が次の 3 か所に同じ値で入っています。差し替えるときは全てそろえ、確認してから旧 token を revoke します。
 
 | 場所 | 変数 | 差し替え方 |
 | --- | --- | --- |
-| repo 直下の `.env` と `.devcontainer/.env` | `GITHUB_TOKEN` | 行を置換する（`.devcontainer/.env` の `MISE_GITHUB_TOKEN` は `${GITHUB_TOKEN}` を参照するだけ） |
 | `~/.env`（`home/encrypted_private_dot_env.age` から展開） | `MISE_GITHUB_TOKEN` | `chezmoi edit --apply ~/.env`。暗号文が変わるので commit して push する |
 | GitHub Actions の repo secret | `MISE_GITHUB_TOKEN` | `gh secret set` |
-| 実行中の shell | `GITHUB_TOKEN` / `MISE_GITHUB_TOKEN` | `export`（`gh` は環境変数を keyring より優先するので、更新しないと revoke 後に 401 になる） |
+| 実行中の shell | `MISE_GITHUB_TOKEN` | `export`、または新しい shell を開く |
 
 ```sh
 # 1. 新しい token を作る: fine-grained PAT、Public repositories (read-only)、権限なし、期限あり
@@ -114,13 +112,12 @@ GitHub Actions では workflow の `secrets.GITHUB_TOKEN` を BuildKit secret �
 # 2. 画面にも履歴にも残さず読み込む (zsh)
 read -s "NEW?new token: "
 # 3. 差し替える
-sed -i '' "s|^GITHUB_TOKEN=.*|GITHUB_TOKEN=\"$NEW\"|" .env .devcontainer/.env
 chezmoi edit --apply ~/.env   # MISE_GITHUB_TOKEN の行を新しい値にして保存する。age の passphrase が要る
 GH_TOKEN="$(env -u GITHUB_TOKEN gh auth token --user budybye)" \
   gh secret set MISE_GITHUB_TOKEN --repo budybye/dotfiles --body "$NEW"
-export GITHUB_TOKEN="$NEW" MISE_GITHUB_TOKEN="$NEW"
+export MISE_GITHUB_TOKEN="$NEW"
 # 4. 確認する
-gh api /user --jq .login
+GH_TOKEN="$MISE_GITHUB_TOKEN" gh api /user --jq .login
 # 5. 確認後に旧 token を revoke する: https://github.com/settings/tokens
 ```
 
@@ -157,7 +154,7 @@ OrbStack用のcloud-initはCLI中心で、xrdpやデスクトップ環境を含�
 # GITHUB_TOKEN が無いと GitHub API の匿名 rate limit (60 回/時) で mise / vicinae が失敗する。
 REPO=$PWD
 orb -m orb-dev -u root su "$USER" -s /bin/bash -c \
-  "mkdir -p ~/dotfiles && tar -C $REPO --exclude=.git --exclude=.jj --exclude=graphify-out --exclude=tmp --exclude=.env --exclude=.DS_Store -cf - . | tar -C ~/dotfiles -xf - && cd ~/dotfiles && SANDBOX=1 GITHUB_TOKEN=$(gh auth token) bash install.sh"
+  "mkdir -p ~/dotfiles && tar -C $REPO --exclude=.git --exclude=.jj --exclude=graphify-out --exclude=tmp --exclude=.env --exclude=.DS_Store -cf - . | tar -C ~/dotfiles -xf - && cd ~/dotfiles && SANDBOX=1 GITHUB_TOKEN=$MISE_GITHUB_TOKEN bash install.sh"
 ```
 
 - 適用後の再実行は `chezmoi apply --force`(`.local/share` の変更確認が tty を要求するため)。

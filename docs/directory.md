@@ -298,7 +298,6 @@ description: directory ファイル情報説明
 │   └── key.txt.age                 # 暗号化 age 鍵（run_once_before_age.sh.tmpl が復号）
 ├── .chezmoiroot                    # Chezmoiルート設定
 ├── .editorconfig                   # エディタ設定
-├── .env.example                    # GITHUB_TOKEN の雛形（`.env` は .gitignore 済み）
 ├── .gitignore                      # Git除外設定
 ├── mise.toml                       # mise task（help のみ。.env を読む [env] はコメントアウト中）
 ├── install.sh                      # 初期インストールスクリプト

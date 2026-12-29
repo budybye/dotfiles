@@ -113,7 +113,7 @@ OrbStack の job は GitHub-hosted macOS の nested virtualization 制約によ�
 Docker build は Mise が GitHub metadata を取得できるよう token 経路を確認します。
 
 ```bash
-GITHUB_TOKEN="$(gh auth token)" make up
+make up
 ```
 
 - token を `.env`、Dockerfile の `ARG` / `ENV`、image layer に保存しない

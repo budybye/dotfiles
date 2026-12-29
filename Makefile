@@ -8,6 +8,10 @@ SHELL := bash
 # 最新の semver タグ。glob は tag.yaml と同じだが、strict semver の検証は tag.yaml 側だけ（1.2.3-rc1 も拾う）
 DOTFILES_VERSION := $(shell git describe --tags --match '[0-9]*.[0-9]*.[0-9]*' --abbrev=0 2>/dev/null || echo dev)
 
+# Docker build に渡す token。複製を repo に置かず、~/.env の MISE_GITHUB_TOKEN（権限なし）を使う
+GITHUB_TOKEN ?= $(MISE_GITHUB_TOKEN)
+export GITHUB_TOKEN
+
 # Docker settings
 DOCKER_REGISTRY_IMAGE ?= ghcr.io/budybye/dotfiles
 # ubuntu(既定)か debian。debian は base image を debian:trixie-slim にする。tag は <distro>-full / <distro>-slim
@@ -104,13 +108,13 @@ verify: ## Verify destination matches chezmoi source (fails on drift)
 ##@ Docker
 
 docker-build: ## Build the full Docker image tagged for GHCR
-	@test -n "$${GITHUB_TOKEN:-}" || { echo "GITHUB_TOKEN is required for Docker builds." >&2; exit 1; }
+	@test -n "$${GITHUB_TOKEN:-}" || { echo "MISE_GITHUB_TOKEN (~/.env) or GITHUB_TOKEN is required for Docker builds." >&2; exit 1; }
 	@echo "Building Docker image: $(DOCKER_IMAGE)..."
 	cd .devcontainer && DOCKER_BUILDKIT=1 docker build --secret id=github_token,env=GITHUB_TOKEN $(DOCKER_BUILD_ARGS) -t "$(DOCKER_IMAGE)" .
 	@echo "✓ Docker image built successfully: $(DOCKER_IMAGE)"
 
 docker-slim-build: ## Build the Slim CLI image tagged for GHCR
-	@test -n "$${GITHUB_TOKEN:-}" || { echo "GITHUB_TOKEN is required for Docker builds." >&2; exit 1; }
+	@test -n "$${GITHUB_TOKEN:-}" || { echo "MISE_GITHUB_TOKEN (~/.env) or GITHUB_TOKEN is required for Docker builds." >&2; exit 1; }
 	@echo "Building Slim Docker image: $(DOCKER_SLIM_IMAGE)..."
 	cd .devcontainer && DOCKER_BUILDKIT=1 docker build --secret id=github_token,env=GITHUB_TOKEN $(DOCKER_BUILD_ARGS) -f slim.Dockerfile -t "$(DOCKER_SLIM_IMAGE)" .
 	@echo "✓ Slim Docker image built successfully: $(DOCKER_SLIM_IMAGE)"

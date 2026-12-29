@@ -145,8 +145,8 @@ README.md と docs/ が運用・設計の正本です。
 - [x] 秘密鍵と `key.txt` の age 暗号文 (`home/private_dot_ssh/encrypted_private_id_{ed25519,ed25519_boborder,ed25519_dayjobdoor,rsa}.age`、`home/key.txt.age`) は公開 repo に置き続ける (現状維持)。防壁は passphrase の強度だけで、後から取り消せない。記録は `docs/security.md` の脅威表。外す場合は各マシンで `ssh_setup --generate` し、公開鍵だけを template で配る
 - [x] `.gitignore` に `age.txt`、`*.pem`、`*.key`、`rclone.conf`、`*.local` を足した
 - [x] 送る前に gitleaks で検査する `jj push` を置いた (jj は Git の hook を動かさないため、`.githooks` ではなく jj の alias にした。`jj git push` は検査しない。CI は `secrets.yaml` が push ごとに履歴全体を検査する)
-- [ ] repo ルートの `.env` と `.devcontainer/.env` に平文で残る GitHub PAT を revoke・再発行する。root `mise.toml` の `[env]` は既にコメントアウト済みだが、グローバルの `env_file` が repo 内でも `.env` を読むので、`GITHUB_TOKEN="$(gh auth token)"` に寄せれば `.env` 自体が不要になる
-- 完了条件: `git grep -nE '^[[:space:]]*(passwd|plain_text_passwd)[[:space:]]*:' -- cloud-init` が 0 件。`gitleaks git --redact` が通る。PAT を再発行済み
+- [x] repo ルートの `.env` と `.devcontainer/.env` から GitHub PAT の複製を消した。置き場は `~/.env` の `MISE_GITHUB_TOKEN` だけで、`make` が Docker build へ渡す (スコープなしで、公開履歴にも無いため、再発行は任意)
+- 完了条件: `git grep -nE '^[[:space:]]*(passwd|plain_text_passwd)[[:space:]]*:' -- cloud-init` が 0 件。`gitleaks git --redact` が通る
 
 #### M8-2: CI が収束を検証する (M3 / M4)
 

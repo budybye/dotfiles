@@ -5,7 +5,7 @@
     "context": ".",
     "dockerfile": "slim.Dockerfile",
     "options": [
-      "--secret=id=github_token,env=GITHUB_TOKEN"
+      "--secret=id=github_token,env=MISE_GITHUB_TOKEN"
     ],
     "args": {
       "DEV_UID": "1024",

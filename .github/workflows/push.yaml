@@ -182,7 +182,7 @@ jobs:
       - name: Build devcontainer
         uses: devcontainers/ci@513af61f4de4f75d37e4438f184ba4358f0fc1ca # v0.3
         env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          MISE_GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }} # devcontainer.json の build secret が読む名前
           DOTFILES_REF: ${{ github.ref_name }}
           DOTFILES_REV: ${{ github.sha }}
         with:
