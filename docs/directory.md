@@ -270,7 +270,7 @@ description: directory ファイル情報説明
 │   │   └── zsh-abbr/               # zsh 略語
 │   │       └── user-abbreviations
 │   ├── private_dot_ssh/            # SSH設定
-│   │   ├── private_authorized_keys # ログインを許す公開鍵（budybye、boborder）。実ファイルで配る
+│   │   ├── private_authorized_keys # ログインを許す公開鍵（budybye、boborder、Mac の Tern）。実ファイルで配る
 │   │   ├── private_config          # SSH設定。実ファイルで配る
 │   │   ├── encrypted_private_id_ed25519.age          # 暗号化秘密鍵
 │   │   ├── encrypted_private_id_ed25519_boborder.age # 暗号化秘密鍵（boborder）
