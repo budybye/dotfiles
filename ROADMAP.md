@@ -104,10 +104,10 @@ chezmoi をなくし、package、OS 設定、tool、dotfiles、復号を mise �
 - [x] `min_version` を書き、CI はその値を読む (`mise run lint:config`)。値は公開から 3 日たった版にし、`bump` が上げる
 - [x] base image を digest で固定した。上げるのは `bump` なので、dependabot に `docker` は足さない
 - [x] 週 1 回、版を上げる PR を作り、その branch で検査を動かす `bump.yaml` を書いた
-- [ ] リポジトリの設定で Actions に PR の作成を許し、`main` に入れた後に `bump.yaml` を 1 回動かす
+- [ ] `main` に入れた後に `bump.yaml` を 1 回動かす (Actions に PR の作成を許す設定は済み)
 - [x] `cache_prune_age = "1d"` にし、適用の後に `mise cache prune` を実行する
 - [ ] 他のマシンで `make update` と `mise install --locked` を実行する
-- [ ] branch で `test.yaml` を動かし、全 job が成功することを見る
+- [x] branch で `test.yaml` を動かし、全 job が成功した。Linux 4 job で 197 件、macOS で 195 件の tool が全て入った
 - 完了条件: 空の `ubuntu:26.04` で `mise install --locked` が成功し、`git status` に差分が出ない。Mac を 1 週間使っても `mise.lock` が変わらない
 
 #### M2-3: script を mise の hook と task に移す (段階 1)
@@ -121,7 +121,7 @@ chezmoi をなくし、package、OS 設定、tool、dotfiles、復号を mise �
 - [ ] 2 つの Dockerfile の「NOPASSWD は付かない」というコメントを直す。実際は必ず付く
 - [ ] package の一覧を 1 つにする。`Brewfile` だけにある cask 11 件と formula 4 件を `config.macos.toml` に移し、`Brewfile` を消す。`mas` 4 件は `config.appstore.toml` に分け、自分の Mac だけで選ぶ。CI は App Store に sign in できず止まる。`bb` / `bf` / `bcf` は `mise bootstrap packages` に替える
 - [ ] Brave、Cloudflare WARP、Docker の apt repo を、fingerprint 付きの `[bootstrap.apt.sources]` で書く。Docker だけは Ubuntu と Debian で URL が違うので、書けなければ task に残す
-- [ ] 必須 (package、locale、Docker) の失敗は全体を失敗させる。任意 (tool、skill、GUI の個別アプリ) は理由を書いて警告にする。今の `|| echo` / `|| true` 38 件を、この 2 つに分ける
+- [ ] 必須 (package、locale、Docker) の失敗は全体を失敗させる。任意 (tool、skill、GUI の個別アプリ) は理由を書いて警告にする。今の `|| echo` / `|| true` 38 件を、この 2 つに分ける。macOS の job では、App Store の設定の書き込みが失敗しても成功になっている (`com.apple.appstore`)
 - [ ] CI で `make init` を 2 回実行し、`chezmoi verify --exclude=encrypted,externals` と `mise bootstrap plan --detailed-exitcode` を通す
 - [ ] Windows の 2 種類の runner で、checkout を `--config-dir home/private_dot_config/mise` で指定して `--dry-run` を実行する。設計文書の `--from` の手順は、M2-6 の後でだけ使える
 - 完了条件: `debian:trixie-slim` の root と `ubuntu:26.04` の一般ユーザーで、`install.sh` が 2 回続けて成功する。存在しない package を足した branch で `test.yaml` が失敗する
