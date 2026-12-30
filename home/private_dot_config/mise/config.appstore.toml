@@ -15,13 +15,5 @@
 "brew-cask:windows-app" = "latest"
 "brew-cask:wireshark-app" = "latest"
 
-# このアプリを一度も開いていない Mac では書き込めない
-[bootstrap.macos.defaults."com.apple.appstore"]
-# WebKitデベロッパーツールを有効にする
-WebKitDeveloperExtras = true
-# デバッグメニューを有効にする
-ShowDebugMenu = true
-
-[bootstrap.macos.defaults."com.apple.TextEdit"]
-# テキストエディットをプレーンテキストで使う
-RichText = 0
+# App Store (WebKitDeveloperExtras、ShowDebugMenu) と TextEdit (RichText) の設定は書かない。
+# sandbox の中にあり、terminal にフルディスクアクセスを与えないと書けず、適用全体が失敗する
