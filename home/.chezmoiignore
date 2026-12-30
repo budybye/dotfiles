@@ -44,6 +44,8 @@ key.txt*
 
 {{ if eq .chezmoi.os "windows" }}
 .config/**
+# .config/pi へのリンク。Windows には .config を配らず、リンク作りに権限も要る
+.gemini/AGENTS.md
 .ssh/**
 .zshenv
 .local/**
