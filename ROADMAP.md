@@ -145,7 +145,8 @@ chezmoi をなくし、package、OS 設定、tool、dotfiles、復号を mise �
 - [x] `git/user.conf`、`jj/config.toml`、`.ssh/config` を、tool 自身の条件分岐に替えた。`.ssh/config` は M2-6 まで実ファイルで配る (リンク先が group 書き込み可だと、ssh が設定を拒む)。`mpd/mpd.conf` だけは OS 別の directory が要るので M2-6 まで残す
 - [x] `authorized_keys` と `.pub` 3 件を commit した。`AGENTS.md` の写し 4 件をリンクにした。Windows には `.gemini/AGENTS.md` を配らない
 - [x] `ssh -G github.com` の結果が変更前と同じことを、macOS と Ubuntu 26.04 で確かめた (`ignoreunknown` の行を除く)
-- [x] Ubuntu でログインし直すと `make apply` が `.local/bin` の確認待ちで止まる不具合を直した (`umask = 0o22`)。止まっている VM は `make init` で戻る
+- [x] Ubuntu でログインし直すと `make apply` が `.local/bin` の確認待ちで止まる不具合を直した (`umask = 0o22`)
+- [ ] `main` に入れた後、既存の Ubuntu のマシン全部で `make init` を 1 回実行する。まだ止まっていないマシンも含む。`make update` は chezmoi の設定を作り直さないので、`umask` が効かない
 - [x] 2 週間使う代わりに、macOS、Ubuntu 26.04、Debian 13 の一時 HOME で、前の版からの更新、回線なしの 28 回の適用、アプリによる書き換え、鍵の交換、巻き戻しと再更新を試した。Ubuntu の VM では、鍵でのログインを再起動と鍵の交換をはさんで試した
 - 巻き戻しは `make init` で行う。`make update` だけでは、作者名の data が無いので止まる
 - 完了条件: `~/.config/jj/config.toml` を編集すると `git diff` に出る。上の確認が全て通る。採点が 25 点以上なら `pre-mise` tag を付ける
