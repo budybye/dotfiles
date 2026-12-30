@@ -20,9 +20,12 @@ new="$(gh api 'repos/jdx/mise/releases?per_page=30' --jq '
   [.[] | select(.prerelease or .draft | not) | select((.published_at | fromdate) < (now - 3 * 86400)) | .tag_name | ltrimstr("v")
    | select(test("^[0-9]+\\.[0-9]+\\.[0-9]+$"))] | first // empty')"
 if [ -n "$new" ] && [ "$new" != "$old" ] && [ "$(printf '%s\n' "$old" "$new" | sort -V | tail -n 1)" = "$new" ]; then
+  # 先に checksum を取り、揃っていなければ何も書き換えない。Intel の Mac は対象外 (lockfile_platforms と同じ)
+  sums="$(gh release download "v$new" --repo jdx/mise --pattern SHASUMS256.txt --output - |
+    sed -n -E 's#^([0-9a-f]{64})  \./(mise-v[0-9.]+-(linux-x64|linux-arm64|macos-arm64))$#\1  \2#p')"
+  [ "$(grep -c . <<<"$sums")" -eq 3 ] || { echo "mise $new の checksum が揃わない" >&2; exit 1; }
+  printf '%s\n' "$sums" >scripts/mise.sha256
   perl -pi -e "s/^(min_version = .*soft = )\"\Q$old\E\"/\${1}\"$new\"/" "$config/config.toml"
-  gh release download "v$new" --repo jdx/mise --pattern SHASUMS256.txt --output - |
-    sed -n -E 's#^([0-9a-f]{64})  \./(mise-v[0-9.]+-(linux|macos)-(x64|arm64))$#\1  \2#p' >scripts/mise.sha256
   echo "mise $old -> $new"
 fi
 

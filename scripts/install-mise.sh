@@ -16,6 +16,7 @@ mise_is_new_enough() {
 mise_is_new_enough && exit 0
 
 case "$(uname -s)" in Linux) os=linux ;; Darwin) os=macos ;; *) echo "unsupported OS: $(uname -s)" >&2; exit 1 ;; esac
+if [ "$(uname -sm)" = "Darwin x86_64" ]; then echo "Intel の Mac には対応していない" >&2; exit 1; fi
 case "$(uname -m)" in x86_64) arch=x64 ;; arm64 | aarch64) arch=arm64 ;; *) echo "unsupported CPU: $(uname -m)" >&2; exit 1 ;; esac
 name="mise-v$want-$os-$arch"
 sum="$(awk -v n="$name" '$2 == n { print $1 }' "$here/mise.sha256")"
