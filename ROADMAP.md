@@ -122,8 +122,8 @@ chezmoi をなくし、package、OS 設定、tool、dotfiles、復号を mise �
 - [x] CI で `make init` を 2 回実行し、`mise ls --missing`、`mise bootstrap plan --detailed-exitcode`、`chezmoi verify` を通す (`.github/scripts/ci-check-apply.sh`)
 - [x] Windows の 2 種類の runner で `mise bootstrap --dry-run` を実行する
 - [x] 手動で動かした `test.yaml` は、Full と Slim の image も build する
-- [ ] 自分の Mac で `MISE_ENV=appstore make init` を実行する
-- [ ] Linux の VM で、画面、日本語入力、音、GUI アプリの起動を見る
+- [x] 自分の Mac に適用した
+- [x] 2 週間の試用の代わりに、Multipass の Ubuntu 26.04 (arm64) で `gui,docker,rdp,server` を適用し、再起動の後に RDP で入って確かめた: 画面、「nihongo」から「日本語」への変換、音が `xrdp-sink` に流れること、アプリ 7 個の起動、AppArmor の profile、再起動後の 2 回目の適用。CLI の tool は 6 個に絞った。音を耳で聞くことと x64 の画面は試していない
 - 完了条件: `debian:trixie-slim` の root と `ubuntu:26.04` の一般ユーザーで、`install.sh` が 2 回続けて成功する。存在しない package を足した branch で `test.yaml` が失敗する
 
 #### M2-4: RDP、SSH、Docker を安全にする (段階 1)
@@ -153,6 +153,15 @@ chezmoi をなくし、package、OS 設定、tool、dotfiles、復号を mise �
 - [x] 2 週間使う代わりに、macOS、Ubuntu 26.04、Debian 13 の一時 HOME で、前の版からの更新、回線なしの 28 回の適用、アプリによる書き換え、鍵の交換、巻き戻しと再更新を試した。Ubuntu の VM では、鍵でのログインを再起動と鍵の交換をはさんで試した
 - 巻き戻しは `make init` で行う。`make update` だけでは、作者名の data が無いので止まる
 - 完了条件: `~/.config/jj/config.toml` を編集すると `git diff` に出る。上の確認が全て通る。採点が 25 点以上なら `pre-mise` tag を付ける
+
+#### 段階 1 の採点 (2026-12-30)
+
+22 点で、次へ進む条件の 25 点に届かない。次の 4 件を満たすと 26 点になる。A4 (Windows の実機)、E2 と E5 (配置と巻き戻し) は段階 2 で満たす。
+
+- [ ] B2: `pipx:sherlock-project/sherlock` は git から入れるので、依存が lock に無い
+- [ ] B4: Homebrew、mise、chezmoi の導入 script を、版も checksum も決めずに取っている (`install.sh`、`scripts/install-mise.sh`、`setup:homebrew`、cloud-init)
+- [ ] E1: 2 つの Dockerfile と cloud-init に、`config.linux.toml` と重なる package の一覧がある
+- [ ] F3: 上の 3 件を直した後に、文書と実装を照らし直す
 
 #### M2-6: 配置と入口を mise に移す (段階 2)
 

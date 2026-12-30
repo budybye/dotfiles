@@ -21,7 +21,7 @@ for g in wireshark input; do
 done
 
 # Ubuntu の AppArmor は、profile の無いプログラムに sandbox (user namespace) を作らせない。
-# Electron のアプリは、これが無いと --no-sandbox を付けない限り起動しない。container では読み込めないので飛ばす
+# Electron のアプリは、これが無いと --no-sandbox を付けない限り起動せず、Zen は sandbox が弱くなる。container では読み込めないので飛ばす
 if command -v apparmor_parser >/dev/null 2>&1 && $sudo test -w /sys/kernel/security/apparmor/.replace; then
   $sudo tee /etc/apparmor.d/dotfiles-electron >/dev/null <<'EOF'
 abi <abi/4.0>,
@@ -32,6 +32,10 @@ profile dotfiles-obsidian @{HOME}/.local/share/mise/installs/github-obsidianmd-o
 }
 
 profile dotfiles-ferdium @{HOME}/.local/share/mise/installs/github-ferdium-ferdium-app/*/root/opt/Ferdium/ferdium flags=(unconfined) {
+  userns,
+}
+
+profile dotfiles-zen @{HOME}/.local/share/mise/installs/github-zen-browser-desktop/*/zen{,-bin} flags=(unconfined) {
   userns,
 }
 

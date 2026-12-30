@@ -15,9 +15,9 @@ $sudo update-locale LANG=ja_JP.UTF-8 LANGUAGE=ja_JP:ja
 $sudo ln -snf /usr/share/zoneinfo/Asia/Tokyo /etc/localtime
 if [ "$(cat /etc/timezone 2>/dev/null)" != Asia/Tokyo ]; then echo Asia/Tokyo | $sudo tee /etc/timezone >/dev/null; fi
 
-if [ -d /run/systemd/system ]; then
-  # Debian 系の localectl は keymap を扱えないことがある
-  $sudo localectl set-x11-keymap jp 2>/dev/null || echo "警告: キーボードを jp にできなかった (localectl が対応していない)" >&2
+# Debian 系の localectl はキーボードを変えられない。次の起動から、直接つないだ画面とログイン画面に効く
+if [ -f /etc/default/keyboard ]; then
+  $sudo sed -i 's/^XKBLAYOUT=.*/XKBLAYOUT="jp"/' /etc/default/keyboard
 fi
 
 $sudo flatpak remote-add --if-not-exists flathub https://flathub.org/repo/flathub.flatpakrepo ||
