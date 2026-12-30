@@ -41,7 +41,8 @@ description: 技術スタック パッケージ管理 ライブラリ説明
 - **運用**:
   - ほぼ全て `latest` 指定。`lockfile = true`（`~/.config/mise/mise.lock` は `home/private_dot_config/mise/mise.lock` への symlink で、pipx 系と npm 系の依存は隣の `locks/` に入る。新規マシン・CI・Docker も lock の版を入れ、checksum があるものは照合する。対象は `lockfile_platforms` の macOS arm64 / Linux x64・arm64。自動更新や `mise up` はリポジトリの差分になるので commit する）
   - `minimum_release_age = "3d"`（公開から 3d 未満の版は採用しない。リリース日を返さない `http:` tool には効かない。`node` / `pi` / `oh-my-pi` / `viteplus` は除外）
-  - mise 本体と tool は、各マシンでは自動更新しない。週 1 回の `bump.yaml`（手元では `mise run bump`）が版を上げる PR を作る。mise 本体の下限は `config.toml` の `min_version` で、足りなければ `install.sh` が入れ直す
+  - mise 本体と tool は、各マシンでは自動更新しない。週 1 回の `bump.yaml`（手元では `mise run bump`）が版を上げる PR を作る。mise 本体の版は `config.toml` の `min_version` で、`soft` は毎週上がって警告だけ、`hard` より古いと全ての mise が止まる。`make init` と `make update` が `scripts/install-mise.sh` で `soft` の版に揃える
+  - project の依存は `mdu`（`mise deps upgrade --minimum-release-age 3d`）で上げる。npm・pnpm・Bun・Yarn・uv・Cargo・Go・Bundler の lockfile に対応し、書き換えるのは lockfile だけで、導入はしない。`mdu npm --bump` で `package.json` の範囲も上げ、`--pr` で PR まで作る
   - グローバルの `env_file = '.env'` を設定している（意図的）。cwd と全ての親ディレクトリの `.env` を読み（近い方が勝つ。`mise.toml` は不要）、全ての `[env]` の後に適用して上書きする。trust 確認も変数の絞り込みも無く、`LD_PRELOAD` / `NODE_OPTIONS` 等も通るため、clone した未信頼 repo の `.env` も自動で export される。cwd が `$HOME` 配下なら `~/.env`（`home/encrypted_private_dot_env.age` から chezmoi が配置。age パスフレーズ暗号で公開 repo にあり、守るのはパスフレーズのみ）も読む。mise は dotenv を復号できない。トップレベルの `env_file` キーは deprecated（2027.4.0 で削除予定）だが `[settings]` の形式は対象外。`yes` は設定しない（未信頼の `mise.toml` を自動 trust してしまうため）。リポジトリ直下 `mise.toml` の `[env] _.file = '.env'` はコメントアウト中で何も足さない
   - `activate_aggressive = false`（毎プロンプトで tool の PATH を先頭へ戻さない。venv 等が足した PATH を潰さないため）
   - 慣習的バージョンファイル（`.nvmrc` 等）は node / python / ruby / go のみ有効。`legacy_version_file` / `asdf_compat` は廃止済みで使わない

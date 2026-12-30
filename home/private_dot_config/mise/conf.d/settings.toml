@@ -50,7 +50,7 @@ raw = false           # true でプラグインを直接 stdin/stdout/stderr に
 activate_aggressive = false
 
 # mise 本体も tool も、各マシンで勝手に上げない。マシンごとに版がずれ、lock の差分が出続けるため。
-# 本体の下限は config.toml の min_version で、足りなければ install.sh が入れ直す。
+# 本体の版は config.toml の min_version で、足りなければ scripts/install-mise.sh が入れ直す。
 self_update.auto = false
 
 tool_update.global_auto = false

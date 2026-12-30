@@ -60,6 +60,8 @@ init: ## Initialize dotfiles with chezmoi
 update: ## Update dotfiles from remote repository
 	@echo "Updating dotfiles..."
 	chezmoi update
+	./scripts/install-mise.sh
+	mise install --locked
 	@echo "✓ Dotfiles updated successfully"
 
 apply: ## Apply dotfiles changes

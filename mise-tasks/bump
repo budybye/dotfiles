@@ -13,13 +13,13 @@ MISE_CONFIG_DIR="$config" mise plugins install -y asdf:sqlite
 MISE_CONFIG_DIR="$config" mise latest asdf:sqlite
 MISE_CONFIG_DIR="$config" mise lock --global --bump
 
-# mise 本体。CI と install.sh は min_version を読む
-old="$(sed -n 's/^min_version = "\(.*\)"$/\1/p' "$config/config.toml")"
+# mise 本体。CI と install-mise.sh は min_version の soft を読む
+old="$(sed -n 's/^min_version = .*soft = "\([^"]*\)".*/\1/p' "$config/config.toml")"
 new="$(gh api 'repos/jdx/mise/releases?per_page=30' --jq '
   [.[] | select(.prerelease or .draft | not) | select((.published_at | fromdate) < (now - 3 * 86400)) | .tag_name | ltrimstr("v")
    | select(test("^[0-9]+\\.[0-9]+\\.[0-9]+$"))] | first // empty')"
 if [ -n "$new" ] && [ "$new" != "$old" ] && [ "$(printf '%s\n' "$old" "$new" | sort -V | tail -n 1)" = "$new" ]; then
-  perl -pi -e "s/^min_version = \"\Q$old\E\"/min_version = \"$new\"/" "$config/config.toml"
+  perl -pi -e "s/^(min_version = .*soft = )\"\Q$old\E\"/\${1}\"$new\"/" "$config/config.toml"
   echo "mise $old -> $new"
 fi
 

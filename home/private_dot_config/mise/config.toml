@@ -1,9 +1,12 @@
-# 全マシンの mise の下限。CI と揃える（mise run lint:config）
-min_version = "2026.12.19"
+# soft: CI と install.sh が入れる版。bump が毎週上げ、古いマシンでは警告になる
+# hard: これより古いと全ての mise が止まる。設定や lock が新しい機能を要するときだけ、手で上げる
+min_version = { hard = "2026.12.18", soft = "2026.12.19" }
 
 [shell_alias]
 gs = "git status"
 gc = "git commit"
+# project の依存の lockfile を上げる。待ち期間は tool の minimum_release_age が効かないので、ここで付ける
+mdu = "mise deps upgrade --minimum-release-age 3d"
 
 [hooks]
 enter = "echo '( ´Д`)y━･~~'"
