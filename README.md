@@ -28,6 +28,14 @@ cd ~/dotfiles
 make init
 ```
 
+画面つきの Linux や自分の Mac では、初回にマシンの役割を選びます。選ばないと、CLI だけの構成になります。選んだ役割は保存され、次からは要りません。
+
+| マシン | 初回のコマンド |
+| --- | --- |
+| 自分の Mac | `MISE_ENV=appstore make init` |
+| 画面つきの Linux（RDP で入る） | `MISE_ENV=gui,docker,rdp make init` |
+| CLI だけの Linux | `make init` |
+
 `make init` は `install.sh` を実行します。checkout が `~/dotfiles` 以外にある場合だけ、`~/dotfiles` をその checkout への symlink として作ります（上の例のように `~/dotfiles` に clone した場合は symlink を作りません。`~/dotfiles` が既にあって別の場所を指していれば異常終了します）。そのうえで `~/dotfiles` を Chezmoi の source directory として登録します。実体の source tree は `.chezmoiroot` により `home/` です。リモートから初期化した場合の source directory は `~/.local/share/chezmoi` になります。
 
 配置は `mode = "symlink"` です。テンプレート、暗号化ファイル、`executable_*` のファイル（`~/.local/bin/jjj` や `~/.local/bin/xrp` など）は symlink にならず実体のコピーになります。それ以外は repo の `home/` 配下への symlink になるため、適用先のファイルを編集（またはアプリが書き換え）すると repo の作業ツリーを直接変更します。コピーになるファイルを編集しても repo は変わらないので、source 側を編集して `chezmoi apply` してください。
@@ -201,20 +209,19 @@ WSL2、Windows、FreeBSD は将来対応予定です。対応範囲と package �
 
 | 関心事 | 正本 |
 | --- | --- |
-| macOS の Homebrew formula / cask | `home/private_dot_config/mise.toml` の `[bootstrap.packages]`（bootstrap が `brew:` / `brew-cask:` を適用。`mas:` は適用しない）。`home/private_dot_config/Brewfile` は `bb` / `bf` / `bcf` だけが読む別の一覧で、内容は一致しない（`bcf` は Brewfile に無いものを削除する） |
-| Linux の OS パッケージ（apt）、macOS defaults | `home/private_dot_config/mise.toml` |
+| macOS の Homebrew と defaults | `home/private_dot_config/mise/config.macos.toml`。自分の Mac だけのアプリと App Store は `config.appstore.toml`（`bf` が適用、`bcf` が宣言に無い formula を削除） |
+| Linux の apt | `home/private_dot_config/mise/config.linux.toml`。画面、Docker、RDP は `config.{gui,docker,rdp}.toml` |
 | CLI ツール、runtime | `home/private_dot_config/mise/conf.d/tools.unix.toml` |
-| skills、Windows の winget / scoop | `home/.chezmoidata/`（`agents.yaml` / `packages.yaml`） |
+| 配布 skill、Windows の winget | `home/private_dot_config/mise/agents.yaml`、`config.windows.toml` |
 | VS Code 拡張 | `.devcontainer/devcontainer.json`（Dev Container）、`.vscode/extensions.json`（推奨） |
 | 暗号化ファイル | Chezmoi の `encrypted_*` |
 | 開発タスク | `Makefile`（root の `mise.toml` は `help` task の stub のみ。`.env` を読む `[env]` はコメントアウト中） |
 
 ### Platform rules
 
-- `apt:*` → `{ os = "linux" }`、`brew:*` / `brew-cask:*` → `{ os = "macos" }` または `"latest"`（`mise.toml` の実際の形式に従う。`mas:*` は適用しないので無効）
+- OS は file 名で分かれるので、package は全て `= "latest"` と書く
 - 適用側も OS ごとに絞る（Linux は `mise bootstrap packages apply --manager apt`、macOS は `--manager brew` / `--manager brew-cask`。`brew bundle` と `--manager mas` は、CI の macOS runner が App Store に sign in できず止まるためコメントアウト中）
-- `bootstrap.services` / `bootstrap.compose` / `bootstrap.macos.launchd` は `mise.toml` でコメントアウト中
-- Docker build（`DOCKER=true`）は `linux/setup.sh` を、`REMOTE_CONTAINERS=true` は `vscode.sh` / `gui.sh` / `docker.sh` を `.chezmoiignore` で除外する。`REMOTE_CONTAINERS=true` は Dev Container（`devcontainer.json` の `remoteEnv`）だけでなく Slim image も `slim.Dockerfile` の `ENV` で設定する（Slim は `DOCKER=true` も設定するので 4 つとも除外され、profile 名も `dev` になる）。Full image は `DOCKER=true` のみ
+- マシンの役割は初回に `MISE_ENV` で選び、`~/.config/mise/miserc.local.toml` に保存される。変えるときは、新しい値を付けて `make apply` を実行する
 
 
 ## GitHub Actions

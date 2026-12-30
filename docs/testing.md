@@ -13,7 +13,7 @@ description: dotfiles のローカル・CI・環境別検証ガイド
 - CI matrix: [`.github/workflows/test.yaml`](../.github/workflows/test.yaml)
 - bootstrap / profile 境界: [`architecture.md`](architecture.md)
 - OS / CI / Docker の責務: [`requirements.md`](requirements.md#プロファイル要件)
-- 実際の package / tool 定義: `home/private_dot_config/mise.toml`（apt / brew / brew-cask）、`home/private_dot_config/Brewfile`（macOS の `bb` / `bcf` 用。bootstrap は適用しない）、`home/private_dot_config/mise/`、`home/.chezmoidata/packages.yaml`（Windows の winget / scoop のみ）
+- 実際の package / tool 定義: `home/private_dot_config/mise/`
 
 ## ローカル検証
 
@@ -107,13 +107,13 @@ hyperfine -N --warmup 3 --runs 12 "$E -i -c exit" "$E -l -i -c exit" "$E -l -c t
 
 | Job | 環境 | 検証 |
 | --- | --- | --- |
-| `ubuntu` | Ubuntu 26.04（amd64 / arm64） | `make init`（終了コードのみ）。`ci-make-init.sh` で包み、33 分で終わらなければ process の状況を注釈に出して失敗にする |
-| `debian` | Debian 13 の最小 image（docker run） | git・curl・sudo が無い root から `make init`（終了コードのみ。amd64 / arm64） |
-| `darwin` | macOS | `make init`（終了コードのみ） |
+| `ubuntu` | Ubuntu 26.04（amd64 / arm64） | `make init`。`.github/scripts/ci-check-apply.sh` で、2 回目も成功し、tool の欠け、適用していない変更、file のずれが無いことを見る。`ci-make-init.sh` で包み、33 分で終わらなければ process の状況を注釈に出して失敗にする |
+| `debian` | Debian 13 の最小 image（docker run） | git・curl・sudo が無い root から `make init` と同じ検査（amd64 / arm64） |
+| `darwin` | macOS | `make init` と同じ検査 |
 | `lxd` | Ubuntu + LXD | cloud-init が警告なしで終わる、xrdp が動く、SSH の公開鍵がある（`.github/scripts/ci-cloud-init.sh`。`make init` は実行しない） |
 | `rpi` | Ubuntu arm64 + LXD | `cloud-init/user-data` で同じ検査 |
-| `powershell` | Windows | Scoop で `curl` / `make` / `git` を入れるだけ（chezmoi は実行しない） |
-| `windows` | Windows（arm64 / `windows-2025`） | checkout のみ（WSL は使わない） |
+| `image` | Docker（amd64、手動で動かしたときだけ） | Full と Slim の image を build し、導入できていない tool が無い（公開しない） |
+| `windows` | Windows（arm64 / `windows-2025`） | `mise bootstrap --dry-run` で Winget の一覧を読める |
 
 OrbStack の job は GitHub-hosted macOS の nested virtualization 制約により現在コメントアウトしています。物理 macOS self-hosted runner を導入した場合だけ復帰します。
 
@@ -150,7 +150,7 @@ make up
 
 ## 統合後の追加検証
 
-- profile 変更: `mise config ls`、対象 platform の dry-run。package の状態確認は `mise bootstrap packages status`（Linux は apt、macOS は brew / brew-cask）。macOS の `Brewfile` は別に `brew bundle check --file ~/.config/Brewfile` で確認する
+- profile 変更: `mise config ls`、対象 platform の dry-run。package の状態確認は `mise bootstrap packages status`（Linux は apt、macOS は brew / brew-cask）。
 - xrdp / GUI 変更: Ubuntu VM と Docker を分けて session smoke test
 - template 変更: `chezmoi execute-template`、`chezmoi verify`、`chezmoi diff`
 - VCS / keybind / skill manager 変更: 実設定ファイルと対象 command の動作確認

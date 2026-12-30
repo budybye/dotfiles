@@ -12,16 +12,14 @@ description: 技術スタック パッケージ管理 ライブラリ説明
 - source of truth は次の6つ
   - `home/private_dot_config/mise/conf.d/tools.unix.toml`（ツール定義）
   - `home/private_dot_config/mise/conf.d/settings.toml`（mise 設定）
-  - `home/private_dot_config/mise.toml`（`mise bootstrap`: macOS defaults と、`apt:`（Linux）/ `brew:` / `brew-cask:`（macOS）パッケージ。bootstrap が入れる一覧。`mas:` の行は持つが適用しない）
-  - `home/private_dot_config/Brewfile`（macOS の Homebrew 一覧。bootstrap は適用せず、`bb` / `bf` / `bcf` エイリアスだけが読む。`mise.toml` と重複する別の一覧で、内容は一致しない）
-  - `home/.chezmoidata/packages.yaml`（Windows の winget / scoop。`curl:` リストは参照するテンプレートが無く未使用）
+  - `home/private_dot_config/mise/config.{macos,appstore,linux,gui,docker,rdp,windows}.toml`（`mise bootstrap`: package と OS の設定）
   - `home/private_dot_config/aquaproj-aqua/aqua.yaml`
 
 ## コア技術
 
 - **Chezmoi**: dotfiles 管理の中核
 - **Mise**: 言語ランタイムと CLI の統合管理
-- **Homebrew / APT / Winget / Scoop**: OS ごとのパッケージ管理（macOS は `mise bootstrap packages`（brew / brew-cask）と、`bb` / `bcf` 用の `Brewfile`、Linux は `mise bootstrap`（apt）で、Windows は `packages.yaml`）
+- **Homebrew / APT / Winget**: OS のパッケージ管理。全て `mise bootstrap` が入れる
 - **Aqua**: 宣言的な追加 CLI 管理
 - **Cargo / npm / Go / Python**: 言語別 CLI 配布
 
@@ -30,7 +28,7 @@ description: 技術スタック パッケージ管理 ライブラリ説明
 - **macOS Sequoia**
 - **Ubuntu 26.04 LTS** (Docker image・GitHub Actions runner で確認済み。`make init` を走らせるのは ubuntu amd64 / arm64 と macOS のジョブのみで、LXD / RPi ジョブは cloud-init が警告なしで終わることと、xrdp と SSH の公開鍵まで。OrbStack は image ピン未指定)
 - **Docker / Dev Container**
-- **Windows（予定）**: Winget / Scoop の定義と `windows/run_once_after_install.ps1.tmpl` のみ。CI は checkout・scoop 準備まで
+- **Windows（予定）**: Winget の一覧（`config.windows.toml`）だけ。CI は dry run で一覧を読めることまで確かめる
 
 ## パッケージ管理
 
@@ -49,24 +47,24 @@ description: 技術スタック パッケージ管理 ライブラリ説明
   - バックエンド: `cargo.binstall = true`、`pypi.uvx = true`、`npm.package_manager = "aube"`（依存まで lock できる）
   - `http:` バックエンド: `http:coderabbit`（公式 `install.sh` の代替）。coderabbit は `releases/latest/VERSION` で版を解決し `checksum_expr` で `SHA256SUMS` を照合。署名検証とリリース日（`minimum_release_age`）は効かない。対象は macOS / Linux（x64・arm64）で、Windows は `.chezmoiignore` が `.config/**` を配置しないため対象外。`make init` と devcontainer ビルドは 1 回あたり約 41 MBのダウンロードが増え、一過性の失敗で `mise i -y` が非 0 になっても `run_onchange_after_cli.sh.tmpl` は `|| echo` で続行し、残りのツールは入る（`mise install` の再実行で復旧）
   - Rust は `rust.cargo_home` / `rust.rustup_home` を XDG（`~/.local/share`）に固定
-  - mise 本体は `install.sh` が `scripts/install-mise.sh` で入れる。`run_once_before_age.sh.tmpl` などの script にも導入の処理が残っている（ROADMAP M2-3 で消す）
+  - mise 本体は `install.sh` が `scripts/install-mise.sh` で入れる。`run_once_before_age.sh.tmpl` にも導入の処理が残っている（ROADMAP M2-7 で消す）
 
 ### mise bootstrap（macOS / Linux パッケージ）
 
-- **設定**: `home/private_dot_config/mise.toml`
+- **設定**: `home/private_dot_config/mise/config.<名前>.toml`。OS の分（`macos`、`linux`、`windows`）は `miserc.toml` の `auto_env` が選び、役割の分（`gui`、`docker`、`rdp`、`appstore`）は `MISE_ENV` で選ぶ
 - **役割**:
   - `[bootstrap.macos.*]`: キーボード・トラックパッド・Dock・Finder・`defaults` の設定
   - `[bootstrap.packages]`: `apt:`（Linux）、`brew:` / `brew-cask:`（macOS）、`mas:`（macOS。適用しないので無効）。`brew:` / `brew-cask:` は `{ os = "macos" }` または `"latest"`
-- **適用**: `home/.chezmoiscripts/darwin/run_onchange_after_bootstrap.sh.tmpl` は `mise bootstrap packages apply --manager brew` / `--manager brew-cask` と `mise bootstrap macos defaults apply` を実行し、`linux/run_onchange_after_cli.sh.tmpl` は `mise bootstrap packages apply --manager apt` を実行する。`brew bundle` と `--manager mas` はコメントアウト中（`brew bundle` は Brewfile の `mas` アプリ（Logic Pro / Shazam。RunCat は Brewfile ではコメントアウト中）も入れ、CI の macOS runner は App Store に sign in できず `mas` が止まって job が timeout-minutes 60 で cancel されたため）。darwin / linux とも `mise.toml` / `tools.unix.toml` の sha256 を埋め込み、変更時に再実行される
-- **Brewfile**: `home/private_dot_config/Brewfile`（macOS のみ配置）は `bb` / `bf` / `bcf` エイリアスだけが読む一覧で、bootstrap は適用しない。`mise.toml` とは別の一覧で、Brewfile だけにある cask（`blender` / `cloudflare-warp` / `github` / `multipass` / `nani` / `onyx` / `raycast` / `windows-app` / `wireshark-app`）と formula（`bash-completion` / `hashcat` / `ttyd` / `vegeta`）は bootstrap が入れない。逆に `mise.toml` だけにある brew / brew-cask は無い（`mpd` / `mpc` / `ncmpcpp` / `orca` / `tradingview` は両方でコメントアウト中）。一覧の一本化は未了（ROADMAP M2）
+- **適用**: `make init`、`make update`、`make apply` が、chezmoi の後に `scripts/bootstrap.sh` を呼ぶ。package と OS の設定の失敗は全体の失敗にし、tool と skill の失敗は警告にする。設定で書けない処理は `mise/tasks/setup/` にあり、hook から呼ばれる
+- **Homebrew の alias**: `bf` は宣言した package を入れ、`bcf` は宣言に無い formula を消す（`mise bootstrap packages`）
 
-### packages.yaml（Windows）
+### Windows
 
-- 設定: `home/.chezmoidata/packages.yaml`
+- 設定: `home/private_dot_config/mise/config.windows.toml`
 - 役割:
-  - `windows.winget`, `windows.scoop`（`windows/run_once_after_install.ps1.tmpl` が参照）
+  - 使い方: repository を clone し、`MISE_CONFIG_DIR` をその `home/private_dot_config/mise` にして `mise bootstrap` を実行する。設定ファイルは配らない
   - `curl:` に `curl | sh` の一覧（mise / fx / zed）があるが、どのテンプレート・スクリプトも参照しない
-- スキル一覧は `agents.yaml`（`run_onchange_after_skills.sh.tmpl` が参照）。`extensions.yaml`（VSCode 拡張）はどこからも参照されず、`run_onchange_after_vscode.sh.tmpl` は拡張をインストールしない（Dev Container は `devcontainer.json`、推奨は `.vscode/extensions.json`）
+- 配布 skill の一覧は `mise/agents.yaml`（`setup:skills` が、変わったときだけ入れる）。`extensions.yaml`（VSCode 拡張）はどこからも参照されず、`run_onchange_after_vscode.sh.tmpl` は拡張をインストールしない（Dev Container は `devcontainer.json`、推奨は `.vscode/extensions.json`）
 
 ### Aqua（補助）
 
@@ -96,7 +94,7 @@ description: 技術スタック パッケージ管理 ライブラリ説明
 - **rg**（ripgrep）
 - **lsd**（ls 拡張）
 - **bottom**（システムモニタ）
-- **ghostty / ratty**（ターミナルエミュレータ。ghostty は `Brewfile` の cask、ratty は `tools.unix.toml`）
+- **ghostty / ratty**（ターミナルエミュレータ。ghostty は macOS の cask と Ubuntu の apt、ratty は `tools.unix.toml`）
 - **fish**（Linux のみ。`tools.unix.toml` で `os = ["linux"]`）
 
 ### 開発・CI/CD
@@ -120,7 +118,7 @@ description: 技術スタック パッケージ管理 ライブラリ説明
 
 `main` への push（`test.yaml` の `paths-ignore`: `docs/**`・repo 直下の `*.md`・`README.md`。`*` は `/` を越えないため `home/` 配下の `*.md` は対象外）で次の順に実行する。
 
-1. **`test.yaml`** — ubuntu amd64 / arm64・macOS で `make init`。LXD / RPi は cloud-init 起動確認、Windows 系 3 ジョブは checkout（+ scoop）のみ
+1. **`test.yaml`** — ubuntu amd64 / arm64・macOS で `make init`。LXD / RPi は cloud-init 起動確認、Windows 2 ジョブは `mise bootstrap` の dry run、手動で動かしたときは Docker image の build も行う
 2. **`tag.yaml`** — 上記成功時のみ（`workflow_run`）。対象コミットに semver タグが無ければパッチ +1 の `X.Y.Z` を付与し GitHub Release を作成
 3. **`push.yaml`** — semver タグの push 時、または `tag.yaml` 成功後の `workflow_dispatch` で GHCR に build & push（`0.8.123` / `0.8` / `latest`）
 
@@ -174,7 +172,7 @@ Mise で管理する主要な言語および関連ツール。
 
 ## 注意事項
 
-- 具体的な「どのツールが有効か」はコメントアウト状態も含め `mise/conf.d/tools.unix.toml`、`Brewfile`（macOS の `bb` / `bcf`）、`mise.toml`（apt / brew / brew-cask / macOS defaults）を優先する
+- 具体的な「どのツールが有効か」はコメントアウト状態も含め `mise/conf.d/tools.unix.toml` と `mise/config.<名前>.toml` を優先する
 - README は概要のみを保持し、ツール一覧の重複列挙はしない
 - バージョンの厳密な固定値が必要な場合は、個別ファイル（`tools.unix.toml`, `aqua.yaml`）を更新する
 

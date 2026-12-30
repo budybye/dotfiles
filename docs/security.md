@@ -31,7 +31,7 @@ description: dotfiles セキュリティ — 脅威モデルとレビューチ�
 | devcontainer | ビルド時の秘密混入。公開 Full image の既定認証情報（`CMD ["ubuntu", "ubuntu", "yes"]` = パスワード `ubuntu`、`NOPASSWD:ALL`、`EXPOSE 3389`）。Slim image も同様に `CMD ["ubuntu", "ubuntu", "no"]` = パスワード `ubuntu`、`ubuntu` / 開発ユーザーに `NOPASSWD:ALL`（`slim.Dockerfile:86,90`）、`EXPOSE 22`（`openssh-server` 入り）。Dockerfile の「NOPASSWD は付かない」というコメント（第3引数の説明）は誤りで、第3引数が `no` でも sudoers で付与される | `DOCKER=true`、encrypted files ignore、Dockerfile に secrets なし（BuildKit secret のみ）。既定パスワードは image 側では未対処で、`make docker-run` / compose は `127.0.0.1` にのみ公開する |
 | 外部アーカイブ | tag drift / API rate limit | age GitHub external を使用しない。`.chezmoiexternal.toml` の fonts は tag 固定だが、cheat・WhiteSur ×4 は `master` / `main` のブランチ先端を参照し固定されていない |
 | mise 設定 | cwd より上位の `.env` や設定ファイルの混入 | `trusted_config_paths` は `~/dotfiles` と `~/.local/share/chezmoi` のみ。グローバルの `env_file = '.env'` は設定している（`mise/conf.d/settings.toml`）。cwd と全ての親ディレクトリの `.env` を trust 確認も変数の絞り込みも無しで読み、`LD_PRELOAD` / `NODE_OPTIONS` 等も export されるため、clone した未信頼 repo の `.env` が緩和なしで効く。`~/.env` は chezmoi が `encrypted_private_dot_env.age`（age パスフレーズ暗号。公開リポジトリにあり、守るのはパスフレーズのみ）から配置し、mise は dotenv を復号できない。`yes` は設定しない（`paranoid` は無効）。リポジトリ直下 `mise.toml` の `[env] _.file = '.env'` はコメントアウト中 |
-| macOS Gatekeeper | 未確認アプリの実行ダイアログ | 緩和なし。`mise.toml` の `LSQuarantine = false` で意図的に無効化している |
+| macOS Gatekeeper | 未確認アプリの実行ダイアログ | 緩和なし。`config.macos.toml` の `LSQuarantine = false` で意図的に無効化している |
 
 
 ## レビューチェックリスト S1–S8

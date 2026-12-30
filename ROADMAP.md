@@ -112,29 +112,29 @@ chezmoi をなくし、package、OS 設定、tool、dotfiles、復号を mise �
 
 #### M2-3: script を mise の hook と task に移す (段階 1)
 
-- [ ] `install.sh` が mise を入れ、chezmoi の適用の後に `mise bootstrap -y --skip tools,dotfiles` を `LC_ALL=C.UTF-8` で呼ぶ。`MISE_ENV` が空でなければ `--save-env` を付ける。他の script の mise の導入は消す
-- [ ] `make update` と `make apply` も、chezmoi の後に同じ bootstrap を呼ぶ。呼ばないと、package の変更が今あるマシンに届かない
-- [ ] 設計文書の表のとおり、`MISE_ENV` を `test.yaml`、2 つの Dockerfile、cloud-init、`make vm-create` に渡す。渡し忘れると最小構成になり、GUI と Docker を入れないまま CI が成功する
-- [ ] `tools.toml` を `tools.unix.toml` に改名する (これだけで 1 commit)。共通の tool が Windows に入るのを防ぐ
-- [ ] `miserc.toml` (`auto_env`、`env_conf_d`) と `config.{macos,linux,gui,docker,cursor,windows}.toml` に分ける。`[bootstrap.macos.*]` は `[bootstrap.settings.macos.*]` に改名する
-- [ ] 設計文書の「script の移行先」の表に沿って移す。呼ばれていない関数は移さない。`setup:skills` は `agents.yaml` が変わったときだけ動かす (`sources` / `outputs` と `task.source_freshness_hash_contents`)
-- [ ] 2 つの Dockerfile の「NOPASSWD は付かない」というコメントを直す。実際は必ず付く
-- [ ] package の一覧を 1 つにする。`Brewfile` だけにある cask 11 件と formula 4 件を `config.macos.toml` に移し、`Brewfile` を消す。`mas` 4 件は `config.appstore.toml` に分け、自分の Mac だけで選ぶ。CI は App Store に sign in できず止まる。`bb` / `bf` / `bcf` は `mise bootstrap packages` に替える
-- [ ] Brave、Cloudflare WARP、Docker の apt repo を、fingerprint 付きの `[bootstrap.apt.sources]` で書く。Docker だけは Ubuntu と Debian で URL が違うので、書けなければ task に残す
-- [ ] 必須 (package、locale、Docker) の失敗は全体を失敗させる。任意 (tool、skill、GUI の個別アプリ) は理由を書いて警告にする。今の `|| echo` / `|| true` 38 件を、この 2 つに分ける。macOS の job では、App Store の設定の書き込みが失敗しても成功になっている (`com.apple.appstore`)
-- [ ] CI で `make init` を 2 回実行し、`chezmoi verify --exclude=encrypted,externals` と `mise bootstrap plan --detailed-exitcode` を通す
-- [ ] Windows の 2 種類の runner で、checkout を `--config-dir home/private_dot_config/mise` で指定して `--dry-run` を実行する。設計文書の `--from` の手順は、M2-6 の後でだけ使える
+- [x] `install.sh`、`make update`、`make apply` が、chezmoi の後に `scripts/bootstrap.sh` (`mise bootstrap`) を呼ぶ。`MISE_ENV` を付けると役割を保存する
+- [x] `tools.toml` を `tools.unix.toml` に改名し、設定を `config.{macos,linux,windows,appstore,gui,docker,rdp}.toml` に分けた。`[bootstrap.macos.*]` は今の版で非推奨の警告が出ないので、改名しない
+- [x] chezmoi の script 9 本、`Brewfile`、`packages.yaml` を消した。残る script は `age` (M2-7)、Cursor のリンク (M2-6)、zsh の cache (M2-6) だけ
+- [x] Homebrew の一覧は、実際に入っている `Brewfile` の側に合わせた。CI に入れない 9 件と App Store の 2 件は `config.appstore.toml` にある
+- [x] Brave の apt repo は fingerprint 付きの `[bootstrap.apt.sources]`、Docker は `setup:docker-repo` で鍵の fingerprint を確かめる。`[bootstrap.apt.sources]` には template を書けず、Ubuntu と Debian の URL を分けられない
+- [x] GUI アプリは `github:` tool と `http:` tool にした。Ferdium は、これで初めて入った
+- [x] package と OS の設定の失敗は全体の失敗、tool と skill の失敗は警告にした。CI は、tool の欠けを失敗にする
+- [x] CI で `make init` を 2 回実行し、`mise ls --missing`、`mise bootstrap plan --detailed-exitcode`、`chezmoi verify` を通す (`.github/scripts/ci-check-apply.sh`)
+- [x] Windows の 2 種類の runner で `mise bootstrap --dry-run` を実行する
+- [x] 手動で動かした `test.yaml` は、Full と Slim の image も build する
+- [ ] 自分の Mac で `MISE_ENV=appstore make init` を実行する
+- [ ] Linux の VM で、画面、日本語入力、音、GUI アプリの起動を見る
 - 完了条件: `debian:trixie-slim` の root と `ubuntu:26.04` の一般ユーザーで、`install.sh` が 2 回続けて成功する。存在しない package を足した branch で `test.yaml` が失敗する
 
 #### M2-4: RDP、SSH、Docker を安全にする (段階 1)
 
-- [ ] `config.rdp.toml` と `tasks/setup/rdp` を置く: TLS だけ、root 不可、汎用の転送 session を消す。xrdp の再起動は設定が変わったときだけ。RDP で接続中なら後に回す
-- [ ] 音は apt の `pipewire-module-xrdp` と `pulseaudio-utils` にし、PulseAudio の module の build をやめる
+- [x] `config.rdp.toml` と `tasks/setup/rdp` を置いた (M2-3 で実施): TLS だけ、root 不可、汎用の転送 session を消す。xrdp の再起動は設定が変わったときだけ。RDP で接続中なら後に回す
+- [x] 音は apt の `pipewire-module-xrdp` と `pulseaudio-utils` にし、PulseAudio の module の build をやめた (M2-3 で実施)
 - [ ] `.xsession` を設定 file にする。ログアウトで PipeWire を終わらせる。`entrypoint.sh` と cloud-init から `.xsession` を書く処理を消す (残すと、リンク越しに repo の file を書き換える)
 - [ ] `config.server.toml` を置く: sshd は鍵だけ。鍵が無い、root で適用した、22 以外で待っている、のどれかなら変更前に止まる。書いた後に `sshd -T` で効いているか確かめる。段階 1 は dotfiles の段を飛ばすので、この確認は `final` hook に置き、M2-6 で `pre-dotfiles` に移す
 - [ ] `ufw allow 3389` の 3 か所を消し、private network だけ (IPv4 3 件、IPv6 2 件) に開く
 - [ ] Docker の公開 port を `127.0.0.1` に限る。`ip` に加えて `default-network-opts` も書く。前者だけでは compose の network に効かない
-- [ ] apt に `--force-confold` を設定する。`xrdp.ini` を書き換えた後の更新が、質問で止まるため
+- [x] apt に `--force-confold` を設定した (M2-3 で実施)。`xrdp.ini` を書き換えた後の更新が、質問で止まるため
 - [ ] desktop container から `privileged` を外す (Dev Container は Docker in Docker のため残す)。container ごとに xrdp の TLS 鍵を作り直す。`privileged` が無いと Brave などは sandbox を作れず起動しないので、Full image の menu の項目にだけ `--no-sandbox` を付ける
 - [ ] `tests/desktop.sh`: 別 container から RDP でログインし、XFCE、Brave の起動、`xrdp-sink` / `xrdp-source`、`/sec:rdp` と root の拒否、ログアウト後に daemon が残らないことを見る
 - [ ] `tests/server.sh`: systemd のある container か VM で、`authorized_keys` が無いと `10-dotfiles.conf` を書かずに失敗すること、鍵だけの SSH、`3389` の範囲、公開 port、再起動後の service を見る。先に読まれる sshd の設定でパスワードを許すと、適用が失敗することも見る

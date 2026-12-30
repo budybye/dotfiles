@@ -12,7 +12,7 @@ description: ツール・ライブラリの公式ドキュメント・リポジ�
 - [要件定義](requirements.md)
 - [ディレクトリ構成](directory.md)
 - [Mise 設定](../home/private_dot_config/mise/conf.d/tools.unix.toml)
-- [Windows パッケージ定義](../home/.chezmoidata/packages.yaml)
+- [Windows パッケージ定義](../home/private_dot_config/mise/config.windows.toml)
 - [Aqua 設定](../home/private_dot_config/aquaproj-aqua/aqua.yaml)
 
 README は概要、`docs/` は詳細という責務分離を前提とします。
@@ -75,15 +75,15 @@ README は概要、`docs/` は詳細という責務分離を前提とします�
 - **Mise**: [公式ドキュメント](https://mise.jdx.dev/) / [GitHub](https://github.com/jdx/mise)
   - 実設定: [home/private_dot_config/mise/conf.d/tools.unix.toml](../home/private_dot_config/mise/conf.d/tools.unix.toml)
 - **Homebrew**: [公式サイト](https://brew.sh/) / [GitHub](https://github.com/Homebrew/brew)
-  - 実設定: [home/private_dot_config/mise.toml](../home/private_dot_config/mise.toml)
+  - 実設定: [home/private_dot_config/mise/config.macos.toml](../home/private_dot_config/mise/config.macos.toml)
 - **APT**: [Debian APT Guide](https://wiki.debian.org/Apt) / [Ubuntu Package Management](https://documentation.ubuntu.com/server/how-to/software/package-management/)
-  - 実設定: [home/private_dot_config/mise.toml](../home/private_dot_config/mise.toml)
+  - 実設定: [home/private_dot_config/mise/config.linux.toml](../home/private_dot_config/mise/config.linux.toml)
 - **Aqua**: [公式ドキュメント](https://aquaproj.github.io/) / [GitHub](https://github.com/aquaproj/aqua)
   - 実設定: [home/private_dot_config/aquaproj-aqua/aqua.yaml](../home/private_dot_config/aquaproj-aqua/aqua.yaml)
 - **Cargo**: [公式ドキュメント](https://doc.rust-lang.org/cargo/) / [Rust プロジェクト](https://github.com/rust-lang/cargo)
   - 実設定: [home/private_dot_config/mise/conf.d/tools.unix.toml](../home/private_dot_config/mise/conf.d/tools.unix.toml)（`cargo:` backend は現在コメントアウト、有効なのは `cargo-binstall` のみ）
 - **Claude Skills**: [Claude Code docs](https://docs.anthropic.com/en/docs/claude-code) / [Awesome Claude Code Subagents](https://github.com/VoltAgent/awesome-claude-code-subagents)
-  - 実設定: [home/.chezmoidata/agents.yaml](../home/.chezmoidata/agents.yaml)
+  - 実設定: [home/private_dot_config/mise/agents.yaml](../home/private_dot_config/mise/agents.yaml)
 
 ## Mise 管理ツール（抜粋）
 
@@ -102,7 +102,7 @@ README は概要、`docs/` は詳細という責務分離を前提とします�
 ## アーカイブ参照（現行管理外を含む）
 
 以下は調査・将来候補・過去運用を含む拡張リンク集です。
-現行運用の正本は `docs/tech.md` と各設定ファイル（`mise/conf.d/tools.unix.toml`, `mise.toml`, `packages.yaml`, `aqua.yaml`）を参照してください。
+現行運用の正本は `docs/tech.md` と各設定ファイル（`mise/`, `aqua.yaml`）を参照してください。
 
 タグ運用:
 

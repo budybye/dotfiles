@@ -36,7 +36,7 @@ description: 環境差の吸収における注意点、プラットフォーム�
 
 スクリプトで両方に対応する例: `ARCH=${ARCH:-$(dpkg --print-architecture 2>/dev/null || uname -m)}`
 
-参照: [home/dot_profile](../home/dot_profile), [home/.chezmoiscripts/linux/run_onchange_after_gui.sh](../home/.chezmoiscripts/linux/run_onchange_after_gui.sh)
+参照: [home/dot_profile](../home/dot_profile), [setup:docker-repo](../home/private_dot_config/mise/tasks/setup/executable_docker-repo)
 
 ### パス
 
@@ -90,11 +90,11 @@ description: 環境差の吸収における注意点、プラットフォーム�
 
 ### スクリプトの OS 分岐
 
-- `.chezmoiscripts/darwin/` は macOS 以外では .chezmoiignore で除外
-- `.chezmoiscripts/linux/` は Linux 以外では .chezmoiignore で除外
-- `.chezmoiscripts/windows/` は Windows 以外では除外
+- mise の `auto_env` が `config.{macos,linux,windows}.toml` を選ぶ
+- hook は package を入れた後、`[bootstrap.files]` を書く前に動く。hook が読む file は hook の中で書く
+- `[bootstrap.apt.sources]` には template を書けない
 
-参照: [home/.chezmoiignore](../home/.chezmoiignore)
+参照: [miserc.toml](../home/private_dot_config/mise/miserc.toml)
 
 ## 4. テンプレート・スクリプトの癖
 
@@ -104,7 +104,7 @@ description: 環境差の吸収における注意点、プラットフォーム�
 | bash 非インタラクティブシェル（AI エージェント） | Claude Code 等の AI エージェントは bash をログインシェル（`bash --login -c "..."`）として起動するため `.profile` は読まれ、`.bash_profile` 経由で `.bashrc` も読まれる（`.bashrc` の早期終了 guard は無効化中）。ただし非対話 bash はエイリアスを展開しないため、エイリアスは使えない。フルコマンドを使うこと。pi は `shellCommandPrefix` で `.aliases` の alias を読み込む（`rm` / `cp` / `mv` を除く）。 | [pi settings](../home/private_dot_config/pi/agent/settings.json) |
 | 対話シェル判定              | Bash の `[ -z "$PS1" ]` は Zsh で誤動作する（PS1 が未設定の場合がある）。`[[ -o interactive ]]` を使用する                                                          | [home/private_dot_config/zsh/dot_zlogin](../home/private_dot_config/zsh/dot_zlogin)                                       |
 | gitHubLatestReleaseAssetURL | リリースによりアーキテクチャ名が異なる（amd64 vs x86_64）。パターンマッチで取得できない場合はマッピングを検討する（現在の `.chezmoiexternal.toml` では未使用） | [home/.chezmoiexternal.toml](../home/.chezmoiexternal.toml)                                                     |
-| dpkg                        | Linux (Debian/Ubuntu) 専用。macOS では存在しない。スクリプト内で `dpkg --print-architecture` を使う場合は、Linux 専用スクリプトに限定するかフォールバックを用意する | [home/.chezmoiscripts/linux/run_onchange_after_cli.sh.tmpl](../home/.chezmoiscripts/linux/run_onchange_after_cli.sh.tmpl) |
+| dpkg                        | Linux (Debian/Ubuntu) 専用。macOS では存在しない。スクリプト内で `dpkg --print-architecture` を使う場合は、Linux 専用スクリプトに限定するかフォールバックを用意する | [setup:docker-repo](../home/private_dot_config/mise/tasks/setup/executable_docker-repo) |
 
 ## 5. ライブラリ・ツール固有の癖
 
@@ -128,7 +128,7 @@ gh は認証トークンを**システムのキーリング**に保存する（m
 | 保存先確認       | `gh auth status` で「keyring」または「config file」と表示             |
 | 環境変数         | `GH_TOKEN` を設定するとキーリングをスキップ（ヘッドレス・自動化向け） |
 
-**サンドボックス化されたアプリで gh が未認証になる理由**: gh がキーリングに保存した認証情報は、**サンドボックス化されたアプリ**（App バンドル、別プロセス、Docker 等）からはアクセスできない。そのため、gh や GitHub API を内部で使うアプリ（例: emdash。現在は Brewfile でコメントアウトしており導入していない）は起動時に gh が未認証と判定され、GitHub 連携が失敗する。対処としては `GH_TOKEN` を環境変数で渡すか、`--insecure-storage` で `hosts.yml` にトークンを書き出す方法があるが、後者はセキュリティ上推奨されない。
+**サンドボックス化されたアプリで gh が未認証になる理由**: gh がキーリングに保存した認証情報は、**サンドボックス化されたアプリ**（App バンドル、別プロセス、Docker 等）からはアクセスできない。そのため、gh や GitHub API を内部で使うアプリ（例: emdash。現在は導入していない）は起動時に gh が未認証と判定され、GitHub 連携が失敗する。対処としては `GH_TOKEN` を環境変数で渡すか、`--insecure-storage` で `hosts.yml` にトークンを書き出す方法があるが、後者はセキュリティ上推奨されない。
 
 **hosts.yml の取り扱い**: symlink mode のため `~/.config/gh/hosts.yml` は repo の `home/private_dot_config/gh/hosts.yml` への symlink で、gh の書き込みはそのまま作業ツリーに入る（`gh auth switch` による `user:` の変更も同様）。`--insecure-storage` を使わなくても、キーリングが無い環境（Docker、CI、Multipass など）では gh が自動でプレーンテキスト保存にフォールバックする（[gh auth login](https://cli.github.com/manual/gh_auth_login) に記載）。`gh auth login --insecure-storage` 使用時や、このフォールバック時は OAuth トークンが `hosts.yml` にプレーンテキストで書き込まれるため、source tree に token が入りコミットすると漏洩リスクがある。当該ファイルを `.gitignore` に追加するか、chezmoi 管理から外すことを検討する。通常運用ではキーリングを使用し、`--insecure-storage` は避ける。キーリングの無い環境では `hosts.yml` を `git add` する前に差分でトークンの有無を確認する。
 

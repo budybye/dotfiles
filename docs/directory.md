@@ -64,23 +64,11 @@ description: directory ファイル情報説明
 ├── ROADMAP.md                      # 目標・進捗
 ├── home/                           # ホームディレクトリ設定
 │   ├── .chezmoidata/               # Chezmoiデータ
-│   │   ├── agents.yaml             # skills 一覧
-│   │   ├── extensions.yaml         # VSCode 拡張一覧（参照するスクリプトなし）
-│   │   └── packages.yaml           # Windows の winget / scoop
+│   │   └── extensions.yaml         # VSCode 拡張一覧（参照するスクリプトなし）
 │   ├── .chezmoiscripts/            # Chezmoiスクリプト
-│   │   ├── darwin/                 # macOS用スクリプト
-│   │   │   ├── run_onchange_after_bootstrap.sh.tmpl  # mise bootstrap（brew / brew-cask / macOS defaults）
-│   │   ├── linux/                  # Linux用スクリプト
-│   │   │   ├── run_once_after_docker.sh              # Docker 導入
-│   │   │   ├── run_once_after_setup.sh               # xrdp・PipeWire 音声の初回セットアップ
-│   │   │   ├── run_onchange_after_cli.sh.tmpl        # mise bootstrap（apt）・ロケール
-│   │   │   └── run_onchange_after_gui.sh             # GUI（XFCE 等）導入
-│   │   ├── windows/                # Windows用スクリプト
-│   │   │   └── run_once_after_install.ps1.tmpl       # scoop / winget による導入
 │   │   ├── run_once_before_age.sh.tmpl               # key.txt.age を復号
-│   │   ├── run_onchange_after_skills.sh.tmpl         # agents.yaml の skills を導入
 │   │   └── run_onchange_after_vscode.sh.tmpl         # VS Code / Cursor 設定の配置
-│   ├── dot_agents/skills/          # 自作 skill（~/.agents/skills。配布品は agents.yaml）
+│   ├── dot_agents/skills/          # 自作 skill（~/.agents/skills。配布品は mise/agents.yaml）
 │   ├── dot_local/                  # ユーザー実行ファイル（XDG準拠）
 │   │   └── bin/
 │   │       ├── executable_applist   # /Applications/app の Chrome アプリから URL 一覧（Markdown）を作る。macOS 専用（darwin 以外では適用しない）
@@ -101,7 +89,6 @@ description: directory ファイル情報説明
 │   │   │   └── config
 │   │   ├── bottom/                 # システムモニタ
 │   │   │   └── bottom.toml
-│   │   ├── Brewfile                # Homebrew 一覧（macOS。bb / bf / bcf だけが参照。bootstrap は適用しない）
 │   │   ├── byobu/                  # ターミナルマルチプレクサー
 │   │   │   ├── datetime.tmux
 │   │   │   ├── dot_tmux.conf
@@ -181,12 +168,18 @@ description: directory ファイル情報説明
 │   │   │   └── settings.json
 │   │   ├── mise/                   # ランタイム管理（ツール定義は conf.d/tools.unix.toml）
 │   │   │   ├── conf.d/
+│   │   │   │   ├── hooks.unix.toml # 最後に tool と skill を入れる
 │   │   │   │   ├── settings.toml
 │   │   │   │   └── tools.unix.toml
-│   │   │   ├── config.toml         # shell alias と hooks のみ
+│   │   │   ├── agents.yaml         # 配布 skill の一覧
+│   │   │   ├── config.toml         # mise の下限、shell alias
+│   │   │   ├── config.{macos,linux,windows}.toml           # OS ごと
+│   │   │   ├── config.{appstore,gui,docker,rdp}.toml       # 役割ごと（MISE_ENV で選ぶ）
+│   │   │   ├── miserc.toml         # OS の設定を自動で選ぶ
+│   │   │   ├── tasks/setup/        # 設定で書けない導入の処理
 │   │   │   ├── locks/              # mise.lock が参照する pipx 系の依存（配置しない）
+│   │   │   ├── mise.gui.lock       # config.gui.toml の tool の lock
 │   │   │   └── mise.lock           # グローバル tool の lock（macOS arm64 / Linux x64・arm64）
-│   │   ├── mise.toml               # mise bootstrap（macOS defaults・apt）
 │   │   ├── mpd/                    # 音楽プレーヤーデーモン
 │   │   │   └── mpd.conf.tmpl
 │   │   ├── ncmpcpp/                # MPDクライアント
@@ -316,7 +309,7 @@ description: directory ファイル情報説明
 - **XDG 準拠設定**: `home/private_dot_config/` に配置
 - **シェルスクリプト**: `home/.chezmoiscripts/` に配置
 - **実行可能スクリプト**: `home/dot_local/bin/` に配置。`executable_` プレフィックスで適用時に chmod +x を付与
-- **Homebrew**: bootstrap が入れる一覧は `home/private_dot_config/mise.toml` の `[bootstrap.packages]`（`brew:` / `brew-cask:`。`mas:` は適用しない）。`home/private_dot_config/Brewfile` は `bb` / `bf` / `bcf` だけが読む別の一覧で、`mise.toml` と内容が一致しない（`bcf` は Brewfile に無いものを削除する）。詳細は docs/tech.md「mise bootstrap」
+- **package**: `home/private_dot_config/mise/config.{macos,appstore,linux,gui,docker,rdp,windows}.toml` の `[bootstrap.packages]`。詳細は docs/tech.md「mise bootstrap」
 - **暗号化ファイル**: `*.age` 拡張子で暗号化
 - **テンプレートファイル**: `*.tmpl` 拡張子で管理
 
@@ -328,7 +321,7 @@ description: directory ファイル情報説明
 
 ### 環境別設定
 
-- **OS 別スクリプト**: `home/.chezmoiscripts/darwin/`, `linux/`, `windows/`
+- **OS や役割ごとの導入**: `home/private_dot_config/mise/config.<名前>.toml` と `home/private_dot_config/mise/tasks/setup/`
 - **環境変数**: テンプレート変数で制御
 - **シークレット管理**: Chezmoi は age passphrase/symmetric、Mise runtime は `~/.config/mise/age.txt`
 
@@ -389,14 +382,7 @@ Chezmoi スクリプトは `.chezmoiscripts/` ディレクトリ内に配置す�
 | Chezmoi Script                         | macOS | Ubuntu | WSL | PowerShell |
 | -------------------------------------- | :---: | :----: | :-: | :--------: |
 | run_once_before_age.sh.tmpl            |  ✅   |   ✅   |     |            |
-| run_onchange_after_skills.sh.tmpl      |  ✅   |   ✅   |     |            |
 | run_onchange_after_vscode.sh.tmpl      |  ✅   |   ✅   |     |            |
-| darwin/run_onchange_after_bootstrap.sh.tmpl |  ✅   |        |     |            |
-| linux/run_once_after_docker.sh         |       |   ✅   |     |            |
-| linux/run_onchange_after_cli.sh.tmpl   |       |   ✅   |     |            |
-| linux/run_onchange_after_gui.sh        |       |   ✅   |     |            |
-| linux/run_once_after_setup.sh          |       |   ✅   |     |            |
-| windows/run_once_after_install.ps1.tmpl|       |        |     |     ✅     |
 
 ### Chezmoiignore 設計
 

@@ -52,7 +52,7 @@ description: dotfiles アーキテクチャ・詳細設計
 
 - Chezmoi は passphrase/symmetric の暗号化ファイルとテンプレートを保持する
 - Mise は package bootstrap と tool version を担当する（runtime age secret は ROADMAP M2 の未完了項目）
-- profile の分離は未実装。現状は `make init` が CI・Docker・VM で同じ `.chezmoiscripts` を実行し、`.chezmoiignore` が除外するのは `DOCKER=true` の `linux/setup.sh` と `REMOTE_CONTAINERS=true` の `linux/gui.sh` / `linux/docker.sh` / `vscode.sh` だけ（詳細は「Bootstrap and profile boundaries」）。CI と Docker で `gui.sh` を走らせるのは意図的（Full image はデスクトップ image で、CI は `make init` 全体を検証する）
+- profile は `MISE_ENV` で選ぶ（「Bootstrap and profile boundaries」）。CI は画面、Docker、RDP を含む全部を入れて確かめる
 - Docker は SDDM と private key、GitHub token、Mise age identity を持たない
 - 詳細な順序と未完了項目は [ROADMAP.md](../ROADMAP.md) に記録する
 
@@ -130,25 +130,25 @@ Makefile は dotfiles、開発環境（Docker / Multipass）、関連インフ�
 `make init` is the compatibility entry point:
 
 ```text
-install.sh → chezmoi init --apply → platform bootstrap → Mise tools
+install.sh → chezmoi init --apply → scripts/bootstrap.sh (mise bootstrap) → tools → skills
 ```
 
-| Profile | Package scope | GUI / service scope |
-|---|---|---|
-| workstation | full macOS or Ubuntu package set | local GUI and services allowed |
-| ci | same scripts as workstation on the runner; no separate package set | Linux `gui.sh` and `setup.sh` run (not ignored, intentionally: CI exercises the whole `make init`) |
-| docker | same Linux scripts plus Dockerfile apt packages; no separate package set | Full image: xfce4 / xorgxrdp / xrdp, `EXPOSE 3389`; `linux/setup.sh` ignored; Slim image Dockerfile installs no xrdp |
+| Machine | `MISE_ENV` |
+|---|---|
+| own Mac | `appstore` |
+| Ubuntu or Debian desktop, CI on Linux, Full image | `gui,docker,rdp` |
+| macOS CI, Slim and Dev images, CLI-only Linux | unset |
 
-Separate ci / docker package profiles (`MISE_CONFIG_FILE`, `MISE_GLOBAL_CONFIG_FILE`) are not implemented; ROADMAP M2-3 tracks the split. Running `gui.sh` in CI and Docker is intentional, not a missing guard: the Full image is a desktop image, and none of the extra packages `gui.sh` installs depends on or recommends `light-locker` / `xscreensaver`, which the Dockerfile removes for RDP. Package definitions are `mise.toml` `[bootstrap.packages]` (`apt:`, `brew:`, `brew-cask:`; the `mas:` entries are not applied, because `brew bundle` and `--manager mas` need an App Store sign-in that the CI macOS runner lacks). The macOS `Brewfile` is a separate list read only by the `bb` / `bf` / `bcf` aliases (bootstrap no longer applies it), and the two lists differ; reconciling them is open (ROADMAP M2). Tool definitions are `mise/conf.d/tools.unix.toml`.
+The OS part (`config.linux.toml`, `config.macos.toml`) is always applied. The choice is saved in `~/.config/mise/miserc.local.toml` on the first run. A failing package or OS setting fails the whole run; failing tools and skills only warn, and CI turns a missing tool into a failure (`.github/scripts/ci-check-apply.sh`).
 
 ## Ownership split (target state)
 
 | Tool | Owns |
 |---|---|
-| Mise | tool versions, OS packages, macOS UI defaults, curl app installers, age-encrypted runtime env values, GitHub token resolution |
-| Chezmoi | templated dotfiles, passphrase-encrypted files, SSH config, VS Code extensions, agent skills, snap / Windows, platform scripts, external resources |
+| Mise | tool versions, OS packages, macOS UI defaults, agent skills, Windows packages, GUI apps, age-encrypted runtime env values, GitHub token resolution |
+| Chezmoi | templated dotfiles, passphrase-encrypted files, SSH config, VS Code extensions, external resources |
 
-`install.sh` installs Mise through `scripts/install-mise.sh`; some Chezmoi scripts still carry their own fallback (ROADMAP M2 makes `install.sh` the only entry). `packages.yaml` currently holds Windows `winget` / `scoop` and `curl:` entries only; snap is not managed, VS Code extension install is disabled in `run_onchange_after_vscode.sh.tmpl`, and no Mise env value is age-encrypted yet. Mise runtime age keys and the Chezmoi passphrase stay independent.
+`install.sh` installs Mise through `scripts/install-mise.sh`. Chezmoi scripts remain only for `age` (needed to decrypt until ROADMAP M2-7), the Cursor links, and the zsh cache. VS Code extension install is disabled in `run_onchange_after_vscode.sh.tmpl`, and no Mise env value is age-encrypted yet. Mise runtime age keys and the Chezmoi passphrase stay independent.
 
 ## Machine profile and GitHub identity
 
