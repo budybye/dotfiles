@@ -35,6 +35,8 @@ jobs:
       - name: clean space
         if: runner.arch == 'X64'
         run: bash .github/scripts/clean-space.sh full
+      - name: 速い apt の mirror を選ぶ
+        run: bash .github/scripts/fast-apt-mirror.sh
       - name: make
         env:
           MISE_GITHUB_TOKEN: ${{ secrets.MISE_GITHUB_TOKEN }}
