@@ -84,15 +84,15 @@ export XDG_TEMPLATES_DIR="${HOME}/Templates"
 
 # 地域設定
 export TZ="Asia/Tokyo"
-# LC_ALL は LC_CTYPE / LANG より優先される。LC_ALL を設定している間は LC_CTYPE の行は効かない
+# LC_ALL は書かない。locale が無いマシンで毎回警告が出て、コマンドごとに LANG を変えることもできなくなる
 export LANG="ja_JP.UTF-8"
-export LC_CTYPE="en_US.UTF-8"
-export LC_ALL="ja_JP.UTF-8"
 
-export TERM="xterm-256color"
+# TERMINFO は端末が渡すので上書きしない。TERM は、このマシンが知らない端末 (SSH 先など) の時だけ替える
 mkdir -p "${XDG_DATA_HOME}/terminfo"
-export TERMINFO="${XDG_DATA_HOME}/terminfo"
-export TERMINFO_DIRS="${XDG_DATA_HOME}/terminfo:/usr/share/terminfo"
+export TERMINFO_DIRS="${XDG_DATA_HOME}/terminfo:${TERMINFO_DIRS:-/usr/share/terminfo}"
+if [ -n "${TERM:-}" ] && ! infocmp "${TERM}" > /dev/null 2>&1; then
+  export TERM="xterm-256color"
+fi
 
 mkdir -p "${XDG_STATE_HOME}/less" "${XDG_STATE_HOME}/zsh"
 touch "${XDG_STATE_HOME}/less/history"

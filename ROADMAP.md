@@ -251,7 +251,7 @@ chezmoi をなくすので行わない。生きている項目は M2 に移し�
 
 - 根拠: `docs/problems.md` によれば AI agent は bash を login shell で起動し、毎回 `.profile` を読む。`.profile` だけを `env -i HOME=<tmp> sh -c '. ~/.profile'` で 5 回測ると、`home/dot_profile` は 0.06〜0.14 秒 (2026-11-01、初回のみ 0.14 秒。毎回の `chmod -R 755 ~/.local/share/mise/installs` を削除して、以前の 0.17〜0.26 秒から短縮した)、djd の `.profile` は 0.06〜0.09 秒 (macOS)。`home/dot_profile` は `command -v` を 70 回、`mkdir -p` を 64 回実行し、毎回 mpd の起動 (496 行〜) と `mkcert -CAROOT` (289 行) も行う
 - [ ] `.profile` を export のみにし、`mkdir` / `touch` / mpd 起動を mise の hook へ移す (M2-3 の後) (`chmod -R` は削除済み)
-- [ ] `LC_ALL` (90 行) と `TERM` (92 行) の強制をやめる (`LANG` のみ)。mise は `bootstrap` の出力を英語前提で解析する箇所があり、djd は日本語ロケールで ufw の判定が壊れた (mise 2026.10.23)。bootstrap の実行時は、M2-3 で `LC_ALL=C.UTF-8` を付ける
+- [x] `LC_ALL` と `TERM`、`TERMINFO` の強制をやめた (`LANG` のみ)。mise は `bootstrap` の出力を英語前提で解析する箇所があり、djd は日本語ロケールで ufw の判定が壊れた (mise 2026.10.23)。bootstrap の実行時は、M2-3 で `LC_ALL=C.UTF-8` を付ける
 - [x] `.zprofile` から `.zshrc` を再読み込みしない (済: 対話 shell では読まず、非対話 login (`zsh -lc`) だけ読む。mux の自動起動は `.zlogin`)
 - [x] `compinit` は 2 回呼ぶ構成で確定（採用済みの決定。`.zshenv` の `skip_global_compinit=1` で Ubuntu の `/etc/zsh/zshrc` の呼び出しは止めた。`.zshrc` が早い段階で `compinit -C` を実行して `compdef` を使えるようにし、`sheldon/plugins.toml` の `zsh-defer compinit -d` が `zsh-completions` の fpath が出そろった後に補完定義を取り込む。どちらも削除しない）
 - [x] `eval "$(tool init)"` を `$XDG_CACHE_HOME/zsh/init/` にキャッシュする（済: starship / zoxide / atuin / direnv / uv・omp の補完。前後の値は `docs/testing.md`）。`mise activate` は PATH を、`sheldon source` は plugins.toml の編集を出力に含むので除外する。`chezmoi apply` の後にキャッシュを消す
@@ -288,7 +288,7 @@ M2 の後に判断するもの:
 
 - [ ] `make doctor` を、ずれの原因と直し方を 1 行ずつ出す検査にする。`mise bootstrap plan` では見えない xrdp、sshd、sheldon の lock も見る
 - [ ] CI の LXD を、Ubuntu の archive の incus に替える。今は `latest/edge` を使い、版が固定されていない
-- [ ] sheldon の plugin が全て `rev` を持つことを lint で確かめる
+- [x] sheldon の plugin が全て `rev` を持つことを `lint:config` で確かめる
 
 見送り: djd の「Ubuntu 26.04 専用」というスコープ、全マシンに desktop を入れる構成、版を固定しない方針、alias の最小化 (本 repo は mac / Windows / WSL を持ち、lock で版を揃える)。`symlink-each` は M2 で採る。
 
