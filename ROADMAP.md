@@ -157,7 +157,7 @@ chezmoi をなくし、package、OS 設定、tool、dotfiles、復号を mise �
 - [ ] `home/` を設計文書の配置へ移す。改名だけで 1 commit。`.gitignore` に `*.local.toml` を足す
 - [ ] `install.sh` を設計文書の版に替え、`make` の中身を `mise dot` に替える。`make verify` は `mise dot status --missing` と `mise bootstrap plan --detailed-exitcode`
 - [ ] `mpd/mpd.conf` を共通部分と OS 別の `output.conf` に分け、`mpd` が読み込むことを見る
-- [ ] theme、font、cheat を commit か checksum で固定する
+- [x] theme、font、cheat を commit か checksum で固定した (今は `.chezmoiexternal.toml`。mise に移す時も同じ値を使う)
 - [ ] Zen、Zed、Vicinae、Obsidian、Ferdium、GitHub Desktop の `curl | sh` と checksum なしの download をやめ、`github:` tool にする。Electron アプリには AppArmor の profile を置く
 - [ ] Dockerfile の package の段と tool の段を分け、token は tool の段だけに渡す
 - 完了条件: `pre-mise` を chezmoi で適用した HOME と、内容と実行権限が一致する

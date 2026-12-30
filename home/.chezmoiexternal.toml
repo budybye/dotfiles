@@ -1,58 +1,54 @@
 # https://www.chezmoi.io/user-guide/include-files-from-elsewhere/
+# 中身が変わらないよう、archive は commit、font は checksum で固定する。取り直す必要が無いので refreshPeriod は書かない
 
 [".config/cheat/community"]
     type = "archive"
-    url = "https://github.com/cheat/cheatsheets/archive/refs/heads/master.tar.gz"
+    url = "https://github.com/cheat/cheatsheets/archive/36bdb99dcfadde210503d8c2dcf94b34ee950e1d.tar.gz"
     exact = true
     stripComponents = 1
-    refreshPeriod = "168h"
 
 {{- if eq .chezmoi.os "linux" }}
 
 [".local/share/themes/WhiteSur-gtk-theme-cinnamon-xfce"]
     type = "archive"
-    url = "https://github.com/CoolAller/WhiteSur-gtk-theme-cinnamon-xfce/archive/refs/heads/main.zip"
+    url = "https://github.com/CoolAller/WhiteSur-gtk-theme-cinnamon-xfce/archive/da784078a09d0c035b6ebfa9bc413a27ac164d4a.zip"
     exact = true
     stripComponents = 1
-    refreshPeriod = "168h"
 
 [".local/share/themes/WhiteSur-gtk-theme"]
     type = "archive"
-    url = "https://github.com/vinceliuice/WhiteSur-gtk-theme/archive/refs/heads/master.zip"
+    url = "https://github.com/vinceliuice/WhiteSur-gtk-theme/archive/d5782652d412137e26fb8ff55b55a5572e4c6995.zip"
     exact = true
     stripComponents = 1
-    refreshPeriod = "168h"
 
 [".local/share/icons/WhiteSur-icon-theme"]
     type = "archive"
-    url = "https://github.com/vinceliuice/WhiteSur-icon-theme/archive/refs/heads/master.zip"
+    url = "https://github.com/vinceliuice/WhiteSur-icon-theme/archive/73d8040da51a9ed74e47c7366e7e9ff437601a5c.zip"
     exact = true
     stripComponents = 1
-    refreshPeriod = "168h"
 
 [".local/share/backgrounds/WhiteSur-wallpapers"]
     type = "archive"
-    url = "https://github.com/vinceliuice/WhiteSur-wallpapers/archive/refs/heads/main.zip"
+    url = "https://github.com/vinceliuice/WhiteSur-wallpapers/archive/5c1d7ca20b8de0a7efe443792c19e49277262e02.zip"
     exact = true
     stripComponents = 1
-    refreshPeriod = "168h"
    
 # 親の fonts を exact にすると、利用者が入れたフォントまで消える
 [".local/share/fonts/HackGen"]
     type = "archive"
     url = "https://github.com/yuru7/HackGen/releases/download/v2.10.0/HackGen_NF_v2.10.0.zip"
+    checksum.sha256 = "f8abd483d5edfad88a78ed511978f43c83b43c48e364aa29ebe4a68217474428"
     exact = true
     stripComponents = 1
-    refreshPeriod = "168h"
 
 [".local/share/fonts/RobotoMonoJP-Mono-Regular.ttf"]
     type = "file"
     url = "https://github.com/mjun0812/RobotoMonoJP/releases/download/v5.0.0/RobotoMonoJP-Mono-Regular.ttf"
-    refreshPeriod = "168h"
+    checksum.sha256 = "bbf1f2e4c9bab90650defb194b3e19cf6a96683427913927b9de2fa2e9ddcf2b"
 
 [".local/share/fonts/RobotoMonoJP-Regular.ttf"]
     type = "file"
     url = "https://github.com/mjun0812/RobotoMonoJP/releases/download/v5.0.0/RobotoMonoJP-Regular.ttf"
-    refreshPeriod = "168h"
+    checksum.sha256 = "3fb460f52d2fc0aec0703abfb66afe5f2a5764fb838e581610ba16d052887260"
 
 {{- end }}
