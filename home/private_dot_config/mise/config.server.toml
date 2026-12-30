@@ -66,3 +66,34 @@ name = "rdp-link-local"
 port = 3389
 protocol = "tcp"
 source = "fe80::/10"
+
+# Tern の remote の直結。塞ぐと中継を通る。範囲は RDP と同じ
+[[bootstrap.linux.firewall.rules]]
+name = "tern-10"
+port = 8376
+protocol = "udp"
+source = "10.0.0.0/8"
+
+[[bootstrap.linux.firewall.rules]]
+name = "tern-172"
+port = 8376
+protocol = "udp"
+source = "172.16.0.0/12"
+
+[[bootstrap.linux.firewall.rules]]
+name = "tern-192"
+port = 8376
+protocol = "udp"
+source = "192.168.0.0/16"
+
+[[bootstrap.linux.firewall.rules]]
+name = "tern-ula"
+port = 8376
+protocol = "udp"
+source = "fc00::/7"
+
+[[bootstrap.linux.firewall.rules]]
+name = "tern-link-local"
+port = 8376
+protocol = "udp"
+source = "fe80::/10"

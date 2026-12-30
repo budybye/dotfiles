@@ -133,7 +133,7 @@ chezmoi をなくし、package、OS 設定、tool、dotfiles、復号を mise �
 - [x] `~/.xsession` を設定 file にした (`home/dot_xsession`)。ログアウトで PipeWire を終わらせる。`entrypoint.sh` と cloud-init から `.xsession` を書く処理を消した
 - [x] 日本語入力: im-config を使わず、変数は `/etc/X11/Xsession.d`、fcitx5 の起動は `/etc/xdg/autostart` に置いた
 - [x] `config.server.toml`: sshd は鍵だけ。鍵が無い、root で適用した、22 以外で待っている、のどれかなら設定を書く前に止まる。書いた後に `sshd -T` で効いているかを見る。どちらも package と service の hook なので、M2-6 で動かす必要はない
-- [x] `ufw allow 3389` を消し、private network だけ (IPv4 3 件、IPv6 2 件) に開く
+- [x] `ufw allow 3389` を消し、private network だけ (IPv4 3 件、IPv6 2 件) に開く。Tern の remote が使う UDP `8376` も同じ範囲に開く
 - [x] Docker の公開 port を `127.0.0.1` に限る (`/etc/docker/daemon.json`)。compose の network にも効く
 - [x] apt に `--force-confold` を設定した
 - [x] desktop container から `privileged` を外した (Dev Container は Docker in Docker のため残す)。TLS の鍵を container ごとに作り直す。Full image の menu の項目にだけ `--no-sandbox` を付けた

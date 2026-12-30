@@ -31,8 +31,10 @@ check() {
   grep -q '^Status: active' /tmp/ufw.txt || fail "firewall が動いていない"
   grep -q 'deny (incoming)' /tmp/ufw.txt || fail "外からの接続を既定で断っていない"
   grep -qE '^22/tcp +ALLOW IN' /tmp/ufw.txt || { cat /tmp/ufw.txt; fail "22 が開いていない (回数の制限も付けない)"; }
-  if grep -qE '^3389.*Anywhere' /tmp/ufw.txt; then fail "3389 が全てに開いている"; fi
-  [ "$(grep -cE '^3389' /tmp/ufw.txt)" -eq 5 ] || { cat /tmp/ufw.txt; fail "3389 の規則が 5 件ない"; }
+  for port in 3389/tcp 8376/udp; do
+    if grep -qE "^${port%/*}.*Anywhere" /tmp/ufw.txt; then fail "$port が全てに開いている"; fi
+    [ "$(grep -cE "^$port +ALLOW IN" /tmp/ufw.txt)" -eq 5 ] || { cat /tmp/ufw.txt; fail "$port の規則が 5 件ない"; }
+  done
   as_root 'systemctl is-active -q docker' || fail "docker が動いていない"
 }
 check; echo "ok   sshd と firewall"
