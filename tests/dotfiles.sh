@@ -1,0 +1,85 @@
+#!/usr/bin/env bash
+# 一時 HOME に mise dot で dotfiles を適用し、配置・リンク・権限・役割分離を確かめる。
+# 使い方: tests/dotfiles.sh [repo の path]
+set -euo pipefail
+
+repo="${1:-$(cd "$(dirname "$0")/.." && pwd)}"
+fail() { echo "FAIL $*" >&2; exit 1; }
+
+if ! command -v mise >/dev/null 2>&1; then
+  fail "mise が見つからない"
+fi
+
+tmp_root="$(mktemp -d)"
+trap 'rm -rf "$tmp_root"' EXIT
+
+run_apply() {
+  local home_dir="$1"
+  local mise_env="${2:-}"
+  mkdir -p "$home_dir/.config"
+  ln -s "$repo/mise-config" "$home_dir/.config/mise"
+  ln -s "$repo" "$home_dir/dotfiles"
+  env -u MISE_ENV \
+    HOME="$home_dir" \
+    XDG_CONFIG_HOME="$home_dir/.config" \
+    XDG_DATA_HOME="$home_dir/.local/share" \
+    XDG_CACHE_HOME="$home_dir/.cache" \
+    MISE_CONFIG_DIR="$home_dir/.config/mise" \
+    MISE_YES=1 \
+    ${mise_env:+MISE_ENV="$mise_env"} \
+    mise dot apply
+}
+
+echo "== 1. MISE_ENV なし（最小構成）"
+min_home="$tmp_root/min"
+run_apply "$min_home"
+
+env -u MISE_ENV \
+  HOME="$min_home" \
+  XDG_CONFIG_HOME="$min_home/.config" \
+  MISE_CONFIG_DIR="$min_home/.config/mise" \
+  mise dot status --missing || fail "最小構成でずれがある"
+
+broken="$(find "$min_home" -maxdepth 6 -type l ! -exec test -e {} \; -print)"
+if [ -n "$broken" ]; then
+  echo "$broken" >&2
+  fail "最小構成に切れたリンクがある"
+fi
+
+[ -x "$min_home/.local/bin/jjj" ] || fail ".local/bin/jjj を実行できない"
+[ -x "$min_home/.local/bin/scouter" ] || fail ".local/bin/scouter を実行できない"
+[ ! -e "$min_home/.ssh" ] || fail "MISE_ENV なしなのに .ssh がある"
+[ ! -e "$min_home/.config/omp/profiles/god/agent/models.yml" ] || fail "MISE_ENV なしなのに omp の models.yml がある"
+echo "ok   最小構成"
+
+echo "== 2. MISE_ENV=ssh（実ファイルは npmrc と authorized_keys だけ）"
+ssh_home="$tmp_root/ssh"
+run_apply "$ssh_home" "ssh"
+
+env -u MISE_ENV \
+  HOME="$ssh_home" \
+  XDG_CONFIG_HOME="$ssh_home/.config" \
+  MISE_CONFIG_DIR="$ssh_home/.config/mise" \
+  MISE_ENV="ssh" \
+  mise dot status --missing || fail "ssh 構成でずれがある"
+
+broken_ssh="$(find "$ssh_home" -maxdepth 6 -type l ! -exec test -e {} \; -print)"
+if [ -n "$broken_ssh" ]; then
+  echo "$broken_ssh" >&2
+  fail "ssh 構成に切れたリンクがある"
+fi
+
+[ -f "$ssh_home/.config/npm/npmrc" ] && [ ! -L "$ssh_home/.config/npm/npmrc" ] || fail "npmrc が実ファイルでない"
+[ -f "$ssh_home/.ssh/authorized_keys" ] && [ ! -L "$ssh_home/.ssh/authorized_keys" ] || fail "authorized_keys が実ファイルでない"
+
+extra_files="$(find "$ssh_home" -maxdepth 6 -type f \
+  ! -path "$ssh_home/.config/npm/npmrc" \
+  ! -path "$ssh_home/.ssh/authorized_keys" \
+  ! -path "$ssh_home/.local/share/mise/*" \
+  ! -path "$ssh_home/.cache/*" \
+  -print)"
+if [ -n "$extra_files" ]; then
+  echo "$extra_files" >&2
+  fail "npmrc と authorized_keys 以外に実ファイルがある"
+fi
+echo "ok   ssh 構成"
