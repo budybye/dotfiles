@@ -117,7 +117,7 @@ hyperfine -N --warmup 3 --runs 12 "$E -i -c exit" "$E -l -i -c exit" "$E -l -c t
 
 OrbStack の job は GitHub-hosted macOS の nested virtualization 制約により現在コメントアウトしています。物理 macOS self-hosted runner を導入した場合だけ復帰します。
 
-`GITHUB_ACTIONS=true` のとき `run_once_after_watch.sh` が環境変数名と `mise dr` / `chezmoi doctor` の診断に加え、`xrp` を実行します。`xrp` は外部の XRPL サーバー（既定 `https://xrpl.ws`、`XRPL_SERVER` で変更可）へ JSON-RPC を送るため、CI がネットワーク越しの外部サービスに依存します。いずれも失敗は無視し（`|| true`）、結果は検証しません。`tag.yaml` は `test.yaml` 成功後に tag と release を作って `push.yaml` を起動します。`push.yaml` の日次 schedule は image を公開せず cache を更新するだけです。`ipfs.yaml` は pin だけで検証しません。
+`ubuntu` と `darwin` は、最後に `mise dr` と `chezmoi doctor` を出力します。job の結果には影響しません。`tag.yaml` は `test.yaml` 成功後に tag と release を作って `push.yaml` を起動します。`push.yaml` の日次 schedule は image を公開せず cache を更新するだけです。`ipfs.yaml` は pin だけで検証しません。
 
 ## Docker 検証
 

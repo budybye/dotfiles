@@ -148,7 +148,7 @@ Separate ci / docker package profiles (`MISE_CONFIG_FILE`, `MISE_GLOBAL_CONFIG_F
 | Mise | tool versions, OS packages, macOS UI defaults, curl app installers, age-encrypted runtime env values, GitHub token resolution |
 | Chezmoi | templated dotfiles, passphrase-encrypted files, SSH config, VS Code extensions, agent skills, snap / Windows, platform scripts, external resources |
 
-`install.sh` does not install Mise today; Mise is installed by `run_once_before_age.sh.tmpl`, `darwin/run_onchange_after_bootstrap.sh.tmpl`, `linux/run_onchange_after_cli.sh.tmpl` and `cloud-init/multipass.yaml` (ROADMAP M2 makes `install.sh` the only entry). `packages.yaml` currently holds Windows `winget` / `scoop` and `curl:` entries only; snap is not managed, VS Code extension install is disabled in `run_onchange_after_vscode.sh.tmpl`, and no Mise env value is age-encrypted yet. Mise runtime age keys and the Chezmoi passphrase stay independent.
+`install.sh` installs Mise through `scripts/install-mise.sh`; some Chezmoi scripts still carry their own fallback (ROADMAP M2 makes `install.sh` the only entry). `packages.yaml` currently holds Windows `winget` / `scoop` and `curl:` entries only; snap is not managed, VS Code extension install is disabled in `run_onchange_after_vscode.sh.tmpl`, and no Mise env value is age-encrypted yet. Mise runtime age keys and the Chezmoi passphrase stay independent.
 
 ## Machine profile and GitHub identity
 

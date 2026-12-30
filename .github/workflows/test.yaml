@@ -39,6 +39,13 @@ jobs:
         env:
           MISE_GITHUB_TOKEN: ${{ secrets.MISE_GITHUB_TOKEN }}
         run: bash .github/scripts/ci-make-init.sh
+      # 失敗しても job の結果は変えない。原因を調べるための出力
+      - name: Diagnose
+        if: always()
+        run: |
+          export PATH="$HOME/.local/bin:$PATH"
+          mise dr || true
+          chezmoi doctor || true
 
   # 最小構成の Debian(git・curl・sudo が無い root)から make init が通ることの確認。
   # job container ではなく docker run にするのは、act でも同じ手順で動かすため
@@ -78,6 +85,13 @@ jobs:
         env:
           MISE_GITHUB_TOKEN: ${{ secrets.MISE_GITHUB_TOKEN }}
         run: make init
+      # 失敗しても job の結果は変えない。原因を調べるための出力
+      - name: Diagnose
+        if: always()
+        run: |
+          export PATH="$HOME/.local/bin:$PATH"
+          mise dr || true
+          chezmoi doctor || true
 
   # Windows は checkout(と scoop)だけ。dotfiles の中身はまだ検証していない
   powershell:

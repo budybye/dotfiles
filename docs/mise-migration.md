@@ -377,7 +377,7 @@ exec mise "${args[@]}" "$@"
 | `darwin/bootstrap.sh` | `command_line_tools = true`、packages、`setup:rosetta`、`setup:homebrew` | Homebrew 本体は、手で `brew` を使うために残す |
 | `darwin/defaults.sh` | 削除 | 全ての呼び出しがコメントアウト |
 | `windows/install.ps1` | `config.windows.toml` | WinGet だけにする |
-| `age.sh` | 廃止 | 復号した `key.txt` を使う処理がない |
+| `age.sh` | M2-7 で廃止 | `age` 本体も入れているので、復号を mise に移すまで残す。chezmoi の内蔵の age は passphrase を扱えない |
 | `skills.sh` | `setup:skills` | 失敗を返し、次回に再試行する |
 | `vscode.sh` | `config.cursor.toml` の `variants` | Cursor を使うマシンだけに適用する |
 | `clear-init-cache.sh` | `post-dotfiles` hook | なし |

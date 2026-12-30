@@ -70,7 +70,6 @@ description: directory ファイル情報説明
 │   ├── .chezmoiscripts/            # Chezmoiスクリプト
 │   │   ├── darwin/                 # macOS用スクリプト
 │   │   │   ├── run_onchange_after_bootstrap.sh.tmpl  # mise bootstrap（brew / brew-cask / macOS defaults）
-│   │   │   └── run_onchange_after_defaults.sh        # macOS の defaults 設定
 │   │   ├── linux/                  # Linux用スクリプト
 │   │   │   ├── run_once_after_docker.sh              # Docker 導入
 │   │   │   ├── run_once_after_setup.sh               # xrdp・PipeWire 音声の初回セットアップ
@@ -78,7 +77,6 @@ description: directory ファイル情報説明
 │   │   │   └── run_onchange_after_gui.sh             # GUI（XFCE 等）導入
 │   │   ├── windows/                # Windows用スクリプト
 │   │   │   └── run_once_after_install.ps1.tmpl       # scoop / winget による導入
-│   │   ├── run_once_after_watch.sh                   # CI 診断出力（外部 xrpl.ws を呼ぶ xrp を含む）
 │   │   ├── run_once_before_age.sh.tmpl               # key.txt.age を復号
 │   │   ├── run_onchange_after_skills.sh.tmpl         # agents.yaml の skills を導入
 │   │   └── run_onchange_after_vscode.sh.tmpl         # VS Code / Cursor 設定の配置
@@ -391,11 +389,9 @@ Chezmoi スクリプトは `.chezmoiscripts/` ディレクトリ内に配置す�
 | Chezmoi Script                         | macOS | Ubuntu | WSL | PowerShell |
 | -------------------------------------- | :---: | :----: | :-: | :--------: |
 | run_once_before_age.sh.tmpl            |  ✅   |   ✅   |     |            |
-| run_once_after_watch.sh（CI のみ）     |  ✅   |   ✅   |     |            |
 | run_onchange_after_skills.sh.tmpl      |  ✅   |   ✅   |     |            |
 | run_onchange_after_vscode.sh.tmpl      |  ✅   |   ✅   |     |            |
 | darwin/run_onchange_after_bootstrap.sh.tmpl |  ✅   |        |     |            |
-| darwin/run_onchange_after_defaults.sh  |  ✅   |        |     |            |
 | linux/run_once_after_docker.sh         |       |   ✅   |     |            |
 | linux/run_onchange_after_cli.sh.tmpl   |       |   ✅   |     |            |
 | linux/run_onchange_after_gui.sh        |       |   ✅   |     |            |
