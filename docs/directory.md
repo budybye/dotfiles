@@ -136,7 +136,7 @@ description: directory ファイル情報説明
 │   │   │   ├── config
 │   │   │   ├── dayjobdoor.conf
 │   │   │   ├── ignore
-│   │   │   └── user.conf.tmpl
+│   │   │   └── user.conf
 │   │   ├── glow/                   # Markdown プレビュー
 │   │   │   └── glow.yml
 │   │   ├── hatch/                  # Python プロジェクト管理
@@ -149,7 +149,7 @@ description: directory ファイル情報説明
 │   │   ├── htop/                   # プロセスモニタ
 │   │   │   └── htoprc
 │   │   ├── jj/                     # Jujutsu VCS
-│   │   │   └── config.toml.tmpl
+│   │   │   └── config.toml
 │   │   ├── karabiner/              # キーボードカスタマイズ
 │   │   │   └── karabiner.json
 │   │   ├── lazydocker/             # Docker TUI
@@ -270,15 +270,15 @@ description: directory ファイル情報説明
 │   │   └── zsh-abbr/               # zsh 略語
 │   │       └── user-abbreviations
 │   ├── private_dot_ssh/            # SSH設定
-│   │   ├── authorized_keys.tmpl    # 認証キーテンプレート
-│   │   ├── config.tmpl             # SSH設定テンプレート
+│   │   ├── private_authorized_keys # ログインを許す公開鍵（budybye、boborder）。実ファイルで配る
+│   │   ├── private_config          # SSH設定。実ファイルで配る
 │   │   ├── encrypted_private_id_ed25519.age          # 暗号化秘密鍵
 │   │   ├── encrypted_private_id_ed25519_boborder.age # 暗号化秘密鍵（boborder）
 │   │   ├── encrypted_private_id_ed25519_dayjobdoor.age # 暗号化秘密鍵（dayjobdoor）
 │   │   ├── encrypted_private_id_rsa.age              # 暗号化秘密鍵
-│   │   ├── id_ed25519.pub.tmpl             # 公開鍵テンプレート
-│   │   ├── id_ed25519_boborder.pub.tmpl    # 公開鍵テンプレート（boborder）
-│   │   └── id_ed25519_dayjobdoor.pub.tmpl  # 公開鍵テンプレート（dayjobdoor）
+│   │   ├── id_ed25519.pub                  # 公開鍵
+│   │   ├── id_ed25519_boborder.pub         # 公開鍵（boborder）
+│   │   └── id_ed25519_dayjobdoor.pub       # 公開鍵（dayjobdoor）
 │   ├── .chezmoi.toml.tmpl          # Chezmoiメイン設定
 │   ├── .chezmoiexternal.toml       # 外部リソース管理
 │   ├── .chezmoiignore              # 除外ファイル設定

@@ -142,9 +142,9 @@ chezmoi をなくし、package、OS 設定、tool、dotfiles、復号を mise �
 
 #### M2-5: template をなくす (段階 1 の終わり)
 
-- [ ] `git/user.conf`、`jj/config.toml`、`.ssh/config` を、tool 自身の条件分岐に替える。`mpd/mpd.conf` だけは OS 別の directory が要るので M2-6 まで残す
-- [ ] `authorized_keys` と `.pub` 3 件を commit する。`AGENTS.md` の写し 4 件をリンクにする
-- [ ] `ssh -G github.com` の結果が変更前と同じことを見る (`ignoreunknown` の行を除く)
+- [x] `git/user.conf`、`jj/config.toml`、`.ssh/config` を、tool 自身の条件分岐に替えた。`.ssh/config` は M2-6 まで実ファイルで配る (リンク先が group 書き込み可だと、ssh が設定を拒む)。`mpd/mpd.conf` だけは OS 別の directory が要るので M2-6 まで残す
+- [x] `authorized_keys` と `.pub` 3 件を commit した。`AGENTS.md` の写し 4 件をリンクにした。Windows には `.gemini/AGENTS.md` を配らない
+- [x] `ssh -G github.com` の結果が変更前と同じことを、macOS と Ubuntu 26.04 で確かめた (`ignoreunknown` の行を除く)
 - 完了条件: `~/.config/jj/config.toml` を編集すると `git diff` に出る。Mac と VM で 2 週間、手で直す必要が出ない。採点が 25 点以上なら `pre-mise` tag を付ける
 
 #### M2-6: 配置と入口を mise に移す (段階 2)
@@ -186,7 +186,7 @@ chezmoi をなくし、package、OS 設定、tool、dotfiles、復号を mise �
 #### 以前の M2 で済んだこと
 
 - [x] ssh_setup を明示実行のみ・非破壊に保つ (`chezmoi apply` で SSH 鍵を生成・置換しない。新規生成は `ssh_setup --generate`。`.chezmoiscripts` からは呼ばれず、既存の鍵は上書きしない)
-- [x] age 暗号化した `~/.ssh/id_ed25519_dayjobdoor` を source に加えた (`home/private_dot_ssh/encrypted_private_id_ed25519_dayjobdoor.age`。公開鍵 `id_ed25519_dayjobdoor.pub.tmpl` と `github-dayjobdoor` Host も追加済み)
+- [x] age 暗号化した `~/.ssh/id_ed25519_dayjobdoor` を source に加えた (`home/private_dot_ssh/encrypted_private_id_ed25519_dayjobdoor.age`。公開鍵 `id_ed25519_dayjobdoor.pub` と `github-dayjobdoor` Host も追加済み)
 
 M2 の後に残すもの: mise の `[env]` に age で暗号化した値を置く runtime secret。使う前に、鍵の分離を `docs/security.md` に書く。
 

@@ -38,7 +38,7 @@ make init
 
 `make init` は `install.sh` を実行します。checkout が `~/dotfiles` 以外にある場合だけ、`~/dotfiles` をその checkout への symlink として作ります（上の例のように `~/dotfiles` に clone した場合は symlink を作りません。`~/dotfiles` が既にあって別の場所を指していれば異常終了します）。そのうえで `~/dotfiles` を Chezmoi の source directory として登録します。実体の source tree は `.chezmoiroot` により `home/` です。リモートから初期化した場合の source directory は `~/.local/share/chezmoi` になります。
 
-配置は `mode = "symlink"` です。テンプレート、暗号化ファイル、`executable_*` のファイル（`~/.local/bin/jjj` や `~/.local/bin/xrp` など）は symlink にならず実体のコピーになります。それ以外は repo の `home/` 配下への symlink になるため、適用先のファイルを編集（またはアプリが書き換え）すると repo の作業ツリーを直接変更します。コピーになるファイルを編集しても repo は変わらないので、source 側を編集して `chezmoi apply` してください。
+配置は `mode = "symlink"` です。テンプレート、暗号化ファイル、`private_*` のファイル（`~/.ssh/config` など）、`executable_*` のファイル（`~/.local/bin/jjj` や `~/.local/bin/xrp` など）は symlink にならず実体のコピーになります。それ以外は repo の `home/` 配下への symlink になるため、適用先のファイルを編集（またはアプリが書き換え）すると repo の作業ツリーを直接変更します。コピーになるファイルを編集しても repo は変わらないので、source 側を編集して `chezmoi apply` してください。
 
 ## よく使うコマンド
 
