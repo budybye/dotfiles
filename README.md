@@ -203,7 +203,7 @@ WSL2、Windows、FreeBSD は将来対応予定です。対応範囲と package �
 | --- | --- |
 | macOS の Homebrew formula / cask | `home/private_dot_config/mise.toml` の `[bootstrap.packages]`（bootstrap が `brew:` / `brew-cask:` を適用。`mas:` は適用しない）。`home/private_dot_config/Brewfile` は `bb` / `bf` / `bcf` だけが読む別の一覧で、内容は一致しない（`bcf` は Brewfile に無いものを削除する） |
 | Linux の OS パッケージ（apt）、macOS defaults | `home/private_dot_config/mise.toml` |
-| CLI ツール、runtime | `home/private_dot_config/mise/conf.d/tools.toml` |
+| CLI ツール、runtime | `home/private_dot_config/mise/conf.d/tools.unix.toml` |
 | skills、Windows の winget / scoop | `home/.chezmoidata/`（`agents.yaml` / `packages.yaml`） |
 | VS Code 拡張 | `.devcontainer/devcontainer.json`（Dev Container）、`.vscode/extensions.json`（推奨） |
 | 暗号化ファイル | Chezmoi の `encrypted_*` |

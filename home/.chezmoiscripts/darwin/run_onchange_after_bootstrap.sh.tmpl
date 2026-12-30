@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # mise.toml:  {{ include "private_dot_config/mise.toml" | sha256sum }}
-# tools.toml: {{ include "private_dot_config/mise/conf.d/tools.toml" | sha256sum }}
+# tools.unix.toml: {{ include "private_dot_config/mise/conf.d/tools.unix.toml" | sha256sum }}
 set -eu
 
 # 必須のステップ(mise と必須パッケージ)が失敗したら、記録して処理を続行し、最後に exit 1 する

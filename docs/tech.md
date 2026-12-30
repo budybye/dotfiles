@@ -10,7 +10,7 @@ description: 技術スタック パッケージ管理 ライブラリ説明
 - 詳細な手順と文書索引は `../README.md`、参照リンク集は `references.md` に集約する
 - `references.md` のタグ（`active` / `optional` / `legacy`）は参照の温度感を示す補助情報で、採用判断の正本は本ファイルと設定ファイルに置く
 - source of truth は次の6つ
-  - `home/private_dot_config/mise/conf.d/tools.toml`（ツール定義）
+  - `home/private_dot_config/mise/conf.d/tools.unix.toml`（ツール定義）
   - `home/private_dot_config/mise/conf.d/settings.toml`（mise 設定）
   - `home/private_dot_config/mise.toml`（`mise bootstrap`: macOS defaults と、`apt:`（Linux）/ `brew:` / `brew-cask:`（macOS）パッケージ。bootstrap が入れる一覧。`mas:` の行は持つが適用しない）
   - `home/private_dot_config/Brewfile`（macOS の Homebrew 一覧。bootstrap は適用せず、`bb` / `bf` / `bcf` エイリアスだけが読む。`mise.toml` と重複する別の一覧で、内容は一致しない）
@@ -36,7 +36,7 @@ description: 技術スタック パッケージ管理 ライブラリ説明
 
 ### Mise（主軸）
 
-- **ツール定義**: `home/private_dot_config/mise/conf.d/tools.toml`（有効 193 / コメントアウト 165（2026-11-01 時点）。実数は `mise ls`。コメントアウト行は再有効化用に残す。macOS で動かない `ttyd` / `fish-shell` は `os = ["linux"]` で Linux のみ）
+- **ツール定義**: `home/private_dot_config/mise/conf.d/tools.unix.toml`（有効 193 / コメントアウト 165（2026-11-01 時点）。実数は `mise ls`。コメントアウト行は再有効化用に残す。macOS で動かない `ttyd` / `fish-shell` は `os = ["linux"]` で Linux のみ）
 - **設定**: `home/private_dot_config/mise/conf.d/settings.toml`。`config.toml` は shell alias と hooks のみ
 - **運用**:
   - ほぼ全て `latest` 指定。`lockfile = true`（`~/.config/mise/mise.lock` は `home/private_dot_config/mise/mise.lock` への symlink で、pipx 系と npm 系の依存は隣の `locks/` に入る。新規マシン・CI・Docker も lock の版を入れ、checksum があるものは照合する。対象は `lockfile_platforms` の macOS arm64 / Linux x64・arm64。自動更新や `mise up` はリポジトリの差分になるので commit する）
@@ -57,7 +57,7 @@ description: 技術スタック パッケージ管理 ライブラリ説明
 - **役割**:
   - `[bootstrap.macos.*]`: キーボード・トラックパッド・Dock・Finder・`defaults` の設定
   - `[bootstrap.packages]`: `apt:`（Linux）、`brew:` / `brew-cask:`（macOS）、`mas:`（macOS。適用しないので無効）。`brew:` / `brew-cask:` は `{ os = "macos" }` または `"latest"`
-- **適用**: `home/.chezmoiscripts/darwin/run_onchange_after_bootstrap.sh.tmpl` は `mise bootstrap packages apply --manager brew` / `--manager brew-cask` と `mise bootstrap macos defaults apply` を実行し、`linux/run_onchange_after_cli.sh.tmpl` は `mise bootstrap packages apply --manager apt` を実行する。`brew bundle` と `--manager mas` はコメントアウト中（`brew bundle` は Brewfile の `mas` アプリ（Logic Pro / Shazam。RunCat は Brewfile ではコメントアウト中）も入れ、CI の macOS runner は App Store に sign in できず `mas` が止まって job が timeout-minutes 60 で cancel されたため）。darwin / linux とも `mise.toml` / `tools.toml` の sha256 を埋め込み、変更時に再実行される
+- **適用**: `home/.chezmoiscripts/darwin/run_onchange_after_bootstrap.sh.tmpl` は `mise bootstrap packages apply --manager brew` / `--manager brew-cask` と `mise bootstrap macos defaults apply` を実行し、`linux/run_onchange_after_cli.sh.tmpl` は `mise bootstrap packages apply --manager apt` を実行する。`brew bundle` と `--manager mas` はコメントアウト中（`brew bundle` は Brewfile の `mas` アプリ（Logic Pro / Shazam。RunCat は Brewfile ではコメントアウト中）も入れ、CI の macOS runner は App Store に sign in できず `mas` が止まって job が timeout-minutes 60 で cancel されたため）。darwin / linux とも `mise.toml` / `tools.unix.toml` の sha256 を埋め込み、変更時に再実行される
 - **Brewfile**: `home/private_dot_config/Brewfile`（macOS のみ配置）は `bb` / `bf` / `bcf` エイリアスだけが読む一覧で、bootstrap は適用しない。`mise.toml` とは別の一覧で、Brewfile だけにある cask（`blender` / `cloudflare-warp` / `github` / `multipass` / `nani` / `onyx` / `raycast` / `windows-app` / `wireshark-app`）と formula（`bash-completion` / `hashcat` / `ttyd` / `vegeta`）は bootstrap が入れない。逆に `mise.toml` だけにある brew / brew-cask は無い（`mpd` / `mpc` / `ncmpcpp` / `orca` / `tradingview` は両方でコメントアウト中）。一覧の一本化は未了（ROADMAP M2）
 
 ### packages.yaml（Windows）
@@ -96,8 +96,8 @@ description: 技術スタック パッケージ管理 ライブラリ説明
 - **rg**（ripgrep）
 - **lsd**（ls 拡張）
 - **bottom**（システムモニタ）
-- **ghostty / ratty**（ターミナルエミュレータ。ghostty は `Brewfile` の cask、ratty は `tools.toml`）
-- **fish**（Linux のみ。`tools.toml` で `os = ["linux"]`）
+- **ghostty / ratty**（ターミナルエミュレータ。ghostty は `Brewfile` の cask、ratty は `tools.unix.toml`）
+- **fish**（Linux のみ。`tools.unix.toml` で `os = ["linux"]`）
 
 ### 開発・CI/CD
 
@@ -174,9 +174,9 @@ Mise で管理する主要な言語および関連ツール。
 
 ## 注意事項
 
-- 具体的な「どのツールが有効か」はコメントアウト状態も含め `mise/conf.d/tools.toml`、`Brewfile`（macOS の `bb` / `bcf`）、`mise.toml`（apt / brew / brew-cask / macOS defaults）を優先する
+- 具体的な「どのツールが有効か」はコメントアウト状態も含め `mise/conf.d/tools.unix.toml`、`Brewfile`（macOS の `bb` / `bcf`）、`mise.toml`（apt / brew / brew-cask / macOS defaults）を優先する
 - README は概要のみを保持し、ツール一覧の重複列挙はしない
-- バージョンの厳密な固定値が必要な場合は、個別ファイル（`tools.toml`, `aqua.yaml`）を更新する
+- バージョンの厳密な固定値が必要な場合は、個別ファイル（`tools.unix.toml`, `aqua.yaml`）を更新する
 
 ## 関連ドキュメント
 

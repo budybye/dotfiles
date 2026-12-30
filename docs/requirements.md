@@ -59,7 +59,7 @@ description: 要件定義書
 ## ツール要件
 
 このシステムで管理・使用するツールの要件定義です。
-参照の温度感は [参考文献](./references.md) の `active / optional / legacy` タグを補助情報として使い、採用要件の正本は本書と [技術スタック](./tech.md)、および設定ファイル（`home/private_dot_config/mise/conf.d/tools.toml`、`home/private_dot_config/mise.toml`、`home/private_dot_config/Brewfile`、`home/.chezmoidata/packages.yaml`、`home/private_dot_config/aquaproj-aqua/aqua.yaml`）とします。
+参照の温度感は [参考文献](./references.md) の `active / optional / legacy` タグを補助情報として使い、採用要件の正本は本書と [技術スタック](./tech.md)、および設定ファイル（`home/private_dot_config/mise/conf.d/tools.unix.toml`、`home/private_dot_config/mise.toml`、`home/private_dot_config/Brewfile`、`home/.chezmoidata/packages.yaml`、`home/private_dot_config/aquaproj-aqua/aqua.yaml`）とします。
 
 ### コアツール要件
 

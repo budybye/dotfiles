@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # mise.toml:  {{ include "private_dot_config/mise.toml" | sha256sum }}
-# tools.toml: {{ include "private_dot_config/mise/conf.d/tools.toml" | sha256sum }}
+# tools.unix.toml: {{ include "private_dot_config/mise/conf.d/tools.unix.toml" | sha256sum }}
 set -eu
 
 # 必須のステップ(mise と必須パッケージ)が失敗したら、記録して処理を続行し、最後に exit 1 する
@@ -155,7 +155,7 @@ install_flatpak() {
 install_go_aqua() {
   export PATH="${HOME}/.local/bin:${HOME}/.local/share/mise/shims:${HOME}/.local/share/mise/installs:$PATH"
 
-  # go / aqua / mkcert は tools.toml で定義済み(mise i -y で導入)。ここでは確認のみ。
+  # go / aqua / mkcert は tools.unix.toml で定義済み(mise i -y で導入)。ここでは確認のみ。
   # `mise use -g` で補うと chezmoi 管理の mise/config.toml を書き換えてしまう。
   go version || echo "go not found"
   aqua --version || echo "aqua not found."

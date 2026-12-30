@@ -134,7 +134,7 @@ install_github_desktop() {
 }
 
 install_ruby_fusuma() {
-  # ruby は tools.toml 定義(cli.sh の mise i -y で導入)。このスクリプトは mise shims が PATH にないため追加する。
+  # ruby は tools.unix.toml 定義(cli.sh の mise i -y で導入)。このスクリプトは mise shims が PATH にないため追加する。
   export PATH="${HOME}/.local/share/mise/shims:${PATH}"
 
   # ruby のインストール
