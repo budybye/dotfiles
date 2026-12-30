@@ -1,11 +1,11 @@
 HashKnownHosts no
 
-{{- if eq .chezmoi.os "darwin" }}
+# macOS だけの設定。Linux の ssh は UseKeychain を知らず、書いてあるだけで止まる
+IgnoreUnknown UseKeychain
 
-Host *
+Match exec "test $(uname) = Darwin"
   AddKeysToAgent yes
   UseKeychain yes
-{{- end }}
 
 Host github.com
   HostName github.com
