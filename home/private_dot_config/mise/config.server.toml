@@ -29,11 +29,12 @@ backend = "ufw"
 default_incoming = "deny"
 default_outgoing = "allow"
 
+# limit (30 秒に 6 回まで) は、rsync やエディタの remote で当たる。鍵だけで、失敗の続く相手は sshd も断る
 [[bootstrap.linux.firewall.rules]]
 name = "ssh"
 port = 22
 protocol = "tcp"
-action = "limit"
+action = "allow"
 
 # RDP はパスワードで入るので、private network だけに開く。外からは ssh -L 33389:localhost:3389 <host>
 [[bootstrap.linux.firewall.rules]]
