@@ -55,9 +55,9 @@ description: 環境差の吸収における注意点、プラットフォーム�
 | 環境           | 検出方法                                | 用途                           |
 | -------------- | --------------------------------------- | ------------------------------ |
 | GitHub Actions | `env "GITHUB_ACTIONS"`                  | age 暗号化無効化、SSH キー除外 |
-| Codespaces     | `env "CODESPACES"`                      | ユーザー名 vscode              |
-| Dev Container  | `env "REMOTE_CONTAINERS"`               | ユーザー名 dev                 |
-| Docker         | `env "DOCKER"`                          | ユーザー名 docker              |
+| Codespaces     | `env "CODESPACES"`                      | age と SSH を配らない          |
+| Dev Container  | `env "REMOTE_CONTAINERS"`               | age と SSH を配らない          |
+| Docker         | `env "DOCKER"`                          | age と SSH を配らない          |
 | SANDBOX        | `env "SANDBOX"` が空でない              | 使い捨て VM 向け（age オフ、GitHub CLI 想定、SSH テンプレオフ。Bitwarden 用のフラグは無い） |
 | WSL2           | `env "WSL_DISTRO_NAME"` または hostname | Ubuntu ネイティブとの区別（未使用） |
 

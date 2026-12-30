@@ -99,7 +99,7 @@ hyperfine -N --warmup 3 --runs 12 "$E -i -c exit" "$E -l -i -c exit" "$E -l -c t
 | GitHub Actions workflow | YAML 構文、変更 job の実行、失敗時の log / summary |
 | docs / path rename | 全リンク、実在パス、README / ROADMAP の参照 |
 
-この表の確認は手動です。CI が実行するのは `make init`（`GITHUB_ACTIONS=true` の 1 profile）、LXD の cloud-init 起動、tag / 日次の image build、push ごとの lint（`lint.yaml`）と secret scan（`secrets.yaml` の gitleaks）だけです。外部 URL の検査（`lychee`）は workflow にも Make target にもありません。
+この表の確認は手動です。CI が実行するのは下の表の job、tag / 日次の image build、push ごとの lint（`lint.yaml`）と secret scan（`secrets.yaml` の gitleaks）だけです。外部 URL の検査（`lychee`）は workflow にも Make target にもありません。
 
 ## CI 検証境界
 
@@ -108,16 +108,14 @@ hyperfine -N --warmup 3 --runs 12 "$E -i -c exit" "$E -l -i -c exit" "$E -l -c t
 | Job | 環境 | 検証 |
 | --- | --- | --- |
 | `ubuntu` | Ubuntu 26.04（amd64 / arm64） | `make init`。`.github/scripts/ci-check-apply.sh` で、2 回目も成功し、tool の欠け、適用していない変更、file のずれが無いことを見る。`ci-make-init.sh` で包み、33 分で終わらなければ process の状況を注釈に出して失敗にする |
-| `debian` | Debian 13 の最小 image（docker run） | git・curl・sudo が無い root から `make init` と同じ検査（amd64 / arm64） |
+| `debian` | Debian 13 の最小 image（docker run） | curl・sudo が無い root から `make init` と同じ検査（amd64 / arm64） |
 | `darwin` | macOS | `make init` と同じ検査 |
 | `lxd` | Ubuntu + LXD | cloud-init が警告なしで終わる、`make init` に要る tool と SSH の公開鍵がある（`.github/scripts/ci-cloud-init.sh`）。その後 `tests/server.sh` で `server` と `docker` の役割を適用し、SSH、firewall、公開 port を見る |
 | `rpi` | Ubuntu arm64 + LXD | `cloud-init/user-data` で同じ検査 |
 | `image` | Docker（amd64、手動で動かしたときだけ） | Full と Slim の image を build し、導入できていない tool が無い（公開しない）。Full は `tests/desktop.sh` で RDP のログイン、日本語入力、音、アプリの起動を見る |
 | `windows` | Windows（arm64 / `windows-2025`） | `mise bootstrap --dry-run` で Winget の一覧を読める |
 
-OrbStack の job は GitHub-hosted macOS の nested virtualization 制約により現在コメントアウトしています。物理 macOS self-hosted runner を導入した場合だけ復帰します。
-
-`ubuntu` と `darwin` は、最後に `mise dr` と `chezmoi doctor` を出力します。job の結果には影響しません。`tag.yaml` は `test.yaml` 成功後に tag と release を作って `push.yaml` を起動します。`push.yaml` の日次 schedule は image を公開せず cache を更新するだけです。`ipfs.yaml` は pin だけで検証しません。
+`ubuntu` と `darwin` は、最後に `mise dr` と `chezmoi doctor` を出力します。job の結果には影響しません。`tag.yaml` は `test.yaml` 成功後に tag と release を作って `push.yaml` を起動します。`push.yaml` の日次 schedule は image を公開せず cache を更新するだけです。
 
 ## Docker 検証
 

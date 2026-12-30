@@ -44,7 +44,7 @@ description: 要件定義書
 ### 主要プラットフォーム
 
 - **macOS**: Sequoia (15.0+) - プライマリ開発環境
-- **Ubuntu**: 26.04 LTS - Linux 開発環境（`make init` は Docker build と GitHub Actions で実行。LXD / RPi の job は cloud-init の起動確認までで `make init` は実行しない）
+- **Ubuntu**: 26.04 LTS - Linux 開発環境（CI の範囲は [testing.md](testing.md) の表）
 - **Docker**: ^24.0.0 - コンテナ化環境
 - **Multipass**: ^1.13.0 - 軽量 VM 管理
 - **WSL2**: 将来対応（未検証・ROADMAP M5）
@@ -70,25 +70,24 @@ description: 要件定義書
 | Zsh            | brew  |    apt    |    apt    |            |      |
 | Git            | brew  |    apt    |    apt    |            |      |
 | GitHub Actions |  ✅   |    ✅     |    ✅     |            |      |
-| GitHub CLI     | mise  |   mise    | apt/mise  |            |      |
+| GitHub CLI     | mise  |   mise    |   mise    |            |      |
 | Bitwarden desktop | brew | — | — |            |      |
 | Docker         | OrbStack | apt    |    apt    |            |      |
 | Dev Container  |  ✅   |    ✅     |    ✅     |            |      |
 | Multipass      |   —   |    —      |    —      |            |      |
 | Homebrew       |  ✅   |    ❌     |    ❌     |            |      |
 | Mise           | curl  |   curl    |   curl    |            |      |
-| Age            | mise  |   mise    | apt/mise  |            |      |
+| Age            | mise  |   mise    |   mise    |            |      |
 | Aqua CLI       | mise  |   mise    |   mise    |            |      |
 
 ### CLI ツール要件
 
 | ツール     | macOS | Ubuntu | Docker | PowerShell | WSL2 |
 | ---------- | :---: | :----: | :----: | :--------: | :--: |
-| Byobu      |   —   | cloud-init |  apt   |            |      |
 | Vim        |   —   |  apt   |  apt   |            |      |
 | Aqua       | mise  |  mise  |  mise  |            |      |
-| MPD        | —（brew はコメントアウト中） |  apt   |  apt   |            |      |
-| Ncmpcpp    | —（brew はコメントアウト中） |  apt   |  apt   |            |      |
+| MPD        |   —   |  apt   |  apt   |            |      |
+| Ncmpcpp    |   —   |  apt   |  apt   |            |      |
 | fcitx5     |  ❌   |  apt   |  apt   |            |      |
 | fastfetch  | mise  |  mise  |  mise  |            |      |
 | shellcheck | mise  |  mise  |  mise  |            |      |
@@ -150,7 +149,7 @@ description: 要件定義書
 - **ランタイム管理**: Mise（Node.js、Python、Go など）を使用
 - **Rust ツール**: Cargo または Mise を優先し、必要時に Homebrew/APT を使用
 - **宣言的CLI管理**: Aqua CLI でクロスプラットフォーム配布を管理
-- **バージョン固定**: ほぼ全て `latest`。`lockfile = true` だがロックは `mise lock --global` を実行したマシンだけにできる（リポジトリ管理外。詳細は [技術スタック](./tech.md)）
+- **バージョン固定**: ほぼ全て `latest`。`lockfile = true` で、版は repository の `mise.lock`、`mise.gui.lock`、`locks/` で決まり、週 1 回の PR で上がる（詳細は [技術スタック](./tech.md)）
 
 ## 関連ドキュメント
 

@@ -12,15 +12,7 @@ Chezmoi で管理する個人 dotfiles。macOS と Ubuntu の設定を統合し�
 
 ## 初期化
 
-### リモートリポジトリから初期化
-
-`curl` または `wget` を用意して、次を実行します。
-
-```sh
-sh -c "$(curl -fsLS https://get.chezmoi.io)" -- init --apply budybye
-```
-
-### ローカルチェックアウトから初期化
+`git`、`make`、`curl` を用意して、次を実行します。鍵の無いマシンでは `https://github.com/budybye/dotfiles.git` から clone します。
 
 ```sh
 git clone git@github.com:budybye/dotfiles.git ~/dotfiles
@@ -160,7 +152,7 @@ OrbStack用のcloud-initはCLI中心で、xrdpやデスクトップ環境を含�
 # 使い捨て machine に dotfiles を適用する(age / SSH 鍵は使わない)。
 # `/Users` のマウント上のリポジトリを直接使わない。chezmoi は symlink で配備するため、machine 内の書き込みが Mac の作業ツリーを書き換える。
 # 作業ツリーを machine にコピーして適用する(.env は含めない)。
-# GITHUB_TOKEN が無いと GitHub API の匿名 rate limit (60 回/時) で mise / vicinae が失敗する。
+# GITHUB_TOKEN が無いと GitHub API の匿名 rate limit (60 回/時) で mise が失敗する。
 REPO=$PWD
 orb -m orb-dev -u root su "$USER" -s /bin/bash -c \
   "mkdir -p ~/dotfiles && tar -C $REPO --exclude=.git --exclude=.jj --exclude=graphify-out --exclude=tmp --exclude=.env --exclude=.DS_Store -cf - . | tar -C ~/dotfiles -xf - && cd ~/dotfiles && SANDBOX=1 GITHUB_TOKEN=$MISE_GITHUB_TOKEN bash install.sh"

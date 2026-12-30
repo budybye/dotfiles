@@ -165,7 +165,7 @@ ghostty(ターミナル) → herdr 0.9.5(マルチプレクサ兼スーパーバ
 
 ### macOS: karabiner / Raycast / システムホットキー
 
-**karabiner**(`home/private_dot_config/karabiner/karabiner.json`): JIS キーボード運用のリマップ群。扱うキー群は全て mandatory 修飾(`fn` / `right_option` / 左Cmd / 左Ctrl)をホールドした状態で発動し、素キーは原則不変(例外は下記)。現環境では Karabiner-Elements 自体が未導入(Brewfile は `cask "karabiner-elements"` をコメントアウト、設定ファイルのみ配備):
+**karabiner**(`home/private_dot_config/karabiner/karabiner.json`): JIS キーボード運用のリマップ群。扱うキー群は全て mandatory 修飾(`fn` / `right_option` / 左Cmd / 左Ctrl)をホールドした状態で発動し、素キーは原則不変(例外は下記)。現環境では Karabiner-Elements 自体が未導入(package の一覧に無く、設定ファイルのみ配備):
 
 | ルール群 | 対象キー |
 |---|---|
@@ -301,7 +301,7 @@ zellij は 2026-09-22 に不採用化し、herdr を唯一の mux にした(ghos
 **未実施**:
 
 - `home/private_dot_config/zellij/`(`config.kdl` + `layouts/dev.kdl`)の source 削除と `chezmoi apply`。
-- mise `tools.toml:246` の `zellij = "latest"` 削除と `mise uninstall zellij`。
+- mise `conf.d/tools.unix.toml` の `zellij = "latest"` 削除と `mise uninstall zellij`。
 - `docs/tech.md` / `docs/directory.md` の zellij 記載の整理。
 
 ### zellij から受容した機能差

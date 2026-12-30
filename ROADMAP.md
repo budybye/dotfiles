@@ -154,14 +154,14 @@ chezmoi をなくし、package、OS 設定、tool、dotfiles、復号を mise �
 - 巻き戻しは `make init` で行う。`make update` だけでは、作者名の data が無いので止まる
 - 完了条件: `~/.config/jj/config.toml` を編集すると `git diff` に出る。上の確認が全て通る。採点が 25 点以上なら `pre-mise` tag を付ける
 
-#### 段階 1 の採点 (2026-12-30)
+#### 段階 1 の採点 (2026-12-31)
 
-22 点で、次へ進む条件の 25 点に届かない。次の 4 件を満たすと 26 点になる。A4 (Windows の実機)、E2 と E5 (配置と巻き戻し) は段階 2 で満たす。
+26 点。次へ進む条件の 25 点を超えた。A4 (Windows の実機)、E2 と E5 (配置と巻き戻し) は段階 2 で満たし、D4 は採らない。
 
-- [ ] B2: `pipx:sherlock-project/sherlock` は git から入れるので、依存が lock に無い
-- [ ] B4: Homebrew、mise、chezmoi の導入 script を、版も checksum も決めずに取っている (`install.sh`、`scripts/install-mise.sh`、`setup:homebrew`、cloud-init)
-- [ ] E1: 2 つの Dockerfile と cloud-init に、`config.linux.toml` と重なる package の一覧がある
-- [ ] F3: 上の 3 件を直した後に、文書と実装を照らし直す
+- [x] B2: 依存を lock できない `sherlock` をコメントアウトした
+- [x] B4: mise は公式の binary を `scripts/mise.sha256` と照らし、chezmoi と age は `mise.lock`、Homebrew の導入 script は commit と checksum で固定した
+- [x] E1: 2 つの Dockerfile と cloud-init の重なる package を外した。残すのは、clone して `make init` を始めるのに要るものだけ
+- [x] F3: 別のモデルに文書と実装を照らさせ、26 件を直した
 
 #### M2-6: 配置と入口を mise に移す (段階 2)
 

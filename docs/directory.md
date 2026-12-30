@@ -282,6 +282,7 @@ description: directory ファイル情報説明
 │   ├── .chezmoi.toml.tmpl          # Chezmoiメイン設定
 │   ├── .chezmoiexternal.toml       # 外部リソース管理
 │   ├── .chezmoiignore              # 除外ファイル設定
+│   ├── .chezmoiremove              # 名前が変わった・無くなった配置先を消す
 │   ├── .chezmoiversion             # 必要な chezmoi の最低版
 │   ├── dot_bash_profile            # Bashプロファイル
 │   ├── dot_bashrc                  # Bash設定
@@ -293,7 +294,12 @@ description: directory ファイル情報説明
 ├── .chezmoiroot                    # Chezmoiルート設定
 ├── .editorconfig                   # エディタ設定
 ├── .gitignore                      # Git除外設定
-├── mise-tasks/                     # mise task の本体（lint/ の docs / workflows / shell / cloud-init）
+├── mise-tasks/                     # mise task の本体（bump、lint/ の docs / config / workflows / shell / cloud-init）
+├── scripts/                        # install.sh と Makefile が呼ぶ
+│   ├── bootstrap.sh                # mise bootstrap（package、OS の設定、tool、skill）
+│   ├── install-mise.sh             # mise 本体を checksum と照らして入れる
+│   └── mise.sha256                 # mise の binary の checksum（bump が上げる）
+├── tests/                          # CI が使う検査（desktop.sh は RDP、server.sh は SSH と firewall）
 ├── mise.toml                       # mise task（help のみ。.env を読む [env] はコメントアウト中）
 ├── install.sh                      # 初期インストールスクリプト
 ├── Makefile                        # ビルド・管理スクリプト
@@ -383,6 +389,7 @@ Chezmoi スクリプトは `.chezmoiscripts/` ディレクトリ内に配置す�
 | -------------------------------------- | :---: | :----: | :-: | :--------: |
 | run_once_before_age.sh.tmpl            |  ✅   |   ✅   |     |            |
 | run_onchange_after_vscode.sh.tmpl      |  ✅   |   ✅   |     |            |
+| run_after_clear-init-cache.sh          |  ✅   |   ✅   |     |            |
 
 ### Chezmoiignore 設計
 
