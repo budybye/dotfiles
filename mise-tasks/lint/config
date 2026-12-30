@@ -6,6 +6,9 @@ fail() { echo "FAIL $*" >&2; exit 1; }
 
 grep -qE '^min_version = \{ hard = "[0-9]+\.[0-9]+\.[0-9]+", soft = "[0-9]+\.[0-9]+\.[0-9]+" \}$' home/private_dot_config/mise/config.toml ||
   fail "home/private_dot_config/mise/config.toml に min_version の hard と soft がない"
+soft="$(sed -n 's/^min_version = .*soft = "\([^"]*\)".*/\1/p' home/private_dot_config/mise/config.toml)"
+[ "$(grep -cE "^[0-9a-f]{64}  mise-v${soft//./\\.}-(linux|macos)-(x64|arm64)$" scripts/mise.sha256)" -eq 4 ] ||
+  fail "scripts/mise.sha256 に mise $soft の 4 件がない"
 # CI の mise は min_version から読む。版を直接書くと、bump で置いていかれる
 uses="$(cat .github/workflows/*.yaml | grep -c 'uses: jdx/mise-action@' || true)"
 refs="$(cat .github/workflows/*.yaml | grep -cF 'version: ${{ steps.mise.outputs.version }}' || true)"

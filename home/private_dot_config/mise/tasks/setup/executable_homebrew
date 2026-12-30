@@ -11,6 +11,8 @@ fi
 # 手で brew を使うために入れる。package は mise が入れる
 if ! command -v brew >/dev/null 2>&1 && [ ! -x /opt/homebrew/bin/brew ]; then
   tmp="$(mktemp)"; trap 'rm -f "$tmp"' EXIT
-  curl -fsSL --proto '=https' https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh -o "$tmp"
+  # 版を上げるときは commit と checksum を一緒に変える
+  curl -fsSL --proto '=https' https://raw.githubusercontent.com/Homebrew/install/d17e74230425aaad45f4c5da9c7d563744cb9b80/install.sh -o "$tmp"
+  echo "1a3e980f037257256f665a6dd3a67091d6f760e62459ea73c1bbd2e454c6530b  $tmp" | shasum -a 256 -c - >/dev/null
   NONINTERACTIVE=1 /bin/bash "$tmp"
 fi

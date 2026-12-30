@@ -21,6 +21,8 @@ new="$(gh api 'repos/jdx/mise/releases?per_page=30' --jq '
    | select(test("^[0-9]+\\.[0-9]+\\.[0-9]+$"))] | first // empty')"
 if [ -n "$new" ] && [ "$new" != "$old" ] && [ "$(printf '%s\n' "$old" "$new" | sort -V | tail -n 1)" = "$new" ]; then
   perl -pi -e "s/^(min_version = .*soft = )\"\Q$old\E\"/\${1}\"$new\"/" "$config/config.toml"
+  gh release download "v$new" --repo jdx/mise --pattern SHASUMS256.txt --output - |
+    sed -n -E 's#^([0-9a-f]{64})  \./(mise-v[0-9.]+-(linux|macos)-(x64|arm64))$#\1  \2#p' >scripts/mise.sha256
   echo "mise $old -> $new"
 fi
 

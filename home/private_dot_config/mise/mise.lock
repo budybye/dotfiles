@@ -6210,14 +6210,6 @@ backend = "pipx:pytest"
 specifiers = ["latest"]
 uv = { path = "locks/pipx-pytest/9.2.0", digest = "sha256:fa0487ecf8f46112802d68babf4193b70d68bb01d6b2720e262889a47cac0f20" }
 
-[[tools."pipx:sherlock-project/sherlock"]]
-version = "v0.16.2"
-backend = "pipx:sherlock-project/sherlock"
-specifiers = ["latest"]
-
-[tools."pipx:sherlock-project/sherlock".options]
-python = "3.14"
-
 [[tools."pipx:trafilatura"]]
 version = "2.4.0"
 backend = "pipx:trafilatura"
