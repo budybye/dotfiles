@@ -11,7 +11,8 @@ MISE_CONFIG_DIR="$config" mise install --locked uv
 # asdf の tool は、版の一覧を先に取っておかないと、lock に latest と書かれて固定が外れる
 MISE_CONFIG_DIR="$config" mise plugins install -y asdf:sqlite
 MISE_CONFIG_DIR="$config" mise latest asdf:sqlite
-MISE_CONFIG_DIR="$config" mise lock --global --bump
+# gui の tool は別の lock になる
+MISE_CONFIG_DIR="$config" MISE_ENV=gui mise lock --global --bump
 
 # mise 本体。CI と install-mise.sh は min_version の soft を読む
 old="$(sed -n 's/^min_version = .*soft = "\([^"]*\)".*/\1/p' "$config/config.toml")"

@@ -1,0 +1,13 @@
+# Docker Engine。選び方: MISE_ENV=docker make init
+
+[bootstrap.packages]
+"apt:containerd.io" = "latest"
+"apt:docker-buildx-plugin" = "latest"
+"apt:docker-ce" = "latest"
+"apt:docker-ce-cli" = "latest"
+"apt:docker-compose-plugin" = "latest"
+
+[bootstrap.hooks]
+# Ubuntu と Debian で URL が違い、[bootstrap.apt.sources] には template を書けないので script で分ける
+pre-packages = "{{ mise_config_dir }}/tasks/setup/docker-repo"
+post-packages = "{{ mise_config_dir }}/tasks/setup/docker"

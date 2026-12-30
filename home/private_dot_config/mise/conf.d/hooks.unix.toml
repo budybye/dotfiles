@@ -1,0 +1,6 @@
+[bootstrap.hooks]
+# tool は 1 つ失敗しても残りを使えるようにする。配布元の一時的な失敗があるので 2 回試す
+final = [
+  "{{ mise_bin }} install -y --locked || {{ mise_bin }} install -y --locked || echo '警告: 一部の tool を導入できなかった (mise ls --missing)' >&2",
+  "{{ mise_bin }} run setup:skills || echo '警告: skill の導入に失敗した。次の適用で再試行する' >&2",
+]

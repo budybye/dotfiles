@@ -1,0 +1,4 @@
+# OS に合う config.<os>.toml と conf.d/*.<os>.toml を選ぶ。この 2 つは miserc でだけ効く
+auto_env = true
+env_conf_d = true
+# マシンの役割 (gui、docker、rdp、appstore) は `MISE_ENV=... make init` で選び、miserc.local.toml に保存される

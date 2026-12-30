@@ -1,0 +1,43 @@
+#!/usr/bin/env bash
+#MISE description="Ubuntu だけの package、Wireshark と touchpad の権限、Electron の sandbox"
+set -euo pipefail
+sudo=""; if [ "$(id -u)" -ne 0 ]; then sudo="sudo"; fi
+
+# Debian には無い
+for p in ghostty xubuntu-wallpapers; do
+  if apt-cache show "$p" >/dev/null 2>&1; then
+    dpkg -s "$p" >/dev/null 2>&1 || $sudo env DEBIAN_FRONTEND=noninteractive apt-get install -y "$p"
+  fi
+done
+
+# 既定では root しか capture できない。wireshark group に許す
+if ! getent group wireshark >/dev/null; then
+  echo 'wireshark-common wireshark-common/install-setuid boolean true' | $sudo debconf-set-selections
+  $sudo env DEBIAN_FRONTEND=noninteractive dpkg-reconfigure wireshark-common
+fi
+# input は fusuma が touchpad を読むのに要る
+for g in wireshark input; do
+  if ! grep -qw "$g" <<<"$(id -nG "$(id -un)")"; then $sudo usermod -aG "$g" "$(id -un)"; fi
+done
+
+# Ubuntu の AppArmor は、profile の無いプログラムに sandbox (user namespace) を作らせない。
+# Electron のアプリは、これが無いと --no-sandbox を付けない限り起動しない。container では読み込めないので飛ばす
+if command -v apparmor_parser >/dev/null 2>&1 && $sudo test -w /sys/kernel/security/apparmor/.replace; then
+  $sudo tee /etc/apparmor.d/dotfiles-electron >/dev/null <<'EOF'
+abi <abi/4.0>,
+include <tunables/global>
+
+profile dotfiles-obsidian @{HOME}/.local/share/mise/installs/github-obsidianmd-obsidian-releases/*/obsidian flags=(unconfined) {
+  userns,
+}
+
+profile dotfiles-ferdium @{HOME}/.local/share/mise/installs/github-ferdium-ferdium-app/*/root/opt/Ferdium/ferdium flags=(unconfined) {
+  userns,
+}
+
+profile dotfiles-github-desktop @{HOME}/.local/share/mise/installs/http-github-desktop/*/root/usr/lib/github-desktop/github-desktop flags=(unconfined) {
+  userns,
+}
+EOF
+  $sudo apparmor_parser -r /etc/apparmor.d/dotfiles-electron
+fi

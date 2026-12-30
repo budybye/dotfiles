@@ -1,0 +1,10 @@
+[bootstrap.packages]
+"winget:Brave.Brave" = "latest"
+"winget:Docker.DockerDesktop" = "latest"
+"winget:Fastfetch-cli.Fastfetch" = "latest"
+"winget:Git.Git" = "latest"
+"winget:Microsoft.PowerShell" = "latest"
+"winget:Microsoft.PowerToys" = "latest"
+"winget:Microsoft.VisualStudioCode" = "latest"
+"winget:ZedIndustries.Zed" = "latest"
+"winget:jj-vcs.jj" = "latest"

@@ -137,4 +137,4 @@ ENTRYPOINT ["entrypoint"]
 CMD ["ubuntu", "ubuntu", "no"]
 # $1 ユーザー名
 # $2 パスワード
-# $3 sudo グループに追加するか yes or other（NOPASSWD は付かない）
+# $3 sudo グループに追加するか yes or other（APP_USER には、どちらでも build 時に付けた NOPASSWD の sudo がある）

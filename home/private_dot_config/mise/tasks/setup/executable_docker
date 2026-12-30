@@ -1,0 +1,10 @@
+#!/usr/bin/env bash
+#MISE description="docker group に入れ、systemd があれば起動する"
+set -euo pipefail
+sudo=""; if [ "$(id -u)" -ne 0 ]; then sudo="sudo"; fi
+
+if [ "$(id -u)" -ne 0 ] && ! grep -qw docker <<<"$(id -nG "$(id -un)")"; then
+  $sudo usermod -aG docker "$(id -un)"
+fi
+if [ -d /run/systemd/system ]; then $sudo systemctl enable --now docker; fi
+docker compose version

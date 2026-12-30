@@ -1,0 +1,27 @@
+# 自分の Mac だけ。App Store への sign in が要るものと、CI で入れるには重い・入らないアプリ
+# 選び方: MISE_ENV=appstore make init
+
+[bootstrap.packages]
+"mas:634148309" = "latest" # Logic Pro
+"mas:6757801838" = "latest" # RunCat Neo
+
+"brew-cask:blender" = "latest"
+"brew-cask:cloudflare-warp" = "latest"
+"brew-cask:ferdium" = "latest"
+"brew-cask:github" = "latest"
+"brew-cask:multipass" = "latest"
+"brew-cask:nani" = "latest"
+"brew-cask:onyx" = "latest"
+"brew-cask:windows-app" = "latest"
+"brew-cask:wireshark-app" = "latest"
+
+# このアプリを一度も開いていない Mac では書き込めない
+[bootstrap.macos.defaults."com.apple.appstore"]
+# WebKitデベロッパーツールを有効にする
+WebKitDeveloperExtras = true
+# デバッグメニューを有効にする
+ShowDebugMenu = true
+
+[bootstrap.macos.defaults."com.apple.TextEdit"]
+# テキストエディットをプレーンテキストで使う
+RichText = 0

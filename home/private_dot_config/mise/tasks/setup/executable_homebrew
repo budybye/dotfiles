@@ -1,0 +1,16 @@
+#!/usr/bin/env bash
+#MISE description="Command Line Tools、Rosetta、Homebrew 本体"
+set -euo pipefail
+
+if ! xcode-select -p >/dev/null 2>&1; then
+  "${MISE_BIN:-mise}" bootstrap macos command-line-tools apply -y
+fi
+if [ "$(uname -m)" = arm64 ] && ! /usr/bin/pgrep -q oahd; then
+  /usr/sbin/softwareupdate --install-rosetta --agree-to-license || echo "警告: Rosetta 2 を入れられなかった" >&2
+fi
+# 手で brew を使うために入れる。package は mise が入れる
+if ! command -v brew >/dev/null 2>&1 && [ ! -x /opt/homebrew/bin/brew ]; then
+  tmp="$(mktemp)"; trap 'rm -f "$tmp"' EXIT
+  curl -fsSL --proto '=https' https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh -o "$tmp"
+  NONINTERACTIVE=1 /bin/bash "$tmp"
+fi

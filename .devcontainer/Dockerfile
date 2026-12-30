@@ -132,7 +132,7 @@ RUN --mount=type=secret,id=github_token,env=GITHUB_TOKEN \
     fi
 # mise rate limit 回避に GITHUB_TOKEN 設定
 RUN --mount=type=secret,id=github_token,env=GITHUB_TOKEN \
-    export MISE_GITHUB_TOKEN="${GITHUB_TOKEN:-}" && \
+    export MISE_GITHUB_TOKEN="${GITHUB_TOKEN:-}" MISE_ENV=gui,docker,rdp && \
     cd dotfiles && make init
 
 USER root
@@ -148,4 +148,4 @@ ENTRYPOINT ["entrypoint"]
 CMD ["ubuntu", "ubuntu", "yes"]
 # $1 ユーザー名
 # $2 パスワード
-# $3 sudo グループに追加するか yes or other（NOPASSWD は付かない）
+# $3 sudo グループに追加するか yes or other（APP_USER には、どちらでも build 時に付けた NOPASSWD の sudo がある）

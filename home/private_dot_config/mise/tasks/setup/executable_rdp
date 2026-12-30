@@ -1,0 +1,56 @@
+#!/usr/bin/env bash
+#MISE description="xrdp を TLS だけにし、root ログインと汎用の転送 session を止める"
+set -euo pipefail
+sudo=""; if [ "$(id -u)" -ne 0 ]; then sudo="sudo"; fi
+
+# 画面ロックは RDP で黒い画面になり、im-config は xrdp のログインを壊し、pulseaudio は pipewire-pulse と競合する
+for p in light-locker xscreensaver im-config pulseaudio; do
+  if dpkg -s "$p" >/dev/null 2>&1; then
+    $sudo env DEBIAN_FRONTEND=noninteractive apt-get purge -y -o DPkg::Lock::Timeout=120 "$p"
+  fi
+done
+
+ini_value() { # ini_value <file> <section> <key>
+  awk -v s="[$2]" -v k="$3=" '
+    $0 == s { on = 1; next } /^\[/ { on = 0 }
+    on && index($0, k) == 1 { print substr($0, length(k) + 1); exit }' "$1"
+}
+set_ini() { # set_ini <file> <section> <key> <value>
+  if [ "$(ini_value "$1" "$2" "$3")" = "$4" ]; then return; fi
+  $sudo sed -i "/^\[$2\]/,/^\[/ s/^$3=.*/$3=$4/" "$1"
+  # 設定名が変わったら黙って通さない
+  [ "$(ini_value "$1" "$2" "$3")" = "$4" ] || { echo "$1 の [$2] に $3 がない" >&2; exit 1; }
+}
+drop_section() { # drop_section <file> <section>
+  grep -qx "\[$2\]" "$1" || return 0
+  $sudo sed -i "/^\[$2\]/,/^\[/{/^\[$2\]/d;/^\[/!d}" "$1"
+  if grep -qx "\[$2\]" "$1"; then echo "$1 の [$2] を消せなかった" >&2; exit 1; fi
+}
+set_ini /etc/xrdp/xrdp.ini Globals security_layer tls
+set_ini /etc/xrdp/sesman.ini Security AllowRootLogin false
+drop_section /etc/xrdp/xrdp.ini vnc-any
+drop_section /etc/xrdp/xrdp.ini neutrinordp-any
+# TLS の鍵は ssl-cert group だけが読める
+if ! grep -qw ssl-cert <<<"$(id -nG xrdp)"; then $sudo adduser --quiet xrdp ssl-cert; fi
+
+if command -v xfce4-session >/dev/null 2>&1; then
+  $sudo update-alternatives --install /usr/bin/x-session-manager x-session-manager /usr/bin/xfce4-session 60
+  $sudo update-alternatives --set x-session-manager /usr/bin/xfce4-session
+fi
+# firewall を使っているマシンだけ開ける。入れる相手を絞るのは M2-4
+if command -v ufw >/dev/null 2>&1 && [[ "$($sudo env LC_ALL=C ufw status 2>/dev/null)" == *'Status: active'* ]]; then
+  $sudo ufw allow 3389/tcp
+fi
+
+[ -d /run/systemd/system ] || exit 0
+$sudo systemctl enable --now xrdp
+# 変わったときだけ再起動する。RDP で入っている最中は、その画面ごと切れるので後に回す
+stamp="${XDG_STATE_HOME:-$HOME/.local/state}/dotfiles/xrdp-restart"
+if [ ! -e "$stamp" ] || [ /etc/xrdp/xrdp.ini -nt "$stamp" ] || [ /etc/xrdp/sesman.ini -nt "$stamp" ]; then
+  if pgrep -x xrdp-chansrv >/dev/null; then
+    echo "RDP で接続中なので、xrdp を再起動していない。ログアウト後に: sudo systemctl restart xrdp-sesman xrdp" >&2
+  else
+    $sudo systemctl restart xrdp-sesman.service xrdp.service
+    mkdir -p "${stamp%/*}"; touch "$stamp"
+  fi
+fi

@@ -1,0 +1,15 @@
+# xrdp で入る画面と音声。gui と一緒に使う。選び方: MISE_ENV=gui,rdp make init
+
+[bootstrap.packages]
+"apt:pipewire" = "latest"
+"apt:pipewire-module-xrdp" = "latest" # RDP への音声。以前は PulseAudio の module を build していた
+"apt:pipewire-pulse" = "latest"
+"apt:pulseaudio-utils" = "latest" # pipewire-module-xrdp の自動起動が pactl を使う
+"apt:ssl-cert" = "latest"
+"apt:wireplumber" = "latest"
+"apt:xorgxrdp" = "latest"
+"apt:xrdp" = "latest"
+
+[bootstrap.hooks]
+# final に置くと、tool の導入で止まったとき、弱い初期設定のまま残る
+post-packages = "{{ mise_config_dir }}/tasks/setup/rdp"

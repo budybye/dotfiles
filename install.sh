@@ -57,6 +57,7 @@ else
   ln -s "${SCRIPT_DIR}" "${DOTFILES_DIR}"
 fi
 
+# chezmoi の script が mise で age を入れるので、先に要る
 "${SCRIPT_DIR}/scripts/install-mise.sh"
 export PATH="${HOME}/.local/bin:${PATH}"
 
@@ -71,5 +72,5 @@ fi
 
 echo "chezmoi init --apply ${CHEZMOI_INIT_FLAGS[*]-} --source=${DOTFILES_DIR}"
 
-# exec で新たなプロセスを起動して、現在のプロセスを置き換える
-exec "${CHEZMOI}" init --apply ${CHEZMOI_INIT_FLAGS[@]+"${CHEZMOI_INIT_FLAGS[@]}"} "--source=${DOTFILES_DIR}"
+"${CHEZMOI}" init --apply ${CHEZMOI_INIT_FLAGS[@]+"${CHEZMOI_INIT_FLAGS[@]}"} "--source=${DOTFILES_DIR}"
+exec "${SCRIPT_DIR}/scripts/bootstrap.sh"

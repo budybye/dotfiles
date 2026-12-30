@@ -60,18 +60,19 @@ init: ## Initialize dotfiles with chezmoi
 update: ## Update dotfiles from remote repository
 	@echo "Updating dotfiles..."
 	chezmoi update
-	./scripts/install-mise.sh
-	mise install --locked
+	./scripts/bootstrap.sh
 	@echo "✓ Dotfiles updated successfully"
 
 apply: ## Apply dotfiles changes
 	@echo "Applying dotfiles changes..."
 	chezmoi apply
+	./scripts/bootstrap.sh
 	@echo "✓ Changes applied successfully"
 
 apply-no-encrypted: ## Apply dotfiles changes without encrypted files
 	@echo "Applying dotfiles changes without encrypted files..."
 	chezmoi apply --exclude=encrypted
+	./scripts/bootstrap.sh
 	@echo "✓ Changes applied successfully (encrypted files excluded)"
 
 ##@ Development
@@ -192,6 +193,7 @@ vm-create: ## Create Multipass VM
 		--cloud-init cloud-init/multipass.yaml
 	@echo "✓ VM created successfully"
 	@multipass exec $(MP_VM) -- tail -5 /var/log/cloud-init.log
+	@echo "次に VM の中で: cd ~/dotfiles && MISE_ENV=gui,docker,rdp make init"
 
 vm-info: ## Show VM information
 	@echo "VM Information:"

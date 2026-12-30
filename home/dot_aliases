@@ -312,10 +312,10 @@ if command -v brew >/dev/null 2>&1; then
     brew update && brew upgrade --greedy && brew autoremove
   }
   function bf() {
-    brew bundle --force --file "${HOME}/.config/Brewfile"
+    mise bootstrap packages apply
   }
   function bcf() {
-    brew bundle cleanup --force --file "${HOME}/.config/Brewfile"
+    mise bootstrap packages prune --manager brew
   }
   function bcp() {
     bcf && brew autoremove && brew cleanup --prune=all

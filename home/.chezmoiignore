@@ -25,31 +25,21 @@ key.txt*
 .ssh/**
 {{ end }}
 
-
-{{ if eq (env "DOCKER") "true" }}
-.chezmoiscripts/linux/setup.sh
-{{ end }}
-
 {{ if eq (env "REMOTE_CONTAINERS") "true" }}
 .chezmoiscripts/vscode.sh
-.chezmoiscripts/linux/gui.sh
-.chezmoiscripts/linux/docker.sh
 {{ end }}
 
 {{ if ne .chezmoi.os "darwin" }}
-.config/Brewfile
 .config/karabiner
 .config/sol
 .config/cmux
 .ssh/id_rsa*
-.chezmoiscripts/darwin/**
 .local/bin/applist
 {{ end }}
 
 {{ if ne .chezmoi.os "linux" }}
 .config/fcitx5
 .config/fusuma
-.chezmoiscripts/linux/**
 {{ end }}
 
 {{ if eq .chezmoi.os "windows" }}
@@ -64,5 +54,4 @@ key.txt*
 .chezmoiscripts/**/*.sh
 {{ else }}
 .config/scoop
-.chezmoiscripts/windows/**
 {{ end }}

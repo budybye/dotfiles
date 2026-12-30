@@ -1,0 +1,24 @@
+#!/usr/bin/env bash
+#MISE description="日本語の locale、時刻、キーボード、flathub"
+set -euo pipefail
+sudo=""; if [ "$(id -u)" -ne 0 ]; then sudo="sudo"; fi
+export DEBIAN_FRONTEND=noninteractive
+
+# language-pack-ja は Ubuntu だけにある。Debian は locales で生成する
+if apt-cache show language-pack-ja >/dev/null 2>&1; then
+  dpkg -s language-pack-ja >/dev/null 2>&1 || $sudo apt-get install -y language-pack-ja language-pack-ja-base
+elif ! grep -qi '^ja_JP\.utf-\?8$' <<<"$(locale -a)"; then
+  $sudo sed -i 's/^# *\(ja_JP.UTF-8 UTF-8\)/\1/' /etc/locale.gen
+  $sudo locale-gen
+fi
+$sudo update-locale LANG=ja_JP.UTF-8 LANGUAGE=ja_JP:ja
+$sudo ln -snf /usr/share/zoneinfo/Asia/Tokyo /etc/localtime
+if [ "$(cat /etc/timezone 2>/dev/null)" != Asia/Tokyo ]; then echo Asia/Tokyo | $sudo tee /etc/timezone >/dev/null; fi
+
+if [ -d /run/systemd/system ]; then
+  # Debian 系の localectl は keymap を扱えないことがある
+  $sudo localectl set-x11-keymap jp 2>/dev/null || echo "警告: キーボードを jp にできなかった (localectl が対応していない)" >&2
+fi
+
+$sudo flatpak remote-add --if-not-exists flathub https://flathub.org/repo/flathub.flatpakrepo ||
+  echo "警告: flathub を登録できなかった" >&2

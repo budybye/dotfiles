@@ -74,7 +74,6 @@ env_file = '.env'
 
 # auto_env = true
 
-env_conf_d = true
 
 # 実験的機能を有効にする
 experimental = true
