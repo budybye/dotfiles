@@ -71,8 +71,8 @@ mode = "symlink"
 
 sourceDir = {{ .chezmoi.sourceDir | quote }}
 
-# ファイルのパーミッションを変更する
-# umask = 0o22
+# Ubuntu のログインは umask が 002。合わせると .local/bin が 775 になり、.profile が 755 に戻すたびに apply が確認待ちで止まる
+umask = 0o22
 
 scriptTempDir = "{{ .chezmoi.homeDir }}/tmp"
 
