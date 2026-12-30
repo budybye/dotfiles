@@ -139,7 +139,7 @@ chezmoi をなくし、package、OS 設定、tool、dotfiles、復号を mise �
 - [x] desktop container から `privileged` を外した (Dev Container は Docker in Docker のため残す)。TLS の鍵を container ごとに作り直す。Full image の menu の項目にだけ `--no-sandbox` を付けた
 - [x] `tests/desktop.sh`: 別の container から RDP でログインし、XFCE、日本語入力、音、アプリ 6 個の起動、`/sec:rdp` と root の拒否、ログアウト後に daemon が残らないことを見る
 - [x] `tests/server.sh`: 鍵なしで止まる、鍵だけの SSH、`3389` の範囲、公開 port、再起動の後を見る。先に読まれる設定がパスワードを許すと、適用が失敗する
-- [ ] 2 つの test を branch の CI で通す
+- [x] 2 つの test を branch の CI で通した (`desktop` は Full image、`server` は LXD)
 - 完了条件: 2 つの test が CI で成功し、対照 (`security_layer=negotiate`、パスワードを許す設定) では失敗する
 
 #### M2-5: template をなくす (段階 1 の終わり)
