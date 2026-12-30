@@ -36,7 +36,7 @@ console.log(await api.hello('World'))
 
 ## Pass by value vs reference
 
-Common pass-by-value values include primitives, plain objects, arrays, `bigint`, `Date`, `RegExp`, byte containers, `Error` subclasses, `Blob`, `URL`, Fetch `Headers`/`Request`/`Response`, readable/writable streams, and `Map`/`Set` (capnweb ≥0.13; a promise or `Blob` as a direct key or element throws `TypeError`). Values are copied and must form a tree; do not rely on cycles or aliases. Check the package source/types before using less common platform values. Application classes that do not extend `RpcTarget` are not portable assumptions.
+Common pass-by-value values include primitives, plain objects, arrays, `bigint`, `Date`, byte containers, `Error` subclasses, `Blob`, `URL`, Fetch `Headers`/`Request`/`Response`, readable/writable streams, and, from capnweb 0.13 on, `RegExp`, `Map`, and `Set` (a promise or `Blob` as a direct `Map` key or `Set` element throws `TypeError`). Values are copied and must form a tree; do not rely on cycles or aliases. Check the package source/types before using less common platform values. Application classes that do not extend `RpcTarget` are not portable assumptions.
 
 Use a `RpcTarget` when the receiver needs a live capability. Own instance properties are not exposed as remote properties; prototype methods are callable. TypeScript `private` is erased at runtime and is not a security boundary. Use JavaScript `#private` names for methods that must be inaccessible over RPC.
 
@@ -111,4 +111,4 @@ Practical ownership rules:
 
 ## Errors
 
-Remote throws arrive as rejected promises. Surface stable application errors to clients and keep stack traces/logs private: stacks are omitted by default, and `RpcSessionOptions.onSendError` is the hook to log and redact every outgoing `Error` (a replacement `Error` that carries a `stack` sends it). Test rejected calls, disconnects, cancellation, and calling a disposed or broken stub.
+Remote throws arrive as rejected promises. Surface stable application errors to clients and keep stack traces/logs private: stacks are omitted by default, and `RpcSessionOptions.onSendError` is the hook to log and redact every outgoing `Error` (a replacement `Error` that carries a `stack` sends it). Extra own enumerable properties, `cause`, and `AggregateError.errors` do cross the wire, so keep secrets out of them. Test rejected calls, disconnects, cancellation, and calling a disposed or broken stub.

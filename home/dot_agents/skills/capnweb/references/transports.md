@@ -52,7 +52,7 @@ import { upgradeWebSocket } from 'hono/cloudflare-workers' // runtime-specific
 app.all('/api', c => newRpcResponse(c, new Api(), { upgradeWebSocket }))
 ```
 
-On Node.js, import `serve` and `upgradeWebSocket` from `@hono/node-server` and pass `websocket: { server: new WebSocketServer({ noServer: true }) }` (from `ws`) to `serve`. On Workers, Deno, and Bun, import `upgradeWebSocket` from `hono/cloudflare-workers`, `hono/deno`, or `hono/bun` (Bun also needs `websocket` in the export). Older setups use `@hono/node-ws`; check the installed `@hono/capnweb` README before rewiring. Standard route middleware (`bearerAuth`, CORS, logging) runs before the RPC route.
+On Node.js, import `serve` and `upgradeWebSocket` from `@hono/node-server` and pass `websocket: { server: new WebSocketServer({ noServer: true }) }` (from `ws`) to `serve`. On Workers, Deno, and Bun, import `upgradeWebSocket` from `hono/cloudflare-workers`, `hono/deno`, or `hono/bun` (Bun also needs `websocket` in the export). Older setups use `@hono/node-ws`; check the installed `@hono/capnweb` README before rewiring. Standard route middleware (CORS, logging) runs before the RPC route. Authentication stays in-band ([security.md](security.md)).
 
 ## MessagePort
 

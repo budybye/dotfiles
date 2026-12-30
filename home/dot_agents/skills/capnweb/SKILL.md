@@ -47,7 +47,7 @@ Load a reference only when its route matches the task. For API design or integra
 - Treat every remote call as fallible and latency-sensitive; do not hide network calls behind APIs that look purely local without documenting that contract.
 - Keep the RPC interface capability-oriented: return the smallest `RpcTarget` or callback capability needed for the next operation rather than a broad ambient service [ROBUST-COMPOSITION].
 - Keep serialization boundaries explicit. Pass data by value when a snapshot is intended; pass an `RpcTarget` or function only when the recipient should retain a callable capability.
-- Do not assume arbitrary application classes or cycles serialize. `Map`/`Set` need capnweb ≥0.13 and cannot hold promises or `Blob`s as direct elements or keys. Check the installed version and the core reference before choosing a value shape.
+- Do not assume arbitrary application classes or cycles serialize. `Map`, `Set`, and `RegExp` need capnweb ≥0.13, and a `Set` element or `Map` key cannot be a promise or `Blob`. Check the installed version and the core reference before choosing a value shape.
 - Do not send secrets through logs, error stacks, serialized payloads, or debug traces. Redact RPC arguments and returned errors in observability code.
 - Prefer the built-in transport helpers and runtime adapters before implementing `RpcTransport`; custom transports are a protocol and flow-control responsibility, not merely a `send()` wrapper.
 
