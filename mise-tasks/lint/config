@@ -11,6 +11,8 @@ uses="$(cat .github/workflows/*.yaml | grep -c 'uses: jdx/mise-action@' || true)
 refs="$(cat .github/workflows/*.yaml | grep -cF 'version: ${{ steps.mise.outputs.version }}' || true)"
 [ "$uses" -gt 0 ] && [ "$uses" = "$refs" ] || fail "mise-action は $uses か所、min_version を読むのは $refs か所"
 
+if grep -nB1 -E '^version = "latest"' home/private_dot_config/mise/mise.lock; then fail "mise.lock に版の決まっていない tool がある"; fi
+
 digest='@sha256:[0-9a-f]{64}$'
 for f in .devcontainer/Dockerfile .devcontainer/slim.Dockerfile; do
   grep -qE "^ARG BASE_IMAGE=ubuntu:26\.04$digest" "$f" || fail "$f の base image に digest がない"
