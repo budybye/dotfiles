@@ -137,6 +137,7 @@ install.sh → chezmoi init --apply → scripts/bootstrap.sh (mise bootstrap) �
 |---|---|
 | own Mac | `appstore` |
 | Ubuntu or Debian desktop, CI on Linux, Full image | `gui,docker,rdp` |
+| Linux VM reached over SSH | add `server` |
 | macOS CI, Slim and Dev images, CLI-only Linux | unset |
 
 The OS part (`config.linux.toml`, `config.macos.toml`) is always applied. The choice is saved in `~/.config/mise/miserc.local.toml` on the first run. A failing package or OS setting fails the whole run; failing tools and skills only warn, and CI turns a missing tool into a failure (`.github/scripts/ci-check-apply.sh`).

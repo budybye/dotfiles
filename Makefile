@@ -135,7 +135,6 @@ docker-run: docker-build ## Build and run the full Docker image
 		--interactive \
 		--detach \
 		--tty \
-		--privileged \
 		--name "$(DOCKER_CONTAINER)" \
 		--hostname "$(DOCKER_HOSTNAME)" \
 		--user "$(DOCKER_USER)" \
@@ -152,7 +151,6 @@ docker-ghcr-run: docker-pull ## Pull and run the published GHCR image
 		--interactive \
 		--detach \
 		--tty \
-		--privileged \
 		--name "$(DOCKER_CONTAINER)-ghcr" \
 		--hostname "$(DOCKER_HOSTNAME)-ghcr" \
 		--user "$(DOCKER_USER)" \
@@ -193,7 +191,7 @@ vm-create: ## Create Multipass VM
 		--cloud-init cloud-init/multipass.yaml
 	@echo "✓ VM created successfully"
 	@multipass exec $(MP_VM) -- tail -5 /var/log/cloud-init.log
-	@echo "次に VM の中で: cd ~/dotfiles && MISE_ENV=gui,docker,rdp make init"
+	@echo "次に VM の中で: cd ~/dotfiles && MISE_ENV=gui,docker,rdp,server make init"
 
 vm-info: ## Show VM information
 	@echo "VM Information:"

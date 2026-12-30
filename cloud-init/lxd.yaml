@@ -54,9 +54,7 @@ config:
     runcmd:
     - curl -fsSL https://get.chezmoi.io | sudo sh -s -- -b /usr/local/bin
     - runuser -u budybye -- git clone https://github.com/budybye/dotfiles.git /home/budybye/dotfiles
-    - echo "xfce4-session" > ${HOME}/.xsession
     - sudo update-alternatives --set x-session-manager /usr/bin/xfce4-session
-    - sudo ufw allow 3389
     - sudo systemctl enable xrdp
 devices: {}
 name: ubuntu

@@ -11,3 +11,19 @@
 # Ubuntu と Debian で URL が違い、[bootstrap.apt.sources] には template を書けないので script で分ける
 pre-packages = "{{ mise_config_dir }}/tasks/setup/docker-repo"
 post-packages = "{{ mise_config_dir }}/tasks/setup/docker"
+# daemon.json を書いた後に動く
+pre-user = "{{ mise_config_dir }}/tasks/setup/docker-reload"
+
+# Docker の公開 port は ufw を通らない。`-p` で address を書かなければ、そのマシンの中だけに開く。
+# ip は既定の bridge だけに効くので、compose が作る network のために default-network-opts も要る
+[bootstrap.files."/etc/docker/daemon.json"]
+content = """
+{
+  "ip": "127.0.0.1",
+  "default-network-opts": { "bridge": { "com.docker.network.bridge.host_binding_ipv4": "127.0.0.1" } },
+  "log-driver": "local"
+}
+"""
+mode = "0644"
+owner = "root"
+group = "root"

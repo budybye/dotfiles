@@ -128,16 +128,18 @@ chezmoi をなくし、package、OS 設定、tool、dotfiles、復号を mise �
 
 #### M2-4: RDP、SSH、Docker を安全にする (段階 1)
 
-- [x] `config.rdp.toml` と `tasks/setup/rdp` を置いた (M2-3 で実施): TLS だけ、root 不可、汎用の転送 session を消す。xrdp の再起動は設定が変わったときだけ。RDP で接続中なら後に回す
-- [x] 音は apt の `pipewire-module-xrdp` と `pulseaudio-utils` にし、PulseAudio の module の build をやめた (M2-3 で実施)
-- [ ] `.xsession` を設定 file にする。ログアウトで PipeWire を終わらせる。`entrypoint.sh` と cloud-init から `.xsession` を書く処理を消す (残すと、リンク越しに repo の file を書き換える)
-- [ ] `config.server.toml` を置く: sshd は鍵だけ。鍵が無い、root で適用した、22 以外で待っている、のどれかなら変更前に止まる。書いた後に `sshd -T` で効いているか確かめる。段階 1 は dotfiles の段を飛ばすので、この確認は `final` hook に置き、M2-6 で `pre-dotfiles` に移す
-- [ ] `ufw allow 3389` の 3 か所を消し、private network だけ (IPv4 3 件、IPv6 2 件) に開く
-- [ ] Docker の公開 port を `127.0.0.1` に限る。`ip` に加えて `default-network-opts` も書く。前者だけでは compose の network に効かない
-- [x] apt に `--force-confold` を設定した (M2-3 で実施)。`xrdp.ini` を書き換えた後の更新が、質問で止まるため
-- [ ] desktop container から `privileged` を外す (Dev Container は Docker in Docker のため残す)。container ごとに xrdp の TLS 鍵を作り直す。`privileged` が無いと Brave などは sandbox を作れず起動しないので、Full image の menu の項目にだけ `--no-sandbox` を付ける
-- [ ] `tests/desktop.sh`: 別 container から RDP でログインし、XFCE、Brave の起動、`xrdp-sink` / `xrdp-source`、`/sec:rdp` と root の拒否、ログアウト後に daemon が残らないことを見る
-- [ ] `tests/server.sh`: systemd のある container か VM で、`authorized_keys` が無いと `10-dotfiles.conf` を書かずに失敗すること、鍵だけの SSH、`3389` の範囲、公開 port、再起動後の service を見る。先に読まれる sshd の設定でパスワードを許すと、適用が失敗することも見る
+- [x] `config.rdp.toml` と `setup:rdp`: TLS だけ、root 不可、汎用の転送 session を消す。xrdp の再起動は設定が変わったときだけで、RDP で接続中なら後に回す
+- [x] 音は apt の `pipewire-module-xrdp` と `pulseaudio-utils`。後者は `apt autoremove` に消されるので、手動で入れた印を付ける
+- [x] `~/.xsession` を設定 file にした (`home/dot_xsession`)。ログアウトで PipeWire を終わらせる。`entrypoint.sh` と cloud-init から `.xsession` を書く処理を消した
+- [x] 日本語入力: im-config を使わず、変数は `/etc/X11/Xsession.d`、fcitx5 の起動は `/etc/xdg/autostart` に置いた
+- [x] `config.server.toml`: sshd は鍵だけ。鍵が無い、root で適用した、22 以外で待っている、のどれかなら設定を書く前に止まる。書いた後に `sshd -T` で効いているかを見る。どちらも package と service の hook なので、M2-6 で動かす必要はない
+- [x] `ufw allow 3389` を消し、private network だけ (IPv4 3 件、IPv6 2 件) に開く
+- [x] Docker の公開 port を `127.0.0.1` に限る (`/etc/docker/daemon.json`)。compose の network にも効く
+- [x] apt に `--force-confold` を設定した
+- [x] desktop container から `privileged` を外した (Dev Container は Docker in Docker のため残す)。TLS の鍵を container ごとに作り直す。Full image の menu の項目にだけ `--no-sandbox` を付けた
+- [x] `tests/desktop.sh`: 別の container から RDP でログインし、XFCE、日本語入力、音、アプリ 6 個の起動、`/sec:rdp` と root の拒否、ログアウト後に daemon が残らないことを見る
+- [x] `tests/server.sh`: 鍵なしで止まる、鍵だけの SSH、`3389` の範囲、公開 port、再起動の後を見る。先に読まれる設定がパスワードを許すと、適用が失敗する
+- [ ] 2 つの test を branch の CI で通す
 - 完了条件: 2 つの test が CI で成功し、対照 (`security_layer=negotiate`、パスワードを許す設定) では失敗する
 
 #### M2-5: template をなくす (段階 1 の終わり)
@@ -153,7 +155,7 @@ chezmoi をなくし、package、OS 設定、tool、dotfiles、復号を mise �
 
 #### M2-6: 配置と入口を mise に移す (段階 2)
 
-- [ ] `tests/dotfiles.sh` を先に書き、失敗を確かめる。一時 HOME に適用し、次を見る: ずれが無い、切れたリンクが無い、実 file が `npmrc` と `authorized_keys` だけ、`~/.local/bin/jjj` と `scouter` を実行できる、`MISE_ENV` なしでは `~/.ssh` と omp の `models.yml` が無い
+- [ ] `tests/` の `dotfiles.sh` を先に書き、失敗を確かめる。一時 HOME に適用し、次を見る: ずれが無い、切れたリンクが無い、実 file が `npmrc` と `authorized_keys` だけ、`~/.local/bin/jjj` と `scouter` を実行できる、`MISE_ENV` なしでは `~/.ssh` と omp の `models.yml` が無い
 - [ ] `home/` を設計文書の配置へ移す。改名だけで 1 commit。`.gitignore` に `*.local.toml` を足す
 - [ ] `install.sh` を設計文書の版に替え、`make` の中身を `mise dot` に替える。`make verify` は `mise dot status --missing` と `mise bootstrap plan --detailed-exitcode`
 - [ ] `mpd/mpd.conf` を共通部分と OS 別の `output.conf` に分け、`mpd` が読み込むことを見る

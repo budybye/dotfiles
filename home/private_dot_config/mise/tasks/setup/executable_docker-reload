@@ -1,0 +1,11 @@
+#!/usr/bin/env bash
+#MISE description="daemon.json が変わったら Docker を起動し直す"
+set -euo pipefail
+sudo=""; if [ "$(id -u)" -ne 0 ]; then sudo="sudo"; fi
+# container には systemd が無く、[bootstrap.services] に書くと適用が失敗する
+[ -d /run/systemd/system ] || exit 0
+stamp="${XDG_STATE_HOME:-$HOME/.local/state}/dotfiles/docker-restart"
+if [ ! -e "$stamp" ] || [ /etc/docker/daemon.json -nt "$stamp" ]; then
+  $sudo systemctl restart docker
+  mkdir -p "${stamp%/*}"; touch "$stamp"
+fi

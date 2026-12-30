@@ -8,7 +8,6 @@ services:
         - github_token
     container_name: ubuntu-dev
     hostname: container
-    privileged: true
     # platform: linux/${ARCH:-$(dpkg --print-architecture || uname -m)}
     ports:
       - "127.0.0.1:${RDP_PORT:-33389}:3389" # localhost RDP

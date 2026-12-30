@@ -1,0 +1,9 @@
+#!/usr/bin/env bash
+#MISE description="sshd が鍵だけになっているかを、有効な値で確かめる"
+set -euo pipefail
+# sshd は最初に読んだ値を使う。10- より前の名前の file や Match があると、書いた設定が効かない
+sudo install -d -m 0755 /run/sshd
+effective="$(sudo sshd -T -C "user=$(id -un),host=localhost,addr=203.0.113.1")"
+for want in 'passwordauthentication no' 'kbdinteractiveauthentication no' 'permitrootlogin no'; do
+  grep -qx "$want" <<<"$effective" || { echo "server: sshd の「$want」が効いていない。/etc/ssh/sshd_config と sshd_config.d を確かめる" >&2; exit 1; }
+done

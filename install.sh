@@ -73,4 +73,4 @@ fi
 echo "chezmoi init --apply ${CHEZMOI_INIT_FLAGS[*]-} --source=${DOTFILES_DIR}"
 
 "${CHEZMOI}" init --apply ${CHEZMOI_INIT_FLAGS[@]+"${CHEZMOI_INIT_FLAGS[@]}"} "--source=${DOTFILES_DIR}"
-exec "${SCRIPT_DIR}/scripts/bootstrap.sh"
+exec "${SCRIPT_DIR}/scripts/bootstrap.sh" "$@"

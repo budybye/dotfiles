@@ -38,6 +38,7 @@ key.txt*
 {{ end }}
 
 {{ if ne .chezmoi.os "linux" }}
+.xsession
 .config/fcitx5
 .config/fusuma
 {{ end }}

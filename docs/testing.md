@@ -110,9 +110,9 @@ hyperfine -N --warmup 3 --runs 12 "$E -i -c exit" "$E -l -i -c exit" "$E -l -c t
 | `ubuntu` | Ubuntu 26.04（amd64 / arm64） | `make init`。`.github/scripts/ci-check-apply.sh` で、2 回目も成功し、tool の欠け、適用していない変更、file のずれが無いことを見る。`ci-make-init.sh` で包み、33 分で終わらなければ process の状況を注釈に出して失敗にする |
 | `debian` | Debian 13 の最小 image（docker run） | git・curl・sudo が無い root から `make init` と同じ検査（amd64 / arm64） |
 | `darwin` | macOS | `make init` と同じ検査 |
-| `lxd` | Ubuntu + LXD | cloud-init が警告なしで終わる、xrdp が動く、SSH の公開鍵がある（`.github/scripts/ci-cloud-init.sh`。`make init` は実行しない） |
+| `lxd` | Ubuntu + LXD | cloud-init が警告なしで終わる、xrdp が動く、SSH の公開鍵がある（`.github/scripts/ci-cloud-init.sh`。その後 `tests/server.sh` で `server` と `docker` の役割を適用し、SSH、firewall、公開 port を見る） |
 | `rpi` | Ubuntu arm64 + LXD | `cloud-init/user-data` で同じ検査 |
-| `image` | Docker（amd64、手動で動かしたときだけ） | Full と Slim の image を build し、導入できていない tool が無い（公開しない） |
+| `image` | Docker（amd64、手動で動かしたときだけ） | Full と Slim の image を build し、導入できていない tool が無い（公開しない）。Full は `tests/desktop.sh` で RDP のログイン、日本語入力、音、アプリの起動を見る |
 | `windows` | Windows（arm64 / `windows-2025`） | `mise bootstrap --dry-run` で Winget の一覧を読める |
 
 OrbStack の job は GitHub-hosted macOS の nested virtualization 制約により現在コメントアウトしています。物理 macOS self-hosted runner を導入した場合だけ復帰します。

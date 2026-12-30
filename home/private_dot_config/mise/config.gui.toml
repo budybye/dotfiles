@@ -58,6 +58,18 @@ mode = "0644"
 owner = "root"
 group = "root"
 
+# fcitx5 の package には自動起動が無く、im-config に頼っている
+[bootstrap.files."/etc/xdg/autostart/dotfiles-fcitx5.desktop"]
+content = """
+[Desktop Entry]
+Type=Application
+Name=Fcitx 5
+Exec=fcitx5 -d
+"""
+mode = "0644"
+owner = "root"
+group = "root"
+
 [env]
 # 自動更新は mise の digest の確認を通らない
 ZED_UPDATE_EXPLANATION = "更新は mise で行う"

@@ -12,7 +12,7 @@ description: 技術スタック パッケージ管理 ライブラリ説明
 - source of truth は次の6つ
   - `home/private_dot_config/mise/conf.d/tools.unix.toml`（ツール定義）
   - `home/private_dot_config/mise/conf.d/settings.toml`（mise 設定）
-  - `home/private_dot_config/mise/config.{macos,appstore,linux,gui,docker,rdp,windows}.toml`（`mise bootstrap`: package と OS の設定）
+  - `home/private_dot_config/mise/config.{macos,appstore,linux,gui,docker,rdp,server,windows}.toml`（`mise bootstrap`: package と OS の設定）
   - `home/private_dot_config/aquaproj-aqua/aqua.yaml`
 
 ## コア技術
@@ -51,7 +51,7 @@ description: 技術スタック パッケージ管理 ライブラリ説明
 
 ### mise bootstrap（macOS / Linux パッケージ）
 
-- **設定**: `home/private_dot_config/mise/config.<名前>.toml`。OS の分（`macos`、`linux`、`windows`）は `miserc.toml` の `auto_env` が選び、役割の分（`gui`、`docker`、`rdp`、`appstore`）は `MISE_ENV` で選ぶ
+- **設定**: `home/private_dot_config/mise/config.<名前>.toml`。OS の分（`macos`、`linux`、`windows`）は `miserc.toml` の `auto_env` が選び、役割の分（`gui`、`docker`、`rdp`、`server`、`appstore`）は `MISE_ENV` で選ぶ
 - **役割**:
   - `[bootstrap.macos.*]`: キーボード・トラックパッド・Dock・Finder・`defaults` の設定
   - `[bootstrap.packages]`: `apt:`（Linux）、`brew:` / `brew-cask:`（macOS）、`mas:`（macOS。適用しないので無効）。`brew:` / `brew-cask:` は `{ os = "macos" }` または `"latest"`

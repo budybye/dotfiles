@@ -106,6 +106,9 @@ jobs:
             -t image-test -f ".devcontainer/$DOCKERFILE" .devcontainer
           docker run --rm --entrypoint bash -u ubuntu image-test -lc \
             'export PATH=~/.local/bin:$PATH; cd ~; test -z "$(mise ls --missing)"; cat ~/.config/mise/miserc.local.toml 2>/dev/null || echo "役割なし"'
+      - name: RDP でログインする
+        if: matrix.dockerfile == 'Dockerfile'
+        run: bash tests/desktop.sh image-test
 
   darwin:
     runs-on: macos-26
@@ -184,6 +187,10 @@ jobs:
           lxc exec ubuntu -- sh -c 'echo "$SHELL"'
           lxc exec ubuntu -- cat /etc/os-release
           lxc config set core.https_address :8443
+      - name: SSH、firewall、Docker の公開範囲
+        env:
+          MISE_GITHUB_TOKEN: ${{ secrets.MISE_GITHUB_TOKEN }}
+        run: bash tests/server.sh ubuntu budybye
 
   rpi:
     runs-on: ubuntu-26.04-arm

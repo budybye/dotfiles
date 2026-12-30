@@ -1,0 +1,13 @@
+#!/usr/bin/env bash
+#MISE description="SSH を鍵だけにしても入れるかを、設定を書く前に確かめる"
+set -euo pipefail
+# VM の console など、SSH 以外で入れるマシンは DOTFILES_SKIP_SSH_CHECK=1 で飛ばせる
+if [ "${DOTFILES_SKIP_SSH_CHECK:-}" = 1 ]; then exit 0; fi
+refuse() { echo "server: $*。SSH 以外で入れるなら DOTFILES_SKIP_SSH_CHECK=1 で飛ばせる" >&2; exit 1; }
+
+[ "$(id -u)" -ne 0 ] || refuse "root で適用している。root のログインを止めるので、sudo を使える一般の利用者で実行する"
+ssh-keygen -l -f "$HOME/.ssh/authorized_keys" >/dev/null 2>&1 || refuse "$HOME/.ssh/authorized_keys に鍵が無い"
+
+sudo install -d -m 0755 /run/sshd
+ports="$(sudo sshd -T | awk '$1 == "port" { print $2 }')"
+[ "$ports" = 22 ] || refuse "sshd が 22 以外で待っている ($ports)。firewall は 22 だけを開ける"

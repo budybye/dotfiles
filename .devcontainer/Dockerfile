@@ -136,8 +136,16 @@ RUN --mount=type=secret,id=github_token,env=GITHUB_TOKEN \
     cd dotfiles && make init
 
 USER root
-# Docker は systemd-cat を使う im-config を実行しない
-RUN apt-get purge -y im-config
+# privileged なしの container では Chromium 系の sandbox を作れず、起動しない。この image の menu だけ外す。
+# VM と実機では付けない
+RUN set -eu; \
+    for f in /usr/share/applications/brave-browser.desktop \
+        /home/"${APP_USER}"/.local/share/applications/obsidian.desktop \
+        /home/"${APP_USER}"/.local/share/applications/ferdium.desktop \
+        /home/"${APP_USER}"/.local/share/applications/github-desktop.desktop; do \
+        sed -i -E 's/^(Exec=[^ ]+)/\1 --no-sandbox/' "$f"; \
+        grep -q -- '--no-sandbox' "$f"; \
+    done
 # build 後の apt cache を削除
 RUN apt-get autoremove -y && \
     apt-get clean && \

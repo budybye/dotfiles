@@ -1,0 +1,67 @@
+# SSH で入る Linux。鍵だけの SSH と firewall。選び方: MISE_ENV=server make init
+
+[bootstrap.packages]
+"apt:openssh-server" = "latest"
+"apt:ufw" = "latest"
+
+[bootstrap.hooks]
+# 鍵が無いなど、入れなくなる状態なら、sshd の設定を書く前に止まる
+post-packages = "{{ mise_config_dir }}/tasks/setup/server-check"
+# 書いた設定が本当に効いているかを見る。file と service の後に動く
+pre-user = "{{ mise_config_dir }}/tasks/setup/sshd-keys-only"
+
+[bootstrap.files."/etc/ssh/sshd_config.d/10-dotfiles.conf"]
+content = """
+PasswordAuthentication no
+KbdInteractiveAuthentication no
+PermitRootLogin no
+"""
+mode = "0644"
+owner = "root"
+group = "root"
+notify = ["ssh"]
+
+[bootstrap.services.ssh]
+on_change = "restart"
+
+[bootstrap.linux.firewall]
+backend = "ufw"
+default_incoming = "deny"
+default_outgoing = "allow"
+
+[[bootstrap.linux.firewall.rules]]
+name = "ssh"
+port = 22
+protocol = "tcp"
+action = "limit"
+
+# RDP はパスワードで入るので、private network だけに開く。外からは ssh -L 33389:localhost:3389 <host>
+[[bootstrap.linux.firewall.rules]]
+name = "rdp-10"
+port = 3389
+protocol = "tcp"
+source = "10.0.0.0/8"
+
+[[bootstrap.linux.firewall.rules]]
+name = "rdp-172"
+port = 3389
+protocol = "tcp"
+source = "172.16.0.0/12"
+
+[[bootstrap.linux.firewall.rules]]
+name = "rdp-192"
+port = 3389
+protocol = "tcp"
+source = "192.168.0.0/16"
+
+[[bootstrap.linux.firewall.rules]]
+name = "rdp-ula"
+port = 3389
+protocol = "tcp"
+source = "fc00::/7"
+
+[[bootstrap.linux.firewall.rules]]
+name = "rdp-link-local"
+port = 3389
+protocol = "tcp"
+source = "fe80::/10"

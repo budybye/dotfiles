@@ -34,6 +34,7 @@ make init
 | --- | --- |
 | 自分の Mac | `MISE_ENV=appstore make init` |
 | 画面つきの Linux（RDP で入る） | `MISE_ENV=gui,docker,rdp make init` |
+| SSH でも入る Linux の VM | 上に `server` を足す: `MISE_ENV=gui,docker,rdp,server make init` |
 | CLI だけの Linux | `make init` |
 
 `make init` は `install.sh` を実行します。checkout が `~/dotfiles` 以外にある場合だけ、`~/dotfiles` をその checkout への symlink として作ります（上の例のように `~/dotfiles` に clone した場合は symlink を作りません。`~/dotfiles` が既にあって別の場所を指していれば異常終了します）。そのうえで `~/dotfiles` を Chezmoi の source directory として登録します。実体の source tree は `.chezmoiroot` により `home/` です。リモートから初期化した場合の source directory は `~/.local/share/chezmoi` になります。
@@ -210,7 +211,7 @@ WSL2、Windows、FreeBSD は将来対応予定です。対応範囲と package �
 | 関心事 | 正本 |
 | --- | --- |
 | macOS の Homebrew と defaults | `home/private_dot_config/mise/config.macos.toml`。自分の Mac だけのアプリと App Store は `config.appstore.toml`（`bf` が適用、`bcf` が宣言に無い formula を削除） |
-| Linux の apt | `home/private_dot_config/mise/config.linux.toml`。画面、Docker、RDP は `config.{gui,docker,rdp}.toml` |
+| Linux の apt | `home/private_dot_config/mise/config.linux.toml`。画面、Docker、RDP は `config.{gui,docker,rdp,server}.toml` |
 | CLI ツール、runtime | `home/private_dot_config/mise/conf.d/tools.unix.toml` |
 | 配布 skill、Windows の winget | `home/private_dot_config/mise/agents.yaml`、`config.windows.toml` |
 | VS Code 拡張 | `.devcontainer/devcontainer.json`（Dev Container）、`.vscode/extensions.json`（推奨） |

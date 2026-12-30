@@ -9,6 +9,8 @@ for p in light-locker xscreensaver im-config pulseaudio; do
     $sudo env DEBIAN_FRONTEND=noninteractive apt-get purge -y -o DPkg::Lock::Timeout=120 "$p"
   fi
 done
+# 先に pulseaudio の依存で入っていると「自動」の印が付き、apt autoremove が消す。音の自動起動が pactl を使う
+$sudo apt-mark manual pulseaudio-utils pipewire-module-xrdp >/dev/null
 
 ini_value() { # ini_value <file> <section> <key>
   awk -v s="[$2]" -v k="$3=" '
@@ -37,11 +39,6 @@ if command -v xfce4-session >/dev/null 2>&1; then
   $sudo update-alternatives --install /usr/bin/x-session-manager x-session-manager /usr/bin/xfce4-session 60
   $sudo update-alternatives --set x-session-manager /usr/bin/xfce4-session
 fi
-# firewall を使っているマシンだけ開ける。入れる相手を絞るのは M2-4
-if command -v ufw >/dev/null 2>&1 && [[ "$($sudo env LC_ALL=C ufw status 2>/dev/null)" == *'Status: active'* ]]; then
-  $sudo ufw allow 3389/tcp
-fi
-
 [ -d /run/systemd/system ] || exit 0
 $sudo systemctl enable --now xrdp
 # 変わったときだけ再起動する。RDP で入っている最中は、その画面ごと切れるので後に回す

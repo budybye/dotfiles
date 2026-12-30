@@ -161,8 +161,6 @@ runcmd:
   # groupadd -f ssl-cert
   # groupadd -f xrdp
   # usermod -aG ssl-cert,xrdp budybye ubuntu
-  echo "xfce4-session" > /home/ubuntu/.xsession
-  echo "xfce4-session" > /home/budybye/.xsession
   update-alternatives --set x-session-manager /usr/bin/xfce4-session
   systemctl enable xrdp
 

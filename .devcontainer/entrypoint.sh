@@ -40,27 +40,24 @@ stop_xrdp_services() {
   exit "$rc"
 }
 
-# xrdp が使う XFCE X11 セッションをここで用意する。
-configure_xsession() {
-  local user_name="$1"
-  local user_home="/home/${user_name}"
-  local user_runtime_dir
-  user_runtime_dir="/run/user/$($sudo id -u "$user_name")"
+# logind が無いので、session の一時 directory をここで作る。
+# .xsession は dotfiles のもの。後から作った利用者には、同じものを写す
+prepare_session() {
+  local user_name="$1" user_home source
+  user_home="$(getent passwd "$user_name" | cut -d: -f6)"
+  $sudo install -d -m 700 -o "$user_name" -g "$user_name" "/run/user/$(id -u "$user_name")"
+  source="$(getent passwd ubuntu | cut -d: -f6)/dotfiles/home/dot_xsession"
+  if ! $sudo test -e "${user_home}/.xsession" && $sudo test -f "$source"; then
+    $sudo install -m 644 -o "$user_name" -g "$user_name" "$source" "${user_home}/.xsession"
+  fi
+}
 
-  $sudo install -d -m 700 -o "$user_name" -g "$user_name" "$user_runtime_dir"
-  $sudo tee "${user_home}/.xsession" >/dev/null <<'XSESSION'
-#!/bin/sh
-export XDG_RUNTIME_DIR="/run/user/$(id -u)"
-if command -v pipewire >/dev/null 2>&1; then
-    pipewire &
-    wireplumber &
-    pipewire-pulse &
-fi
-unset DBUS_SESSION_BUS_ADDRESS
-exec dbus-launch --exit-with-session startxfce4
-XSESSION
-  $sudo chown "${user_name}:${user_name}" "${user_home}/.xsession"
-  $sudo chmod 700 "${user_home}/.xsession"
+# image に焼いた TLS の鍵は、image を取得した誰もが持っている。container ごとに 1 回だけ作り直す
+renew_tls_key() {
+  local stamp=/var/lib/dotfiles/tls-key-renewed
+  if $sudo test -e "$stamp"; then return; fi
+  $sudo make-ssl-cert generate-default-snakeoil --force-overwrite
+  $sudo install -D -m 644 /dev/null "$stamp"
 }
 
 # エントリーポイントスクリプトが実行されたことを通知
@@ -115,7 +112,7 @@ while [ $# -ne 0 ]; do
     $sudo usermod -aG sudo "$1"
   fi
     
-  configure_xsession "$1"
+  prepare_session "$1"
 
   # echo "user '$1' is added"
 
@@ -123,6 +120,7 @@ while [ $# -ne 0 ]; do
   shift 3
 done
 
+renew_tls_key
 echo -e "starting xrdp services...\n"
 echo "RDP_PORT is ${RDP_PORT:-3389}"
 

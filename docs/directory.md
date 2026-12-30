@@ -174,7 +174,7 @@ description: directory ファイル情報説明
 │   │   │   ├── agents.yaml         # 配布 skill の一覧
 │   │   │   ├── config.toml         # mise の下限、shell alias
 │   │   │   ├── config.{macos,linux,windows}.toml           # OS ごと
-│   │   │   ├── config.{appstore,gui,docker,rdp}.toml       # 役割ごと（MISE_ENV で選ぶ）
+│   │   │   ├── config.{appstore,gui,docker,rdp,server}.toml # 役割ごと（MISE_ENV で選ぶ）
 │   │   │   ├── miserc.toml         # OS の設定を自動で選ぶ
 │   │   │   ├── tasks/setup/        # 設定で書けない導入の処理
 │   │   │   ├── locks/              # mise.lock が参照する pipx 系の依存（配置しない）
@@ -309,7 +309,7 @@ description: directory ファイル情報説明
 - **XDG 準拠設定**: `home/private_dot_config/` に配置
 - **シェルスクリプト**: `home/.chezmoiscripts/` に配置
 - **実行可能スクリプト**: `home/dot_local/bin/` に配置。`executable_` プレフィックスで適用時に chmod +x を付与
-- **package**: `home/private_dot_config/mise/config.{macos,appstore,linux,gui,docker,rdp,windows}.toml` の `[bootstrap.packages]`。詳細は docs/tech.md「mise bootstrap」
+- **package**: `home/private_dot_config/mise/config.{macos,appstore,linux,gui,docker,rdp,server,windows}.toml` の `[bootstrap.packages]`。詳細は docs/tech.md「mise bootstrap」
 - **暗号化ファイル**: `*.age` 拡張子で暗号化
 - **テンプレートファイル**: `*.tmpl` 拡張子で管理
 
