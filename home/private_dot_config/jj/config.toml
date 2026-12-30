@@ -1,6 +1,6 @@
 [user]
-name = {{ .name | quote }}
-email = {{ .email | quote }}
+name = "budybye"
+email = "101wayout@gmail.com"
 
 # git の includeIf (git/dayjobdoor.conf, git/boborder.conf) と同じ identity
 [[--scope]]

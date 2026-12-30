@@ -1,6 +1,6 @@
 # apply で配置されないファイルの指定
 # ファイルが配置されるときの名前にする run_ once_ after_ .tmpl はつけない
-# .name などのdata は .chezmoi.toml.tmpl
+# .age などのdata は .chezmoi.toml.tmpl
 
 key.txt*
 .config/omp/**/config.yml.lock
