@@ -38,7 +38,7 @@ README.md と docs/ が運用・設計の正本です。
 | 短期 | 6 | ドキュメント参照リンクの自動チェック | 済 (M8-5)。CI での動作は次の push で確かめる |
 | 短期 | 7 | 公開 repo の secret 露出の是正 | M8-1。他に依存しない。最優先 |
 | 短期 | 9 | GitHub 既定アカウントの `budybye` 統一 | 独立。gh `hosts.yml` の `user:` が `boborder` のまま |
-| 中期 | 1 | M2 段階 2: 配置と復号を mise へ移し、chezmoi を消す | M2-6 〜 M2-9。段階 1 を 2 週間使ってから |
+| 中期 | 1 | M2 段階 2: 配置と復号を mise へ移し、chezmoi を消す | M2-6 〜 M2-9。段階 1 の確認 (M2-5) が終わってから |
 | 廃止 | - | M3 Chezmoi 機能の標準化 | chezmoi をなくすため、M2 に統合 |
 | 中期 | 3 | M4 品質・セキュリティ監査 | 継続 |
 | 中期 | 4 | M6 Mise 最適化と軽量化 | M2 完了後 |
@@ -73,7 +73,7 @@ chezmoi をなくし、package、OS 設定、tool、dotfiles、復号を mise �
 | 段階 | 作業 | 変わるもの | 次へ進む条件 | 戻し方 |
 | --- | --- | --- | --- | --- |
 | 0. 土台 | M2-1 | CI と既存の不具合。マシンは変わらない | `test.yaml` の全 job が成功し、`arbitre` が 0 で終わる | commit を revert |
-| 1. script | M2-2 〜 M2-5 | package、OS 設定、安全設定を mise の hook へ。自動更新と template をなくす。配置は chezmoi のまま | 全 job が成功し、Mac と VM で 2 週間使う。採点が 25 点以上 | commit を revert し、`make init` |
+| 1. script | M2-2 〜 M2-5 | package、OS 設定、安全設定を mise の hook へ。自動更新と template をなくす。配置は chezmoi のまま | 全 job が成功し、M2-5 の確認が全て通る。採点が 25 点以上 | commit を revert し、`make init` |
 | 2. 配置 | M2-6 〜 M2-9 | 配置と復号を mise へ。chezmoi を消す | 全 job が成功し、VM で切替、巻き戻し、再切替が通る。採点が 28 点以上 | 設計文書の `rollback.sh` |
 
 段階 1 で止めてもよい。script、package、安全設定が整い、chezmoi は配置だけを担う。
@@ -145,7 +145,10 @@ chezmoi をなくし、package、OS 設定、tool、dotfiles、復号を mise �
 - [x] `git/user.conf`、`jj/config.toml`、`.ssh/config` を、tool 自身の条件分岐に替えた。`.ssh/config` は M2-6 まで実ファイルで配る (リンク先が group 書き込み可だと、ssh が設定を拒む)。`mpd/mpd.conf` だけは OS 別の directory が要るので M2-6 まで残す
 - [x] `authorized_keys` と `.pub` 3 件を commit した。`AGENTS.md` の写し 4 件をリンクにした。Windows には `.gemini/AGENTS.md` を配らない
 - [x] `ssh -G github.com` の結果が変更前と同じことを、macOS と Ubuntu 26.04 で確かめた (`ignoreunknown` の行を除く)
-- 完了条件: `~/.config/jj/config.toml` を編集すると `git diff` に出る。Mac と VM で 2 週間、手で直す必要が出ない。採点が 25 点以上なら `pre-mise` tag を付ける
+- [x] Ubuntu でログインし直すと `make apply` が `.local/bin` の確認待ちで止まる不具合を直した (`umask = 0o22`)。止まっている VM は `make init` で戻る
+- [x] 2 週間使う代わりに、macOS、Ubuntu 26.04、Debian 13 の一時 HOME で、前の版からの更新、回線なしの 28 回の適用、アプリによる書き換え、鍵の交換、巻き戻しと再更新を試した。Ubuntu の VM では、鍵でのログインを再起動と鍵の交換をはさんで試した
+- 巻き戻しは `make init` で行う。`make update` だけでは、作者名の data が無いので止まる
+- 完了条件: `~/.config/jj/config.toml` を編集すると `git diff` に出る。上の確認が全て通る。採点が 25 点以上なら `pre-mise` tag を付ける
 
 #### M2-6: 配置と入口を mise に移す (段階 2)
 
