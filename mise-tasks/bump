@@ -1,0 +1,26 @@
+#!/usr/bin/env bash
+#MISE description="tool、mise 本体、base image の版を上げる（公開から 3 日たったものだけ。導入はしない）"
+set -euo pipefail
+cd "$(dirname "$0")/.."
+config="$PWD/home/private_dot_config/mise"
+
+# 手元の ~/.config/mise ではなく、この checkout の設定を使う
+MISE_CONFIG_DIR="$config" MISE_TRUSTED_CONFIG_PATHS="$PWD" mise lock --global --bump
+
+# mise 本体。CI と install.sh は min_version を読む
+old="$(sed -n 's/^min_version = "\(.*\)"$/\1/p' "$config/config.toml")"
+new="$(gh api 'repos/jdx/mise/releases?per_page=30' --jq '
+  [.[] | select(.prerelease or .draft | not) | select((.published_at | fromdate) < (now - 3 * 86400)) | .tag_name | ltrimstr("v")
+   | select(test("^[0-9]+\\.[0-9]+\\.[0-9]+$"))] | first // empty')"
+if [ -n "$new" ] && [ "$new" != "$old" ] && [ "$(printf '%s\n' "$old" "$new" | sort -V | tail -n 1)" = "$new" ]; then
+  perl -pi -e "s/^min_version = \"\Q$old\E\"/min_version = \"$new\"/" "$config/config.toml"
+  echo "mise $old -> $new"
+fi
+
+for image in ubuntu:26.04 debian:trixie-slim; do
+  digest="$(docker buildx imagetools inspect "$image" --format '{{.Manifest.Digest}}')"
+  [[ "$digest" =~ ^sha256:[0-9a-f]{64}$ ]] || { echo "$image の digest を読めない: $digest" >&2; exit 1; }
+  IMAGE="$image" DIGEST="$digest" perl -pi -e 's/\Q$ENV{IMAGE}\E\@sha256:[0-9a-f]{64}/$ENV{IMAGE}\@$ENV{DIGEST}/g' \
+    .devcontainer/Dockerfile .devcontainer/slim.Dockerfile .devcontainer/debian-image
+done
+mise-tasks/lint/config

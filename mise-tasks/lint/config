@@ -1,0 +1,20 @@
+#!/usr/bin/env bash
+#MISE description="mise の版と base image の digest が、固定されているかを調べる"
+set -euo pipefail
+cd "$(dirname "$0")/../.."
+fail() { echo "FAIL $*" >&2; exit 1; }
+
+grep -qE '^min_version = "[0-9]+\.[0-9]+\.[0-9]+"$' home/private_dot_config/mise/config.toml ||
+  fail "home/private_dot_config/mise/config.toml に min_version がない"
+# CI の mise は min_version から読む。版を直接書くと、bump で置いていかれる
+uses="$(cat .github/workflows/*.yaml | grep -c 'uses: jdx/mise-action@' || true)"
+refs="$(cat .github/workflows/*.yaml | grep -cF 'version: ${{ steps.mise.outputs.version }}' || true)"
+[ "$uses" -gt 0 ] && [ "$uses" = "$refs" ] || fail "mise-action は $uses か所、min_version を読むのは $refs か所"
+
+digest='@sha256:[0-9a-f]{64}$'
+for f in .devcontainer/Dockerfile .devcontainer/slim.Dockerfile; do
+  grep -qE "^ARG BASE_IMAGE=ubuntu:26\.04$digest" "$f" || fail "$f の base image に digest がない"
+done
+[ "$(cat .devcontainer/{,slim.}Dockerfile | grep '^ARG BASE_IMAGE=' | sort -u | wc -l)" -eq 1 ] || fail "2 つの Dockerfile の base image が違う"
+grep -qE "^debian:trixie-slim$digest" .devcontainer/debian-image || fail ".devcontainer/debian-image に digest がない"
+echo "ok mise の版と base image の digest"

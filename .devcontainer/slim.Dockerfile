@@ -1,4 +1,5 @@
-ARG BASE_IMAGE=ubuntu:26.04
+# digest は mise run bump が上げる
+ARG BASE_IMAGE=ubuntu:26.04@sha256:a8417def3fc37c2d8cf513fe69ef871d415a45a27847779fae461c5047710edd
 FROM ${BASE_IMAGE} AS base
 
 # パッケージのインストールを非対話形式で行う

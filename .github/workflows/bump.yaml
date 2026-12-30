@@ -1,0 +1,64 @@
+name: Bump versions
+# 週 1 回、tool、mise 本体、base image の版を上げる PR を作る。merge は人がする。
+on:
+  schedule:
+    - cron: "0 21 * * 5" # 土曜 6:00 JST
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}
+  cancel-in-progress: false
+
+jobs:
+  # 外部から版を取ってくる job には、書き込みの権限を渡さない
+  bump:
+    runs-on: ubuntu-26.04
+    timeout-minutes: 30
+    env:
+      MISE_TRUSTED_CONFIG_PATHS: ${{ github.workspace }}
+      MISE_GITHUB_TOKEN: ${{ secrets.MISE_GITHUB_TOKEN }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - id: mise
+        run: sed -n 's/^min_version = "\(.*\)"$/version=\1/p' home/private_dot_config/mise/config.toml >> "$GITHUB_OUTPUT"
+      - uses: jdx/mise-action@7e2b3c3d1450331892809a84e22e30e3f52c1e92 # v5.5.0
+        with:
+          version: ${{ steps.mise.outputs.version }}
+          install: false
+      - run: mise-tasks/bump
+        env:
+          GH_TOKEN: ${{ github.token }}
+      - run: |
+          git add -A
+          git diff --cached --binary > "$RUNNER_TEMP/bump.patch"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: bump
+          path: ${{ runner.temp }}/bump.patch
+          retention-days: 7
+
+  pr:
+    needs: bump
+    runs-on: ubuntu-26.04
+    timeout-minutes: 10
+    permissions:
+      contents: write # branch を push する
+      pull-requests: write # PR を作る
+      actions: write # GITHUB_TOKEN の push では workflow が動かないので、自分で起動する
+    env:
+      GH_TOKEN: ${{ github.token }}
+      BRANCH: bot/bump
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
+        with:
+          name: bump
+          path: ${{ runner.temp }}
+      - run: bash .github/scripts/open-bump-pr.sh "$RUNNER_TEMP/bump.patch"

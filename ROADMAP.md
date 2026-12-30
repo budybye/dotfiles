@@ -93,18 +93,21 @@ chezmoi をなくし、package、OS 設定、tool、dotfiles、復号を mise �
 - [x] `clean-space.sh` を GitHub の runner だけで動かす
 - [x] `arbitre`、`hadolint`、`shellcheck` を `lint.yaml` に足した
 - [x] WinGet の `fastfetch` を `Fastfetch-cli.Fastfetch` に直し、`.gitattributes` に `* text=auto eol=lf` を書いた
-- [ ] branch で `test.yaml` と `lint.yaml` を動かし、全 job が成功することを見る
+- [x] branch で `test.yaml` と `lint.yaml` を動かし、全 job が成功した
 - 完了条件: `test.yaml` を branch で動かして全 job が成功する。cloud-init の file を 1 つ壊すと失敗する (手元で確認済み)
 
 #### M2-2: 版を固定する (段階 1)
 
-- [ ] `self_update.auto` と `tool_update.global_auto` を切る。今は各マシンが勝手に `mise.lock` を書き換え、checkout が常に汚れている
-- [ ] `npm.package_manager` を `aube` にし、`mise lock --global` で npm の依存まで `locks/` に記録する
-- [ ] 先に、設計文書の `install.sh` のうち「古い mise を入れ直す」部分だけを今の `install.sh` に入れる。各マシンで `mise self-update` を済ませる
-- [ ] その後で `min_version` を `2026.12.21` 以上にし、CI、Dockerfile の mise も同じ版にする。食い違いを lint で止める。先に上げると、古い mise のマシンで全ての mise が止まる
-- [ ] 2 つの Dockerfile の base image を digest で固定し、dependabot に `docker` を足す
-- [ ] 週 1 回、`mise lock --global --bump` の PR を作り、その branch で `test.yaml` を動かす。3 日待つ `minimum_release_age` は残す
-- [ ] `cache_prune_age = "1d"` にし、適用の後に `mise cache prune` を実行する
+- [x] `self_update.auto` と `tool_update.global_auto` を切った。各マシンが `mise.lock` を書き換えなくなる
+- [x] `npm.package_manager` を `aube` にし、npm の依存まで `locks/` に記録した。切り替えた後は `mise install --locked` を実行する。実行するまで npm の tool が動かない
+- [x] 無い、または古い mise を `install.sh` が入れ直す
+- [x] `min_version` を書き、CI はその値を読む (`mise run lint:config`)。値は公開から 3 日たった版にし、`bump` が上げる
+- [x] base image を digest で固定した。上げるのは `bump` なので、dependabot に `docker` は足さない
+- [x] 週 1 回、版を上げる PR を作り、その branch で検査を動かす `bump.yaml` を書いた
+- [ ] リポジトリの設定で Actions に PR の作成を許し、`main` に入れた後に `bump.yaml` を 1 回動かす
+- [x] `cache_prune_age = "1d"` にし、適用の後に `mise cache prune` を実行する
+- [ ] 他のマシンで `make update` と `mise install --locked` を実行する
+- [ ] branch で `test.yaml` を動かし、全 job が成功することを見る
 - 完了条件: 空の `ubuntu:26.04` で `mise install --locked` が成功し、`git status` に差分が出ない。Mac を 1 週間使っても `mise.lock` が変わらない
 
 #### M2-3: script を mise の hook と task に移す (段階 1)

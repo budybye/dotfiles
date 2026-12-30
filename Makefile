@@ -14,9 +14,9 @@ export GITHUB_TOKEN
 
 # Docker settings
 DOCKER_REGISTRY_IMAGE ?= ghcr.io/budybye/dotfiles
-# ubuntu(既定)か debian。debian は base image を debian:trixie-slim にする。tag は <distro>-full / <distro>-slim
+# ubuntu(既定)か debian。debian の base image は .devcontainer/debian-image。tag は <distro>-full / <distro>-slim
 DOCKER_DISTRO ?= ubuntu
-DOCKER_BASE_IMAGE ?= $(if $(filter debian,$(DOCKER_DISTRO)),debian:trixie-slim)
+DOCKER_BASE_IMAGE ?= $(if $(filter debian,$(DOCKER_DISTRO)),$(shell cat .devcontainer/debian-image))
 DOCKER_BUILD_ARGS := $(if $(DOCKER_BASE_IMAGE),--build-arg BASE_IMAGE=$(DOCKER_BASE_IMAGE))
 DOCKER_IMAGE ?= $(DOCKER_REGISTRY_IMAGE):$(DOCKER_DISTRO)-full
 DOCKER_SLIM_IMAGE ?= $(DOCKER_REGISTRY_IMAGE):$(DOCKER_DISTRO)-slim

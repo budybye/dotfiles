@@ -47,10 +47,10 @@ jobs:
             dockerfile: slim.Dockerfile
           - name: debian-slim
             dockerfile: slim.Dockerfile
-            base_image: debian:trixie-slim
+            debian: true
           - name: debian-full
             dockerfile: Dockerfile
-            base_image: debian:trixie-slim
+            debian: true
         include:
           - platform: linux/arm64
             pair: linux-arm64
@@ -97,6 +97,12 @@ jobs:
           username: ${{ github.actor }}
           password: ${{ secrets.GITHUB_TOKEN }}
 
+      # ubuntu の base image は Dockerfile の既定値
+      - name: Read the Debian base image
+        if: matrix.flavor.debian
+        id: base
+        run: echo "arg=BASE_IMAGE=$(cat .devcontainer/debian-image)" >> "$GITHUB_OUTPUT"
+
       - name: Build and push by digest
         id: build
         # cache を書けるのは main の schedule とタグだけで、PR の workflow は無い
@@ -107,7 +113,7 @@ jobs:
           build-args: |
             DOTFILES_REF=${{ github.ref_name }}
             DOTFILES_REV=${{ github.sha }}
-            ${{ matrix.flavor.base_image && format('BASE_IMAGE={0}', matrix.flavor.base_image) || '' }}
+            ${{ steps.base.outputs.arg }}
           cache-from: type=gha,scope=dotfiles-${{ matrix.flavor.name }}-${{ matrix.pair }}
           cache-to: type=gha,scope=dotfiles-${{ matrix.flavor.name }}-${{ matrix.pair }},mode=max
           platforms: ${{ matrix.platform }}

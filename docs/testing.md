@@ -28,6 +28,7 @@ make audit
 mise run lint:docs
 mise run lint:workflows
 mise run lint:shell
+mise run lint:config
 ```
 
 - `make check`: `chezmoi diff --exclude=encrypted,externals` で適用差分を確認（暗号化ファイル・external は除外）
@@ -39,6 +40,7 @@ mise run lint:shell
 - `mise run lint:docs`: 文書のリンク、見出し、パス、コマンド名が実在するか調べる
 - `mise run lint:workflows`: workflow を arbitre、Dockerfile を hadolint で調べる
 - `mise run lint:shell`: 追跡している shell script を shellcheck で調べる。`.tmpl` と zsh の file は対象外
+- `mise run lint:config`: mise の版（`min_version`）と base image の digest が固定されているかを調べる
 - `mise run lint:cloud-init`: `cloud-init/` を公式の schema で調べる。非推奨の書き方も失敗にする。cloud-init と netplan が入った Linux で動かす（macOS では動かない）
 
 `lint:*` は、CI の `lint.yaml` が全 branch の push で動かすものと同じです。

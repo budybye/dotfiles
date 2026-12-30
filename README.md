@@ -222,7 +222,8 @@ WSL2、Windows、FreeBSD は将来対応予定です。対応範囲と package �
 - `test.yaml`: main push 後の install test
 - `tag.yaml`: test 成功後の SemVer tag と release 作成
 - `push.yaml`: Full、Slim、Dev image の amd64 / arm64 build と GHCR publish
-- `lint.yaml`: push ごとに文書、workflow、Dockerfile、shell script、cloud-init を検査（手元では `mise run lint:docs`、`lint:workflows`、`lint:shell`。`lint:cloud-init` は cloud-init のある Linux で動かす）
+- `lint.yaml`: push ごとに文書、workflow、Dockerfile、shell script、cloud-init を検査（手元では `mise run lint:docs`、`lint:config`、`lint:workflows`、`lint:shell`。`lint:cloud-init` は cloud-init のある Linux で動かす）
+- `bump.yaml`: 週 1 回、tool、mise 本体、base image の版を上げる PR を作り、検査を起動（手元では `mise run bump`）
 - `secrets.yaml`: push ごとに gitleaks で履歴全体を検査（既知の検出は `.gitleaksignore`）
 
 ## Chezmoi の基本操作
