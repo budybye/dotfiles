@@ -6,6 +6,8 @@ rc=0
 bad() { echo "::error::$*"; rc=1; }
 
 echo "=== 2 回目の make init"
+# ログインすると .profile が directory の権限を変える。chezmoi と食い違うと、次の適用が止まる
+bash -lc true
 make init >/tmp/second.log 2>&1 || { tail -40 /tmp/second.log; bad "2 回目の make init が失敗した"; }
 
 cd "$HOME" || exit 1

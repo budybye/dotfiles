@@ -148,6 +148,7 @@ chezmoi をなくし、package、OS 設定、tool、dotfiles、復号を mise �
 - [x] `authorized_keys` と `.pub` 3 件を commit した。`AGENTS.md` の写し 4 件をリンクにした。Windows には `.gemini/AGENTS.md` を配らない
 - [x] `ssh -G github.com` の結果が変更前と同じことを、macOS と Ubuntu 26.04 で確かめた (`ignoreunknown` の行を除く)
 - [x] Ubuntu でログインし直すと `make apply` が `.local/bin` の確認待ちで止まる不具合を直した (`umask = 0o22`)
+- [x] 同じ食い違いが `.local/share` にもあり (`.profile` は 700、chezmoi は 755)、Linux で 2 回目の `make init` が止まっていたのを直した。CI は 2 回目の前にログインをはさむ
 - [ ] `main` に入れた後、既存の Ubuntu のマシン全部で `make init` を 1 回実行する。まだ止まっていないマシンも含む。`make update` は chezmoi の設定を作り直さないので、`umask` が効かない
 - [x] 2 週間使う代わりに、macOS、Ubuntu 26.04、Debian 13 の一時 HOME で、前の版からの更新、回線なしの 28 回の適用、アプリによる書き換え、鍵の交換、巻き戻しと再更新を試した。Ubuntu の VM では、鍵でのログインを再起動と鍵の交換をはさんで試した
 - 巻き戻しは `make init` で行う。`make update` だけでは、作者名の data が無いので止まる
