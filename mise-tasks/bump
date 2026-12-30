@@ -8,8 +8,9 @@ config="$PWD/home/private_dot_config/mise"
 export MISE_TRUSTED_CONFIG_PATHS="$PWD"
 # Python の tool の依存を解くのに uv の本体が要る
 MISE_CONFIG_DIR="$config" mise install --locked uv
-# asdf の plugin が無いと版を調べられず、lock に latest と書かれて固定が外れる
+# asdf の tool は、版の一覧を先に取っておかないと、lock に latest と書かれて固定が外れる
 MISE_CONFIG_DIR="$config" mise plugins install -y asdf:sqlite
+MISE_CONFIG_DIR="$config" mise latest asdf:sqlite
 MISE_CONFIG_DIR="$config" mise lock --global --bump
 
 # mise 本体。CI と install.sh は min_version を読む
