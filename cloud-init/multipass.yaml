@@ -19,11 +19,12 @@ user:
 users:
 - default
 - name: budybye
-  # パスワードは置かない。sudo と RDP に要るので、起動後に ubuntu で入り `sudo passwd budybye` で決める
+  # パスワードは置かない。RDP に要るので、起動後に ubuntu で入り `sudo passwd budybye` で決める
   lock_passwd: true
   uid: 1024
   groups: [users,sudo,adm]
   shell: /bin/bash # zsh は make init が入れて切り替える
+  sudo: ["ALL=(ALL) NOPASSWD:ALL"]
   # ssh_import_id は使わない。GitHub の匿名の上限（60 回/時）に当たると、起動全体が失敗になる
   ssh_authorized_keys:
   - &key ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIC9+qnJxEuf/eJrpeGWahUpYh38PVHt+X9nZslctV/en budybye

@@ -4124,27 +4124,26 @@ url = "https://github.com/boborder/lazyxrp/releases/download/v0.13.1/lazyxrp-v0.
 url_api = "https://api.github.com/repos/boborder/lazyxrp/releases/assets/911704007"
 
 [[tools."github:can1357/oh-my-pi"]]
-version = "19.9.0"
+version = "19.9.1"
 backend = "github:can1357/oh-my-pi"
 specifiers = ["latest"]
 
 [tools."github:can1357/oh-my-pi"."platforms.linux-arm64"]
-checksum = "sha256:7fddf0afd244832e5320b4007c00464dd5648f1b217579058163006ec5548524"
+checksum = "sha256:6ad67c90cc729bf432d5d9242c2d217c026f56b1929c85dedddc5e66221ebb86"
 checksum_source = "mise-versions"
-url = "https://github.com/can1357/oh-my-pi/releases/download/v19.9.0/omp-linux-arm64"
-url_api = "https://api.github.com/repos/can1357/oh-my-pi/releases/assets/967856143"
+url = "https://github.com/can1357/oh-my-pi/releases/download/v19.9.1/omp-linux-arm64"
+url_api = "https://api.github.com/repos/can1357/oh-my-pi/releases/assets/974257095"
 
 [tools."github:can1357/oh-my-pi"."platforms.linux-x64"]
-checksum = "sha256:567e8faef49761125e8ac6e0e6c02b299c2ca38d9d696f151d130da4d577d142"
+checksum = "sha256:5a6c34dd6c44b823592db6e1d01814e6faa1350ca3789dbe800abf4ff6ea6e46"
 checksum_source = "mise-versions"
-url = "https://github.com/can1357/oh-my-pi/releases/download/v19.9.0/omp-linux-x64"
-url_api = "https://api.github.com/repos/can1357/oh-my-pi/releases/assets/967856133"
+url = "https://github.com/can1357/oh-my-pi/releases/download/v19.9.1/omp-linux-x64"
+url_api = "https://api.github.com/repos/can1357/oh-my-pi/releases/assets/974257107"
 
 [tools."github:can1357/oh-my-pi"."platforms.macos-arm64"]
-checksum = "sha256:6e0f56d78081aedd269e9fe80fa2e21b8729c9a175b21eba3071db4ff8c451eb"
-checksum_source = "mise-versions"
-url = "https://github.com/can1357/oh-my-pi/releases/download/v19.9.0/omp-darwin-arm64"
-url_api = "https://api.github.com/repos/can1357/oh-my-pi/releases/assets/967856142"
+checksum = "sha256:a4653c878286426d75613f17f7892c5012c99b59ff10eed4fb3712443b6a0a7f"
+url = "https://github.com/can1357/oh-my-pi/releases/download/v19.9.1/omp-darwin-arm64"
+url_api = "https://api.github.com/repos/can1357/oh-my-pi/releases/assets/974257096"
 
 [[tools."github:dmmulroy/jj-starship"]]
 version = "0.7.4"
