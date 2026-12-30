@@ -5,6 +5,6 @@
 "winget:Git.Git" = "latest"
 "winget:Microsoft.PowerShell" = "latest"
 "winget:Microsoft.PowerToys" = "latest"
-"winget:Microsoft.VisualStudioCode" = "latest"
+# "winget:Microsoft.VisualStudioCode" = "latest" # もう使わない (ROADMAP M2-6 で消す)
 "winget:ZedIndustries.Zed" = "latest"
 "winget:jj-vcs.jj" = "latest"

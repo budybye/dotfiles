@@ -35,7 +35,7 @@ mise に移すだけでは template の問題は直らない。mise の `mode = 
     ├── miserc.toml     auto_env = true, env_conf_d = true
     ├── config.toml     min_version, 共通設定
     ├── config.{macos,linux,windows}.toml
-    ├── config.{ssh,secrets,appstore,gui,docker,rdp,server,cursor}.toml
+    ├── config.{ssh,secrets,appstore,gui,docker,rdp,server}.toml
     ├── conf.d/{settings,tools.unix,dotfiles.unix}.toml
     ├── agents.yaml, mise.lock, locks/
     └── tasks/{setup,secrets}/
@@ -379,11 +379,11 @@ exec mise "${args[@]}" "$@"
 | `windows/install.ps1` | `config.windows.toml` | WinGet だけにする |
 | `age.sh` | M2-7 で廃止 | `age` 本体も入れているので、復号を mise に移すまで残す。chezmoi の内蔵の age は passphrase を扱えない |
 | `skills.sh` | `setup:skills` | 失敗を返し、次回に再試行する |
-| `vscode.sh` | `config.cursor.toml` の `variants` | Cursor を使うマシンだけに適用する |
+| `vscode.sh` | 廃止 | VS Code はもう使わない |
 | `clear-init-cache.sh` | `post-dotfiles` hook | なし |
 | `watch.sh` | CI の診断 step | なし |
 
-Windows 11 は `config.windows.toml` に WinGet の 9 件を書く: `Microsoft.PowerShell`、`Microsoft.PowerToys`、`Microsoft.VisualStudioCode`、`Docker.DockerDesktop`、`Brave.Brave`、`Fastfetch-cli.Fastfetch`、`jj-vcs.jj`、`ZedIndustries.Zed`、`Git.Git`。設定ファイルは今と同じく配らない。次の手順は M2-6 で `mise-config/` ができてから使える。それまでの CI では、checkout した `home/private_dot_config/mise` を `--config-dir` に指定する。
+Windows 11 は `config.windows.toml` に WinGet の 8 件を書く: `Microsoft.PowerShell`、`Microsoft.PowerToys`、`Docker.DockerDesktop`、`Brave.Brave`、`Fastfetch-cli.Fastfetch`、`jj-vcs.jj`、`ZedIndustries.Zed`、`Git.Git`。設定ファイルは今と同じく配らない。次の手順は M2-6 で `mise-config/` ができてから使える。それまでの CI では、checkout した `home/private_dot_config/mise` を `--config-dir` に指定する。
 
 ```powershell
 $env:MISE_INSTALL_SHIMS_PATH = "1"
@@ -642,7 +642,7 @@ D4 は満たさないと決めた (`env_file` を今のまま使う)。満点は
 - macOS の Homebrew、cask、OS 設定の書き込み、keychain
 - Windows 11 での導入、arm64 での tool の導入
 - 実際の `.age` 5 件の復号
-- `setup:gui`、`setup:skills`、`config.cursor.toml`、週次の更新、`daemon.json`
+- `setup:gui`、`setup:skills`、週次の更新、`daemon.json`
 - Full image の build、LXD と multipass の起動、GitHub Actions での実行
 
 ## 残るリスク

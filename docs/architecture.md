@@ -149,7 +149,7 @@ The OS part (`config.linux.toml`, `config.macos.toml`) is always applied. The ch
 | Mise | tool versions, OS packages, macOS UI defaults, agent skills, Windows packages, GUI apps, age-encrypted runtime env values, GitHub token resolution |
 | Chezmoi | templated dotfiles, passphrase-encrypted files, SSH config, VS Code extensions, external resources |
 
-`install.sh` installs Mise through `scripts/install-mise.sh`. Chezmoi scripts remain only for `age` (needed to decrypt until ROADMAP M2-7), the Cursor links, and the zsh cache. VS Code extension install is disabled in `run_onchange_after_vscode.sh.tmpl`, and no Mise env value is age-encrypted yet. Mise runtime age keys and the Chezmoi passphrase stay independent.
+`install.sh` installs Mise through `scripts/install-mise.sh`. Chezmoi scripts remain only for `age` (needed to decrypt until ROADMAP M2-7) and the zsh cache. VS Code extension install is disabled in `run_onchange_after_vscode.sh.tmpl`, and no Mise env value is age-encrypted yet. Mise runtime age keys and the Chezmoi passphrase stay independent.
 
 ## Machine profile and GitHub identity
 

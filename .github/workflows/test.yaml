@@ -165,7 +165,8 @@ jobs:
           # arm64 の runner には winget が無く、件数だけが出る
           if command -v winget; then winget list --accept-source-agreements >/dev/null; fi
           mise bootstrap --dry-run | tee plan.txt
-          grep -qE 'jj-vcs\.jj|winget: 9 package' plan.txt
+          count="$(grep -c '^"winget:' "$MISE_CONFIG_DIR/config.windows.toml")"
+          grep -qE "jj-vcs\.jj|winget: $count package" plan.txt
 
   lxd:
     runs-on: ubuntu-26.04

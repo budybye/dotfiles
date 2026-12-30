@@ -63,7 +63,7 @@ description: 技術スタック パッケージ管理 ライブラリ説明
 - 設定: `home/private_dot_config/mise/config.windows.toml`
 - 役割:
   - 使い方: repository を clone し、`MISE_CONFIG_DIR` をその `home/private_dot_config/mise` にして `mise bootstrap` を実行する。設定ファイルは配らない
-- 配布 skill の一覧は `mise/agents.yaml`（`setup:skills` が、変わったときだけ入れる）。`extensions.yaml`（VSCode 拡張）はどこからも参照されず、`run_onchange_after_vscode.sh.tmpl` は拡張をインストールしない（Dev Container は `devcontainer.json`、推奨は `.vscode/extensions.json`）
+- 配布 skill の一覧は `mise/agents.yaml`（`setup:skills` が、変わったときだけ入れる）。VS Code の設定は配らない（もう使わない。ROADMAP M2-6 で消す）
 
 ### Aqua（補助）
 

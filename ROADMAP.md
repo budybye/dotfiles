@@ -114,7 +114,7 @@ chezmoi をなくし、package、OS 設定、tool、dotfiles、復号を mise �
 
 - [x] `install.sh`、`make update`、`make apply` が、chezmoi の後に `scripts/bootstrap.sh` (`mise bootstrap`) を呼ぶ。`MISE_ENV` を付けると役割を保存する
 - [x] `tools.toml` を `tools.unix.toml` に改名し、設定を `config.{macos,linux,windows,appstore,gui,docker,rdp}.toml` に分けた。`[bootstrap.macos.*]` は今の版で非推奨の警告が出ないので、改名しない
-- [x] chezmoi の script 9 本、`Brewfile`、`packages.yaml` を消した。残る script は `age` (M2-7)、Cursor のリンク (M2-6)、zsh の cache (M2-6) だけ
+- [x] chezmoi の script 9 本、`Brewfile`、`packages.yaml` を消した。残る script は `age` (M2-7)、VS Code と Cursor のリンク (配置を止めた。M2-6 で消す)、zsh の cache (M2-6) だけ
 - [x] Homebrew の一覧は、実際に入っている `Brewfile` の側に合わせた。CI に入れない 9 件と App Store の 2 件は `config.appstore.toml` にある
 - [x] Brave の apt repo は fingerprint 付きの `[bootstrap.apt.sources]`、Docker は `setup:docker-repo` で鍵の fingerprint を確かめる。`[bootstrap.apt.sources]` には template を書けず、Ubuntu と Debian の URL を分けられない
 - [x] GUI アプリは `github:` tool と `http:` tool にした。Ferdium は、これで初めて入った
@@ -172,6 +172,7 @@ chezmoi をなくし、package、OS 設定、tool、dotfiles、復号を mise �
 - [x] theme、font、cheat を commit か checksum で固定した (今は `.chezmoiexternal.toml`。mise に移す時も同じ値を使う)
 - [ ] Zen、Zed、Vicinae、Obsidian、Ferdium、GitHub Desktop の `curl | sh` と checksum なしの download をやめ、`github:` tool にする。Electron アプリには AppArmor の profile を置く
 - [ ] Dockerfile の package の段と tool の段を分け、token は tool の段だけに渡す
+- [ ] VS Code を消す (もう使わない。2026-12-31 に配置と導入だけを止めた): `home/private_dot_config/Code/`、`run_onchange_after_vscode.sh.tmpl`、`home/.chezmoidata/extensions.yaml`、`.vscode/`、`config.windows.toml` と `cloud-init/template.cfg` のコメント。Dev Container は残し、`devcontainer.json` の VS Code の設定だけを見直す
 - 完了条件: `pre-mise` を chezmoi で適用した HOME と、内容と実行権限が一致する
 
 #### M2-7: 復号を mise の task に移す (段階 2)

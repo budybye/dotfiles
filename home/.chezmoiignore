@@ -25,9 +25,9 @@ key.txt*
 .ssh/**
 {{ end }}
 
-{{ if eq (env "REMOTE_CONTAINERS") "true" }}
+# VS Code はもう使わない。配置だけを止め、file は ROADMAP M2-6 で消す。Cursor も同じ設定を読んでいた
+.config/Code
 .chezmoiscripts/vscode.sh
-{{ end }}
 
 {{ if ne .chezmoi.os "darwin" }}
 .config/karabiner

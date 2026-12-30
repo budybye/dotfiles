@@ -64,10 +64,10 @@ description: directory ファイル情報説明
 ├── ROADMAP.md                      # 目標・進捗
 ├── home/                           # ホームディレクトリ設定
 │   ├── .chezmoidata/               # Chezmoiデータ
-│   │   └── extensions.yaml         # VSCode 拡張一覧（参照するスクリプトなし）
+│   │   └── extensions.yaml         # VSCode 拡張一覧（使わない。M2-6 で消す）
 │   ├── .chezmoiscripts/            # Chezmoiスクリプト
 │   │   ├── run_once_before_age.sh.tmpl               # key.txt.age を復号
-│   │   └── run_onchange_after_vscode.sh.tmpl         # VS Code / Cursor 設定の配置
+│   │   └── run_onchange_after_vscode.sh.tmpl         # 動かさない。M2-6 で消す
 │   ├── dot_agents/skills/          # 自作 skill（~/.agents/skills。配布品は mise/agents.yaml）
 │   ├── dot_local/                  # ユーザー実行ファイル（XDG準拠）
 │   │   └── bin/
@@ -106,7 +106,7 @@ description: directory ファイル情報説明
 │   │   │   └── settings.json
 │   │   ├── cmux/                   # cmux 設定（macOS）
 │   │   │   └── settings.json
-│   │   ├── Code/                   # VSCode設定
+│   │   ├── Code/                   # VSCode設定（配らない。M2-6 で消す）
 │   │   │   ├── extensions.json
 │   │   │   └── user-data/
 │   │   │       └── User/
@@ -388,7 +388,6 @@ Chezmoi スクリプトは `.chezmoiscripts/` ディレクトリ内に配置す�
 | Chezmoi Script                         | macOS | Ubuntu | WSL | PowerShell |
 | -------------------------------------- | :---: | :----: | :-: | :--------: |
 | run_once_before_age.sh.tmpl            |  ✅   |   ✅   |     |            |
-| run_onchange_after_vscode.sh.tmpl      |  ✅   |   ✅   |     |            |
 | run_after_clear-init-cache.sh          |  ✅   |   ✅   |     |            |
 
 ### Chezmoiignore 設計
