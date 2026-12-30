@@ -3988,6 +3988,29 @@ checksum_source = "mise-versions"
 url = "https://github.com/EasyTier/EasyTier/releases/download/v2.7.2/easytier-macos-aarch64-v2.7.2.zip"
 url_api = "https://api.github.com/repos/EasyTier/EasyTier/releases/assets/928039903"
 
+[[tools."github:JohnnyMorganz/luau-lsp"]]
+version = "1.71.0"
+backend = "github:JohnnyMorganz/luau-lsp"
+specifiers = ["latest"]
+
+[tools."github:JohnnyMorganz/luau-lsp"."platforms.linux-arm64"]
+checksum = "sha256:840f1a91119fccf677bedebc695bc7ec74cb72be130cab890d7dcc733517036b"
+url = "https://github.com/JohnnyMorganz/luau-lsp/releases/download/1.71.0/luau-lsp-linux-arm64.zip"
+url_api = "https://api.github.com/repos/JohnnyMorganz/luau-lsp/releases/assets/876552753"
+provenance = "github-attestations"
+
+[tools."github:JohnnyMorganz/luau-lsp"."platforms.linux-x64"]
+checksum = "sha256:8da6ed202c577bca5907ba40d43eb8f50c8807f427a866622c8831fdc11418c2"
+url = "https://github.com/JohnnyMorganz/luau-lsp/releases/download/1.71.0/luau-lsp-linux-x86_64.zip"
+url_api = "https://api.github.com/repos/JohnnyMorganz/luau-lsp/releases/assets/876554766"
+provenance = "github-attestations"
+
+[tools."github:JohnnyMorganz/luau-lsp"."platforms.macos-arm64"]
+checksum = "sha256:612629aebc90b80d5925409d42958bacbca4921879ed01474308af1324dea726"
+url = "https://github.com/JohnnyMorganz/luau-lsp/releases/download/1.71.0/luau-lsp-macos.zip"
+url_api = "https://api.github.com/repos/JohnnyMorganz/luau-lsp/releases/assets/876618523"
+provenance = "github-attestations"
+
 [[tools."github:Slackadays/Clipboard"]]
 version = "0.10.0"
 backend = "github:Slackadays/Clipboard"

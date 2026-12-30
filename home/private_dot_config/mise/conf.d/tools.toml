@@ -428,6 +428,7 @@ solidity = "latest"      # ethereum/solidity (C++)
 # github (C / C++)
 "github:tsl0922/ttyd" = { version = "latest", os = ["linux"], rename_exe = "ttyd" } # C 製。release に macOS 資産なし、Linux のみ（資産名 ttyd.aarch64 / ttyd.x86_64 を ttyd に改名）
 "github:Slackadays/Clipboard" = "latest" # clipboard
+"github:JohnnyMorganz/luau-lsp" = "latest" # Luau の型検査。Tern のプラグインのテストが使う
 # "github:hashcat/hashcat" = "latest" # crack。macOS 向け資産なし
 # "github:colbymchenry/codegraph" = "latest" # graph
 # "github:apple/foundationdb" = "latest" # db
