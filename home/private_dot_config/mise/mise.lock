@@ -2578,23 +2578,23 @@ url_api = "https://api.github.com/repos/aquaproj/aqua/releases/assets/924507079"
 provenance = "github-attestations"
 
 [[tools.arbitre]]
-version = "3.1.0"
+version = "3.2.0"
 backend = "packslip:github.com/jdx/arbitre"
 specifiers = ["latest"]
 
 [tools.arbitre."platforms.linux-arm64"]
-checksum = "sha256:e0adaa491c40591e6220c27c305124bcf9dde8d0c8dfd9264965a92e7b893156"
-url = "https://github.com/jdx/arbitre/releases/download/v3.1.0/arbitre_3.1.0_linux_arm64.tar.gz"
+checksum = "sha256:3e2674a588bcec47047b0a722b144e0712b04f93f629ad6ee4b0234356c37894"
+url = "https://github.com/jdx/arbitre/releases/download/v3.2.0/arbitre_3.2.0_linux_arm64.tar.gz"
 signer = "sigstore-oidc:https://github.com/jdx/arbitre/.github/workflows/release-v3.yaml"
 
 [tools.arbitre."platforms.linux-x64"]
-checksum = "sha256:158fc62366da34cf3461e2b606ca64026c62bbc1c85b2e4b97d31a64ed9a13e9"
-url = "https://github.com/jdx/arbitre/releases/download/v3.1.0/arbitre_3.1.0_linux_amd64.tar.gz"
+checksum = "sha256:6773f6aa86ec80d1a613f2b5e27e93ba54100581e36499bdffa4df9325d055f3"
+url = "https://github.com/jdx/arbitre/releases/download/v3.2.0/arbitre_3.2.0_linux_amd64.tar.gz"
 signer = "sigstore-oidc:https://github.com/jdx/arbitre/.github/workflows/release-v3.yaml"
 
 [tools.arbitre."platforms.macos-arm64"]
-checksum = "sha256:930459d98e3006c5d1db3758971975f080d2e49600415a48c856d95f023f52e4"
-url = "https://github.com/jdx/arbitre/releases/download/v3.1.0/arbitre_3.1.0_darwin_arm64.tar.gz"
+checksum = "sha256:0350a73ab4ee32768699dcdf3d0d89c098061762304cc693d5ae707a78a295d8"
+url = "https://github.com/jdx/arbitre/releases/download/v3.2.0/arbitre_3.2.0_darwin_arm64.tar.gz"
 signer = "sigstore-oidc:https://github.com/jdx/arbitre/.github/workflows/release-v3.yaml"
 
 [[tools."asdf:sqlite"]]
@@ -3855,26 +3855,27 @@ url = "https://github.com/antonmedv/fx/releases/download/40.0.2/fx_darwin_arm64"
 url_api = "https://api.github.com/repos/antonmedv/fx/releases/assets/772277689"
 
 [[tools.fzf]]
-version = "0.76.0"
+version = "0.77.0"
 backend = "aqua:junegunn/fzf"
 specifiers = ["latest"]
 
 [tools.fzf."platforms.linux-arm64"]
-checksum = "sha256:1c392676742a34bbadbfd8d8b5223836016a6da9afdc35e6785e32d57d5e85b4"
+checksum = "sha256:9411e9793b2f01e355b01ff20e9ebf31eed485b8ff85c9fd9ce0e8ef22f52c3e"
 checksum_source = "mise-versions"
-url = "https://github.com/junegunn/fzf/releases/download/v0.76.0/fzf-0.76.0-linux_arm64.tar.gz"
-url_api = "https://api.github.com/repos/junegunn/fzf/releases/assets/879720977"
+url = "https://github.com/junegunn/fzf/releases/download/v0.77.0/fzf-0.77.0-linux_arm64.tar.gz"
+url_api = "https://api.github.com/repos/junegunn/fzf/releases/assets/947283182"
 
 [tools.fzf."platforms.linux-x64"]
-checksum = "sha256:7eb7b8db41cd3d996979cc816e79221613aa841ab895943b4156fca44177d4a5"
+checksum = "sha256:20d43040c0e5f188a0c7b24590dd77b7a8ad511dadd37407312ecbdeb7a28831"
 checksum_source = "mise-versions"
-url = "https://github.com/junegunn/fzf/releases/download/v0.76.0/fzf-0.76.0-linux_amd64.tar.gz"
-url_api = "https://api.github.com/repos/junegunn/fzf/releases/assets/879721166"
+url = "https://github.com/junegunn/fzf/releases/download/v0.77.0/fzf-0.77.0-linux_amd64.tar.gz"
+url_api = "https://api.github.com/repos/junegunn/fzf/releases/assets/947283448"
 
 [tools.fzf."platforms.macos-arm64"]
-checksum = "sha256:f081dc20c9f255b9ad1d4258f4b0cbb62a394783047202c0782f9c1497de1b0a"
-url = "https://github.com/junegunn/fzf/releases/download/v0.76.0/fzf-0.76.0-darwin_arm64.tar.gz"
-url_api = "https://api.github.com/repos/junegunn/fzf/releases/assets/879721172"
+checksum = "sha256:f43e590fdba241a84b4414fce7d81dba0dce74fd03a4e58ce27f9598940d9483"
+checksum_source = "mise-versions"
+url = "https://github.com/junegunn/fzf/releases/download/v0.77.0/fzf-0.77.0-darwin_arm64.tar.gz"
+url_api = "https://api.github.com/repos/junegunn/fzf/releases/assets/947282813"
 
 [[tools.gh]]
 version = "2.108.0"
@@ -3944,26 +3945,27 @@ url = "https://github.com/git-lfs/git-lfs/releases/download/v3.8.1/git-lfs-darwi
 url_api = "https://api.github.com/repos/git-lfs/git-lfs/releases/assets/666388058"
 
 [[tools."github:DecapodLabs/decapod"]]
-version = "0.203.5"
+version = "0.204.1"
 backend = "github:DecapodLabs/decapod"
 specifiers = ["latest"]
 
 [tools."github:DecapodLabs/decapod"."platforms.linux-arm64"]
-checksum = "sha256:8269d79c7c70aa09801fee489bd287e09d9808fc8e9ad65705bf2776b944d0a4"
+checksum = "sha256:c9ee06f36a5770ac17ba337449332850d126406de9a52da8f0c7ea8421323185"
 checksum_source = "mise-versions"
-url = "https://github.com/DecapodLabs/decapod/releases/download/v0.203.5/decapod-aarch64-unknown-linux-gnu.tar.xz"
-url_api = "https://api.github.com/repos/DecapodLabs/decapod/releases/assets/944615899"
+url = "https://github.com/DecapodLabs/decapod/releases/download/v0.204.1/decapod-aarch64-unknown-linux-gnu.tar.xz"
+url_api = "https://api.github.com/repos/DecapodLabs/decapod/releases/assets/949729509"
 
 [tools."github:DecapodLabs/decapod"."platforms.linux-x64"]
-checksum = "sha256:150969d36290e15ae7ddd31c53266e2f0d8f0ce7c6f6712ad531ef00640b4c74"
+checksum = "sha256:109cbb7c627d5aa5e7a87079d9d99633e3dbd56183614c5975a5487bcf0e1fbc"
 checksum_source = "mise-versions"
-url = "https://github.com/DecapodLabs/decapod/releases/download/v0.203.5/decapod-x86_64-unknown-linux-gnu.tar.xz"
-url_api = "https://api.github.com/repos/DecapodLabs/decapod/releases/assets/944615940"
+url = "https://github.com/DecapodLabs/decapod/releases/download/v0.204.1/decapod-x86_64-unknown-linux-gnu.tar.xz"
+url_api = "https://api.github.com/repos/DecapodLabs/decapod/releases/assets/949729570"
 
 [tools."github:DecapodLabs/decapod"."platforms.macos-arm64"]
-checksum = "sha256:9b27b5b5b569eaaee6f0161015fb7cf0fa18c53f49990e38e3e17da6c1b719be"
-url = "https://github.com/DecapodLabs/decapod/releases/download/v0.203.5/decapod-aarch64-apple-darwin.tar.xz"
-url_api = "https://api.github.com/repos/DecapodLabs/decapod/releases/assets/944615895"
+checksum = "sha256:6c930f89f68f9c39398bdbbfa676c59efc3a60c4b4b8912bf1a9e837f7cf9032"
+checksum_source = "mise-versions"
+url = "https://github.com/DecapodLabs/decapod/releases/download/v0.204.1/decapod-aarch64-apple-darwin.tar.xz"
+url_api = "https://api.github.com/repos/DecapodLabs/decapod/releases/assets/949729524"
 
 [[tools."github:EasyTier/EasyTier"]]
 version = "2.7.2"
@@ -4122,26 +4124,27 @@ url = "https://github.com/boborder/lazyxrp/releases/download/v0.13.1/lazyxrp-v0.
 url_api = "https://api.github.com/repos/boborder/lazyxrp/releases/assets/911704007"
 
 [[tools."github:can1357/oh-my-pi"]]
-version = "19.8.15"
+version = "19.9.0"
 backend = "github:can1357/oh-my-pi"
 specifiers = ["latest"]
 
 [tools."github:can1357/oh-my-pi"."platforms.linux-arm64"]
-checksum = "sha256:e5138fbdd53e5c2a2111fe041ee80d3ab764aa31f79322c5c3f5caf97c2cc933"
+checksum = "sha256:7fddf0afd244832e5320b4007c00464dd5648f1b217579058163006ec5548524"
 checksum_source = "mise-versions"
-url = "https://github.com/can1357/oh-my-pi/releases/download/v19.8.15/omp-linux-arm64"
-url_api = "https://api.github.com/repos/can1357/oh-my-pi/releases/assets/953179570"
+url = "https://github.com/can1357/oh-my-pi/releases/download/v19.9.0/omp-linux-arm64"
+url_api = "https://api.github.com/repos/can1357/oh-my-pi/releases/assets/967856143"
 
 [tools."github:can1357/oh-my-pi"."platforms.linux-x64"]
-checksum = "sha256:22128f20eaf1b28b6970877548485120ce33061d40ef842622f4d532785d0b4e"
+checksum = "sha256:567e8faef49761125e8ac6e0e6c02b299c2ca38d9d696f151d130da4d577d142"
 checksum_source = "mise-versions"
-url = "https://github.com/can1357/oh-my-pi/releases/download/v19.8.15/omp-linux-x64"
-url_api = "https://api.github.com/repos/can1357/oh-my-pi/releases/assets/953179572"
+url = "https://github.com/can1357/oh-my-pi/releases/download/v19.9.0/omp-linux-x64"
+url_api = "https://api.github.com/repos/can1357/oh-my-pi/releases/assets/967856133"
 
 [tools."github:can1357/oh-my-pi"."platforms.macos-arm64"]
-checksum = "sha256:248c61b5bb3945ded2bfaff37756dbcbd454532b5ccd2150d0c9248c5fe1a19f"
-url = "https://github.com/can1357/oh-my-pi/releases/download/v19.8.15/omp-darwin-arm64"
-url_api = "https://api.github.com/repos/can1357/oh-my-pi/releases/assets/953179571"
+checksum = "sha256:6e0f56d78081aedd269e9fe80fa2e21b8729c9a175b21eba3071db4ff8c451eb"
+checksum_source = "mise-versions"
+url = "https://github.com/can1357/oh-my-pi/releases/download/v19.9.0/omp-darwin-arm64"
+url_api = "https://api.github.com/repos/can1357/oh-my-pi/releases/assets/967856142"
 
 [[tools."github:dmmulroy/jj-starship"]]
 version = "0.7.4"
@@ -4189,21 +4192,21 @@ url = "https://github.com/fatedier/frp/releases/download/v0.72.1/frp_0.72.1_darw
 url_api = "https://api.github.com/repos/fatedier/frp/releases/assets/866174469"
 
 [[tools."github:fish-shell/fish-shell"]]
-version = "4.9.3"
+version = "4.10.0"
 backend = "github:fish-shell/fish-shell"
 specifiers = ["latest"]
 
 [tools."github:fish-shell/fish-shell"."platforms.linux-arm64"]
-checksum = "sha256:57349f0111728c64b703a84e611aa97ff4d1fa8466385d64e67bd5bc3ffa49fc"
+checksum = "sha256:9565abfb3c873a542728ff9a2f9748971c9067d67362f4280fa86ae62502c5d6"
 checksum_source = "mise-versions"
-url = "https://github.com/fish-shell/fish-shell/releases/download/4.9.3/fish-4.9.3-linux-aarch64.tar.xz"
-url_api = "https://api.github.com/repos/fish-shell/fish-shell/releases/assets/551107872"
+url = "https://github.com/fish-shell/fish-shell/releases/download/4.10.0/fish-4.10.0-linux-aarch64.tar.xz"
+url_api = "https://api.github.com/repos/fish-shell/fish-shell/releases/assets/916825853"
 
 [tools."github:fish-shell/fish-shell"."platforms.linux-x64"]
-checksum = "sha256:8f643d10ad1abb0ef7072764c01ceb5cf61b2d373fda400cf60f0bad69b7e095"
+checksum = "sha256:94536e26ee0edfc849ca6fa51dd43250365d3f26f17340a1d54af1749c8ffae6"
 checksum_source = "mise-versions"
-url = "https://github.com/fish-shell/fish-shell/releases/download/4.9.3/fish-4.9.3-linux-x86_64.tar.xz"
-url_api = "https://api.github.com/repos/fish-shell/fish-shell/releases/assets/551107873"
+url = "https://github.com/fish-shell/fish-shell/releases/download/4.10.0/fish-4.10.0-linux-x86_64.tar.xz"
+url_api = "https://api.github.com/repos/fish-shell/fish-shell/releases/assets/926582725"
 
 [[tools."github:gcla/termshark"]]
 version = "2.4.0"
@@ -4456,27 +4459,27 @@ url = "https://github.com/micro-editor/micro/releases/download/v2.0.15/micro-2.0
 url_api = "https://api.github.com/repos/micro-editor/micro/releases/assets/334842985"
 
 [[tools."github:microsoft/apm"]]
-version = "1.0.1"
+version = "1.0.2"
 backend = "github:microsoft/apm"
 specifiers = ["latest"]
 
 [tools."github:microsoft/apm"."platforms.linux-arm64"]
-checksum = "sha256:f397cd685eed3fd91d3a8ef6a1830e8808e2a3d28add0fd85d71ef0d35b841e0"
+checksum = "sha256:136629b3522e26adf1f8d90432cd81ca0c7943d319bc675483320c9f8efb1888"
 checksum_source = "mise-versions"
-url = "https://github.com/microsoft/apm/releases/download/v1.0.1/apm-linux-arm64.tar.gz"
-url_api = "https://api.github.com/repos/microsoft/apm/releases/assets/929627990"
+url = "https://github.com/microsoft/apm/releases/download/v1.0.2/apm-linux-arm64.tar.gz"
+url_api = "https://api.github.com/repos/microsoft/apm/releases/assets/948484632"
 
 [tools."github:microsoft/apm"."platforms.linux-x64"]
-checksum = "sha256:5e69afbfd676ea8787c77ba43714049f19a3c1d1d45f2b8be0c07a1e10f24cab"
+checksum = "sha256:1c751e66d5062734eae7b2587e108963dcfe69de12f11a03d3cf2f70c2db562c"
 checksum_source = "mise-versions"
-url = "https://github.com/microsoft/apm/releases/download/v1.0.1/apm-linux-x86_64.tar.gz"
-url_api = "https://api.github.com/repos/microsoft/apm/releases/assets/929627988"
+url = "https://github.com/microsoft/apm/releases/download/v1.0.2/apm-linux-x86_64.tar.gz"
+url_api = "https://api.github.com/repos/microsoft/apm/releases/assets/948484631"
 
 [tools."github:microsoft/apm"."platforms.macos-arm64"]
-checksum = "sha256:f5cd0ac0fd2fcb15376563c6262e89aaddb34dfb72c7a94c0cfa6206148b4490"
+checksum = "sha256:862a2cdf778ce1846fc519b96c0384c800e6bbb838a597e6a5d5f631ace512ef"
 checksum_source = "mise-versions"
-url = "https://github.com/microsoft/apm/releases/download/v1.0.1/apm-darwin-arm64.tar.gz"
-url_api = "https://api.github.com/repos/microsoft/apm/releases/assets/929627999"
+url = "https://github.com/microsoft/apm/releases/download/v1.0.2/apm-darwin-arm64.tar.gz"
+url_api = "https://api.github.com/repos/microsoft/apm/releases/assets/948484645"
 
 [[tools."github:mpv-player/mpv"]]
 version = "0.42.0"
@@ -5876,7 +5879,7 @@ specifiers = ["latest"]
 
 [[tools."npm:@fission-ai/openspec"]]
 version = "2.4.2"
-aube = { path = "locks/npm-fission-ai-openspec/2.4.2", digest = "sha256:1dc7517bab9c6b64dab05baaba8e53ea073dd2dff84288920760544be0d84da2" }
+aube = { path = "locks/npm-fission-ai-openspec/2.4.2", digest = "sha256:e635c497e0a71430795c0e4ba5314d4640d80895e2dd4af4aed4b632e9bfa46a" }
 backend = "npm:@fission-ai/openspec"
 specifiers = ["latest"]
 
@@ -5918,7 +5921,7 @@ specifiers = ["latest"]
 
 [[tools."npm:codeburn"]]
 version = "0.9.29"
-aube = { path = "locks/npm-codeburn/0.9.29", digest = "sha256:6f3626cf50298f606f8f8e2e6a7bdb583b69e407afc766b1d45c7033d2e7c6df" }
+aube = { path = "locks/npm-codeburn/0.9.29", digest = "sha256:b1395e103988b699433bc4080468ceca9fdef7a66122066e6b006aae54ff96cb" }
 backend = "npm:codeburn"
 specifiers = ["latest"]
 
@@ -5936,13 +5939,13 @@ specifiers = ["latest"]
 
 [[tools."npm:ctx7"]]
 version = "0.13.9"
-aube = { path = "locks/npm-ctx7/0.13.9", digest = "sha256:91022b7f518511c747e70413d065cc4f563dbd87d117a6dc2fe46e2a4ac2d375" }
+aube = { path = "locks/npm-ctx7/0.13.9", digest = "sha256:7516e47da732f04c99d9f238a20942180bf527bfa5b0e9f296d243c2a0c995cf" }
 backend = "npm:ctx7"
 specifiers = ["latest"]
 
 [[tools."npm:defuddle"]]
 version = "0.19.13"
-aube = { path = "locks/npm-defuddle/0.19.13", digest = "sha256:ca1d0330877c9b57f0296bc172b7c6ad02371f4b418f90156c21e2c5c47c771e" }
+aube = { path = "locks/npm-defuddle/0.19.13", digest = "sha256:f3dc760faa58cf081df385de69bf4f64f8da1bdd6b76cc52d10ea47440bdd3e7" }
 backend = "npm:defuddle"
 specifiers = ["latest"]
 
@@ -6026,7 +6029,7 @@ specifiers = ["latest"]
 
 [[tools."npm:react-doctor"]]
 version = "0.9.23"
-aube = { path = "locks/npm-react-doctor/0.9.23", digest = "sha256:0d6de8ae4441071ce411d1053f9dca5cf378cc154e4329b04c87242567e6d48a" }
+aube = { path = "locks/npm-react-doctor/0.9.23", digest = "sha256:3abaf56ca34a00140004b263b41001a8e64419ff60b6975a0b5e58352ac4dc4d" }
 backend = "npm:react-doctor"
 specifiers = ["latest"]
 
@@ -6038,7 +6041,7 @@ specifiers = ["latest"]
 
 [[tools."npm:skills"]]
 version = "1.12.2"
-aube = { path = "locks/npm-skills/1.12.2", digest = "sha256:f0110215c0d216df161291c26dbd8caa54c596994caec089561e8b74c37c2f7a" }
+aube = { path = "locks/npm-skills/1.12.2", digest = "sha256:399f49b0045f3d8a5df8c349488805654f4bbf66ba3e1c604c10a722f3c9eea8" }
 backend = "npm:skills"
 specifiers = ["latest"]
 
@@ -6068,13 +6071,13 @@ specifiers = ["latest"]
 
 [[tools."npm:yaml-language-server"]]
 version = "2.0.0"
-aube = { path = "locks/npm-yaml-language-server/2.0.0", digest = "sha256:7afd6e9118828b1dab05c8f25c70927834a8ec7aeca967893b6e64d27262e420" }
+aube = { path = "locks/npm-yaml-language-server/2.0.0", digest = "sha256:f074596384a9c3336cda6a03b347a45b2a864738ae3fc008a3ca92f98de283bc" }
 backend = "npm:yaml-language-server"
 specifiers = ["latest"]
 
 [[tools."npm:zenn-cli"]]
 version = "0.5.20"
-aube = { path = "locks/npm-zenn-cli/0.5.20", digest = "sha256:465d1bfc012ec1901c7eaec647596ea3f35c1762b70b156e782041d0d57fddec" }
+aube = { path = "locks/npm-zenn-cli/0.5.20", digest = "sha256:671c81a1f9928484d222cb65519be09eba939955568901c36de818c5e61d6935" }
 backend = "npm:zenn-cli"
 specifiers = ["latest"]
 
@@ -6175,10 +6178,10 @@ url = "https://github.com/pypa/pipx/releases/download/1.22.0/pipx.pyz"
 url_api = "https://api.github.com/repos/pypa/pipx/releases/assets/906592225"
 
 [[tools."pipx:graphifyy"]]
-version = "0.9.133"
+version = "0.9.134"
 backend = "pipx:graphifyy"
 specifiers = ["latest"]
-uv = { path = "locks/pipx-graphifyy/0.9.133~a3ac51e6", digest = "sha256:f07c135ca629950a42e543afa143cc39f325606ef734f5e30a0d4435dce7ccc8" }
+uv = { path = "locks/pipx-graphifyy/0.9.134~a3ac51e6", digest = "sha256:2e5cc6aea7e6e0d7544ca97731106eff84af275ee2dc02dc959201aafd767550" }
 
 [tools."pipx:graphifyy".options]
 python = "3.14"
@@ -6187,13 +6190,13 @@ python = "3.14"
 version = "0.26.1"
 backend = "pipx:marimo"
 specifiers = ["latest"]
-uv = { path = "locks/pipx-marimo/0.26.1", digest = "sha256:217129f99303c01c9743191f50a464458425cba6c11057bd8f4ce0b507a7d5f9" }
+uv = { path = "locks/pipx-marimo/0.26.1", digest = "sha256:a9885aa042a4b128eda0bf6a2e2603c87efdf5a76333d705fe76cf4ff101ef7d" }
 
 [[tools."pipx:observal-cli"]]
 version = "1.17.1"
 backend = "pipx:observal-cli"
 specifiers = ["latest"]
-uv = { path = "locks/pipx-observal-cli/1.17.1", digest = "sha256:831a4821eecb9c4082f18f3c085a1395db58e76f260a3a38db4433b77f652a51" }
+uv = { path = "locks/pipx-observal-cli/1.17.1", digest = "sha256:8d6033c0c479053b2b7840d546aa589302ffa07f2744f0d7c5f7eff0ac5dbd14" }
 
 [[tools."pipx:pyright"]]
 version = "1.1.414"
@@ -6205,7 +6208,7 @@ uv = { path = "locks/pipx-pyright/1.1.414", digest = "sha256:0afdf0d315ffb3f6270
 version = "9.2.0"
 backend = "pipx:pytest"
 specifiers = ["latest"]
-uv = { path = "locks/pipx-pytest/9.2.0", digest = "sha256:6425f2e1a4fba4cf33925e764b0aa0433bb3ca28fc6dbc656424af460a5f7438" }
+uv = { path = "locks/pipx-pytest/9.2.0", digest = "sha256:fa0487ecf8f46112802d68babf4193b70d68bb01d6b2720e262889a47cac0f20" }
 
 [[tools."pipx:sherlock-project/sherlock"]]
 version = "v0.16.2"
@@ -6219,7 +6222,7 @@ python = "3.14"
 version = "2.4.0"
 backend = "pipx:trafilatura"
 specifiers = ["latest"]
-uv = { path = "locks/pipx-trafilatura/2.4.0", digest = "sha256:dffb97eb219901fce03a6f8d02fb062684726786fb6760b6d6e19749650e57d6" }
+uv = { path = "locks/pipx-trafilatura/2.4.0", digest = "sha256:7b0ae109fd6482b0f8016327d9328ee02d3438d97fd43c909fc035b0020819a0" }
 
 [[tools.pnpm]]
 version = "12.31.0"
