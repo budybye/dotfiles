@@ -85,6 +85,45 @@ checksum_source = "mise-versions"
 url = "https://github.com/obsidianmd/obsidian-releases/releases/download/v1.15.1/obsidian-1.15.1-arm64.tar.gz"
 url_api = "https://api.github.com/repos/obsidianmd/obsidian-releases/releases/assets/739937023"
 
+[[tools."github:stencil-hq/tern"]]
+version = "1.0.5"
+backend = "github:stencil-hq/tern"
+specifiers = ["latest"]
+
+[tools."github:stencil-hq/tern".options]
+asset_pattern = "Tern-{{ version }}-linux-arm64.tar.gz"
+
+[tools."github:stencil-hq/tern"."platforms.linux-arm64"]
+checksum = "sha256:f57390081065925a151f8d658c09dd1a6a2f2a9b06c8fc9699ef5f8fc7364a28"
+url = "https://github.com/stencil-hq/tern/releases/download/v1.0.5/Tern-1.0.5-linux-arm64.tar.gz"
+url_api = "https://api.github.com/repos/stencil-hq/tern/releases/assets/950756696"
+provenance = "github-attestations"
+
+[[tools."github:stencil-hq/tern"]]
+version = "1.0.5"
+backend = "github:stencil-hq/tern"
+specifiers = ["latest"]
+
+[tools."github:stencil-hq/tern".options]
+asset_pattern = "Tern-{{ version }}-linux-x86_64.tar.gz"
+
+[tools."github:stencil-hq/tern"."platforms.linux-x64"]
+checksum = "sha256:cc1af0f9cbd41edfc4b8149eade600d29a64d16c4a16f04ec020c5d2fa752aa8"
+url = "https://github.com/stencil-hq/tern/releases/download/v1.0.5/Tern-1.0.5-linux-x86_64.tar.gz"
+url_api = "https://api.github.com/repos/stencil-hq/tern/releases/assets/950757101"
+provenance = "github-attestations"
+
+[[tools."github:stencil-hq/tern"]]
+version = "1.0.5"
+backend = "github:stencil-hq/tern"
+specifiers = ["latest"]
+
+[tools."github:stencil-hq/tern"."platforms.macos-arm64"]
+checksum = "sha256:af6bd9c4e22e52fb5ab62903578e4a916f47fec365586221b41ed2e373611523"
+url = "https://github.com/stencil-hq/tern/releases/download/v1.0.5/Tern-1.0.5-macos-arm64.zip"
+url_api = "https://api.github.com/repos/stencil-hq/tern/releases/assets/950757516"
+provenance = "github-attestations"
+
 [[tools."github:vicinaehq/vicinae"]]
 version = "0.30.0"
 backend = "github:vicinaehq/vicinae"
@@ -215,3 +254,12 @@ url = "https://github.com/shiftkey/desktop/releases/download/release-3.4.13-linu
 [tools."http:github-desktop"."platforms.linux-x64"]
 checksum = "sha256:8b5577761c7900cac2896b5fbc1d88f5aea48b6ce771437262be2a66ab38d987"
 url = "https://github.com/shiftkey/desktop/releases/download/release-3.4.13-linux1/GitHubDesktop-linux-amd64-3.4.13-linux1.deb"
+
+[[tools."npm:@earendil-works/pi-roam"]]
+version = "1.12.0"
+aube = { path = "locks/mise.gui/npm-earendil-works-pi-roam/1.12.0", digest = "sha256:af3dc2467aef239a6b59da4e1315efd3e5b69a6af227246aaf9dcf432c7e5684" }
+backend = "npm:@earendil-works/pi-roam"
+specifiers = ["latest"]
+
+[tools."npm:@earendil-works/pi-roam".provenance]
+repository = "github.com/earendil-works/pi"

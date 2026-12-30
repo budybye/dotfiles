@@ -64,6 +64,7 @@ ZED_UPDATE_EXPLANATION = "更新は mise で行う"
 
 [tools]
 "gem:fusuma" = "latest" # touchpad の操作。fusuma -d で起動する
+"npm:@earendil-works/pi-roam" = "latest" # pi-roam で起動し、browser で開く (127.0.0.1:8799)。Linux に desktop app は無い
 
 # 導入先は版ごとに変わるので、menu の項目と icon を外へ写し、Exec は mise の shim にする。
 # postinstall の間は tool 自身の directory が PATH の先頭にあるので、最初に戻す。
@@ -108,6 +109,21 @@ EOF
 asset_pattern = "zen.linux-x86_64.tar.xz"
 [tools."github:zen-browser/desktop".platforms.linux-arm64]
 asset_pattern = "zen.linux-aarch64.tar.xz"
+
+# 自動更新は mise の digest の確認を通らないので、最初の設定で切る。設定 file は Tern も書き換えるので、あれば触らない
+[tools."github:stencil-hq/tern"]
+version = "latest"
+filter_bins = "tern"
+postinstall = '''
+export PATH=/usr/bin:/bin
+conf="${XDG_CONFIG_HOME:-$HOME/.config}/tern/settings.json"
+[ -e "$conf" ] || { mkdir -p "$(dirname "$conf")"; echo '{"auto_update": false}' > "$conf"; }
+"$MISE_TOOL_INSTALL_PATH/tern" register
+'''
+[tools."github:stencil-hq/tern".platforms.linux-x64]
+asset_pattern = "Tern-{{ version }}-linux-x86_64.tar.gz"
+[tools."github:stencil-hq/tern".platforms.linux-arm64]
+asset_pattern = "Tern-{{ version }}-linux-arm64.tar.gz"
 
 # latest だとスマホ専用の版 (v1.13.8 など) に当たることがあるので、版を固定する
 [tools."github:obsidianmd/obsidian-releases"]
