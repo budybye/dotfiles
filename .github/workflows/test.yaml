@@ -79,6 +79,34 @@ jobs:
             "$(cat .devcontainer/debian-image)" \
             bash -c 'apt-get update -qq && apt-get install -y -qq git make ca-certificates && make init && unset MISE_ENV && bash .github/scripts/ci-check-apply.sh'
 
+  # image は tag のときにしか作らないので、branch で試すときに作れることを確かめる。公開はしない
+  image:
+    if: github.event_name == 'workflow_dispatch'
+    strategy:
+      fail-fast: false
+      matrix:
+        dockerfile:
+          - Dockerfile
+          - slim.Dockerfile
+    runs-on: ubuntu-26.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - name: clean space
+        run: bash .github/scripts/clean-space.sh full
+      - name: docker build
+        env:
+          GITHUB_TOKEN: ${{ secrets.MISE_GITHUB_TOKEN }}
+          DOCKERFILE: ${{ matrix.dockerfile }}
+        run: |
+          docker build --secret id=github_token,env=GITHUB_TOKEN \
+            --build-arg DOTFILES_REF="$GITHUB_REF_NAME" --build-arg DOTFILES_REV="$GITHUB_SHA" \
+            -t image-test -f ".devcontainer/$DOCKERFILE" .devcontainer
+          docker run --rm --entrypoint bash -u ubuntu image-test -lc \
+            'export PATH=~/.local/bin:$PATH; cd ~; test -z "$(mise ls --missing)"; cat ~/.config/mise/miserc.local.toml 2>/dev/null || echo "役割なし"'
+
   darwin:
     runs-on: macos-26
     timeout-minutes: 60
