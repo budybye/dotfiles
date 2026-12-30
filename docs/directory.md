@@ -282,7 +282,7 @@ description: directory ファイル情報説明
 │   ├── .chezmoi.toml.tmpl          # Chezmoiメイン設定
 │   ├── .chezmoiexternal.toml       # 外部リソース管理
 │   ├── .chezmoiignore              # 除外ファイル設定
-│   ├── .chezmoiversion             # 必要な chezmoi の最低版（install.sh も読む）
+│   ├── .chezmoiversion             # 必要な chezmoi の最低版
 │   ├── dot_bash_profile            # Bashプロファイル
 │   ├── dot_bashrc                  # Bash設定
 │   ├── dot_profile                 # シェルプロファイル
@@ -346,7 +346,7 @@ description: directory ファイル情報説明
 
 - `.chezmoiexternal.toml`: 外部ファイルとアーカイブ管理
 - `.chezmoiignore`: chezmoi で無視するファイル
-- `.chezmoiversion`: 必要な chezmoi の最低版。古いと chezmoi と `install.sh` が止まる
+- `.chezmoiversion`: 必要な chezmoi の最低版。古いと chezmoi が止まる。`install.sh` は `mise.lock` の版を入れる
 - `.chezmoidata/`: テンプレート変数データ
 
 ### ファイル属性プレフィックス

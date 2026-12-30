@@ -11,90 +11,11 @@ ENV LANG=ja_JP.UTF-8
 ENV LC_ALL=ja_JP.UTF-8
 ENV LANGUAGE=ja_JP:ja
 
+# package の一覧は home/private_dot_config/mise/config.*.toml だけに置き、make init が入れる。
+# ここは、dotfiles を clone して make init を始めるのに要るものだけ。
+# 以前だけ入れていたもの: byobu, gawk, pwgen, apt-transport-https, software-properties-common
 RUN apt-get update -y && \
-    apt-get install -y --fix-broken
-
-# 日本語環境を設定
-# language-pack-ja* は Ubuntu 専用なので、apt に存在する場合だけ入れる
-RUN apt-get install -y \
-    manpages-ja \
-    tzdata \
-    fcitx5-mozc \
-    locales && \
-    if apt-cache show language-pack-ja >/dev/null 2>&1; then \
-        apt-get install -y language-pack-ja language-pack-ja-base; \
-    fi
-
-RUN ln -snf /usr/share/zoneinfo/${TZ} /etc/localtime && echo ${TZ} > /etc/timezone && \
-    sed -i 's/^# *\(ja_JP.UTF-8 UTF-8\)/\1/' /etc/locale.gen && \
-    locale-gen ja_JP.UTF-8 && \
-    echo LANGUAGE=${LANGUAGE} >> /etc/default/locale && \
-    echo LANG=${LANG} >> /etc/default/locale && \
-    echo LC_ALL=${LC_ALL} >> /etc/default/locale
-
-RUN apt-get install -y \
-    xfce4 \
-    xfce4-clipman-plugin \
-    xfce4-cpugraph-plugin \
-    xfce4-netload-plugin \
-    xfce4-screenshooter \
-    xfce4-taskmanager \
-    xfce4-terminal \
-    xfce4-xkb-plugin
-
-RUN apt-get install -y \
-    dbus-x11 \
-    xorgxrdp \
-    xrdp && \
-    apt-get remove -y light-locker xscreensaver
-
-# 必須パッケージをインストール
-RUN apt-get install -y \
-    zsh \
-    make \
-    curl \
-    sudo \
-    wget \
-    git \
-    gh \
-    gzip \
-    age \
-    gnupg \
-    xsel \
-    xdotool \
-    vim \
-    tree \
-    jq \
-    ncdu \
-    pwgen \
-    gawk \
-    mpd \
-    mpc \
-    ncmpcpp \
-    mkcert \
-    ufw \
-    byobu \
-    openssh-server \
-    avahi-daemon
-
-# 開発用パッケージをインストール 言語のビルドに必要なパッケージ
-RUN apt-get install -y \
-    g++ \
-    cmake \
-    build-essential \
-    libssl-dev \
-    pkg-config \
-    libfreetype6-dev \
-    libfontconfig1-dev \
-    libxcb-xfixes0-dev \
-    libxkbcommon-dev \
-    ca-certificates \
-    apt-transport-https \
-    command-not-found \
-    flatpak && \
-    if apt-cache show software-properties-common >/dev/null 2>&1; then \
-        apt-get install -y software-properties-common; \
-    fi
+    apt-get install -y --no-install-recommends ca-certificates curl git make sudo
 
 # ENTRYPOINT を/usr/bin/にコピーしてシンボリックリンクを作成
 COPY ./entrypoint.sh /usr/bin/

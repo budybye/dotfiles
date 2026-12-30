@@ -12,7 +12,7 @@ config:
       name: budybye
       shell: /bin/bash
       sudo: ["ALL=(ALL) NOPASSWD:ALL"]
-      groups: [users,adm,staff,sudo,ssl-cert,xrdp]
+      groups: [users,adm,staff,sudo]
       # パスワードは置かない。RDP を使う時は、起動後に `sudo passwd <利用者>` で決める
       lock_passwd: true
     # ssh_import_id は使わない。GitHub の匿名の上限（60 回/時）に当たると、起動全体が失敗になる
@@ -21,41 +21,44 @@ config:
     ssh_pwauth: false
     package_upgrade: true
     package_update: true
+    # package の一覧は home/private_dot_config/mise/config.*.toml だけに置く。ここは、make init を始めるのに要るものだけ。
+    # 画面、RDP、Docker は make init の後から使える
     packages:
-    - openssh-server
-    - gnupg
-    - wget
-    - zsh
-    - sudo
+    - ca-certificates
+    # - openssh-server
+    # - gnupg
+    # - wget
+    # - zsh
+    # - sudo
     - curl
     - git
-    - gh
-    - vim
+    # - gh
+    # - vim
     - make
-    - byobu
-    - age
-    - gnupg
-    - ufw
-    - jq
-    - avahi-daemon
-    - apt-transport-https
-    - libssl-dev
-    - build-essential
-    - pkg-config
-    - language-pack-ja-base
-    - language-pack-ja
-    - manpages-ja
-    - xfce4
-    - xfce4-goodies
-    - xubuntu-wallpapers
-    - xrdp
-    - xorgxrdp
-    - dbus-x11
+    # - byobu
+    # - age
+    # - gnupg
+    # - ufw
+    # - jq
+    # - avahi-daemon
+    # - apt-transport-https
+    # - libssl-dev
+    # - build-essential
+    # - pkg-config
+    # - language-pack-ja-base
+    # - language-pack-ja
+    # - manpages-ja
+    # - xfce4
+    # - xfce4-goodies
+    # - xubuntu-wallpapers
+    # - xrdp
+    # - xorgxrdp
+    # - dbus-x11
     runcmd:
-    - curl -fsSL https://get.chezmoi.io | sudo sh -s -- -b /usr/local/bin
+    # - curl -fsSL https://get.chezmoi.io | sudo sh -s -- -b /usr/local/bin
     - runuser -u budybye -- git clone https://github.com/budybye/dotfiles.git /home/budybye/dotfiles
-    - sudo update-alternatives --set x-session-manager /usr/bin/xfce4-session
-    - sudo systemctl enable xrdp
+    # - sudo update-alternatives --set x-session-manager /usr/bin/xfce4-session
+    # - sudo systemctl enable xrdp
 devices: {}
 name: ubuntu
 used_by: []

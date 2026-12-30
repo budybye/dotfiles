@@ -17,5 +17,7 @@ if [ "$rc" -ne 0 ]; then
   exit 1
 fi
 
-run systemctl is-active xrdp || { echo "::error::xrdp が動いていない"; exit 1; }
+for tool in curl git make; do
+  run sh -c "command -v $tool" || { echo "::error::make init に要る $tool が無い"; exit 1; }
+done
 run ssh-keygen -l -f "/home/$user/.ssh/authorized_keys" || { echo "::error::$user に SSH の公開鍵がない"; exit 1; }

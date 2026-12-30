@@ -1,19 +1,25 @@
 #cloud-config
 hostname: rpi
 manage_etc_hosts: true
+# package の一覧は home/private_dot_config/mise/config.*.toml だけに置く。ここは、make init を始めるのに要るものだけ。
+# 画面、RDP、Docker は make init の後から使える
 packages:
-- avahi-daemon
-- pkg-config
-- apt-transport-https
-- language-pack-ja-base
-- language-pack-ja
-- manpages-ja
-- fcitx5-mozc
-- zsh
-- task-xfce-desktop
-- xrdp
-- xorgxrdp
-- dbus-x11
+- ca-certificates
+- curl
+- git
+- make
+# - avahi-daemon
+# - pkg-config
+# - apt-transport-https
+# - language-pack-ja-base
+# - language-pack-ja
+# - manpages-ja
+# - fcitx5-mozc
+# - zsh
+# - task-xfce-desktop
+# - xrdp
+# - xorgxrdp
+# - dbus-x11
 apt:
   conf: |
     Acquire {
@@ -26,7 +32,7 @@ package_upgrade: true
 users:
 - default
 - name: budybye
-  groups: users,adm,dialout,audio,netdev,video,plugdev,cdrom,games,input,gpio,spi,i2c,render,sudo,ssl-cert,xrdp,docker
+  groups: users,adm,dialout,audio,netdev,video,plugdev,cdrom,games,input,gpio,spi,i2c,render,sudo
   shell: /bin/bash
   # パスワードは置かない。sudo と RDP に要るので、起動後に ubuntu で入り `sudo passwd budybye` で決める
   lock_passwd: true
@@ -41,9 +47,9 @@ ssh_authorized_keys:
 ssh_pwauth: false
 
 timezone: Asia/Tokyo
-runcmd:
-- sudo update-alternatives --set x-session-manager /usr/bin/xfce4-session
-- sudo systemctl enable xrdp
+# runcmd:
+# - sudo update-alternatives --set x-session-manager /usr/bin/xfce4-session
+# - sudo systemctl enable xrdp
 
 keyboard:
   model: pc105

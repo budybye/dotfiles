@@ -13,28 +13,28 @@ package_update: true
 package_upgrade: true
 package_reboot_if_required: false
 
-# Keep this list small. The repository's full Linux bootstrap is intentionally
-# not invoked here because it installs the GUI profile as well.
+# package の一覧は home/private_dot_config/mise/config.*.toml だけに置く。ここは、make init を始めるのに要るものだけ。
+# 画面、RDP、Docker は make init の後から使える
 packages:
   - ca-certificates
   - curl
   - git
-  - gh
-  - gnupg
-  - jq
-  - age
+  # - gh
+  # - gnupg
+  # - jq
+  # - age
   - make
-  - build-essential
-  - pkg-config
-  - libssl-dev
-  - zsh
-  - tmux
-  - vim
-  - ripgrep
-  - fd-find
-  - fzf
-  - unzip
-  - sudo
+  # - build-essential
+  # - pkg-config
+  # - libssl-dev
+  # - zsh
+  # - tmux
+  # - vim
+  # - ripgrep
+  # - fd-find
+  # - fzf
+  # - unzip
+  # - sudo
   - locales
 
 # `locale:` and language-pack-ja are Ubuntu-only; generate ja_JP the same way everywhere.

@@ -143,7 +143,7 @@ make vm-stop
 make clean-vm
 ```
 
-VM は chezmoi を導入して dotfiles を `/home/ubuntu/dotfiles` に clone するところまでです。適用は VM 内で `make init` を手動実行します。
+VM は dotfiles を `/home/ubuntu/dotfiles` に clone するところまでです。画面、RDP、Docker は適用の後から使えます。適用は VM 内で `make init` を手動実行します。
 
 ## OrbStack
 
@@ -221,7 +221,6 @@ WSL2、Windows、FreeBSD は将来対応予定です。対応範囲と package �
 ### Platform rules
 
 - OS は file 名で分かれるので、package は全て `= "latest"` と書く
-- 適用側も OS ごとに絞る（Linux は `mise bootstrap packages apply --manager apt`、macOS は `--manager brew` / `--manager brew-cask`。`brew bundle` と `--manager mas` は、CI の macOS runner が App Store に sign in できず止まるためコメントアウト中）
 - マシンの役割は初回に `MISE_ENV` で選び、`~/.config/mise/miserc.local.toml` に保存される。変えるときは、新しい値を付けて `make apply` を実行する
 
 
