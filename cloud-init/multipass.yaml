@@ -187,7 +187,6 @@ runcmd:
   systemctl disable unattended-upgrades.service --now
   systemctl disable motd-news.service motd-news.timer --now
   systemctl disable bluetooth.target --now
-  systemctl disable ua-messaging.service ua-messaging.timer --now
 # - |
   # portainer, to easily manage containers
   # available on http://<IP>:9000
