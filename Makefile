@@ -52,60 +52,50 @@ version: ## Show version information
 
 ##@ Setup & Installation
 
-init: ## Initialize dotfiles with chezmoi
+init: ## Initialize dotfiles with mise
 	@echo "Initializing dotfiles..."
 	./install.sh
 	@echo "✓ Dotfiles initialized successfully"
 
 update: ## Update dotfiles from remote repository
 	@echo "Updating dotfiles..."
-	chezmoi update
-	./scripts/bootstrap.sh
+	git pull --ff-only
+	cd "$$HOME" && LC_ALL=C.UTF-8 mise bootstrap -y --skip tools
 	@echo "✓ Dotfiles updated successfully"
 
 apply: ## Apply dotfiles changes
 	@echo "Applying dotfiles changes..."
-	chezmoi apply
-	./scripts/bootstrap.sh
+	cd "$$HOME" && LC_ALL=C.UTF-8 mise bootstrap -y --skip tools
 	@echo "✓ Changes applied successfully"
-
-apply-no-encrypted: ## Apply dotfiles changes without encrypted files
-	@echo "Applying dotfiles changes without encrypted files..."
-	chezmoi apply --exclude=encrypted
-	./scripts/bootstrap.sh
-	@echo "✓ Changes applied successfully (encrypted files excluded)"
 
 ##@ Development
 
-check: ## Check dotfiles configuration (excludes encrypted/externals)
+check: ## Check dotfiles configuration
 	@echo "Checking dotfiles configuration..."
-	chezmoi diff --exclude=encrypted,externals
+	cd "$$HOME" && LC_ALL=C.UTF-8 mise dot status
 	@echo "✓ Configuration check completed"
 
-status: ## Show chezmoi status (excludes encrypted/externals)
-	@echo "Showing chezmoi status..."
-	chezmoi status --exclude=encrypted,externals
+status: ## Show mise dot status
+	@echo "Showing mise dot status..."
+	cd "$$HOME" && LC_ALL=C.UTF-8 mise dot status
 	@echo "✓ Status check completed"
 
-test: ## Run tests (render templates applicable to this OS/profile via dry-run apply)
-	@echo "Dry-run apply into a temporary destination..."
-	@d="$$(mktemp -d)" && trap 'rm -rf "$$d"' EXIT && chezmoi --destination "$$d" apply --dry-run --exclude=encrypted,externals
+test: ## Run dotfiles placement tests in a temporary HOME
+	./tests/dotfiles.sh
 	@echo "✓ Tests completed"
 
-completion: ## Generate chezmoi shell completion (zsh)
-	@chezmoi completion zsh
-
-doctor: ## Run chezmoi doctor (health check)
-	@echo "Running chezmoi doctor..."
-	chezmoi doctor
+doctor: ## Run mise doctor (health check)
+	@echo "Running mise doctor..."
+	mise doctor
 	@echo "✓ Doctor completed"
 
 audit: ## Check mise tools for known vulnerabilities (fails if any are found)
 	mise audit
 
-verify: ## Verify destination matches chezmoi source (fails on drift)
+verify: ## Verify dotfiles and bootstrap state (fails on drift)
 	@echo "Verifying destination state..."
-	@chezmoi verify --exclude=encrypted,externals || { echo "Destination differs from source. Run 'make check' to see the diff." >&2; exit 1; }
+	cd "$$HOME" && LC_ALL=C.UTF-8 mise dot status --missing
+	cd "$$HOME" && LC_ALL=C.UTF-8 mise bootstrap plan --detailed-exitcode
 	@echo "✓ Verify completed"
 
 ##@ Docker

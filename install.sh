@@ -1,56 +1,42 @@
 #!/usr/bin/env bash
+# mise を入れ、~/dotfiles と ~/.config/mise を結び、mise bootstrap を呼ぶ。引数はそのまま渡す。
+set -euo pipefail
 
-set -eu
+here="$(cd -P -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd -P)"
 
 # 最小構成の Debian / Ubuntu には curl も無い。root なら apt で補う
 if ! command -v curl >/dev/null 2>&1 && [ "$(id -u)" -eq 0 ] && command -v apt-get >/dev/null 2>&1; then
   export DEBIAN_FRONTEND=noninteractive
   apt-get update -qq
-  apt-get install -y -qq curl ca-certificates
+  apt-get install -y -qq curl ca-certificates git
 fi
 command -v curl >/dev/null 2>&1 || { echo "curl is required (or run as root on Debian/Ubuntu)." >&2; exit 1; }
 
-# POSIX way to get script's dir: https://stackoverflow.com/a/29834779/12156188
-SCRIPT_DIR="$(cd -P -- "$(dirname -- "$(command -v -- "$0")")" && pwd -P)"
-DOTFILES_DIR="${HOME}/dotfiles"
-
-if [ -e "${DOTFILES_DIR}" ]; then
-  EXISTING_DIR="$(cd -P -- "${DOTFILES_DIR}" && pwd -P)" || {
-    echo "${DOTFILES_DIR} is not a directory or valid symlink." >&2
-    exit 1
-  }
-  if [ "${EXISTING_DIR}" != "${SCRIPT_DIR}" ]; then
-    echo "${DOTFILES_DIR} points to ${EXISTING_DIR}; expected ${SCRIPT_DIR}." >&2
-    exit 1
-  fi
-elif [ -L "${DOTFILES_DIR}" ]; then
-  echo "${DOTFILES_DIR} is a broken symlink." >&2
-  exit 1
-else
-  ln -s "${SCRIPT_DIR}" "${DOTFILES_DIR}"
-fi
-
-"${SCRIPT_DIR}/scripts/install-mise.sh"
+"${here}/scripts/install-mise.sh"
 export PATH="${HOME}/.local/bin:${PATH}"
 
-# chezmoi と、暗号化した file の復号に使う age は、mise.lock の版と checksum で入れる。
-# 設定がまだ ~/.config に無いので、この checkout のものを使う。作業場所の mise.toml は混ぜない
-repo_mise() { (cd / && MISE_CONFIG_DIR="${SCRIPT_DIR}/home/private_dot_config/mise" MISE_TRUSTED_CONFIG_PATHS="${SCRIPT_DIR}" mise "$@"); }
-repo_mise install -y --locked chezmoi age
-for tool in chezmoi age; do
-  PATH="$(repo_mise bin-paths "${tool}" | head -n 1):${PATH}"
-done
+link() { # link <実体> <リンク>
+  if [ -L "$2" ] && [ ! -e "$2" ]; then rm "$2"; fi # checkout を動かした後に残る、切れたリンク
+  if [ -e "$2" ] && [ "$(cd -P -- "$2" && pwd -P)" = "$1" ]; then return; fi
+  if [ -e "$2" ]; then
+    echo "$2 が既にあります。退避してからやり直してください。" >&2
+    exit 1
+  fi
+  mkdir -p "$(dirname "$2")"
+  ln -s "$1" "$2"
+}
+link "$here" "$HOME/dotfiles"
+link "$here/mise-config" "$HOME/.config/mise"
 
-echo "SCRIPT_DIR: ${SCRIPT_DIR}"
-chezmoi --version
-
-# CI / コンテナ / sandbox / 非 TTY では対話を避ける
-CHEZMOI_INIT_FLAGS=()
-if [ -n "${GITHUB_ACTIONS:-}" ] || [ -n "${DOCKER:-}" ] || [ -n "${SANDBOX:-}" ] || [ ! -t 0 ]; then
-  CHEZMOI_INIT_FLAGS+=(--error-on-conflict)
+# リンク先が group 書き込み可だと、ssh が設定を拒否することがある
+if [ -f "$here/home-ssh/.ssh/config" ]; then
+  chmod go-w "$here/home-ssh/.ssh/config"
 fi
 
-echo "chezmoi init --apply ${CHEZMOI_INIT_FLAGS[*]-} --source=${DOTFILES_DIR}"
-
-chezmoi init --apply ${CHEZMOI_INIT_FLAGS[@]+"${CHEZMOI_INIT_FLAGS[@]}"} "--source=${DOTFILES_DIR}"
-exec "${SCRIPT_DIR}/scripts/bootstrap.sh" "$@"
+# tool は final hook で入れる
+args=(bootstrap -y --skip tools)
+if [ -n "${MISE_ENV:-}" ]; then args+=(--save-env); fi
+# 作業場所の mise.toml を混ぜない。mise は ufw の英語の表示を読むので、locale は C にする
+cd "$HOME"
+export LC_ALL=C.UTF-8
+exec mise "${args[@]}" "$@"

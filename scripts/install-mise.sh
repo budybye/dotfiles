@@ -3,7 +3,7 @@
 # 公式の導入 script は使わず、binary を mise.sha256 と照らして入れる (どちらの版も mise run bump が上げる)
 set -euo pipefail
 here="$(cd -P -- "$(dirname -- "$0")" && pwd -P)"
-config="$here/../home/private_dot_config/mise/config.toml"
+config="$here/../mise-config/config.toml"
 want="$(sed -n 's/^min_version = .*soft = "\([^"]*\)".*/\1/p' "$config")"
 [ -n "$want" ] || { echo "min_version (soft) is missing in $config." >&2; exit 1; }
 export PATH="${HOME}/.local/bin:${PATH}"
