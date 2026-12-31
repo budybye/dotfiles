@@ -80,7 +80,7 @@ experimental = true
 
 color_theme = "catppuccin"
 
-age.key_file = "~/.config/mise/age.txt"
+age.key_file = "~/.config/age/mise.txt"
 
 # 設定ファイルを持つディレクトリに入るときの表示
 status.missing_tools = "if_other_versions_installed"

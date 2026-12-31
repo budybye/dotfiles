@@ -210,11 +210,11 @@ git-status: ## Show git status
 ##@ Security & Encryption
 
 age-keygen: ## Generate local Mise age identity
-	@test ! -e "$(HOME)/.config/mise/age.txt" || { echo "$(HOME)/.config/mise/age.txt already exists; refusing to overwrite." >&2; exit 1; }
-	@mkdir -p "$(HOME)/.config/mise"
-	@chezmoi age-keygen --output="$(HOME)/.config/mise/age.txt"
-	@chmod 600 "$(HOME)/.config/mise/age.txt"
-	@echo "Age identity written to $(HOME)/.config/mise/age.txt"
+	@test ! -e "$(HOME)/.config/age/mise.txt" || { echo "$(HOME)/.config/age/mise.txt already exists; refusing to overwrite." >&2; exit 1; }
+	@mkdir -p "$(HOME)/.config/age"
+	@age-keygen -o "$(HOME)/.config/age/mise.txt"
+	@chmod 600 "$(HOME)/.config/age/mise.txt"
+	@echo "Age identity written to $(HOME)/.config/age/mise.txt"
 
 ##@ Cleanup
 

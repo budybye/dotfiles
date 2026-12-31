@@ -38,7 +38,7 @@
       "Read(~/.gnupg/**)",
       "Read(~/.aws/**)",
       "Read(~/.config/gh/**)",
-      "Read(~/.config/mise/age.txt)",
+      "Read(~/.config/age/mise.txt)",
       "Read(~/.docker/config.json)",
       "Read(~/.kube/**)",
       "Bash(git push --force *)",
