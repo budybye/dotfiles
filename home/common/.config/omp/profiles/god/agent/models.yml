@@ -56,7 +56,7 @@ providers:
             - max
           mode: effort
     auth: apiKey
-  authrophic-cf:
+  anthropic-cf:
     baseUrl: https://gateway.ai.cloudflare.com/v1/52b4505d443ffc27a507e90c724da11a/ai/anthropic
     api: anthropic-messages
     apiKey: CLOUDFLARE_API_KEY
@@ -72,7 +72,7 @@ providers:
           - text
           - image
         maxTokens: 128000
-        name: Claude Fable 5.2 · authrophic-cf
+        name: Claude Fable 5.2 · anthropic-cf
         reasoning: true
         thinking:
           efforts:
@@ -93,7 +93,7 @@ providers:
           - text
           - image
         maxTokens: 128000
-        name: Claude Haiku 5.5 · authrophic-cf
+        name: Claude Haiku 5.5 · anthropic-cf
         reasoning: true
         thinking:
           efforts:
@@ -114,7 +114,7 @@ providers:
           - text
           - image
         maxTokens: 128000
-        name: Claude Sonnet 5.6 · authrophic-cf
+        name: Claude Sonnet 5.6 · anthropic-cf
         reasoning: true
         thinking:
           efforts:
@@ -135,7 +135,7 @@ providers:
           - text
           - image
         maxTokens: 128000
-        name: Claude Opus 5.6 · authrophic-cf
+        name: Claude Opus 5.6 · anthropic-cf
         reasoning: true
         thinking:
           efforts:
