@@ -170,7 +170,7 @@ chezmoi をなくし、package、OS 設定、tool、dotfiles、復号を mise �
 - [x] `install.sh` を設計文書の版に替え、`make` の中身を `mise dot` に替える。`make verify` は `mise dot status --missing` と `mise bootstrap plan --detailed-exitcode`
 - [x] `mpd/mpd.conf` を共通部分と OS 別の `output.conf` に分け、`mpd` が読み込むことを見る
 - [x] theme、font、cheat を commit か checksum で固定した (今は `.chezmoiexternal.toml`。mise に移す時も同じ値を使う)
-- [ ] Zen、Zed、Vicinae、Obsidian、Ferdium、GitHub Desktop の `curl | sh` と checksum なしの download をやめ、`github:` tool にする。Electron アプリには AppArmor の profile を置く
+- [x] Zen、Zed、Vicinae、Obsidian、Ferdium、GitHub Desktop の `curl | sh` と checksum なしの download をやめ、`github:` tool にした (GitHub Desktop は release に digest が無いので、SHA-256 を書いた `http:`)。Obsidian、Ferdium、GitHub Desktop、Zen には AppArmor の profile を置いた
 - [x] Dockerfile の package の段と tool の段を分け、token は tool の段だけに渡す
 - [x] VS Code を消す (もう使わない。2026-12-31 に配置と導入だけを止めた): `home/.config/Code/`、`run_onchange_after_vscode.sh.tmpl`、`home/.chezmoidata/extensions.yaml`、`.vscode/`、`config.windows.toml` と `cloud-init/template.cfg` のコメント。Dev Container は残し、`devcontainer.json` の VS Code の設定だけを見直す
 - 完了条件: `pre-mise` を chezmoi で適用した HOME と、内容と実行権限が一致する
