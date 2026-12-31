@@ -72,7 +72,8 @@ if [ "$(uname)" = Linux ] && [[ $roles == *" server "* ]]; then
     ng "sudo を使えないので、sshd と firewall を調べられない" "sudo を使える利用者で make doctor"
   else
     out="$("$repo/mise-config/tasks/setup/sshd-keys-only" 2>&1)" || ng "${out##*$'\n'}" "直した後に sudo systemctl restart ssh"
-    if ! out="$($sudo env LC_ALL=C ufw status 2>&1)"; then
+    # ufw は LC_ALL より LANGUAGE を優先し、日本語で答える
+    if ! out="$($sudo env LC_ALL=C LANGUAGE=C ufw status 2>&1)"; then
       ng "firewall を調べられない: ${out%%$'\n'*}" "make apply (ufw が無ければ入る)"
     elif ! grep -q '^Status: active' <<<"$out"; then
       ng "firewall が動いていない" "make apply"
