@@ -37,8 +37,8 @@ MP_TIMEOUT := 43210
 .PHONY: help version init update apply check test completion doctor audit verify
 .PHONY: docker-build docker-slim-build docker-pull docker-slim-pull docker-run docker-ghcr-run up down exec logs
 .PHONY: vm-create vm-info vm-stop vm-start ssh
-.PHONY: git-status age-keygen
-.PHONY: clean-docker clean-vm clean list-vms list-containers system-info
+.PHONY: age-keygen
+.PHONY: clean-docker clean-vm clean system-info
 
 ##@ General
 
@@ -74,11 +74,6 @@ check: ## Check dotfiles configuration
 	@echo "Checking dotfiles configuration..."
 	cd "$$HOME" && LC_ALL=C.UTF-8 mise dot status
 	@echo "✓ Configuration check completed"
-
-status: ## Show mise dot status
-	@echo "Showing mise dot status..."
-	cd "$$HOME" && LC_ALL=C.UTF-8 mise dot status
-	@echo "✓ Status check completed"
 
 test: ## Run dotfiles placement tests in a temporary HOME
 	./tests/dotfiles.sh
@@ -199,12 +194,6 @@ ssh: ## SSH into Multipass VM
 	@echo "Connecting to $(MP_VM) via SSH..."
 	ssh $(MP_VM)
 
-##@ Git Operations
-
-git-status: ## Show git status
-	@echo "Git Status:"
-	git status
-
 ##@ Security & Encryption
 
 age-keygen: ## Generate local Mise age identity
@@ -216,11 +205,10 @@ age-keygen: ## Generate local Mise age identity
 
 ##@ Cleanup
 
-clean-docker: ## Clean Docker resources
+clean-docker: ## Remove dotfiles containers and images (nothing of other projects)
 	@echo "Cleaning Docker resources..."
-	docker container prune -f || true
-	docker image prune -f || true
-	docker volume prune -f || true
+	docker rm "$(DOCKER_CONTAINER)" "$(DOCKER_CONTAINER)-ghcr" 2>/dev/null || true # 動いているものは残る
+	docker images --format '{{.Repository}}:{{.Tag}}' "$(DOCKER_REGISTRY_IMAGE)" | grep -v ':<none>$$' | xargs -r docker rmi || true
 	@echo "✓ Docker resources cleaned"
 
 clean-vm: ## Delete Multipass VM
@@ -235,14 +223,6 @@ clean: clean-docker ## Clean all temporary resources
 	@echo "✓ Cleanup completed"
 
 ##@ Information
-
-list-vms: ## List all Multipass VMs
-	@echo "Multipass VMs:"
-	multipass list
-
-list-containers: ## List all Docker containers
-	@echo "Docker Containers:"
-	docker ps -a
 
 system-info: ## Display system information
 	@echo "System Information:"
