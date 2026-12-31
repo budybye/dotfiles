@@ -115,7 +115,7 @@ mise bootstrap -y
 `main` への push（`test.yaml` の `paths-ignore`: `docs/**`・repo 直下の `*.md`・`README.md`。`*` は `/` を越えないため `home/` 配下の `*.md` は対象外）で次の順に実行する。
 
 1. **`test.yaml`** — ubuntu amd64 / arm64・macOS で `make init`。debian の最小 image でも同じ。LXD は cloud-init の後に `tests/server.sh`、RPi は cloud-init の起動確認、Windows 2 ジョブは `mise bootstrap` の dry run、手動で動かしたときは Docker image の build も行う
-2. **`tag.yaml`** — 上記成功時のみ（`workflow_run`）。対象コミットに semver タグが無ければパッチ +1 の `X.Y.Z` を付与し GitHub Release を作成
+2. **`tag.yaml`** — 上記成功時のみ（`workflow_run`）。対象コミットに semver タグが無ければパッチ +1 の `X.Y.Z`（`MIN_VERSION` のほうが新しければ、その版。major と minor はこれで上げる）を付与し GitHub Release を作成
 3. **`push.yaml`** — semver タグの push 時、または `tag.yaml` 成功後の `workflow_dispatch` で GHCR に build & push（`0.8.123` / `0.8` / `latest`）
 
 補足:

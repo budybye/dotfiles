@@ -31,7 +31,7 @@ alias opi='for i in {1..3}; do time ${SHELL:-bash} -ic exit;done'
 alias oppi='for i in {1..3}; do time ${SHELL:-bash} -lc exit;done && exec ${SHELL:-bash}'
 
 # ドキュメント
-alias note='${EDITOR:-vim} ${HOME}/Developer/docs/note.md'  # ノートを開く
+alias note='${EDITOR:-vi} ${HOME}/Developer/docs/note.md'  # ノートを開く
 # alias docs='cd ${HOME}/Developer/docs'  # ドキュメントフォルダに移動
 alias br="echo -------------------------------------" # 区切り線
 

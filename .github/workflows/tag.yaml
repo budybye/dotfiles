@@ -40,6 +40,7 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           HEAD_SHA: ${{ github.event.workflow_run.head_sha }}
+          MIN_VERSION: 0.9.0
         run: |
           set -euo pipefail
 
@@ -58,6 +59,8 @@ jobs:
             latest_tag="$(semver_tags | sed -n 1p)"
             IFS='.' read -r major minor patch <<< "${latest_tag:-0.0.0}"
             new_tag="${major}.${minor}.$((patch + 1))"
+            # major と minor は、ここを書き換えて上げる
+            new_tag="$(printf '%s\n' "$new_tag" "$MIN_VERSION" | sort -V | tail -n 1)"
             echo "新しいタグ: ${new_tag}"
 
             if [ -n "$(git ls-remote --tags origin "refs/tags/${new_tag}")" ]; then
