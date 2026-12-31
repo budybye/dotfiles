@@ -6,6 +6,7 @@
 "apt:avahi-daemon" = "latest"
 "apt:build-essential" = "latest"
 "apt:ca-certificates" = "latest"
+"apt:clang" = "latest" # Blood 言語の組み立てに要る (16 以上)
 "apt:cmake" = "latest"
 "apt:command-not-found" = "latest"
 "apt:curl" = "latest"
