@@ -1,5 +1,6 @@
 [dotfile_groups.ssh]
 root = "home-ssh"
+exclude = [".DS_Store", "**/.DS_Store"] # Finder が作る
 
 [dotfile_groups.ssh.entries]
 "~/.ssh/authorized_keys" = { mode = "copy", permissions = "0600" }

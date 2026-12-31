@@ -17,6 +17,8 @@ trap 'rm -rf "$tmp_root"' EXIT
 mkdir "$tmp_root/repo"
 tar -C "$repo" --exclude=.git --exclude=.jj --exclude='*.local.toml' -cf - . | tar -C "$tmp_root/repo" -xf -
 repo="$tmp_root/repo"
+# mise は、作業場所の上にある .config/mise も読む。HOME の下で動かすと、写しでなく本物の設定を試してしまう
+cd "$tmp_root"
 
 apply() { # apply <HOME> <MISE_ENV> <mise の引数...>
   local home_dir="$1" mise_env="$2"
@@ -105,3 +107,14 @@ if [ -n "$extra_files" ]; then
   fail "npmrc と authorized_keys 以外に実ファイルがある"
 fi
 echo "ok   ssh 構成"
+
+echo "== 3. Finder が checkout に .DS_Store を作っても、ずれにならない"
+ds_home="$tmp_root/ds"
+run_apply "$ds_home" "ssh,secrets"
+for d in "$repo"/home*/; do
+  find "$d" -type d -print | while read -r dir; do echo finder > "$dir/.DS_Store"; done
+done
+find "$ds_home" -type d -not -path '*/mise/*' -print | while read -r dir; do echo home > "$dir/.DS_Store"; done
+apply "$ds_home" "ssh,secrets" dot status --missing >"$tmp_root/ds.log" 2>&1 || { cat "$tmp_root/ds.log"; fail ".DS_Store をずれと言う"; }
+apply "$ds_home" "ssh,secrets" dot apply >"$tmp_root/ds.log" 2>&1 || { cat "$tmp_root/ds.log"; fail ".DS_Store があると適用が止まる"; }
+echo "ok   .DS_Store"
