@@ -18,6 +18,8 @@ description: dotfiles セキュリティ — 脅威モデルとレビューチ�
 | SSH の公開鍵 | `~/.ssh/authorized_keys` と `.pub` 3 件 | **repo** | commit した鍵をそのまま配る。GitHub の鍵を替えたら、`home-ssh/.ssh/` の該当 file も直して各マシンで適用する。Tern の remote も、つなぐ端末の鍵を接続先の `authorized_keys` に足す。一覧に無い鍵は次の適用で消える（`copy` で上書きされる）ので、端末の公開鍵 (`tern@…`) を先にここへ足し、手放した端末の行は消す。M2-5 より前からある Ubuntu のマシンは、先に `make init` を 1 回実行する (しないと、適用が確認待ちで止まることがある)。適用が成功するまで、古い鍵でログインできる |
 | CI / Docker | secrets、private key | **役割の境界** | `MISE_ENV` に `ssh` と `secrets` を入れない。復号は手で動かす task だけなので、暗号文のまま残る |
 
+`.age` は標準の age 形式なので、task が壊れても `age -d` で復号できる。新しいマシンでは passphrase を 5 回打つ。負担になったら fnox を検討する（1 回で済むが、5 件の登録し直しと新しい鍵が要る）。
+
 **原則:** `secrets/*.age` は passphrase 暗号、Mise direct-age は runtime env 専用。両者の passphrase/key は共用しない。
 
 ## 脅威モデル（要約）
@@ -62,6 +64,7 @@ description: dotfiles セキュリティ — 脅威モデルとレビューチ�
 - 平文の GitHub PAT がローカルの `.env` / `.devcontainer/.env` に残っている。失効・再発行は未実施（ユーザー作業）
 - 公開 Full / Slim image の既定パスワード `ubuntu` と `NOPASSWD:ALL`。image 側では未対処で、`make docker-run` / compose が `127.0.0.1` にのみ公開することでしのいでいる
 - 暗号化済み秘密鍵が公開リポジトリと過去の IPFS mirror に残り、安全性が passphrase の強度だけに依存する（ROADMAP M8-1）
+- Dev Container は `privileged` で動く。Docker in Docker に要る。手元の開発用に限る
 - グローバルの `env_file = '.env'` が、trust 確認なしで親ディレクトリの `.env` を読む
 
 ## 関連

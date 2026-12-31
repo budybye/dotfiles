@@ -63,6 +63,16 @@ CI やコンテナを環境変数で検出して、配る物を変えること�
 
 参照: [docs/directory.md](directory.md#配置ルール)
 
+### リンクが実ファイルに変わったとき
+
+別名で保存してから置き換えるプログラムは、リンクを実ファイルに変える。`make verify` が失敗し、`make apply` は上書きを拒んで止まる。
+
+- 編集を残す: `mise dot add <path>` で repo に取り込む
+- 編集を捨てる: 実ファイルを消して `make apply`
+- `make init` は `--force-dotfiles` を付けるので、確かめずに上書きする。先に差を見る
+
+リンクのまま書き込むプログラムもある（`gh auth switch`、`git config --global`、lazygit、pi）。checkout に差分が残り、同じ file が更新されていると `make update` の取り込みが止まる。差分を commit するか捨ててから更新する。
+
 ### .zshenv
 
 - `$HOME/.zshenv` に必ず配置する
@@ -82,6 +92,7 @@ CI やコンテナを環境変数で検出して、配る物を変えること�
 - mise の `auto_env` が `config.{macos,linux,windows}.toml` を選ぶ
 - hook は package を入れた後、`[bootstrap.files]` を書く前に動く。hook が読む file は hook の中で書く
 - `[bootstrap.apt.sources]` には template を書けない
+- project が自分の `MISE_ENV` や `.miserc.toml` を持つと、マシンの役割が置き換わり、役割の tool が「No version is set」で止まる。その project の `.miserc.local.toml` に、マシンの役割も書く
 
 参照: [miserc.toml](../mise-config/miserc.toml)
 
@@ -118,7 +129,7 @@ gh は認証トークンを**システムのキーリング**に保存する（m
 
 **サンドボックス化されたアプリで gh が未認証になる理由**: gh がキーリングに保存した認証情報は、**サンドボックス化されたアプリ**（App バンドル、別プロセス、Docker 等）からはアクセスできない。そのため、gh や GitHub API を内部で使うアプリ（例: emdash。現在は導入していない）は起動時に gh が未認証と判定され、GitHub 連携が失敗する。対処としては `GH_TOKEN` を環境変数で渡すか、`--insecure-storage` で `hosts.yml` にトークンを書き出す方法があるが、後者はセキュリティ上推奨されない。
 
-**hosts.yml の取り扱い**: symlink mode のため `~/.config/gh/hosts.yml` は repo の `home/.config/gh/hosts.yml` への symlink で、gh の書き込みはそのまま作業ツリーに入る（`gh auth switch` による `user:` の変更も同様）。`--insecure-storage` を使わなくても、キーリングが無い環境（Docker、CI、Multipass など）では gh が自動でプレーンテキスト保存にフォールバックする（[gh auth login](https://cli.github.com/manual/gh_auth_login) に記載）。`gh auth login --insecure-storage` 使用時や、このフォールバック時は OAuth トークンが `hosts.yml` にプレーンテキストで書き込まれるため、source tree に token が入りコミットすると漏洩リスクがある。当該ファイルを `.gitignore` に追加するか、chezmoi 管理から外すことを検討する。通常運用ではキーリングを使用し、`--insecure-storage` は避ける。キーリングの無い環境では `hosts.yml` を `git add` する前に差分でトークンの有無を確認する。
+**hosts.yml の取り扱い**: symlink mode のため `~/.config/gh/hosts.yml` は repo の `home/.config/gh/hosts.yml` への symlink で、gh の書き込みはそのまま作業ツリーに入る（`gh auth switch` による `user:` の変更も同様）。`--insecure-storage` を使わなくても、キーリングが無い環境（Docker、CI、Multipass など）では gh が自動でプレーンテキスト保存にフォールバックする（[gh auth login](https://cli.github.com/manual/gh_auth_login) に記載）。`gh auth login --insecure-storage` 使用時や、このフォールバック時は OAuth トークンが `hosts.yml` にプレーンテキストで書き込まれるため、source tree に token が入りコミットすると漏洩リスクがある。当該ファイルを `.gitignore` に追加するか、配置の対象から外すことを検討する。通常運用ではキーリングを使用し、`--insecure-storage` は避ける。キーリングの無い環境では `hosts.yml` を `git add` する前に差分でトークンの有無を確認する。
 
 参照: [gh auth login](https://cli.github.com/manual/gh_auth_login), [cli/cli#7023](https://github.com/cli/cli/pull/7023)
 

@@ -158,10 +158,45 @@ Files are symlinked into the home directory, so edits show up as changes in this
 
 `.chezmoiversion` (`99.0.0`) stays in the repository root so that a machine still on the old chezmoi setup stops instead of applying a tree it cannot read.
 
+## 設計の理由
+
+chezmoi から mise へ移したとき（2026-12）に決めたことのうち、設定やコードを見ても分からないもの。個々の設定の理由は、その file のコメントに書く。
+
+### なぜ mise だけにしたか
+
+chezmoi の symlink mode は、template、実行ファイル、暗号化ファイル、`private_` のファイルをコピーで置く。手元で直しても repo に反映されない。package、OS の設定、tool は既に mise が持っていて、chezmoi の script はその前後をつなぐだけだった。
+
+引き換えに、mise の不具合で配置、package、tool が同時に止まりうる。版を固定し、CI が通った版にだけ上げる。
+
+### マシンごとの差のつけ方
+
+上から順に選ぶ。template は最後の手段にする。mise の `template` も実ファイルを書くので、使うと編集が repo に戻らない。
+
+1. tool 自身の条件分岐（git の `includeIf`、ssh の `Match`、mpd の `include`）
+2. OS か役割の directory（`home-<名前>/`）
+3. mise の `variants`
+4. repo に入れない local ファイル
+5. template
+
+### 名前の制約
+
+- mise の設定の directory を `mise/` や `.config/mise/` にしない。mise が、この repo 自身の設定として読んでしまう
+- 役割に `debian`、`wsl`、`linux` などの名前を付けない。`auto_env` が使う名前で、`debian` は Ubuntu でも有効になる
+
+### 実ファイルで置く 2 件
+
+- `~/.config/npm/npmrc`: 各マシンの token が書き込まれる
+- `~/.ssh/authorized_keys`: repo の編集ミスで、SSH に入れなくなるのを防ぐ
+
+### 適用のしかた
+
+- `$HOME` から、`LC_ALL=C.UTF-8` で動かす（Makefile と `install.sh` がそうする）。mise は `ufw` の英語の表示を読むので、日本語の locale では firewall が毎回「ずれている」と判定される。`$HOME` から動かすのは、作業場所の `mise.toml` を混ぜないため
+- 収束は `mise dot status --missing` と `mise bootstrap plan --detailed-exitcode` の両方で見る。前者は package、file、service、firewall のずれを見ない
+
 ## Machine profile and GitHub identity
 
 - There is no hostname → profile map. Each machine saves its own `MISE_ENV`; the Linux GUI is installed only when it includes `gui`.
-- git / jj default to `budybye` in every environment, CI and containers included; `~/Developer/dayjobdoor` and `~/Developer/boborder` switch identity through git `includeIf` and jj `[[--scope]]`, with SSH Hosts `github-dayjobdoor` / `github-boborder`. gh `hosts.yml` lists `budybye`, `dayjobdoor` and `boborder` with active user `boborder`; switch with `gh auth switch`. ROADMAP wants `budybye` as the gh default account (still open: the tracked `hosts.yml` has `user: boborder`) and says the default account must not be chosen by a path-based `includeIf`; that already holds, because `includeIf` only applies the org identities under `~/Developer/{dayjobdoor,boborder}`. The `dayjobdoor` key pair is tracked like the other accounts: the public key (`id_ed25519_dayjobdoor.pub`) and the age-encrypted private key (`encrypted_private_id_ed25519_dayjobdoor.age`).
+- git / jj default to `budybye` in every environment, CI and containers included; `~/Developer/dayjobdoor` and `~/Developer/boborder` switch identity through git `includeIf` and jj `[[--scope]]`, with SSH Hosts `github-dayjobdoor` / `github-boborder`. gh `hosts.yml` lists `budybye`, `dayjobdoor` and `boborder` with active user `boborder`; switch with `gh auth switch`. ROADMAP wants `budybye` as the gh default account (still open: the tracked `hosts.yml` has `user: boborder`) and says the default account must not be chosen by a path-based `includeIf`; that already holds, because `includeIf` only applies the org identities under `~/Developer/{dayjobdoor,boborder}`. The `dayjobdoor` key pair is tracked like the other accounts: the public key (`id_ed25519_dayjobdoor.pub`) and the age-encrypted private key (`secrets/id_ed25519_dayjobdoor.age`).
 
 ## VCS boundaries
 

@@ -55,7 +55,6 @@ description: directory ファイル情報説明
 │   ├── tech.md                     # 技術スタック・正本
 │   ├── directory.md                # ディレクトリ構成・命名規則
 │   ├── security.md                 # セキュリティ・秘密情報
-│   ├── mise-migration.md           # chezmoi から mise への移行の設計（終わったら消す）
 │   ├── problems.md                 # 環境差分・注意点
 │   └── references.md               # 外部資料・参照リンク
 ├── DESIGN.md                       # ターミナルスタックのキーマップ設計

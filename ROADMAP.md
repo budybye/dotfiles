@@ -15,7 +15,7 @@ description: プロジェクトの目標・進捗・バージョン計画
 
 README.md と docs/ が運用・設計の正本です。
 
-実装手順と完了条件は本ファイルのマイルストーンに直接記録します。M2 の設計とコードだけは長いので、移行が終わるまで [docs/mise-migration.md](docs/mise-migration.md) に置きます。
+実装手順と完了条件は本ファイルのマイルストーンに直接記録します。M2 の設計文書は移行が終わったので消しました。残す決定は [docs/architecture.md](docs/architecture.md#設計の理由) にあります。
 
 ## 現在地
 
@@ -66,7 +66,7 @@ README.md と docs/ が運用・設計の正本です。
 
 ### M2: chezmoi から mise への移行
 
-chezmoi をなくし、package、OS 設定、tool、dotfiles、復号を mise だけで扱う。設計、コード、採点表、元の計画から変えた点は [docs/mise-migration.md](docs/mise-migration.md) に置く。
+chezmoi をなくし、package、OS 設定、tool、dotfiles、復号を mise だけで扱う。残した決定は [docs/architecture.md](docs/architecture.md#設計の理由) にある。設計、採点表、`cutover.sh` と `rollback.sh` を含む元の文書は `git show 0.8.213:docs/mise-migration.md` で読める。
 
 **狙い**: 設定を編集すると、そのまま repo の差分になる。版は repo だけが決める。失敗した適用は失敗として見える。1 コマンドで元に戻せる。
 
@@ -74,7 +74,7 @@ chezmoi をなくし、package、OS 設定、tool、dotfiles、復号を mise �
 | --- | --- | --- | --- | --- |
 | 0. 土台 | M2-1 | CI と既存の不具合。マシンは変わらない | `test.yaml` の全 job が成功し、`arbitre` が 0 で終わる | commit を revert |
 | 1. script | M2-2 〜 M2-5 | package、OS 設定、安全設定を mise の hook へ。自動更新と template をなくす。配置は chezmoi のまま | 全 job が成功し、M2-5 の確認が全て通る。採点が 25 点以上 | commit を revert し、`make init` |
-| 2. 配置 | M2-6 〜 M2-9 | 配置と復号を mise へ。chezmoi を消す | 全 job が成功し、VM で切替、巻き戻し、再切替が通る。採点が 28 点以上 | 設計文書の `rollback.sh` |
+| 2. 配置 | M2-6 〜 M2-9 | 配置と復号を mise へ。chezmoi を消す | 全 job が成功し、VM で切替、巻き戻し、再切替が通る。採点が 28 点以上 | 元の設計文書の `rollback.sh` |
 
 段階 1 で止めてもよい。script、package、安全設定が整い、chezmoi は配置だけを担う。
 
@@ -177,7 +177,7 @@ chezmoi をなくし、package、OS 設定、tool、dotfiles、復号を mise �
 
 #### M2-7: 復号を mise の task に移す (段階 2)
 
-- [ ] 切替前に、5 つの `.age` を自分の Mac で復号できるか確かめる。内容は出さず、今の file と hash を比べる
+- [x] 5 つの `.age` を自分の Mac で復号できるか確かめる。内容は出さず、今の file と hash を比べる (切替の後の 2026-12-31 に確かめ、5 つとも一致した)
 - [x] `secrets:unlock` と `secrets:seal` を作る。既存の file は変えない。`0600` で一時 file から rename し、端末が無ければ失敗する
 - [x] `home/key.txt.age` を消す。`age.key_file` を `~/.config/age/mise.txt` に移し、Claude の `settings.json` の拒否 path も合わせる
 - 完了条件: 試験用の暗号文で、既存 file が変わらず、誤った passphrase では何も残らない
@@ -199,7 +199,7 @@ chezmoi をなくし、package、OS 設定、tool、dotfiles、復号を mise �
 - [x] `mise-only` を `main` に入れる (`044e028a`、`0.8.212`)。切り替えていないマシンは他に無い。旧設定のマシンが見つかったら、`make update` をせずに先に切り替える。すると古い配置が消え、リンクが切れて shell が壊れる
 - [ ] Mac で `make update` が通ることを見る
 - [ ] 全マシンの切替から 2 週間たったら、`*.pre-mise` と `~/.config/chezmoi` を中身を見て消す (`key.txt` は平文の鍵)。chezmoi が残した `~/.config/vim/autoload/plug.vim` と `~/.config/ipfs/config` (秘密鍵を含む。この Mac には無い) も消す
-- [ ] 残す決定を `docs/architecture.md` と `docs/tech.md` に移し、[docs/mise-migration.md](docs/mise-migration.md) を消す
+- [x] 残す決定を `docs/architecture.md`、`docs/tech.md`、`docs/problems.md`、`docs/security.md` に移し、移行の設計文書を消す
 - すぐ戻す条件: `make verify` が失敗する、新しい shell が開かない、GitHub に SSH で入れない
 
 #### 以前の M2 で済んだこと
@@ -337,5 +337,4 @@ M2 の後に判断するもの:
 - [検証ガイド](docs/testing.md)
 - [技術スタック](docs/tech.md)
 - [セキュリティ](docs/security.md)
-- [chezmoi から mise への移行の設計](docs/mise-migration.md)
 - [ドキュメント](docs/)

@@ -40,7 +40,7 @@ description: 技術スタック パッケージ管理 ライブラリ説明
   - `minimum_release_age = "3d"`（公開から 3d 未満の版は採用しない。リリース日を返さない `http:` tool には効かない。`node` / `pi` / `oh-my-pi` / `viteplus` は除外）
   - mise 本体と tool は、各マシンでは自動更新しない。週 1 回の `bump.yaml`（手元では `mise run bump`）が版を上げる PR を作る。mise 本体の版は `config.toml` の `min_version` で、`soft` は毎週上がって警告だけ、`hard` より古いと全ての mise が止まる。`make init`、`make update`、`make apply` が `scripts/install-mise.sh` で `soft` の版に揃える
   - project の依存は `mdu`（`mise deps upgrade --minimum-release-age 3d`）で上げる。npm・pnpm・Bun・Yarn・uv・Cargo・Go・Bundler の lockfile に対応し、書き換えるのは lockfile だけで、導入はしない。`mdu npm --bump` で `package.json` の範囲も上げ、`--pr` で PR まで作る
-  - グローバルの `env_file = '.env'` を設定している（意図的）。cwd と全ての親ディレクトリの `.env` を読み（近い方が勝つ。`mise.toml` は不要）、全ての `[env]` の後に適用して上書きする。trust 確認も変数の絞り込みも無く、`LD_PRELOAD` / `NODE_OPTIONS` 等も通るため、clone した未信頼 repo の `.env` も自動で export される。cwd が `$HOME` 配下なら `~/.env`（`secrets/env.age` から `mise run secrets:unlock` が配置。age パスフレーズ暗号で公開 repo にあり、守るのはパスフレーズのみ）も読む。mise は dotenv を復号できない。トップレベルの `env_file` キーは deprecated（2027.4.0 で削除予定）だが `[settings]` の形式は対象外。`yes` は設定しない（未信頼の `mise.toml` を自動 trust してしまうため）。リポジトリ直下 `mise.toml` の `[env] _.file = '.env'` はコメントアウト中で何も足さない
+  - グローバルの `env_file = '.env'` を設定している（意図的）。cwd と全ての親ディレクトリの `.env` を読み（近い方が勝つ。`mise.toml` は不要）、全ての `[env]` の後に適用して上書きする。trust 確認も変数の絞り込みも無く、`LD_PRELOAD` / `NODE_OPTIONS` 等も通るため、clone した未信頼 repo の `.env` も自動で export される。cwd が `$HOME` 配下なら `~/.env`（`secrets/env.age` から `mise run secrets:unlock` が配置。age パスフレーズ暗号で公開 repo にあり、守るのはパスフレーズのみ）も読む。mise は dotenv を復号できない。トップレベルの `env_file` キーは deprecated（2027.4.0 で削除予定）だが `[settings]` の形式は対象外。project の `.env` が何もせずに効くことを優先し、次の 2 案は採らなかった（2026-12-29）: 承認制の `paranoid = ["env_files"]` は、`.env` を編集するたびに `mise trust` が要り、それまで mise 経由の tool が全て失敗する。`~/.env` だけを名指しで読む案は、project ごとに設定が要る。`yes` は設定しない（未信頼の `mise.toml` を自動 trust してしまうため）。リポジトリ直下 `mise.toml` の `[env] _.file = '.env'` はコメントアウト中で何も足さない
   - `activate_aggressive = false`（毎プロンプトで tool の PATH を先頭へ戻さない。venv 等が足した PATH を潰さないため）
   - 慣習的バージョンファイル（`.nvmrc` 等）は node / python / ruby / go のみ有効。`legacy_version_file` / `asdf_compat` は廃止済みで使わない
   - バックエンド: `cargo.binstall = true`、`pypi.uvx = true`、`npm.package_manager = "aube"`（依存まで lock できる）
@@ -62,7 +62,7 @@ description: 技術スタック パッケージ管理 ライブラリ説明
 - 設定: `mise-config/config.windows.toml`
 - 役割:
   - 使い方: repository を clone し、`MISE_CONFIG_DIR` をその `mise-config` にして `mise bootstrap` を実行する。設定ファイルは配らない
-- 配布 skill の一覧は `mise/agents.yaml`（`setup:skills` が、変わったときだけ入れる）。VS Code の設定は配らない（もう使わない。ROADMAP M2-6 で消す）
+- 配布 skill の一覧は `mise-config/agents.yaml`（`setup:skills` が、変わったときだけ入れる）。Windows には入れない
 
 ### Aqua（補助）
 
@@ -169,7 +169,7 @@ Mise で管理する主要な言語および関連ツール。
 
 ## 注意事項
 
-- 具体的な「どのツールが有効か」はコメントアウト状態も含め `mise/conf.d/tools.unix.toml` と `mise/config.<名前>.toml` を優先する
+- 具体的な「どのツールが有効か」はコメントアウト状態も含め `mise-config/conf.d/tools.unix.toml` と `mise-config/config.<名前>.toml` を優先する
 - README は概要のみを保持し、ツール一覧の重複列挙はしない
 - バージョンの厳密な固定値が必要な場合は、個別ファイル（`tools.unix.toml`, `aqua.yaml`）を更新する
 
