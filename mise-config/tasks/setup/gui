@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-#MISE description="Ubuntu だけの package、Wireshark と touchpad の権限、Electron の sandbox"
+#MISE description="フォント、Ubuntu だけの package、Wireshark と touchpad の権限、Electron の sandbox"
 set -euo pipefail
 sudo=""; if [ "$(id -u)" -ne 0 ]; then sudo="sudo"; fi
 
@@ -9,6 +9,29 @@ for p in ghostty xubuntu-wallpapers; do
     dpkg -s "$p" >/dev/null 2>&1 || $sudo env DEBIAN_FRONTEND=noninteractive apt-get install -y "$p"
   fi
 done
+
+# ghostty と zed の設定が使うフォント。中身を SHA-256 で確かめてから置く
+fonts="$HOME/.local/share/fonts"
+get() { # URL SHA-256 保存先
+  curl -fsSL --proto '=https' --retry 3 "$1" -o "$3"
+  echo "$2  $3" | sha256sum -c --quiet -
+}
+tmp="$(mktemp -d)"; trap 'rm -rf "$tmp"' EXIT
+mkdir -p "$fonts"
+if [ ! -d "$fonts/HackGen" ]; then
+  get https://github.com/yuru7/HackGen/releases/download/v2.10.0/HackGen_NF_v2.10.0.zip \
+    f8abd483d5edfad88a78ed511978f43c83b43c48e364aa29ebe4a68217474428 "$tmp/hackgen.zip"
+  unzip -q "$tmp/hackgen.zip" -d "$tmp"
+  mv "$tmp/HackGen_NF_v2.10.0" "$fonts/HackGen"
+fi
+while read -r sha name; do
+  [ ! -f "$fonts/$name" ] || continue
+  get "https://github.com/mjun0812/RobotoMonoJP/releases/download/v5.0.0/$name" "$sha" "$tmp/$name"
+  mv "$tmp/$name" "$fonts/$name"
+done <<'EOF'
+bbf1f2e4c9bab90650defb194b3e19cf6a96683427913927b9de2fa2e9ddcf2b RobotoMonoJP-Mono-Regular.ttf
+3fb460f52d2fc0aec0703abfb66afe5f2a5764fb838e581610ba16d052887260 RobotoMonoJP-Regular.ttf
+EOF
 
 # 既定では root しか capture できない。wireshark group に許す
 if ! getent group wireshark >/dev/null; then

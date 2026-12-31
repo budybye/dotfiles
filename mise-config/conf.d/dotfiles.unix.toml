@@ -18,3 +18,8 @@ exclude = [
 "~/.config/opencode/AGENTS.md" = { source = "../shared/AGENTS.md" }
 "~/.config/omp/profiles/god/agent/RULES.md" = { source = "../shared/AGENTS.md" }
 "~/.gemini/AGENTS.md" = { source = "../shared/AGENTS.md" }
+
+# commit で固定する。depth は付けない (付けると、警告だけ出て取得されない)
+[bootstrap.repos."~/.config/cheat/community"]
+url = "https://github.com/cheat/cheatsheets.git"
+ref = "36bdb99dcfadde210503d8c2dcf94b34ee950e1d"

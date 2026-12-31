@@ -55,6 +55,27 @@
 post-packages = "{{ mise_config_dir }}/tasks/setup/gui"
 
 # 署名鍵は fingerprint で固定する (https://brave.com/signing-keys)。鍵が変わると適用が止まる
+# WhiteSur の theme、icon、壁紙。commit で固定する。履歴が大きいので、中身は使う版だけ取る
+[bootstrap.repos."~/.local/share/themes/WhiteSur-gtk-theme"]
+url = "https://github.com/vinceliuice/WhiteSur-gtk-theme.git"
+ref = "d5782652d412137e26fb8ff55b55a5572e4c6995"
+filter = "blob:none"
+
+[bootstrap.repos."~/.local/share/themes/WhiteSur-gtk-theme-cinnamon-xfce"]
+url = "https://github.com/CoolAller/WhiteSur-gtk-theme-cinnamon-xfce.git"
+ref = "da784078a09d0c035b6ebfa9bc413a27ac164d4a"
+filter = "blob:none"
+
+[bootstrap.repos."~/.local/share/icons/WhiteSur-icon-theme"]
+url = "https://github.com/vinceliuice/WhiteSur-icon-theme.git"
+ref = "73d8040da51a9ed74e47c7366e7e9ff437601a5c"
+filter = "blob:none"
+
+[bootstrap.repos."~/.local/share/backgrounds/WhiteSur-wallpapers"]
+url = "https://github.com/vinceliuice/WhiteSur-wallpapers.git"
+ref = "5c1d7ca20b8de0a7efe443792c19e49277262e02"
+filter = "blob:none"
+
 [bootstrap.apt.sources.brave-browser]
 uris = "https://brave-browser-apt-release.s3.brave.com"
 suites = "stable"
