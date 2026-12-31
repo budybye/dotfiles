@@ -415,7 +415,7 @@ irm https://mise.run/powershell | iex
 
 ## 切替と巻き戻し
 
-M2-5 まで適用し、`pre-mise` の版にしたマシンで行う。2 つを HOME 直下に保存し、omp、Pi、editor を閉じてから `bash ~/cutover.sh` を実行する。自分の Mac は jj で管理しているので、版の切り替えは jj と git の両方に対応させた。
+M2-5 まで適用し、`pre-mise` の版にしたマシンで行う。2 つを HOME 直下に保存し、omp、Pi、editor を閉じてから `bash ~/cutover.sh` を実行する。自分の Mac は jj で管理しているので、版の切り替えは jj と git の両方に対応させた。`step 2` は `~/.local/share/chezmoi` を `~/dotfiles` へ移すため、そこにつながる git worktree や jj workspace は切れる。実機の切替は、余分な worktree / workspace を片付けた後に行う（git worktree を残した場合は `git -C ~/dotfiles worktree repair <path>...` で戻せる）。
 
 ### `cutover.sh`
 
