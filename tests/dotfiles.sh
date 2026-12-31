@@ -13,6 +13,11 @@ fi
 tmp_root="$(mktemp -d)"
 trap 'rm -rf "$tmp_root"' EXIT
 
+# このマシンの役割 (miserc.local.toml) を拾わないよう、写しで試す
+mkdir "$tmp_root/repo"
+tar -C "$repo" --exclude=.git --exclude=.jj --exclude='*.local.toml' -cf - . | tar -C "$tmp_root/repo" -xf -
+repo="$tmp_root/repo"
+
 apply() { # apply <HOME> <MISE_ENV> <mise の引数...>
   local home_dir="$1" mise_env="$2"
   shift 2
@@ -21,6 +26,7 @@ apply() { # apply <HOME> <MISE_ENV> <mise の引数...>
     XDG_CONFIG_HOME="$home_dir/.config" \
     XDG_DATA_HOME="$home_dir/.local/share" \
     XDG_CACHE_HOME="$home_dir/.cache" \
+    XDG_STATE_HOME="$home_dir/.local/state" \
     MISE_CONFIG_DIR="$home_dir/.config/mise" \
     MISE_YES=1 \
     ${mise_env:+MISE_ENV="$mise_env"} \
@@ -42,6 +48,7 @@ run_apply "$min_home"
 env -u MISE_ENV \
   HOME="$min_home" \
   XDG_CONFIG_HOME="$min_home/.config" \
+  XDG_STATE_HOME="$min_home/.local/state" \
   MISE_CONFIG_DIR="$min_home/.config/mise" \
   mise dot status --missing || fail "最小構成でずれがある"
 
@@ -64,6 +71,7 @@ run_apply "$ssh_home" "ssh"
 env -u MISE_ENV \
   HOME="$ssh_home" \
   XDG_CONFIG_HOME="$ssh_home/.config" \
+  XDG_STATE_HOME="$ssh_home/.local/state" \
   MISE_CONFIG_DIR="$ssh_home/.config/mise" \
   MISE_ENV="ssh" \
   mise dot status --missing || fail "ssh 構成でずれがある"
@@ -89,6 +97,7 @@ extra_files="$(find "$ssh_home" -maxdepth 6 -type f \
   ! -path "$ssh_home/.config/npm/npmrc" \
   ! -path "$ssh_home/.ssh/authorized_keys" \
   ! -path "$ssh_home/.local/share/mise/*" \
+  ! -path "$ssh_home/.local/state/mise/*" \
   ! -path "$ssh_home/.cache/*" \
   -print)"
 if [ -n "$extra_files" ]; then
