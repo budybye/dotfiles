@@ -29,7 +29,7 @@ description: dotfiles セキュリティ — 脅威モデルとレビューチ�
 | `secrets/*.age` の passphrase | シェル履歴・ログへの露出 | 対話入力（端末が無いと止まる）。環境変数・repo に保存しない |
 | Mise age identity | CI/Docker への混入 | `~/.config/age/mise.txt` を image/source に含めない |
 | SSH private key | パーミッション不備。暗号化済みの鍵（`secrets/id_*.age`。履歴には `key.txt.age` も残る）は公開リポジトリにあり、2026-12 までの履歴は IPFS にも pin されていたため、オフライン総当たりに晒され、漏えいしても履歴から撤回できない（ROADMAP の 1）。安全性は passphrase の強度だけに依存する。`ipfs` の設定はツリーから削除済みだが、旧 PrivKey は git 履歴と過去の IPFS mirror に残る | scrypt passphrase、`secrets:unlock` が `0600`（`.ssh` は `0700`）で置く |
-| GitHub token | ログ・image layer への混入。ローカルの `.env` / `.devcontainer/.env`（`.gitignore` 済み）に平文の GitHub PAT が残っている | CI の既存 token、local `gh` fallback。`ARG`/`ENV` に保存しない。PAT の失効・再発行は未実施（ユーザー作業） |
+| GitHub token | ログ・image layer への混入。ローカルの `~/.env` に平文の GitHub PAT が残っている | CI の既存 token、local `gh` fallback。`ARG`/`ENV` に保存しない。PAT の失効・再発行は未実施（ユーザー作業） |
 | devcontainer | ビルド時の秘密混入。公開 Full image の既定認証情報（`CMD ["ubuntu", "ubuntu", "yes"]` = パスワード `ubuntu`、`NOPASSWD:ALL`、`EXPOSE 3389`）。Slim image も同様に `CMD ["ubuntu", "ubuntu", "no"]` = パスワード `ubuntu`、`ubuntu` / 開発ユーザーに `NOPASSWD:ALL`、`EXPOSE 22`（`openssh-server` 入り）。第3引数が `no` でも sudoers で付与される | image の `MISE_ENV` に `ssh` を入れない、Dockerfile に secrets なし（BuildKit secret のみ）。既定パスワードは image 側では未対処で、`make docker-run` / compose は `127.0.0.1` にのみ公開する |
 | 外部アーカイブ | tag drift / API rate limit | age GitHub external を使用しない。cheat・WhiteSur ×4 は `[bootstrap.repos]` の commit、fonts は `setup:gui` の sha256 で固定する。`bump` の対象外なので、上げる時は中身の差分を見て手で書き換える |
 | mise 設定 | cwd より上位の `.env` や設定ファイルの混入 | `trusted_config_paths` は `~/dotfiles` のみ。グローバルの `env_file = '.env'` は設定している（`config/conf.d/settings.toml`。理由は [architecture](architecture.md#env-を確認なしで読む)）。cwd と全ての親ディレクトリの `.env` を trust 確認も変数の絞り込みも無しで読み、`LD_PRELOAD` / `NODE_OPTIONS` 等も export されるため、clone した未信頼 repo の `.env` が緩和なしで効く。`~/.env` は `mise run secrets:unlock` が `secrets/env.age`（age パスフレーズ暗号。公開リポジトリにあり、守るのはパスフレーズのみ）から配置し、mise は dotenv を復号できない。`yes` は設定しない（`paranoid` は無効）。リポジトリ直下 `mise.toml` の `[env] _.file = '.env'` はコメントアウト中 |
@@ -40,7 +40,7 @@ description: dotfiles セキュリティ — 脅威モデルとレビューチ�
 
 | # | 確認 | 方法 |
 |---|------|------|
-| S1 | `home*/` に平文秘密がない | `gitleaks git .` |
+| S1 | `home/` に平文秘密がない | `gitleaks git .` |
 | S2 | `secrets/*.age` が passphrase で復号できる | 空のフォルダを `TARGET_HOME` に渡して `mise run secrets:unlock` |
 | S3 | CI/Docker に秘密を配らない | `make test`（役割なしの HOME に `.ssh` が無いことを見る） |
 | S4 | Dockerfile に private key/token がない | Dockerfile / build log 確認 |
@@ -61,7 +61,7 @@ description: dotfiles セキュリティ — 脅威モデルとレビューチ�
 
 監査・レビューの正式な指摘一覧はまだ無い。当面は、上の脅威モデルが「未対処」と明記している項目を open として扱う。
 
-- 平文の GitHub PAT がローカルの `.env` / `.devcontainer/.env` に残っている。失効・再発行は未実施（ユーザー作業）
+- 平文の GitHub PAT がローカルの `~/.env` に残っている。失効・再発行は未実施（ユーザー作業）
 - 公開 Full / Slim image の既定パスワード `ubuntu` と `NOPASSWD:ALL`。image 側では未対処で、`make docker-run` / compose が `127.0.0.1` にのみ公開することでしのいでいる
 - 暗号化済み秘密鍵が公開リポジトリと過去の IPFS mirror に残り、安全性が passphrase の強度だけに依存する（ROADMAP の 1）
 - Dev Container は `privileged` で動く。Docker in Docker に要る。手元の開発用に限る

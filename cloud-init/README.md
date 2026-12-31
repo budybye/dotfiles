@@ -33,7 +33,7 @@ machine からは Mac の `/Users` が見えるが、**そこにある repo を�
 ```sh
 REPO=$PWD
 orb -m orb-dev -u root su "$USER" -s /bin/bash -c \
-  "mkdir -p ~/dotfiles && tar -C $REPO --exclude=.git --exclude=.jj --exclude=graphify-out --exclude=tmp --exclude=.env --exclude=.DS_Store -cf - . | tar -C ~/dotfiles -xf - && cd ~/dotfiles && SANDBOX=1 GITHUB_TOKEN=$MISE_GITHUB_TOKEN bash install.sh"
+  "mkdir -p ~/dotfiles && tar -C $REPO --exclude=.git --exclude=.jj --exclude=graphify-out --exclude=tmp --exclude=.env --exclude=.DS_Store -cf - . | tar -C ~/dotfiles -xf - && cd ~/dotfiles && GITHUB_TOKEN=$MISE_GITHUB_TOKEN bash install.sh"
 ```
 
 `GITHUB_TOKEN` が無いと、GitHub の API の回数制限で tool の導入が止まる。
