@@ -11,8 +11,6 @@ exclude = [
   "**/.DS_Store",
   ".chezmoi*",
   "key.txt.age",
-  ".config/Code/**",
-  ".config/Code",
 ]
 
 [dotfile_groups.home.entries]
