@@ -255,31 +255,33 @@ asset_pattern = "Ferdium-linux-{{ version }}-amd64.deb"
 asset_pattern = "Ferdium-linux-{{ version }}-arm64.deb"
 
 # release に digest が無いので、中身を確かめた SHA-256 を書く。版を上げるときは 3 か所を一緒に変える
-[tools."http:github-desktop"]
-version = "3.4.13"
-postinstall = '''
-export PATH=/usr/bin:/bin
-apps="$HOME/.local/share/applications"; icons="$HOME/.local/share/icons/hicolor"; mkdir -p "$apps" "$icons" "$MISE_TOOL_INSTALL_PATH/bin"
-cd "$MISE_TOOL_INSTALL_PATH"
-deb="$(ls | grep -m1 -i desktop)"
-dpkg-deb -x "$deb" root && rm -f "$deb"
-ln -sf ../root/usr/lib/github-desktop/github-desktop bin/github-desktop
-(cd root/usr/share/icons/hicolor; find . -type d -exec mkdir -p "$icons/{}" \;; cp -r . "$icons/")
-cat > "$apps/github-desktop.desktop" <<EOF
-[Desktop Entry]
-Type=Application
-Name=GitHub Desktop
-Exec=$HOME/.local/share/mise/shims/github-desktop %U
-Icon=github-desktop
-Terminal=false
-Categories=Development;RevisionControl;
-StartupWMClass=GitHub Desktop
-MimeType=x-scheme-handler/x-github-client;x-scheme-handler/x-github-desktop-auth;
-EOF
-'''
-[tools."http:github-desktop".platforms.linux-x64]
-url = "https://github.com/shiftkey/desktop/releases/download/release-{{ version }}-linux1/GitHubDesktop-linux-amd64-{{ version }}-linux1.deb"
-checksum = "sha256:8b5577761c7900cac2896b5fbc1d88f5aea48b6ce771437262be2a66ab38d987"
-[tools."http:github-desktop".platforms.linux-arm64]
-url = "https://github.com/shiftkey/desktop/releases/download/release-{{ version }}-linux1/GitHubDesktop-linux-arm64-{{ version }}-linux1.deb"
-checksum = "sha256:48de2ab44238abf00081f51a062339796c822b92abefb0ab4c7b08026bc471e5"
+# 削除推奨: もう使わない。Tern の Git で足りる
+# [tools."http:github-desktop"]
+# version = "3.4.13"
+# postinstall = '''
+# export PATH=/usr/bin:/bin
+# apps="$HOME/.local/share/applications"; icons="$HOME/.local/share/icons/hicolor"; mkdir -p "$apps" "$icons" "$MISE_TOOL_INSTALL_PATH/bin"
+# cd "$MISE_TOOL_INSTALL_PATH"
+# deb="$(ls | grep -m1 -i desktop)"
+# dpkg-deb -x "$deb" root && rm -f "$deb"
+# ln -sf ../root/usr/lib/github-desktop/github-desktop bin/github-desktop
+# (cd root/usr/share/icons/hicolor; find . -type d -exec mkdir -p "$icons/{}" \;; cp -r . "$icons/")
+# cat > "$apps/github-desktop.desktop" <<EOF
+
+# [Desktop Entry]
+# Type=Application
+# Name=GitHub Desktop
+# Exec=$HOME/.local/share/mise/shims/github-desktop %U
+# Icon=github-desktop
+# Terminal=false
+# Categories=Development;RevisionControl;
+# StartupWMClass=GitHub Desktop
+# MimeType=x-scheme-handler/x-github-client;x-scheme-handler/x-github-desktop-auth;
+# EOF
+# '''
+# [tools."http:github-desktop".platforms.linux-x64]
+# url = "https://github.com/shiftkey/desktop/releases/download/release-{{ version }}-linux1/GitHubDesktop-linux-amd64-{{ version }}-linux1.deb"
+# checksum = "sha256:8b5577761c7900cac2896b5fbc1d88f5aea48b6ce771437262be2a66ab38d987"
+# [tools."http:github-desktop".platforms.linux-arm64]
+# url = "https://github.com/shiftkey/desktop/releases/download/release-{{ version }}-linux1/GitHubDesktop-linux-arm64-{{ version }}-linux1.deb"
+# checksum = "sha256:48de2ab44238abf00081f51a062339796c822b92abefb0ab4c7b08026bc471e5"

@@ -14,8 +14,6 @@ exclude = [
 [dotfile_groups.home.entries]
 "~/.config/npm/npmrc" = { mode = "copy", permissions = "0600", create_if_missing = true }
 "~/.config/pi/agent/AGENTS.md" = { source = "../shared/AGENTS.md" }
-"~/.config/claude/CLAUDE.md" = { source = "../shared/AGENTS.md" }
-"~/.config/opencode/AGENTS.md" = { source = "../shared/AGENTS.md" }
 "~/.config/omp/profiles/god/agent/RULES.md" = { source = "../shared/AGENTS.md" }
 "~/.gemini/AGENTS.md" = { source = "../shared/AGENTS.md" }
 

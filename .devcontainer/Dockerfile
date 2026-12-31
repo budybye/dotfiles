@@ -65,8 +65,7 @@ USER root
 RUN set -eu; \
     for f in /usr/share/applications/brave-browser.desktop \
         /home/"${APP_USER}"/.local/share/applications/obsidian.desktop \
-        /home/"${APP_USER}"/.local/share/applications/ferdium.desktop \
-        /home/"${APP_USER}"/.local/share/applications/github-desktop.desktop; do \
+        /home/"${APP_USER}"/.local/share/applications/ferdium.desktop; do \
         sed -i -E 's/^(Exec=[^ ]+)/\1 --no-sandbox/' "$f"; \
         grep -q -- '--no-sandbox' "$f"; \
     done

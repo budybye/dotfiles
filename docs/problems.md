@@ -71,7 +71,7 @@ CI やコンテナを環境変数で検出して、配る物を変えること�
 - 編集を捨てる: 実ファイルを消して `make apply`
 - `make init` は `--force-dotfiles` を付けるので、確かめずに上書きする。先に差を見る
 
-リンクのまま書き込むプログラムもある（`gh auth switch`、`git config --global`、lazygit、pi）。checkout に差分が残り、同じ file が更新されていると `make update` の取り込みが止まる。差分を commit するか捨ててから更新する。
+リンクのまま書き込むプログラムもある（`gh auth switch`、`git config --global`、pi）。checkout に差分が残り、同じ file が更新されていると `make update` の取り込みが止まる。差分を commit するか捨ててから更新する。
 
 ### .zshenv
 
@@ -101,7 +101,7 @@ CI やコンテナを環境変数で検出して、配る物を変えること�
 | ツール/設定                 | 癖                                                                                                                                                                  | 対処例                                                                                                                    |
 | --------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------- |
 | zsh .profile 読み込み       | zsh では `source` が bash 由来の構文。`emulate sh -c "source ..."` で bash 互換モードにして読み込む                                                                 | [home/.config/zsh/.zprofile](../home/.config/zsh/.zprofile)                                   |
-| bash 非インタラクティブシェル（AI エージェント） | Claude Code 等の AI エージェントは bash をログインシェル（`bash --login -c "..."`）として起動するため `.profile` は読まれ、`.bash_profile` 経由で `.bashrc` も読まれる（`.bashrc` の早期終了 guard は無効化中）。ただし非対話 bash はエイリアスを展開しないため、エイリアスは使えない。フルコマンドを使うこと。pi は `shellCommandPrefix` で `.aliases` の alias を読み込む（`rm` / `cp` / `mv` を除く）。 | [pi settings](../home/.config/pi/agent/settings.json) |
+| bash 非インタラクティブシェル（AI エージェント） | omp や pi などの AI エージェントは bash をログインシェル（`bash --login -c "..."`）として起動するため `.profile` は読まれ、`.bash_profile` 経由で `.bashrc` も読まれる（`.bashrc` の早期終了 guard は無効化中）。ただし非対話 bash はエイリアスを展開しないため、エイリアスは使えない。フルコマンドを使うこと。pi は `shellCommandPrefix` で `.aliases` の alias を読み込む（`rm` / `cp` / `mv` を除く）。 | [pi settings](../home/.config/pi/agent/settings.json) |
 | 対話シェル判定              | Bash の `[ -z "$PS1" ]` は Zsh で誤動作する（PS1 が未設定の場合がある）。`[[ -o interactive ]]` を使用する                                                          | [home/.config/zsh/.zlogin](../home/.config/zsh/.zlogin)                                       |
 | dpkg                        | Linux (Debian/Ubuntu) 専用。macOS では存在しない。スクリプト内で `dpkg --print-architecture` を使う場合は、Linux 専用スクリプトに限定するかフォールバックを用意する | [setup:docker-repo](../mise-config/tasks/setup/docker-repo) |
 
@@ -110,7 +110,6 @@ CI やコンテナを環境変数で検出して、配る物を変えること�
 | ツール         | 癖                                                                                   | 備考                                                                                                  |
 | -------------- | ------------------------------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------- |
 | Starship       | OS ごとにアイコン定義が異なる（Windows, Linux 等）                                   | [home/.config/starship/starship.toml](../home/.config/starship/starship.toml)   |
-| Neovim         | Windows の VSCode 統合ターミナル向けの色設定がある                                   | [home/.config/nvim/colors/monokai.vim](../home/.config/nvim/colors/monokai.vim) |
 | Docker         | `ARCH` は `.profile` が `dpkg --print-architecture`（無ければ `uname -m`）で export する。WSL では dpkg が利用可能。同じ `.profile` が OrbStack / Docker Desktop / Podman のソケットを検出すると `DOCKER_HOST` / `DOCKER_CONTEXT` を export するため、新しいシェルでは `docker context use` より環境変数が優先される | [home/.profile](../home/.profile)                 |
 | Karabiner      | macOS 専用。`pbpaste` 等の macOS コマンドに依存する                                  | `home-macos/` に分離 |
 | fcitx5, Fusuma | Linux 専用。macOS では適用しない                                                      | `home-linux/` に分離 |
@@ -141,7 +140,7 @@ gh は認証トークンを**システムのキーリング**に保存する（m
 - [ ] アーキテクチャ依存のバイナリは `dpkg --print-architecture` と `uname -m` の両方に対応しているか
 - [ ] 一部のマシンだけに配る物を、役割（`MISE_ENV`）に分けたか
 - [ ] CI や Docker に配ってよい物か
-- [ ] 統合ターミナル（Cursor/VS Code）で自動起動するスクリプトは `TERM_PROGRAM` チェックを入れているか
+- [ ] エディタの統合ターミナルで自動起動するスクリプトは `TERM_PROGRAM` チェックを入れているか
 
 ## 関連ドキュメント
 

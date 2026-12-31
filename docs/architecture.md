@@ -172,7 +172,7 @@ chezmoi の symlink mode は、template、実行ファイル、暗号化ファ�
 
 上から順に選ぶ。template は最後の手段にする。mise の `template` も実ファイルを書くので、使うと編集が repo に戻らない。
 
-1. tool 自身の条件分岐（git の `includeIf`、ssh の `Match`、mpd の `include`）
+1. tool 自身の条件分岐（git の `includeIf`、ssh の `Match`）
 2. OS か役割の directory（`home-<名前>/`）
 3. mise の `variants`
 4. repo に入れない local ファイル

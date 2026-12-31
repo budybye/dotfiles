@@ -36,11 +36,14 @@
 "apt:make" = "latest"
 "apt:manpages-ja" = "latest"
 "apt:moreutils" = "latest"
-"apt:mpc" = "latest"
-"apt:mpd" = "latest"
+# 削除推奨: もう使わない
+# "apt:mpc" = "latest"
+# 削除推奨: もう使わない
+# "apt:mpd" = "latest"
 "apt:multitail" = "latest"
 "apt:ncdu" = "latest"
-"apt:ncmpcpp" = "latest"
+# 削除推奨: もう使わない
+# "apt:ncmpcpp" = "latest"
 "apt:net-tools" = "latest"
 "apt:nmap" = "latest"
 "apt:openssh-server" = "latest"
@@ -53,7 +56,8 @@
 "apt:tzdata" = "latest"
 "apt:ufw" = "latest"
 "apt:unzip" = "latest"
-"apt:vim" = "latest"
+# 削除推奨: もう使わない
+# "apt:vim" = "latest"
 "apt:wget" = "latest"
 "apt:xdotool" = "latest"
 "apt:xsel" = "latest"

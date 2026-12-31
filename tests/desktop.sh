@@ -53,7 +53,7 @@ echo "ok   session に日本語入力の変数がある"
 
 echo "== アプリ"
 display="$(in_host sh -c "tr '\\0' '\\n' </proc/$pid/environ" | sed -n 's/^DISPLAY=//p')"
-for app in brave-browser obsidian ferdium github-desktop dev.zed.Zed zen; do
+for app in brave-browser obsidian ferdium dev.zed.Zed zen; do
   in_host env DISPLAY="$display" bash -lc "gtk-launch $app >/tmp/$app.log 2>&1 &"
   case "$app" in brave-browser) p=brave ;; dev.zed.Zed) p=zed ;; *) p="$app" ;; esac
   sleep 12

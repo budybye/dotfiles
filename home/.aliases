@@ -62,14 +62,7 @@ if command -v gh >/dev/null 2>&1; then
   #alias gsh="gh repo view budybye/dotfiles --json ssh_url -q '.ssh_url'"
 fi
 
-# vim nvim
-if command -v nvim >/dev/null 2>&1; then
-  alias v="nvim"
-elif command -v vim >/dev/null 2>&1; then
-  alias v="vim"
-else
-  alias v='${EDITOR:-vi}'
-fi
+alias v='${EDITOR:-vi}'
 
 if command -v curl >/dev/null 2>&1; then
   # alias curl="curl -fsSL"   # オプション
@@ -204,22 +197,6 @@ if command -v herdr >/dev/null 2>&1; then
 fi
 
 
-
-# vscode vscodium cursor mac ubuntu arm64
-if command -v cursor >/dev/null 2>&1; then
-  alias co="cursor"
-elif [ -f "${HOME}/Applications/cursor" ]; then
-  alias co='${HOME}/Applications/cursor --no-sandbox'
-elif command -v codium >/dev/null 2>&1; then
-  alias co="codium"
-elif command -v code >/dev/null 2>&1; then
-  alias co="code"
-fi
-
-# vscode 拡張機能の差分を表示
-if command -v code >/dev/null 2>&1; then
-  alias vex='code --list-extensions | jq -R -s '"'"'split("\n")[:-1]'"'"' > tmp/extensions.json && diff tmp/extensions.json ${HOME}/.config/Code/extensions.json'
-fi
 
 # docker
 if command -v docker >/dev/null 2>&1; then
@@ -361,19 +338,6 @@ if command -v trans >/dev/null 2>&1; then
   # man curl | ja
   alias ja='trans -b -t ja'    # 任意の言語から日本語へ
   alias en='trans -b -t en'    # 任意の言語から英語へ
-fi
-
-if command -v mpd >/dev/null 2>&1 && [ -f "${HOME}/.config/mpd/mpd.conf" ]; then
-  alias mpdc='mpd ${HOME}/.config/mpd/mpd.conf'
-fi
-
-if command -v ncmpcpp >/dev/null 2>&1; then
-  # ncmpcppを起動して、mpdを再生する
-  function ncmp() {
-    mpd "${HOME}"/.config/mpd/mpd.conf && ncmpcpp
-  }
-  # 1 でplaylistを表示 enterで再生 2 でlyricsを表示 enterで再生
-  # https://pkgbuild.com/~jelle/ncmpcpp/
 fi
 
 if command -v warp-cli >/dev/null 2>&1; then

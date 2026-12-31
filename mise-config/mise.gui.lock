@@ -241,20 +241,6 @@ checksum_source = "mise-versions"
 url = "https://github.com/zen-browser/desktop/releases/download/1.28b/macos.mar"
 url_api = "https://api.github.com/repos/zen-browser/desktop/releases/assets/930903149"
 
-[[tools."http:github-desktop"]]
-version = "3.4.13"
-backend = "http:github-desktop"
-specifiers = ["3.4.13"]
-unsupported_platforms = ["macos-arm64"]
-
-[tools."http:github-desktop"."platforms.linux-arm64"]
-checksum = "sha256:48de2ab44238abf00081f51a062339796c822b92abefb0ab4c7b08026bc471e5"
-url = "https://github.com/shiftkey/desktop/releases/download/release-3.4.13-linux1/GitHubDesktop-linux-arm64-3.4.13-linux1.deb"
-
-[tools."http:github-desktop"."platforms.linux-x64"]
-checksum = "sha256:8b5577761c7900cac2896b5fbc1d88f5aea48b6ce771437262be2a66ab38d987"
-url = "https://github.com/shiftkey/desktop/releases/download/release-3.4.13-linux1/GitHubDesktop-linux-amd64-3.4.13-linux1.deb"
-
 [[tools."npm:@earendil-works/pi-roam"]]
 version = "1.12.0"
 aube = { path = "locks/mise.gui/npm-earendil-works-pi-roam/1.12.0", digest = "sha256:af3dc2467aef239a6b59da4e1315efd3e5b69a6af227246aaf9dcf432c7e5684" }

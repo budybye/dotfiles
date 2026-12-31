@@ -180,7 +180,8 @@ adopt = false
 "brew-cask:bitwarden" = "latest"
 "brew-cask:brave-browser" = "latest"
 "brew-cask:font-hackgen-nerd" = "latest"
-"brew-cask:ghostty" = "latest"
+# 削除推奨: もう使わない。端末は Tern
+# "brew-cask:ghostty" = "latest"
 "brew-cask:keyclu" = "latest"
 "brew-cask:obsidian" = "latest"
 "brew-cask:orbstack" = "latest"

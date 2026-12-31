@@ -13,7 +13,8 @@
 "brew-cask:blender" = "latest"
 "brew-cask:cloudflare-warp" = "latest"
 "brew-cask:ferdium" = "latest"
-"brew-cask:github" = "latest"
+# 削除推奨: もう使わない。Tern の Git で足りる
+# "brew-cask:github" = "latest"
 "brew-cask:multipass" = "latest"
 "brew-cask:nani" = "latest"
 "brew-cask:onyx" = "latest"

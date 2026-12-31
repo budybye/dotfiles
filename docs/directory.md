@@ -67,8 +67,8 @@ description: directory ファイル情報説明
 │   ├── .bash_profile / .bashrc     # Bash
 │   ├── .profile                    # 共通の環境変数
 │   └── .zshenv                     # ZDOTDIR を決める。残りの zsh 設定は .config/zsh/
-├── home-linux/                     # Linux だけ（fcitx5、fusuma、mpd）
-├── home-macos/                     # macOS だけ（cmux、karabiner、mpd、sol、applist）
+├── home-linux/                     # Linux だけ（fcitx5、fusuma）
+├── home-macos/                     # macOS だけ（cmux、karabiner、sol、applist）
 ├── home-rdp/                       # MISE_ENV に rdp があるマシンだけ（.xsession）
 ├── home-secrets/                   # MISE_ENV に secrets があるマシンだけ（omp の models.yml）
 ├── home-ssh/                       # MISE_ENV に ssh があるマシンだけ

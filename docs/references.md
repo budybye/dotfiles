@@ -13,7 +13,6 @@ description: ツール・ライブラリの公式ドキュメント・リポジ�
 - [ディレクトリ構成](directory.md)
 - [Mise 設定](../mise-config/conf.d/tools.unix.toml)
 - [Windows パッケージ定義](../mise-config/config.windows.toml)
-- [Aqua 設定](../home/.config/aquaproj-aqua/aqua.yaml)
 
 README は概要、`docs/` は詳細という責務分離を前提とします。
 
@@ -79,7 +78,6 @@ README は概要、`docs/` は詳細という責務分離を前提とします�
 - **APT**: [Debian APT Guide](https://wiki.debian.org/Apt) / [Ubuntu Package Management](https://documentation.ubuntu.com/server/how-to/software/package-management/)
   - 実設定: [mise-config/config.linux.toml](../mise-config/config.linux.toml)
 - **Aqua**: [公式ドキュメント](https://aquaproj.github.io/) / [GitHub](https://github.com/aquaproj/aqua)
-  - 実設定: [home/.config/aquaproj-aqua/aqua.yaml](../home/.config/aquaproj-aqua/aqua.yaml)
 - **Cargo**: [公式ドキュメント](https://doc.rust-lang.org/cargo/) / [Rust プロジェクト](https://github.com/rust-lang/cargo)
   - 実設定: [mise-config/conf.d/tools.unix.toml](../mise-config/conf.d/tools.unix.toml)（`cargo:` backend は現在コメントアウト、有効なのは `cargo-binstall` のみ）
 - **Claude Skills**: [Claude Code docs](https://docs.anthropic.com/en/docs/claude-code) / [Awesome Claude Code Subagents](https://github.com/VoltAgent/awesome-claude-code-subagents)
@@ -102,7 +100,7 @@ README は概要、`docs/` は詳細という責務分離を前提とします�
 ## アーカイブ参照（現行管理外を含む）
 
 以下は調査・将来候補・過去運用を含む拡張リンク集です。
-現行運用の正本は `docs/tech.md` と各設定ファイル（`mise/`, `aqua.yaml`）を参照してください。
+現行運用の正本は `docs/tech.md` と各設定ファイル（`mise-config/`）を参照してください。
 
 タグ運用:
 

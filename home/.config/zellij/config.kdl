@@ -1,2 +1,0 @@
-// zellij は不採用(2026-09-22、herdr に一本化)。既定キーマップで動作する。
-// 復帰する場合は jj で過去の config.kdl を復元、または ~/.config/zellij/config.kdl.bak-20260921 を参照。

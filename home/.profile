@@ -23,7 +23,7 @@ chmod 755 "${HOME}/.local/bin"
 export XDG_BIN_HOME="${HOME}/.local/bin"
 
 # パスを再設定 — mise shims 等を足し、非インタラクティブシェル（AI エージェント含む）でもツールを使えるようにする
-# 後段で aqua / bun / go / cargo / java を先頭に前置するので shims は先頭にならない（zsh は zprofile で並べ直す）
+# 後段で bun / go / cargo / java を先頭に前置するので shims は先頭にならない（zsh は zprofile で並べ直す）
 export PATH="${HOME}/.local/share/mise/shims:${HOME}/.local/bin:${HOME}/.local/share/cargo/bin:${HOME}/.local/share/go/bin:/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin:${PATH}"
 
 # sshディレクトリのパーミッションを700に設定
@@ -128,16 +128,8 @@ mkdir -p \
 # デフォルトのエディタを設定
 if command -v zed >/dev/null 2>&1; then
   export EDITOR="zed --wait"
-elif command -v cursor >/dev/null 2>&1; then
-  export EDITOR="cursor --wait"
-elif command -v code >/dev/null 2>&1; then
-  export EDITOR="code --wait"
-elif command -v codium >/dev/null 2>&1; then
-  export EDITOR="codium --wait"
-elif command -v nvim >/dev/null 2>&1; then
-  export EDITOR="nvim"
-elif command -v vim >/dev/null 2>&1; then
-  export EDITOR="vim"
+elif command -v micro >/dev/null 2>&1; then
+  export EDITOR="micro"
 else
   export EDITOR="${EDITOR:-vi}"
 fi
@@ -168,30 +160,6 @@ if command -v mise >/dev/null 2>&1; then
   export MISE_CACHE_DIR="${XDG_CACHE_HOME:-$HOME/.cache}/mise"
   # touch "${MISE_CONFIG_DIR}/shorthands.toml"
   # export MISE_SHORTHANDS_FILE="${MISE_CONFIG_DIR}/shorthands.toml"
-fi
-
-if command -v aqua >/dev/null 2>&1; then
-  mkdir -p "${XDG_CONFIG_HOME}/aquaproj-aqua" "${XDG_DATA_HOME}/aquaproj-aqua"
-  export PATH="${XDG_DATA_HOME:-${HOME}/.local/share}/aquaproj-aqua/bin:${PATH}"
-  export AQUA_GLOBAL_CONFIG="${AQUA_GLOBAL_CONFIG:-}:${XDG_CONFIG_HOME:-${HOME}/.config}/aquaproj-aqua/aqua.yaml"
-fi
-
-# VSCODE_PORTABLE は user-data まで portable 化するため使わず、拡張機能だけ Cursor と共有する
-if [ -d "${HOME}/.cursor/extensions" ]; then
-  export VSCODE_EXTENSIONS="${HOME}/.cursor/extensions"
-fi
-
-if command -v cursor >/dev/null 2>&1; then
-  mkdir -p "${XDG_CONFIG_HOME}/cursor"
-  export CURSOR_CONFIG_DIR="${XDG_CONFIG_HOME}/cursor"
-  # CURSOR_DATA_DIR は projects を移すが、cursor-agent の権限チェックは ~/.cursor/projects 固定のため使わない
-  # export CURSOR_API_KEY="${CURSOR_API_KEY:-}"
-fi
-
-# GUI 版や PATH 外インストールでは command -v が偽になるため、設定ディレクトリの存在でも判定する
-if command -v claude >/dev/null 2>&1 || [ -d "${XDG_CONFIG_HOME}/claude" ]; then
-  mkdir -p "${XDG_CONFIG_HOME}/claude"
-  export CLAUDE_CONFIG_DIR="${XDG_CONFIG_HOME}/claude"
 fi
 
 # mise 経由などで PATH に無くても、移行済みデータがあれば設定する
@@ -419,23 +387,12 @@ fi
 #     export PATH="${ANDROID_HOME}/bin:${PATH}"
 # fi
 
-# vim と nvim の設定
-if command -v vim >/dev/null 2>&1; then
-  mkdir -p "${XDG_CONFIG_HOME}/vim" "${XDG_CONFIG_HOME}/nvim" "${XDG_STATE_HOME}/vim"
-  export VIMINIT="let \$MYVIMRC = !has('nvim') ? '${XDG_CONFIG_HOME}/vim/vimrc' : '${XDG_CONFIG_HOME}/nvim/init.vim' | if !has('nvim') | set viminfofile=${XDG_STATE_HOME}/vim/viminfo | endif | source \$MYVIMRC"
-fi
-
 if command -v spacemacs >/dev/null 2>&1; then
   mkdir -p "${XDG_CONFIG_HOME}/spacemacs"
   export SPACEMACSDIR="${XDG_CONFIG_HOME}/spacemacs"
   if [ -f "${HOME}/.spacemacs" ]; then
     mv "${HOME}/.spacemacs" "${SPACEMACSDIR}/init.el"
   fi
-fi
-
-if command -v byobu >/dev/null 2>&1; then
-  mkdir -p "${XDG_CONFIG_HOME}/byobu"
-  export BYOBU_CONFIG_DIR="${XDG_CONFIG_HOME}/byobu"
 fi
 
 if command -v starship >/dev/null 2>&1; then
@@ -478,13 +435,6 @@ if command -v conan >/dev/null 2>&1; then
   export CONAN_HOME="${XDG_CONFIG_HOME}/conan"
 fi
 
-if command -v htop >/dev/null 2>&1; then
-  mkdir -p "${XDG_CONFIG_HOME}/htop"
-  if [ -f "${HOME}/.htoprc" ]; then
-    mv "${HOME}/.htoprc" "${XDG_CONFIG_HOME}/htop/htoprc"
-  fi
-fi
-
 if command -v curl >/dev/null 2>&1; then
   if [ -f "${HOME}/.curlrc" ]; then
     mv "${HOME}/.curlrc" "${XDG_CONFIG_HOME}/.curlrc"
@@ -494,28 +444,6 @@ fi
 if command -v ghq >/dev/null 2>&1; then
   mkdir -p "${XDG_DATA_HOME}/ghq"
   export GHQ_ROOT="${XDG_DATA_HOME}/ghq"
-fi
-
-if command -v mpd >/dev/null 2>&1; then
-  mkdir -p "${XDG_CONFIG_HOME}/mpd/playlists"
-  touch "${XDG_CONFIG_HOME}/mpd/mpd.conf"
-  touch "${XDG_CONFIG_HOME}/mpd/mpd.db"
-  touch "${XDG_CONFIG_HOME}/mpd/mpd.log"
-  touch "${XDG_CONFIG_HOME}/mpd/mpd.pid"
-  mkdir -p "${XDG_DATA_HOME}/mpd"
-  touch "${XDG_DATA_HOME}/mpd/state"
-  export MPD_HOST="127.0.0.1"
-  export MPD_PORT="6600"
-  # プロセスが実行されていなければ起動する
-  if ! pgrep -x mpd >/dev/null 2>&1; then
-    mpd "${HOME}/.config/mpd/mpd.conf" >/dev/null 2>&1
-  fi
-fi
-
-if command -v ncmpcpp >/dev/null 2>&1; then
-  mkdir -p "${XDG_CONFIG_HOME}/ncmpcpp"
-  export NCMPCPP_CONFIG_DIR="${XDG_CONFIG_HOME}/ncmpcpp"
-  mkdir -p "${XDG_MUSIC_DIR}/lyrics"
 fi
 
 if command -v sampler >/dev/null 2>&1; then
@@ -530,17 +458,6 @@ if command -v aws >/dev/null 2>&1; then
   export AWS_SHARED_CREDENTIALS_FILE="${XDG_CONFIG_HOME}/aws/credentials"
   touch "${XDG_CONFIG_HOME}/aws/config"
   export AWS_CONFIG_FILE="${XDG_CONFIG_HOME}/aws/config"
-fi
-
-if command -v opencode >/dev/null 2>&1; then
-  mkdir -p "${XDG_CONFIG_HOME}/opencode"
-  export OPENCODE_CONFIG_DIR="${XDG_CONFIG_HOME}/opencode"
-  touch "${OPENCODE_CONFIG_DIR}/opencode.jsonc"
-  export OPENCODE_CONFIG="${OPENCODE_CONFIG_DIR}/opencode.jsonc"
-fi
-
-if command -v cursor-agent >/dev/null 2>&1; then
-  export CURSOR_API_KEY="${CURSOR_API_KEY:-}"
 fi
 
 if command -v vp >/dev/null 2>&1; then

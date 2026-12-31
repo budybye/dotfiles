@@ -59,7 +59,7 @@ description: 要件定義書
 ## ツール要件
 
 このシステムで管理・使用するツールの要件定義です。
-参照の温度感は [参考文献](./references.md) の `active / optional / legacy` タグを補助情報として使い、採用要件の正本は本書と [技術スタック](./tech.md)、および設定ファイル（`mise-config/`、`home/.config/aquaproj-aqua/aqua.yaml`）とします。
+参照の温度感は [参考文献](./references.md) の `active / optional / legacy` タグを補助情報として使い、採用要件の正本は本書と [技術スタック](./tech.md)、および設定ファイル（`mise-config/`）とします。
 
 ### コアツール要件
 
@@ -77,16 +77,11 @@ description: 要件定義書
 | Homebrew       |  ✅   |    ❌     |    ❌     |            |      |
 | Mise           | curl  |   curl    |   curl    |            |      |
 | Age            | mise  |   mise    |   mise    |            |      |
-| Aqua CLI       | mise  |   mise    |   mise    |            |      |
 
 ### CLI ツール要件
 
 | ツール     | macOS | Ubuntu | Docker | PowerShell | WSL2 |
 | ---------- | :---: | :----: | :----: | :--------: | :--: |
-| Vim        |   —   |  apt   |  apt   |            |      |
-| Aqua       | mise  |  mise  |  mise  |            |      |
-| MPD        |   —   |  apt   |  apt   |            |      |
-| Ncmpcpp    |   —   |  apt   |  apt   |            |      |
 | fcitx5     |  ❌   |  apt   |  apt   |            |      |
 | fastfetch  | mise  |  mise  |  mise  |            |      |
 | shellcheck | mise  |  mise  |  mise  |            |      |
@@ -126,11 +121,7 @@ description: 要件定義書
 | ------------------ | :---: | :------: | :------: | :--------: | :--: |
 | Xfce4              |  ❌   |   apt    |   apt    |            |      |
 | Xrdp               |  ❌   |   apt    |   apt    |            |      |
-| VSCode             |  —    |    ❌    |    —     |            |      |
 | VSCodium           |  ❌   |    —     |    —     |            |      |
-| Cursor             |  —    |    —     |    —     |            |      |
-| GitHub Desktop     | brew  |   deb    |   deb    |            |      |
-| Tabby              |  —    |    —     |    —     |            |      |
 | Brave              | brew  |   apt    |   apt    |            |      |
 | Cloudflare Warp    | brew  |    —     |    —     |            |      |
 | Wireshark          | brew  |   apt    |   apt    |            |      |
@@ -147,7 +138,6 @@ description: 要件定義書
 - **Ubuntu/Debian**: APT を使用（Snap は未使用）
 - **ランタイム管理**: Mise（Node.js、Python、Go など）を使用
 - **Rust ツール**: Cargo または Mise を優先し、必要時に Homebrew/APT を使用
-- **宣言的CLI管理**: Aqua CLI でクロスプラットフォーム配布を管理
 - **バージョン固定**: ほぼ全て `latest`。`lockfile = true` で、版は repository の `mise.lock`、`mise.gui.lock`、`locks/` で決まり、週 1 回の PR で上がる（詳細は [技術スタック](./tech.md)）
 
 ## 関連ドキュメント

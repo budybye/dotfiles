@@ -4,13 +4,12 @@ set -euo pipefail
 sudo=""; if [ "$(id -u)" -ne 0 ]; then sudo="sudo"; fi
 
 # Debian には無い
-for p in ghostty xubuntu-wallpapers; do
-  if apt-cache show "$p" >/dev/null 2>&1; then
-    dpkg -s "$p" >/dev/null 2>&1 || $sudo env DEBIAN_FRONTEND=noninteractive apt-get install -y "$p"
-  fi
-done
+# 削除推奨: ghostty はもう使わない
+if apt-cache show xubuntu-wallpapers >/dev/null 2>&1 && ! dpkg -s xubuntu-wallpapers >/dev/null 2>&1; then
+  $sudo env DEBIAN_FRONTEND=noninteractive apt-get install -y xubuntu-wallpapers
+fi
 
-# ghostty と zed の設定が使うフォント。中身を SHA-256 で確かめてから置く
+# zed の設定が使うフォント。中身を SHA-256 で確かめてから置く
 fonts="$HOME/.local/share/fonts"
 get() { # URL SHA-256 保存先
   curl -fsSL --proto '=https' --retry 3 "$1" -o "$3"
@@ -59,10 +58,6 @@ profile dotfiles-ferdium @{HOME}/.local/share/mise/installs/github-ferdium-ferdi
 }
 
 profile dotfiles-zen @{HOME}/.local/share/mise/installs/github-zen-browser-desktop/*/zen{,-bin} flags=(unconfined) {
-  userns,
-}
-
-profile dotfiles-github-desktop @{HOME}/.local/share/mise/installs/http-github-desktop/*/root/usr/lib/github-desktop/github-desktop flags=(unconfined) {
   userns,
 }
 EOF

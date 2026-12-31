@@ -9,17 +9,15 @@ description: 技術スタック パッケージ管理 ライブラリ説明
 - このファイルは「実際に使っている技術と管理元」を記載する
 - 詳細な手順と文書索引は `../README.md`、参照リンク集は `references.md` に集約する
 - `references.md` のタグ（`active` / `optional` / `legacy`）は参照の温度感を示す補助情報で、採用判断の正本は本ファイルと設定ファイルに置く
-- source of truth は次の4つ
+- source of truth は次の3つ
   - `mise-config/conf.d/tools.unix.toml`（ツール定義）
   - `mise-config/conf.d/settings.toml`（mise 設定）
   - `mise-config/config.{macos,appstore,linux,gui,docker,rdp,server,windows}.toml`（`mise bootstrap`: package と OS の設定）
-  - `home/.config/aquaproj-aqua/aqua.yaml`
 
 ## コア技術
 
 - **Mise**: dotfiles の配置、OS のパッケージと設定、言語ランタイムと CLI の統合管理
 - **Homebrew / APT / Winget**: OS のパッケージ管理。全て `mise bootstrap` が入れる
-- **Aqua**: 宣言的な追加 CLI 管理
 - **Cargo / npm / Go / Python**: 言語別 CLI 配布
 
 ## 対応 OS・プラットフォーム
@@ -33,7 +31,7 @@ description: 技術スタック パッケージ管理 ライブラリ説明
 
 ### Mise（主軸）
 
-- **ツール定義**: `mise-config/conf.d/tools.unix.toml`（数は `mise ls`。コメントアウト行は再有効化用に残す。macOS で動かない `ttyd` / `fish-shell` は `os = ["linux"]` で Linux のみ）
+- **ツール定義**: `mise-config/conf.d/tools.unix.toml`（数は `mise ls`。コメントアウト行は再有効化用に残す。macOS で動かない `ttyd` は `os = ["linux"]` で Linux のみ）
 - **設定**: `mise-config/conf.d/settings.toml`。`config.toml` は `min_version` と shell alias
 - **運用**:
   - ほぼ全て `latest` 指定。`lockfile = true`（`~/.config/mise/mise.lock` は `mise-config/mise.lock` への symlink で、pipx 系と npm 系の依存は隣の `locks/` に入る。新規マシン・CI・Docker も lock の版を入れ、checksum があるものは照合する。対象は `lockfile_platforms` の macOS arm64 / Linux x64・arm64。自動更新や `mise up` はリポジトリの差分になるので commit する）
@@ -76,16 +74,6 @@ mise bootstrap -y
 
 - 配布 skill の一覧は `mise-config/agents.yaml`（`setup:skills` が、変わったときだけ入れる）。Windows には入れない
 
-### Aqua（補助）
-
-- **設定ファイル**: `home/.config/aquaproj-aqua/aqua.yaml`
-- **役割**: 宣言的な追加 CLI 配布管理
-- **現在の定義**:
-  - `b3nj5m1n/xdg-ninja@v0.2.0.2` (XDG Base Directory チェックツール)
-- **特徴**:
-  - checksum 検証は `aqua.yaml` 内でコメントアウトされており、現在は無効
-  - 現在は少数のツールだが、将来の拡張を見込む
-
 ## 実際に利用している主要カテゴリ
 
 ### シェル・ターミナル
@@ -94,7 +82,6 @@ mise bootstrap -y
 - **bash**（互換用）
 - **starship**（プロンプト）
 - **sheldon**（zsh プラグインマネージャー）
-- **zellij**（ターミナルマルチプレクサ。不採用。設定だけ残す）
 - **herdr**（ターミナルマルチプレクサ。要るときに `herdr` で起動する。shell からの自動起動は 2026-12-29 に廃止）
 - **atuin**（シェル履歴）
 - **zoxide**（スマート cd）
@@ -104,18 +91,17 @@ mise bootstrap -y
 - **rg**（ripgrep）
 - **lsd**（ls 拡張）
 - **bottom**（システムモニタ）
-- **ghostty / ratty**（ターミナルエミュレータ。ghostty は macOS の cask と Ubuntu の apt、ratty は `tools.unix.toml`）
-- **fish**（Linux のみ。`tools.unix.toml` で `os = ["linux"]`）
+- **Tern**（ターミナル。macOS の cask `stencil-tern`）
+- **ratty**（ターミナルエミュレータ。`tools.unix.toml`）
 
 ### 開発・CI/CD
 
 - **git / gh / ghq**
 - **jj / jjui / jj-starship**（Jujutsu バージョン管理）
 - **delta**（diff ビューア）
-- **lazygit / lazydocker**（TUI）
+- **lazydocker**（TUI）
 - **git-lfs**（`git/config` の `filter "lfs"` が使う。mise で管理）
 - **docker / devcontainer-cli**
-- **act**（GitHub Actions ローカル実行）
 - **task**（Taskfile / make 代替。導入のみで `Taskfile.yml` は無く、実体は Makefile）
 - **pre-commit**
 - **pi / oh-my-pi（omp）**（コーディングエージェント。設定は `home/.config/pi/`・`omp/`）
@@ -176,14 +162,14 @@ Mise で管理する主要な言語および関連ツール。
 - **ネットワーク**: xh, hurl, curl（システム）
 - **ストレージ**: rclone, sqlite
 - **ビルド**: ninja, conan
-- **開発補助**: just, ast-grep, hyperfine, lychee, hadolint, pandoc, ffmpeg, neovim, micro, yazi, cheat
-- **その他**: dust, scooter, fastfetch, checkmake, cowsay, topgrade, yt-dlp, mpv（`github:mpv-player/mpv` の公式 macOS ビルド。conda 版は Lua がなく yt-dlp で再生できない）, termshark, wtf
+- **開発補助**: just, ast-grep, hyperfine, lychee, hadolint, pandoc, ffmpeg, micro, yazi, cheat
+- **その他**: dust, scooter, fastfetch, checkmake, cowsay, topgrade, yt-dlp, mpv（`github:mpv-player/mpv` の公式 macOS ビルド。conda 版は Lua がなく yt-dlp で再生できない）, wtf
 
 ## 注意事項
 
 - 具体的な「どのツールが有効か」はコメントアウト状態も含め `mise-config/conf.d/tools.unix.toml` と `mise-config/config.<名前>.toml` を優先する
 - README は概要のみを保持し、ツール一覧の重複列挙はしない
-- バージョンの厳密な固定値が必要な場合は、個別ファイル（`tools.unix.toml`, `aqua.yaml`）を更新する
+- バージョンの厳密な固定値が必要な場合は、個別ファイル（`tools.unix.toml`）を更新する
 
 ## 関連ドキュメント
 
@@ -200,4 +186,4 @@ Mise で管理する主要な言語および関連ツール。
 - キーバインドは各アプリ設定と [DESIGN.md](../DESIGN.md)（キー所有権と配色の表）を正本とし、terminal → multiplexer → shell の順で競合を解消する。
 - skill manager は一つを project owner にし、複数 manager に同名 skill を登録しない。認証情報は lock/report に保存しない。
 
-ツール・package の実値は Mise / Aqua の設定ファイルを参照する。
+ツール・package の実値は mise の設定ファイルを参照する。
