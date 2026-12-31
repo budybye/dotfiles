@@ -2777,29 +2777,6 @@ url = "https://github.com/cargo-bins/cargo-binstall/releases/download/v1.31.0/ca
 url_api = "https://api.github.com/repos/cargo-bins/cargo-binstall/releases/assets/911788717"
 provenance = "github-attestations"
 
-[[tools.cfssl]]
-version = "1.7.2"
-backend = "aqua:cloudflare/cfssl/cfssl"
-specifiers = ["latest"]
-
-[tools.cfssl."platforms.linux-arm64"]
-checksum = "sha256:2cac637448ff67eb4d81a8305ada466fa5fb14c4ec1eef6d31794722c3f1860c"
-checksum_source = "mise-versions"
-url = "https://github.com/cloudflare/cfssl/releases/download/v1.7.2/cfssl_1.7.2_linux_arm64"
-url_api = "https://api.github.com/repos/cloudflare/cfssl/releases/assets/768819745"
-
-[tools.cfssl."platforms.linux-x64"]
-checksum = "sha256:1b48416f782180ba3b9bb5ac5be2612a430008d0455a108149db26b0a94ad200"
-checksum_source = "mise-versions"
-url = "https://github.com/cloudflare/cfssl/releases/download/v1.7.2/cfssl_1.7.2_linux_amd64"
-url_api = "https://api.github.com/repos/cloudflare/cfssl/releases/assets/768819453"
-
-[tools.cfssl."platforms.macos-arm64"]
-checksum = "sha256:ca2c769179bd3034d40c7fb1a7d632a684274aa4cc85e6e74b2703e68e1713b7"
-checksum_source = "mise-versions"
-url = "https://github.com/cloudflare/cfssl/releases/download/v1.7.2/cfssl_1.7.2_darwin_arm64"
-url_api = "https://api.github.com/repos/cloudflare/cfssl/releases/assets/768819623"
-
 [[tools.checkmake]]
 version = "0.3.2"
 backend = "aqua:checkmake/checkmake"
@@ -2851,29 +2828,6 @@ checksum = "sha256:9a01239dc2fbdb1af4b7ea7230db612069ae2e6a2ca4466ee70e18b04b715
 checksum_source = "mise-versions"
 url = "https://github.com/cloudflare/cloudflared/releases/download/2026.12.2/cloudflared-darwin-arm64.tgz"
 url_api = "https://api.github.com/repos/cloudflare/cloudflared/releases/assets/896956640"
-
-[[tools.cmdx]]
-version = "2.0.4"
-backend = "aqua:suzuki-shunsuke/cmdx"
-specifiers = ["latest"]
-
-[tools.cmdx."platforms.linux-arm64"]
-checksum = "sha256:eabb0e880bca5c14f312c84d55e1a03fe4e61f27903bc2e5431f083133c77ef4"
-url = "https://github.com/suzuki-shunsuke/cmdx/releases/download/v2.0.4/cmdx_linux_arm64.tar.gz"
-url_api = "https://api.github.com/repos/suzuki-shunsuke/cmdx/releases/assets/901655184"
-provenance = "github-attestations"
-
-[tools.cmdx."platforms.linux-x64"]
-checksum = "sha256:24ffa2dedabf890c6ed288dfb1b5f8e61fcd398f5247af01ca4f36b7bd2d9cc2"
-url = "https://github.com/suzuki-shunsuke/cmdx/releases/download/v2.0.4/cmdx_linux_amd64.tar.gz"
-url_api = "https://api.github.com/repos/suzuki-shunsuke/cmdx/releases/assets/901655168"
-provenance = "github-attestations"
-
-[tools.cmdx."platforms.macos-arm64"]
-checksum = "sha256:a57ba7289bedf8dab29df6216dea1bf7d988ac38cd3b3b0f4f22340fc9cb53f3"
-url = "https://github.com/suzuki-shunsuke/cmdx/releases/download/v2.0.4/cmdx_darwin_arm64.tar.gz"
-url_api = "https://api.github.com/repos/suzuki-shunsuke/cmdx/releases/assets/901655106"
-provenance = "github-attestations"
 
 [[tools.conan]]
 version = "2.36.0"
@@ -3960,29 +3914,6 @@ checksum_source = "mise-versions"
 url = "https://github.com/ankitpokhrel/jira-cli/releases/download/v1.7.0/jira_1.7.0_macOS_arm64.tar.gz"
 url_api = "https://api.github.com/repos/ankitpokhrel/jira-cli/releases/assets/288071451"
 
-[[tools."github:asciinema/asciinema"]]
-version = "3.2.1"
-backend = "github:asciinema/asciinema"
-specifiers = ["latest"]
-
-[tools."github:asciinema/asciinema"."platforms.linux-arm64"]
-checksum = "sha256:b516a6d896844c0ffbc96e0a55afe4cbcc79216abde0fc64fdda4e39bee421ea"
-checksum_source = "mise-versions"
-url = "https://github.com/asciinema/asciinema/releases/download/v3.2.1/asciinema-aarch64-unknown-linux-gnu"
-url_api = "https://api.github.com/repos/asciinema/asciinema/releases/assets/449290064"
-
-[tools."github:asciinema/asciinema"."platforms.linux-x64"]
-checksum = "sha256:1b405bbda565b33c3c4718de67fedc3535580603c0694b1ff3fb04f363430a20"
-checksum_source = "mise-versions"
-url = "https://github.com/asciinema/asciinema/releases/download/v3.2.1/asciinema-x86_64-unknown-linux-gnu"
-url_api = "https://api.github.com/repos/asciinema/asciinema/releases/assets/449289226"
-
-[tools."github:asciinema/asciinema"."platforms.macos-arm64"]
-checksum = "sha256:1f0c76da7855601df93e5dccdf69b7c683b81beff1411e38b3802de1f5fc7a1c"
-checksum_source = "mise-versions"
-url = "https://github.com/asciinema/asciinema/releases/download/v3.2.1/asciinema-aarch64-apple-darwin"
-url_api = "https://api.github.com/repos/asciinema/asciinema/releases/assets/449290357"
-
 [[tools."github:boborder/lazyxrp"]]
 version = "0.13.1"
 backend = "github:boborder/lazyxrp"
@@ -4050,28 +3981,6 @@ checksum_source = "mise-versions"
 url = "https://github.com/dmmulroy/jj-starship/releases/download/v0.7.4/jj-starship-aarch64-apple-darwin.tar.gz"
 url_api = "https://api.github.com/repos/dmmulroy/jj-starship/releases/assets/544520558"
 
-[[tools."github:fatedier/frp"]]
-version = "0.72.1"
-backend = "github:fatedier/frp"
-specifiers = ["latest"]
-
-[tools."github:fatedier/frp"."platforms.linux-arm64"]
-checksum = "sha256:3e871c34999cc25a20078fe3ccd3e58c6bdd339abe7a07320c5431cb08f0ce2d"
-checksum_source = "mise-versions"
-url = "https://github.com/fatedier/frp/releases/download/v0.72.1/frp_0.72.1_linux_arm64.tar.gz"
-url_api = "https://api.github.com/repos/fatedier/frp/releases/assets/866174521"
-
-[tools."github:fatedier/frp"."platforms.linux-x64"]
-checksum = "sha256:2cd1ea94ad059d457d52a74a5346fa7807ed196187405e834f5547df20ee4394"
-checksum_source = "mise-versions"
-url = "https://github.com/fatedier/frp/releases/download/v0.72.1/frp_0.72.1_linux_amd64.tar.gz"
-url_api = "https://api.github.com/repos/fatedier/frp/releases/assets/866174640"
-
-[tools."github:fatedier/frp"."platforms.macos-arm64"]
-checksum = "sha256:05b04f1b23ada78c1bd683f510914e4631e8726a3c069a2ab0327600b0aea6cc"
-url = "https://github.com/fatedier/frp/releases/download/v0.72.1/frp_0.72.1_darwin_arm64.tar.gz"
-url_api = "https://api.github.com/repos/fatedier/frp/releases/assets/866174469"
-
 [[tools."github:gleam-lang/gleam"]]
 version = "1.19.2"
 backend = "github:gleam-lang/gleam"
@@ -4116,52 +4025,6 @@ url_api = "https://api.github.com/repos/iOfficeAI/OfficeCLI/releases/assets/9454
 checksum = "sha256:1853bbdd313d5b01854ace3a92bccf460f6c9e22290567a8cc2b240242a3093e"
 url = "https://github.com/iOfficeAI/OfficeCLI/releases/download/v1.0.167/officecli-mac-arm64"
 url_api = "https://api.github.com/repos/iOfficeAI/OfficeCLI/releases/assets/945441063"
-
-[[tools."github:jnsahaj/lumen"]]
-version = "2.32.0"
-backend = "github:jnsahaj/lumen"
-specifiers = ["latest"]
-
-[tools."github:jnsahaj/lumen"."platforms.linux-arm64"]
-checksum = "sha256:ebdb801b5639a913094dff1820c7b5ace91cedb0832dd027a16abe1d557eea89"
-url = "https://github.com/jnsahaj/lumen/releases/download/v2.32.0/lumen-aarch64-unknown-linux-gnu.tar.gz"
-url_api = "https://api.github.com/repos/jnsahaj/lumen/releases/assets/479707246"
-provenance = "github-attestations"
-
-[tools."github:jnsahaj/lumen"."platforms.linux-x64"]
-checksum = "sha256:596ea1dc78f63dd419854206adb2038a04be2248084373602c9a88a4efbf51a1"
-url = "https://github.com/jnsahaj/lumen/releases/download/v2.32.0/lumen-x86_64-unknown-linux-gnu.tar.gz"
-url_api = "https://api.github.com/repos/jnsahaj/lumen/releases/assets/479707254"
-provenance = "github-attestations"
-
-[tools."github:jnsahaj/lumen"."platforms.macos-arm64"]
-checksum = "sha256:45377ec96f28f9b9c1831cb52fd5d21e3f8bc58c2f1dd8abb79ba44d3ef33537"
-url = "https://github.com/jnsahaj/lumen/releases/download/v2.32.0/lumen-aarch64-apple-darwin.tar.gz"
-url_api = "https://api.github.com/repos/jnsahaj/lumen/releases/assets/479707243"
-provenance = "github-attestations"
-
-[[tools."github:jonaslu/ain"]]
-version = "1.6.0"
-backend = "github:jonaslu/ain"
-specifiers = ["latest"]
-
-[tools."github:jonaslu/ain"."platforms.linux-arm64"]
-checksum = "sha256:d7462263ee20fd01952b40138add4726ec14a6786d7a9c3faa13a34637715a94"
-checksum_source = "mise-versions"
-url = "https://github.com/jonaslu/ain/releases/download/v1.6.0/ain_1.6.0_linux_arm64.tar.gz"
-url_api = "https://api.github.com/repos/jonaslu/ain/releases/assets/222191539"
-
-[tools."github:jonaslu/ain"."platforms.linux-x64"]
-checksum = "sha256:304655f0155a69c5ad6b417d17d4ee98d80b5ebe98865c2443e750a931a7655c"
-checksum_source = "mise-versions"
-url = "https://github.com/jonaslu/ain/releases/download/v1.6.0/ain_1.6.0_linux_x86_64.tar.gz"
-url_api = "https://api.github.com/repos/jonaslu/ain/releases/assets/222191561"
-
-[tools."github:jonaslu/ain"."platforms.macos-arm64"]
-checksum = "sha256:3c0897e00a63ee45c18cf03b5c10795162c7308ce5693347ceafc1a4c3fe258e"
-checksum_source = "mise-versions"
-url = "https://github.com/jonaslu/ain/releases/download/v1.6.0/ain_1.6.0_mac_os_arm64.tar.gz"
-url_api = "https://api.github.com/repos/jonaslu/ain/releases/assets/222191544"
 
 [[tools."github:keploy/keploy"]]
 version = "3.8.9"
@@ -4563,29 +4426,6 @@ checksum_source = "mise-versions"
 url = "https://github.com/sheepla/whois-cli/releases/download/v0.0.5/whois-cli_Darwin_arm64.tar.gz"
 url_api = "https://api.github.com/repos/sheepla/whois-cli/releases/assets/90900591"
 
-[[tools."github:smallstep/cli"]]
-version = "0.31.1"
-backend = "github:smallstep/cli"
-specifiers = ["latest"]
-
-[tools."github:smallstep/cli"."platforms.linux-arm64"]
-checksum = "sha256:d3fd88285ecd747557abc9a23dc2b772d86fde76da52c34d44ecbd19005375cc"
-url = "https://github.com/smallstep/cli/releases/download/v0.31.1/step_linux_arm64.tar.gz"
-url_api = "https://api.github.com/repos/smallstep/cli/releases/assets/888260279"
-provenance = "github-attestations"
-
-[tools."github:smallstep/cli"."platforms.linux-x64"]
-checksum = "sha256:fe911028db61243b170c3cedc0f60c1a3542437b78b3ba37372a176080e7aaa9"
-url = "https://github.com/smallstep/cli/releases/download/v0.31.1/step_linux_amd64.tar.gz"
-url_api = "https://api.github.com/repos/smallstep/cli/releases/assets/888260538"
-provenance = "github-attestations"
-
-[tools."github:smallstep/cli"."platforms.macos-arm64"]
-checksum = "sha256:146c0f9f58496d216c6130a2b2bbc229c60c7d21b298e9350ab4c6a6c50a16f6"
-url = "https://github.com/smallstep/cli/releases/download/v0.31.1/step_darwin_arm64.tar.gz"
-url_api = "https://api.github.com/repos/smallstep/cli/releases/assets/888260347"
-provenance = "github-attestations"
-
 [[tools."github:superradcompany/microsandbox"]]
 version = "0.8.7"
 backend = "github:superradcompany/microsandbox"
@@ -4607,29 +4447,6 @@ provenance = "github-attestations"
 checksum = "sha256:1956b5435c507b37953a03042d4ef9b82a9874a7016432a893552cd927f8a37f"
 url = "https://github.com/superradcompany/microsandbox/releases/download/v0.8.7/microsandbox-darwin-aarch64.tar.gz"
 url_api = "https://api.github.com/repos/superradcompany/microsandbox/releases/assets/904917474"
-provenance = "github-attestations"
-
-[[tools."github:syncthing/syncthing"]]
-version = "2.2.0"
-backend = "github:syncthing/syncthing"
-specifiers = ["latest"]
-
-[tools."github:syncthing/syncthing"."platforms.linux-arm64"]
-checksum = "sha256:b318c3e4952685cc339587a5039a704e5f6c74fe39dd734b5623306f83ae4a36"
-url = "https://github.com/syncthing/syncthing/releases/download/v2.2.0/syncthing-linux-arm64-v2.2.0.tar.gz"
-url_api = "https://api.github.com/repos/syncthing/syncthing/releases/assets/849897323"
-provenance = "github-attestations"
-
-[tools."github:syncthing/syncthing"."platforms.linux-x64"]
-checksum = "sha256:7482a95771c7ac7adf1b59dd1c471ca11ab54387c35557a209d09a7b363dcda4"
-url = "https://github.com/syncthing/syncthing/releases/download/v2.2.0/syncthing-linux-amd64-v2.2.0.tar.gz"
-url_api = "https://api.github.com/repos/syncthing/syncthing/releases/assets/849897289"
-provenance = "github-attestations"
-
-[tools."github:syncthing/syncthing"."platforms.macos-arm64"]
-checksum = "sha256:03b1a6e64ee32d953d3f4739e6e5134eb8ad6595045a55c1961427e47f3b73c4"
-url = "https://github.com/syncthing/syncthing/releases/download/v2.2.0/syncthing-macos-arm64-v2.2.0.zip"
-url_api = "https://api.github.com/repos/syncthing/syncthing/releases/assets/849897574"
 provenance = "github-attestations"
 
 [[tools."github:tsl0922/ttyd"]]
@@ -4671,28 +4488,6 @@ checksum = "sha256:d07772d7c96f16c0d8996c15502f189d449ab0d9460fc2fe68f6edbae91ba
 checksum_source = "mise-versions"
 url = "https://github.com/tursodatabase/agentfs/releases/download/v0.6.4/agentfs-aarch64-apple-darwin.tar.xz"
 url_api = "https://api.github.com/repos/tursodatabase/agentfs/releases/assets/381075513"
-
-[[tools."github:ushironoko/octorus"]]
-version = "0.7.5"
-backend = "github:ushironoko/octorus"
-specifiers = ["latest"]
-
-[tools."github:ushironoko/octorus"."platforms.linux-arm64"]
-checksum = "sha256:79b5fd12b67cf5017f83967d4adca5a8aa8ea142184036cf9f3425840c07dead"
-checksum_source = "mise-versions"
-url = "https://github.com/ushironoko/octorus/releases/download/v0.7.5/octorus-0.7.5-aarch64-unknown-linux-gnu.tar.gz"
-url_api = "https://api.github.com/repos/ushironoko/octorus/releases/assets/812708655"
-
-[tools."github:ushironoko/octorus"."platforms.linux-x64"]
-checksum = "sha256:ad7a1de6dacf267ed58717410831cf3c97aafdfbcdbdb7ade69c9581a525df6b"
-checksum_source = "mise-versions"
-url = "https://github.com/ushironoko/octorus/releases/download/v0.7.5/octorus-0.7.5-x86_64-unknown-linux-gnu.tar.gz"
-url_api = "https://api.github.com/repos/ushironoko/octorus/releases/assets/812708680"
-
-[tools."github:ushironoko/octorus"."platforms.macos-arm64"]
-checksum = "sha256:8bdad732395cb794a8c8d0146ae0fb1d68a855858dfd02c08b40b4b23be3bf3c"
-url = "https://github.com/ushironoko/octorus/releases/download/v0.7.5/octorus-0.7.5-aarch64-apple-darwin.tar.gz"
-url_api = "https://api.github.com/repos/ushironoko/octorus/releases/assets/812708654"
 
 [[tools."github:vercel-labs/opensrc"]]
 version = "0.7.3"
@@ -4895,29 +4690,6 @@ checksum_source = "mise-versions"
 url = "https://github.com/herdrdev/herdr/releases/download/v0.9.5/herdr-macos-aarch64"
 url_api = "https://api.github.com/repos/herdrdev/herdr/releases/assets/640898230"
 
-[[tools.hk]]
-version = "2.19.0"
-backend = "packslip:github.com/jdx/hk"
-specifiers = ["latest"]
-
-[tools.hk."platforms.linux-arm64"]
-checksum = "sha256:5b16a2f265e81d4e14646822481cda86762af649575f4686dd056d0c1db96d9a"
-url = "https://github.com/jdx/hk/releases/download/v2.19.0/hk-aarch64-unknown-linux-gnu.tar.gz"
-signer = "sigstore-oidc:https://github.com/jdx/hk/.github/workflows/release.yml"
-repository_ids = { repository = "922514152" }
-
-[tools.hk."platforms.linux-x64"]
-checksum = "sha256:3ce40379a3889c7b8459dc68d6f266619c92367c277564543511fe1ae0dc7e07"
-url = "https://github.com/jdx/hk/releases/download/v2.19.0/hk-x86_64-unknown-linux-gnu.tar.gz"
-signer = "sigstore-oidc:https://github.com/jdx/hk/.github/workflows/release.yml"
-repository_ids = { repository = "922514152" }
-
-[tools.hk."platforms.macos-arm64"]
-checksum = "sha256:f3c3926c9ad6d2973a4fb84eab7aca28c6bf678731a6a578d069764bf3224682"
-url = "https://github.com/jdx/hk/releases/download/v2.19.0/hk-aarch64-apple-darwin.tar.gz"
-signer = "sigstore-oidc:https://github.com/jdx/hk/.github/workflows/release.yml"
-repository_ids = { repository = "922514152" }
-
 [[tools."http:coderabbit"]]
 version = "1.20261221.1"
 backend = "http:coderabbit"
@@ -4934,29 +4706,6 @@ url = "https://cli.coderabbit.ai/releases/1.20261221.1/coderabbit-linux-x64.zip"
 [tools."http:coderabbit"."platforms.macos-arm64"]
 checksum = "sha256:52682ee6f75635b82e4a7f5a8f00aa4a375095e9f31b35bee7df169a7b234013"
 url = "https://cli.coderabbit.ai/releases/1.20261221.1/coderabbit-darwin-arm64.zip"
-
-[[tools.hurl]]
-version = "8.1.0"
-backend = "aqua:Orange-OpenSource/hurl"
-specifiers = ["latest"]
-
-[tools.hurl."platforms.linux-arm64"]
-checksum = "sha256:33c39409d4a24febb91d3766d3a5cb4074b7b86ad89d612f26fa35ab5e8cec79"
-checksum_source = "mise-versions"
-url = "https://github.com/Orange-OpenSource/hurl/releases/download/8.1.0/hurl-8.1.0-aarch64-unknown-linux-gnu.tar.gz"
-url_api = "https://api.github.com/repos/Orange-OpenSource/hurl/releases/assets/681974520"
-
-[tools.hurl."platforms.linux-x64"]
-checksum = "sha256:b497e7ab328100c507f1f3323ebe7cc5990d831ae4f9473b74d40b02971da4ca"
-checksum_source = "mise-versions"
-url = "https://github.com/Orange-OpenSource/hurl/releases/download/8.1.0/hurl-8.1.0-x86_64-unknown-linux-gnu.tar.gz"
-url_api = "https://api.github.com/repos/Orange-OpenSource/hurl/releases/assets/681974496"
-
-[tools.hurl."platforms.macos-arm64"]
-checksum = "sha256:f5c6bf73172779e9d22b87249727d1c0ac232137f07df0c7d73b3ec4bcaa9f3b"
-checksum_source = "mise-versions"
-url = "https://github.com/Orange-OpenSource/hurl/releases/download/8.1.0/hurl-8.1.0-aarch64-apple-darwin.tar.gz"
-url_api = "https://api.github.com/repos/Orange-OpenSource/hurl/releases/assets/681974554"
 
 [[tools.hyperfine]]
 version = "2.0.0"
@@ -5089,28 +4838,6 @@ checksum = "sha256:2d75340ba57a4b4b4c8708a21c2dc8e958a48aaa8bba13b27f77f6e4c0eca
 url = "https://github.com/jqlang/jq/releases/download/jq-1.8.2/jq-macos-arm64"
 url_api = "https://api.github.com/repos/jqlang/jq/releases/assets/453012783"
 provenance = "github-attestations"
-
-[[tools.just]]
-version = "1.60.0"
-backend = "aqua:casey/just"
-specifiers = ["latest"]
-
-[tools.just."platforms.linux-arm64"]
-checksum = "sha256:0f87f3faa0b6de4316e75e599543d9011476299702015191ad085870466125ca"
-checksum_source = "mise-versions"
-url = "https://github.com/casey/just/releases/download/1.60.0/just-1.60.0-aarch64-unknown-linux-musl.tar.gz"
-url_api = "https://api.github.com/repos/casey/just/releases/assets/908892178"
-
-[tools.just."platforms.linux-x64"]
-checksum = "sha256:c8f0c3c43a4ad4061857a491dce23427f2828f24cff2ebb6dd8d8024ba79a131"
-checksum_source = "mise-versions"
-url = "https://github.com/casey/just/releases/download/1.60.0/just-1.60.0-x86_64-unknown-linux-musl.tar.gz"
-url_api = "https://api.github.com/repos/casey/just/releases/assets/908891807"
-
-[tools.just."platforms.macos-arm64"]
-checksum = "sha256:e106705404a9d8a6309378437503bc32d5e81c60afb194996ea8079f0936debd"
-url = "https://github.com/casey/just/releases/download/1.60.0/just-1.60.0-aarch64-apple-darwin.tar.gz"
-url_api = "https://api.github.com/repos/casey/just/releases/assets/908892554"
 
 [[tools.lazydocker]]
 version = "0.25.2"
@@ -5937,12 +5664,6 @@ backend = "pipx:pytest"
 specifiers = ["latest"]
 uv = { path = "locks/pipx-pytest/9.2.0", digest = "sha256:fa0487ecf8f46112802d68babf4193b70d68bb01d6b2720e262889a47cac0f20" }
 
-[[tools."pipx:trafilatura"]]
-version = "2.4.0"
-backend = "pipx:trafilatura"
-specifiers = ["latest"]
-uv = { path = "locks/pipx-trafilatura/2.4.0", digest = "sha256:7b0ae109fd6482b0f8016327d9328ee02d3438d97fd43c909fc035b0020819a0" }
-
 [[tools.pnpm]]
 version = "12.31.0"
 backend = "aqua:pnpm/pnpm"
@@ -6360,28 +6081,6 @@ checksum = "sha256:6377e58641b13b87eb4b7679d7d5e53aed95c3ba655deb909ae92ce123725
 checksum_source = "mise-versions"
 url = "https://github.com/stripe/stripe-cli/releases/download/v1.57.0/stripe_1.57.0_mac-os_arm64.tar.gz"
 url_api = "https://api.github.com/repos/stripe/stripe-cli/releases/assets/898227814"
-
-[[tools.task]]
-version = "3.55.0"
-backend = "aqua:go-task/task"
-specifiers = ["latest"]
-
-[tools.task."platforms.linux-arm64"]
-checksum = "sha256:6dadcfe592c04b1ac4cbb3175cf4388a61e01359ce699164a2ddf441a50d36db"
-checksum_source = "mise-versions"
-url = "https://github.com/go-task/task/releases/download/v3.55.0/task_linux_arm64.tar.gz"
-url_api = "https://api.github.com/repos/go-task/task/releases/assets/819289245"
-
-[tools.task."platforms.linux-x64"]
-checksum = "sha256:82ed42072d958476ee5da1619366bcc6bff06cc567eb1403e83be3b03a21dd03"
-checksum_source = "mise-versions"
-url = "https://github.com/go-task/task/releases/download/v3.55.0/task_linux_amd64.tar.gz"
-url_api = "https://api.github.com/repos/go-task/task/releases/assets/819289239"
-
-[tools.task."platforms.macos-arm64"]
-checksum = "sha256:d6629cdfda5a490e4290e8cba9641c12fe50c7a821689462fc76a1b83ade4c82"
-url = "https://github.com/go-task/task/releases/download/v3.55.0/task_darwin_arm64.tar.gz"
-url_api = "https://api.github.com/repos/go-task/task/releases/assets/819289228"
 
 [[tools.topgrade]]
 version = "18.0.0"

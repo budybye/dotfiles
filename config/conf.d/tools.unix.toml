@@ -137,7 +137,8 @@ shfmt = "latest" # format
 
 # web / proxy / cert / crypto
 caddy = "latest"
-cfssl = "latest"
+# 削除推奨: 役割が重なる（mkcert を残す）
+# cfssl = "latest"
 cloudflared = "latest"
 mkcert = "latest"
 age = "latest"
@@ -152,8 +153,10 @@ wacli = "latest"         # WhatsApp CLI (Go)
 # dotfiles / tasks / docs
 # 削除推奨: 設定ファイルは mise が配る。巻き戻しに使うので、全マシンの切替が終わったら行ごと消す
 # chezmoi = "latest"
-cmdx = "latest"
-task = "latest"
+# 削除推奨: 役割が重なる（make / mise を残す）
+# cmdx = "latest"
+# 削除推奨: 役割が重なる（make / mise を残す）
+# task = "latest"
 oapi-codegen = "latest"
 # swag = "latest"
 
@@ -202,13 +205,17 @@ gitleaks = "latest" # git系
 "github:keploy/keploy" = "latest"
 
 "github:projectdiscovery/katana" = "latest" # クローラ (crawling)
-"github:jonaslu/ain" = "latest" # curl 
+# 削除推奨: 役割が重なる（curl / xh を残す）
+# "github:jonaslu/ain" = "latest" # curl
 
 "github:koki-develop/clive" = "latest" # auto command
-"github:smallstep/cli" = "latest" # 証明書 / PKI CLI（step）
-"github:fatedier/frp" = "latest" # リバースプロキシ / NAT トンネル
+# 削除推奨: 役割が重なる（mkcert を残す）
+# "github:smallstep/cli" = "latest" # 証明書 / PKI CLI（step）
+# 削除推奨: 役割が重なる（cloudflared を残す）
+# "github:fatedier/frp" = "latest" # リバースプロキシ / NAT トンネル
 "github:reviewdog/reviewdog" = "latest" # review
-"github:syncthing/syncthing" = "latest" # file sync
+# 削除推奨: 役割が重なる（rclone を残す）
+# "github:syncthing/syncthing" = "latest" # file sync
 "github:ankitpokhrel/jira-cli" = "latest" # Jira CLI
 "github:micro-editor/micro" = "latest" # editor 
 "github:wtfutil/wtf" = "latest" # tui dashboard
@@ -255,7 +262,8 @@ atuin = "latest"
 zoxide = "latest"
 fnox = "latest"
 mr-boxington = "latest"
-hk = "latest"
+# 削除推奨: 役割が重なる（pre-commit を残す）
+# hk = "latest"
 # navi = "latest"        # denisidoro/navi (Rust)
 
 # search / view / edit
@@ -278,7 +286,8 @@ herdr = "latest"    # herdrdev/herdr (Rust)
 # oxlint = "latest"
 
 # tasks / install helpers（Rust 製）
-just = "latest"          # コマンドランナー
+# 削除推奨: 役割が重なる（make / mise を残す）
+# just = "latest"          # コマンドランナー
 # watchexec = "latest"     # ファイル変更で再実行
 ubi = "latest"           # GitHub release バイナリ導入（mise の github: と重複）
 topgrade = "latest"      # 一括更新
@@ -296,7 +305,8 @@ lychee = "0.24.2"
 yazi = "latest"
 
 # HTTP / markdown
-hurl = "latest"
+# 削除推奨: 役割が重なる（curl / xh を残す）
+# hurl = "latest"
 railway = "latest"
 ast-grep = "latest"
 # htmlq = "latest"
@@ -313,7 +323,8 @@ ast-grep = "latest"
 "github:orhun/binsider" = "latest" # ELF バイナリ解析 TUI
 "github:orhun/halp" = "latest" # 
 "github:dmmulroy/jj-starship" = "latest" # ps1
-"github:jnsahaj/lumen" = "latest" # diff
+# 削除推奨: 役割が重なる（delta を残す）
+# "github:jnsahaj/lumen" = "latest" # diff
 # 削除推奨: 使っていない。画面のアプリで、コマンドとしては動かない
 # "github:t8y2/dbx" = "latest" # Tauri 製 GUI アプリ（CLI ではない）。MCP は別パッケージ @dbx-app/mcp-server
 "github:pimalaya/himalaya" = "latest" # mail
@@ -325,7 +336,8 @@ ast-grep = "latest"
 # "github:EasyTier/EasyTier" = "latest" # VPN
 # 削除推奨: もう使わない
 # "github:fish-shell/fish-shell" = { version = "latest", os = ["linux"] } # fish 4+ は Rust。macOS の release 資産はソース tarball のみで Linux のみ
-"github:asciinema/asciinema" = "latest" # recorder
+# 削除推奨: 役割が重なる（vhs を残す）
+# "github:asciinema/asciinema" = "latest" # recorder
 "github:pemistahl/grex" = "latest" # 例文から正規表現を生成
 "github:tursodatabase/agentfs" = "latest" # fs
 "github:nolabs-ai/nono" = "latest" # エージェント実行のサンドボックス
@@ -333,7 +345,8 @@ ast-grep = "latest"
 blood = "latest" # Blood 言語。更新は mise に任せ、`blood update` は使わない。Linux で組み立てるには Clang 16 以上が要る
 "github:agavra/tuicr" = "latest" # code review
 "github:superradcompany/microsandbox" = "latest" # vm
-"github:ushironoko/octorus" = "latest" # gh 前提の PR レビュー TUI
+# 削除推奨: 役割が重なる（tuicr を残す）
+# "github:ushironoko/octorus" = "latest" # gh 前提の PR レビュー TUI
 # "github:Rigellute/spotify-tui" = "latest" # spotify。x86_64 のみ・2021 年から更新なし（後継は spotatui）
 
 # "cargo:can1357/pon" = "latest"
@@ -394,7 +407,8 @@ mpv = { version = "latest", os = ["linux"] }
 # "pipx:marimo" = "latest" # note
 "pipx:observal-cli" = "latest"
 "pipx:graphifyy" = { version = "latest", python = "3.14" } # tree-sitter の cp315 wheel 待ち
-"pipx:trafilatura" = "latest"
+# 削除推奨: 役割が重なる（defuddle / ax を残す）
+# "pipx:trafilatura" = "latest"
 # "pipx:xbridge-cli" = "latest"
 # "pipx:speedtest-cli" = "latest" # st go版がある
 # "pipx:thefuck" = "latest" # uv tool install --python 3.11 thefuck しないとエラー
