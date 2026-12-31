@@ -231,7 +231,6 @@ description: 使っているものと、使うかもしれないものの公式�
 [Hyper Cursor](https://hypercursor.com/) ·
 [jjui](https://github.com/idursun/jjui) ·
 [Kanagawa](https://github.com/rebelot/kanagawa.nvim) ·
-[Karabiner-Elements](https://karabiner-elements.pqrs.org/) ·
 [Keyclu](https://sergii.tatarenkov.name/apps/keyclu/) ·
 [Mackup](https://github.com/lra/mackup) ·
 [Meilisearch](https://www.meilisearch.com/) ·
@@ -287,8 +286,8 @@ description: 使っているものと、使うかもしれないものの公式�
 [Awesome Claude Code Subagents](https://github.com/VoltAgent/awesome-claude-code-subagents) ·
 [Byobu](https://byobu.co/) ·
 [Chezmoi](https://chezmoi.io/) ·
-[Claude](https://claude.ai/) ·
 [Claude Code docs](https://docs.anthropic.com/en/docs/claude-code) ·
+[Claude](https://claude.ai/) ·
 [Crossnote](https://github.com/shd101wyy/crossnote) ·
 [Cursor](https://cursor.com) ·
 [Fish](https://fishshell.com/) ·
@@ -296,6 +295,7 @@ description: 使っているものと、使うかもしれないものの公式�
 [Ghostty](https://ghostty.org/) ·
 [GitHub Desktop](https://desktop.github.com/) ·
 [htop](https://htop.dev/) ·
+[Karabiner-Elements](https://karabiner-elements.pqrs.org/) ·
 [lazygit](https://github.com/jesseduffield/lazygit) ·
 [mpc](https://www.musicpd.org/clients/mpc/) ·
 [MPD](https://www.musicpd.org/) ·
