@@ -316,6 +316,7 @@ ast-grep = "latest"
 "github:tursodatabase/agentfs" = "latest" # fs
 "github:nolabs-ai/nono" = "latest" # エージェント実行のサンドボックス
 "github:gleam-lang/gleam" = "latest" # BEAM / JS 向け関数型言語
+blood = "latest" # Blood 言語。更新は mise に任せ、`blood update` は使わない。Linux で組み立てるには Clang 16 以上が要る
 "github:agavra/tuicr" = "latest" # code review
 "github:superradcompany/microsandbox" = "latest" # vm
 "github:ushironoko/octorus" = "latest" # gh 前提の PR レビュー TUI
