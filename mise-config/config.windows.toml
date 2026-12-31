@@ -5,5 +5,11 @@
 "winget:Git.Git" = "latest"
 "winget:Microsoft.PowerShell" = "latest"
 "winget:Microsoft.PowerToys" = "latest"
+# 削除推奨: もう使わない
+# "winget:Microsoft.VisualStudioCode" = "latest"
 "winget:ZedIndustries.Zed" = "latest"
 "winget:jj-vcs.jj" = "latest"
+
+# 削除推奨: 設定ファイルは mise が配る。Windows には配らない
+# "winget:twpayne.chezmoi" = "latest"
+# 以前は scoop で git、curl、make、mise も入れていた。git は上の winget、mise は公式の導入で足りる

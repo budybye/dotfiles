@@ -506,6 +506,7 @@ for d in .config/cheat/community .local/share/fonts/HackGen \
   .local/share/icons/WhiteSur-icon-theme .local/share/backgrounds/WhiteSur-wallpapers; do
   if [ -d ~/"$d.pre-mise" ]; then rm -rf ~/"${d:?}"; mv ~/"$d.pre-mise" ~/"$d"; fi
 done
+(cd "$HOME" && mise install -y --locked chezmoi) # 切替後の mise prune で消えていることがある
 chezmoi apply --force --exclude=encrypted,externals,scripts --source="$HOME/dotfiles"
 chezmoi verify --exclude=encrypted,externals,scripts --source="$HOME/dotfiles"
 echo "巻き戻し完了"

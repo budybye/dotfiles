@@ -4,6 +4,11 @@
 [bootstrap.packages]
 "mas:634148309" = "latest" # Logic Pro
 "mas:6757801838" = "latest" # RunCat Neo
+# "mas:897118787" = "latest" # Shazam。宣言はあったが、この Mac には入っていなかった
+# "mas:462058435" = "latest" # Excel
+# "mas:539883307" = "latest" # LINE
+# 削除推奨: 上の RunCat Neo に替わった
+# "mas:1429033973" = "latest" # RunCat
 
 "brew-cask:blender" = "latest"
 "brew-cask:cloudflare-warp" = "latest"
@@ -17,3 +22,53 @@
 
 # App Store (WebKitDeveloperExtras、ShowDebugMenu) と TextEdit (RichText) の設定は書かない。
 # sandbox の中にあり、terminal にフルディスクアクセスを与えないと書けず、適用全体が失敗する
+
+# 以前の Brewfile でコメントになっていた候補。使うときは "brew:<名前>"、"brew-cask:<名前>"、"mas:<番号>" の形で上に足す
+#
+# tap:
+#   yusukebe/tap, nikitabobko/tap, jnsahaj/lumen, stablyai/orca
+#
+# formula:
+#   autoconf, age, act, ain, aqua, awscli, aespipe, ansible, apache2, aria2, asdf, bat, boringtun, byobu, bison,
+#   biome, blueutil, boost, ca-certificates, caddy, chezmoi, cabextract, cloudflared, cmake, cdrtools, citus,
+#   clisp, cmatrix, cowsay, ctop, colima, deno, docker, docker-buildx, docker-compose, docker-machine, ddgr,
+#   evernote2md, fastfetch, ffmpeg, fortune, figlet, fisher, fzf, freerdp, gnutls, graphviz, glib, gnu-sed, gh,
+#   ghq, guile, grpc, gnu-tar, hadolint, hashcash, herdr, hub, helm, hermes-agent, htop, hyperkit, jq, jj, jjui,
+#   jsoncpp, keploy, lsd, lolcat, lazygit, lazydocker, libslirp, libtool, libssh, lumen, mackup, meilisearch,
+#   mycli, mkcert, navi, ossp-uuid, opencode, tcl-tk, php, pgcli, pkg-config, podman, plantuml, postgrest,
+#   p11-kit, reattach-to-user-namespace, ripgrep, re2c, rj, rocksdb, sd, shellcheck, sheldon, starship,
+#   speedtest-cli, sniffnet, socat, soci, snappy, sshrc, sqlite, tlrc, termshark, thefuck, translate-shell, tmux,
+#   tig, tcptraceroute, unbound, uaseg, vim, websocat, watchman, wget, whois, wimlib, w3m, xdg-ninja, xz, xh,
+#   yt-dlp, zk, zoxide, zlib, zellij, z, zsh-completions, zsh-fast-syntax-highlighting, zsh-async,
+#   zsh-autocomplete, zsh-autosuggestions, zsh-navigation-tools, zstd
+#
+# cask:
+#   1password, appcleaner, aionui, nikitabobko/tap/aerospace, audacity, alacritty, android-studio, authy,
+#   abstract, anki, anaconda, arc, aqua-voice, bananas, betterdisplay, bruno, balenaetcher, bdash, binance,
+#   cursor-cli, chatgpt, clipy, caffeine, cakebrew, calibre, canva, claude, cmux, codex, cleanmymac, codux, coda,
+#   contexts, cursr, cyberduck, chrome-remote-desktop-host, dbeaver-community, deepl, discord, drawio, dash,
+#   dotnet-sdk, docker, emacs, epic-games, emdash, evernote, cdm-eiakna, fantastical, fl-stufio, fig, flux-app,
+#   franz, figma, finch, flameshot, flutter, font-udev-gothic-nf, font-reggae-one,
+#   font-fantasque-sans-mono-nerd-font, font-roboto-mono-nerd-font, font-sauce-code-pro-nerd-font, gimp,
+#   google-cloud-sdk, grandperspective, geekbench, hakuneko, hoppscotch, insomnia, inkscape, intellij-idea,
+#   iterm2, jetbrains-toolbox, karabiner-elements, keepingyouawake, kiro, keka, kitty, krita, ledger-wallet, loom,
+#   lens, lulu, logseq, lapce, macfuse, marta, megasync, meld, microsoft-teams, mongodb-compass, mac-mouse-fix,
+#   macwhisper, macshot, mixxx, mp3gain-express, mp3tag, mamp, monitorcontrol, notion, ngrok, nuclear,
+#   nvidia-geforce-now, owlocr, openhuman, opencode-desktop, paw, pencil, pokerstars, podman-desktop, popclip,
+#   postman, postman-agent, pgadmin4, parallel-client, qbittorrent, qt-creator, rex-app, rectangle, recut,
+#   raspberry-pi-imager, rancher, raindropio, readdle-spark, remix-ide, responsively, rustdesk, roam-research,
+#   superset, sol, slack, screen-studio, steam, sketch, skitch, skype, sublime-text, swift-quit, sonic-pi,
+#   spotify, stats, studio-3t, tabby, tagspaces, tableplus, tor-browser, temurin, the-unarchiver, t3-code, unity,
+#   unity-hub, utm, veracrypt, visual-studio, vlc, vnc-viewer, warp, webcatalog, wezterm, wine-stable,
+#   wordpresscom, wpsoffice, wkhtmltopdf, xquartz, xampp, xbar, xmind, zoom
+#
+# App Store:
+#   GarageBand 682658836, Compressor 424390742, Final Cut Pro 424389933, iMovie 408981434, Motion 434290957,
+#   MainStage 634159523, Numbers 409203825, Pages 409201541, Keynote 409183694, xcode 497799835, Apple Developer
+#   640199958, Microsoft Word 462054704, Microsoft PowerPoint 462062816, Plash 1494023538, Hidden Bar 1452453066,
+#   Hyper Cursor 1634220679, Speedtest 1153157709, Popclip 445189367, Spark 1176895641, iBar-Menubar icon control
+#   tool 6443843900, Telegram 747648890, Alfred 405843582, GoPro Quik 561350520, Shapr3D の CAD モデリング 1091675654,
+#   PhotoScape X - 画像加工, 写真編集 2145173578, Capo 3 696977615, ServerCat 1501532023, System Designer 1102494854, Day
+#   One 1055511498, Remote Ripple 1253403918, Jayson 1468691718, BetterSnapTools 417375580, Linearity Curve
+#   ベクターグラフィックデザイン 1219074514, djay - DJ アプリ& ミキサー 450527929, NotebookLM - AI Note Taker 6742645871, xAppBuilder
+#   6447613145

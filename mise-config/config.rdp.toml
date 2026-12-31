@@ -10,6 +10,16 @@
 "apt:xorgxrdp" = "latest"
 "apt:xrdp" = "latest"
 
+# 削除推奨: PulseAudio の module を build するためのもの。今は pipewire-module-xrdp を使う
+# "apt:dh-autoreconf" = "latest"
+# "apt:dpkg-dev" = "latest"
+# "apt:libpipewire-0.3-dev" = "latest"
+# "apt:libpulse-dev" = "latest"
+# "apt:libspa-0.2-dev" = "latest"
+# "apt:libtool" = "latest"
+# 削除推奨: 上の pipewire-pulse と wireplumber で足りる
+# "apt:pipewire-audio" = "latest"
+
 [bootstrap.hooks]
 # final に置くと、tool の導入で止まったとき、弱い初期設定のまま残る
 post-packages = "{{ mise_config_dir }}/tasks/setup/rdp"

@@ -190,6 +190,27 @@ adopt = false
 "brew-cask:zed" = "latest"
 "brew-cask:zen" = "latest"
 
+# 有効にするときは # を外す
+# "brew:mpd" = "latest"
+# "brew:mpc" = "latest"
+# "brew:ncmpcpp" = "latest"
+# "brew-cask:google-chrome" = "latest"
+# "brew-cask:musicbrainz-picard" = "latest" # 宣言はあったが、この Mac には入っていなかった
+# "brew-cask:open-design" = "latest" # CI で失敗した
+# "brew-cask:raycast" = "latest"
+# "brew-cask:skills-manager" = "latest"
+# "brew-cask:stablyai/orca/orca" = "latest"
+# "brew-cask:tradingview" = "latest"
+# 削除推奨: Homebrew 本体に入っている
+# "brew:cask" = "latest"
+# 削除推奨: mise は scripts/install-mise.sh が入れる
+# "brew:mise" = "latest"
+# 削除推奨: tools.unix.toml の http:coderabbit と重なる
+# "brew-cask:coderabbit" = "latest"
+# 削除推奨: もう使わない
+# "brew-cask:cursor" = "latest"
+# "brew-cask:visual-studio-code" = "latest"
+
 [bootstrap.hooks]
 pre-packages = "{{ mise_config_dir }}/tasks/setup/homebrew"
 

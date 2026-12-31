@@ -58,6 +58,15 @@
 "apt:xsel" = "latest"
 "apt:zsh" = "latest"
 
+# 有効にするときは # を外す
+# "apt:snapd" = "latest"
+# 削除推奨: snapd に含まれる
+# "apt:snap" = "latest"
+# 削除推奨: rust は tools.unix.toml で入れる
+# "apt:rustup" = "latest"
+# 削除推奨: リンクは mise が張る
+# "apt:stow" = "latest"
+
 [bootstrap.user]
 login_shell = "/usr/bin/zsh"
 

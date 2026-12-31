@@ -143,6 +143,8 @@ wacli = "latest"         # WhatsApp CLI (Go)
 flyctl = "latest"
 
 # dotfiles / tasks / docs
+# 削除推奨: 設定ファイルは mise が配る。巻き戻しに使うので、全マシンの切替が終わったら行ごと消す
+# chezmoi = "latest"
 cmdx = "latest"
 task = "latest"
 oapi-codegen = "latest"
@@ -387,7 +389,7 @@ claude = "latest"        # anthropics/claude-code（primary: Python）
 # "pipx:crow-cli" = "latest" # agents
 # "pipx:pdftotext" = "latest" # pdf
 
-# git から入れるので、依存を lock できない
+# 削除推奨: git から入れるので、依存を lock できない
 # "pipx:sherlock-project/sherlock" = { version = "latest", python = "3.14" } # pandas<3 固定で、pandas 2.x に cp315 wheel なし（3.15 だとソースビルド）
 # "pipx:microsoft/agent-governance-toolkit[full]" = "latest"
 # "pipx:NVIDIA/skillspector" = "latest" # skill scan

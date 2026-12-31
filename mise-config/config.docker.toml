@@ -7,6 +7,10 @@
 "apt:docker-ce-cli" = "latest"
 "apt:docker-compose-plugin" = "latest"
 
+# 削除推奨: 上の docker-ce と競合する (Ubuntu が配る版)
+# "apt:docker.io" = "latest"
+# "apt:docker-compose-v2" = "latest"
+
 [bootstrap.hooks]
 # Ubuntu と Debian で URL が違い、[bootstrap.apt.sources] には template を書けないので script で分ける
 pre-packages = "{{ mise_config_dir }}/tasks/setup/docker-repo"

@@ -45,6 +45,10 @@ packages:
 - git
 - curl
 - make
+# 以前ここで入れていたもの。make init が入れる: docker-ce, docker-ce-cli, docker-compose-plugin, containerd.io, jq, avahi-daemon,
+#   openssh-server, lsb-release, wget, zsh, gh, age, vim, cmake, g++, gcc, gnupg, xsel, libssl-dev, pkg-config, build-essential,
+#   language-pack-ja, language-pack-ja-base, manpages-ja, xfce4, xfce4-goodies, xubuntu-wallpapers, xrdp, xorgxrdp, dbus-x11
+# 削除推奨: apt-transport-https (今の apt に含まれる)、snap の yq (mise で入れる)
 
 runcmd:
 - |

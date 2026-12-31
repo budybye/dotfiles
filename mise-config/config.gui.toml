@@ -33,6 +33,24 @@
 "apt:xsel" = "latest"
 "apt:zenity" = "latest"
 
+# 有効にするときは # を外す
+# "apt:asahi-audio" = "latest" # Apple の実機に入れた Linux 用。amd64 では失敗した
+# "apt:gnome-remote-desktop" = "latest" # GNOME 用。XFCE では xrdp を使う
+# 削除推奨: xrdp のログインを壊す。日本語入力は下の 2 つの file で動く
+# "apt:im-config" = "latest"
+# 削除推奨: ログイン画面は lightdm で、複数は同時に使えない
+# "apt:gdm3" = "latest"
+# "apt:sddm" = "latest"
+# 削除推奨: 上の xfce4 と重なる
+# "apt:tasksel" = "latest"
+# "apt:task-xfce-desktop" = "latest"
+# 削除推奨: Ubuntu にしか無いので、setup:gui が入れる
+# "apt:xubuntu-wallpapers" = "latest"
+#
+# 以前の script で呼ばれていなかったアプリ。独自の apt repo か curl | sh で入れていたので、移していない:
+#   Cursor, Cloudflare WARP (systemd が要る), Orca, OpenHuman, OpenCode, Tabby
+# 削除推奨: VS Code (もう使わない)
+
 [bootstrap.hooks]
 post-packages = "{{ mise_config_dir }}/tasks/setup/gui"
 
