@@ -31,7 +31,6 @@
 # disable = ["system", "emacs"]
 
 # Run these steps before all others
-# first = ["chezmoi"]
 
 # Run these steps after all others
 # last = ["system"]
@@ -326,7 +325,6 @@
 # winget_use_sudo = true
 
 
-[chezmoi]
 # Exclude encrypted files from update
 # (default: false)
 # exclude_encrypted = false

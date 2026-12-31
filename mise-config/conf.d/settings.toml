@@ -21,10 +21,8 @@ always_keep_install = false         # デフォルトでは失敗時に削除
 # （plugin_autoupdate_last_check_duration は未実装で 2027.10.5 に削除予定のため削除）
 
 # これらのプレフィックスを持つ設定ファイルはデフォルトで信頼される
-# ~/dotfiles は ~/.local/share/chezmoi への symlink。実パスも併記する。
 trusted_config_paths = [
   '~/dotfiles',
-  '~/.local/share/chezmoi',
 ]
 
 # 慣習的なバージョンファイル（.nvmrc 等）を有効にするツール
@@ -67,7 +65,7 @@ cache_prune_age = "1d"
 # disable_default_shorthands = false
 # disable_tools = ['rust']
 
-# cwd と全ての親ディレクトリの .env を環境変数にする（近い .env が勝つ。~/.env は chezmoi が
+# cwd と全ての親ディレクトリの .env を環境変数にする（近い .env が勝つ。~/.env は mise run secrets:unlock が
 # encrypted_private_dot_env.age から配置する）。trust 確認も変数の絞り込みも無いので、clone した
 # 未信頼 repo の .env（LD_PRELOAD / NODE_OPTIONS 等）も自動で export される。
 env_file = '.env'

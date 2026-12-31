@@ -77,8 +77,7 @@ for doc in DOCS:
                 token = re.sub(r":\d[\d,:-]*$", "", token.strip("'\"(),;、。").removeprefix("./"))
                 if "/" not in token or token.split("/")[0] not in roots or re.search(r"[*<>{}\[\]|=@$…]", token):
                     continue
-                # chezmoi の起点は home/ (.chezmoiroot) なので、そこからの書き方も認める
-                if not Path(token).exists() and not Path("home", token).exists() and not git("check-ignore", token):
+                if not Path(token).exists() and not git("check-ignore", token):
                     report(f"パスが無い: {token}")
         elif fence in SHELL_FENCES:
             code = [re.sub(r"(^|\s)#.*", "", line)]

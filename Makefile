@@ -250,6 +250,6 @@ system-info: ## Display system information
 	@echo "System Information:"
 	@echo "Shell: $$SHELL"
 	@echo "Dotfiles Version: $(DOTFILES_VERSION)"
-	@command -v chezmoi >/dev/null && echo "Chezmoi: $$(chezmoi --version)" || echo "Chezmoi: Not installed"
+	@command -v mise >/dev/null && echo "Mise: $$(mise --version)" || echo "Mise: Not installed"
 	@command -v docker >/dev/null && echo "Docker: $$(docker --version)" || echo "Docker: Not installed"
 	@command -v multipass >/dev/null && echo "Multipass: $$(multipass version)" || echo "Multipass: Not installed"

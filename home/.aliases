@@ -203,17 +203,6 @@ if command -v herdr >/dev/null 2>&1; then
   alias hd="herdr"
 fi
 
-# chezmoi
-if command -v chezmoi >/dev/null 2>&1; then
-  alias cz="chezmoi"
-  alias cha="chezmoi update --verbose"
-  alias ca="chezmoi apply"
-  alias cai="chezmoi init --apply https://github.com/budybye/dotfiles.git"
-  alias ce="chezmoi execute-template"
-  alias cbd="chezmoi edit"
-  alias cec="chezmoi edit-config"
-  alias cs="chezmoi secret"
-fi
 
 
 # vscode vscodium cursor mac ubuntu arm64

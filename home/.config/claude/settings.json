@@ -47,8 +47,6 @@
       "Bash(git reset --hard *)"
     ],
     "ask": [
-      "Bash(chezmoi execute-template *)",
-      "Bash(chezmoi diff *)",
       "Bash(make check)",
       "Bash(git push *)",
       "Bash(jj git push *)"

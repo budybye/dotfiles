@@ -69,14 +69,6 @@ abbr kn='kubens'
 # multipass
 abbr mp='multipass'
 
-# chezmoi
-abbr cz='chezmoi'
-abbr cha='chezmoi update --verbose'
-abbr ca='chezmoi apply'
-abbr ce='chezmoi execute-template'
-abbr cbd='chezmoi edit'
-abbr ccc='chezmoi edit-config'
-abbr cs='chezmoi secret'
 
 # mise
 abbr mi='mise'

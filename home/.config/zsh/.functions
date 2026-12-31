@@ -122,10 +122,6 @@ if command -v tldr >/dev/null 2>&1; then
   }
 fi
 
-# chezmoi（cai は abbr 未登録）
-if command -v chezmoi >/dev/null 2>&1; then
-  alias cai="chezmoi init --apply https://github.com/budybye/dotfiles.git"
-fi
 
 
 # エディタ（フォールバックチェーンが必要なため alias で定義）

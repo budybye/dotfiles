@@ -88,7 +88,7 @@ tgz() {
 # tool の init スクリプトを $XDG_CACHE_HOME/zsh/init/ にキャッシュして source する。
 # `eval "$(tool init zsh)"` は 1 回 0.1〜0.2 秒の外部コマンドで、起動の大半を占めていた。
 # 出力が PATH や設定ファイルを含むもの（mise activate / sheldon source）には使わない。
-# chezmoi apply の後は .chezmoiscripts が消す。失敗したら直接 eval に戻す
+# mise dot apply の後は post-dotfiles hook が消す。失敗したら直接 eval に戻す
 #
 # 作り直す条件（_zsh_init_stale）: 実行ファイルが新しい、または mise の installs に新しい版が入った。
 # （~/.local/bin の tool は mise へのリンクで、実行ファイルの mtime では版の更新を見分けられない）
