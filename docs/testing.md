@@ -1,19 +1,11 @@
 ---
 name: testing
-description: dotfiles のローカル・CI・環境別検証ガイド
+description: 手元と CI の検査、リリースの流れ
 ---
 
-# 検証ガイド
+# 検査とリリース
 
-この文書は、dotfiles の配置、Mise、bootstrap、CI workflow の変更をどの境界で検証するかを定義します。
-
-## 正本
-
-- Make target: [`Makefile`](../Makefile)
-- CI matrix: [`.github/workflows/test.yaml`](../.github/workflows/test.yaml)
-- bootstrap / profile 境界: [`architecture.md`](architecture.md)
-- OS / CI / Docker の責務: [`requirements.md`](requirements.md#プロファイル要件)
-- 実際の package / tool 定義: `mise-config/`
+何を変えたら何を確かめるか、CI が何を見るか、版がどう出るか。
 
 ## ローカル検証
 
@@ -31,7 +23,7 @@ mise run lint:shell
 mise run lint:config
 ```
 
-- `make check` / `make status`: `mise dot status` で、配置したファイルの状態を見る。ずれがあっても失敗しない
+- `make check`: `mise dot status` で、配置したファイルの状態を見る。ずれがあっても失敗しない
 - `make test`: `tests/dotfiles.sh` が、作業ツリーの内容を一時的な HOME に配置し、切れたリンク、実行権限、役割ごとの分離を確かめる。package、tool、秘密の復号は対象外で、CI は `make test` を実行しない
 - `make verify`: 配置のずれ（`mise dot status --missing`）か、package と OS の設定に適用していない変更（`mise bootstrap plan`）があれば失敗する
 - `make doctor`: ずれの原因と直し方を 1 行ずつ出し、1 件でもあれば失敗する。何も変えない。`make verify` では見えない、未導入の tool、zsh の plugin の版、`server` の sshd と firewall、`rdp` の xrdp も見る（`server` では sudo を使う）
@@ -123,38 +115,28 @@ hyperfine -N --warmup 3 --runs 12 "$E -i -c exit" "$E -l -i -c exit" "$E -l -c t
 
 `ubuntu` と `darwin` は、最後に `mise dr` を出力します。job の結果には影響しません。`tag.yaml` は `test.yaml` 成功後に tag と release を作って `push.yaml` を起動します。`push.yaml` の日次 schedule は image を公開せず cache を更新するだけです。
 
-## Docker 検証
+## リリースの流れ
 
-Docker build は Mise が GitHub metadata を取得できるよう token 経路を確認します。
+`main` への push（`test.yaml` の `paths-ignore`: `docs/**`・repo 直下の `*.md`・`README.md`。`*` は `/` を越えないため `home/` 配下の `*.md` は対象外）で次の順に実行する。
 
-```bash
-make up
-```
+1. **`test.yaml`** — ubuntu amd64 / arm64・macOS で `make init`。debian の最小 image でも同じ。LXD は cloud-init の後に `tests/server.sh`、RPi は cloud-init の起動確認、Windows 2 ジョブは `mise bootstrap` の dry run、手動で動かしたときは Docker image の build も行う
+2. **`tag.yaml`** — 上記成功時のみ（`workflow_run`）。対象コミットに semver タグが無ければパッチ +1 の `X.Y.Z`（`MIN_VERSION` のほうが新しければ、その版。major と minor はこれで上げる）を付与し GitHub Release を作成
+3. **`push.yaml`** — semver タグの push 時、または `tag.yaml` 成功後の `workflow_dispatch` で GHCR に build & push（`0.8.123` / `0.8` / `latest`）
 
-- token を `.env`、Dockerfile の `ARG` / `ENV`、image layer に保存しない
-- Compose の localhost bind と RDP port を確認する（SSH port の行はコメントアウト中）
-- Full image と CLI image の責務を混同しない
+補足:
 
-## 失敗時の確認順
+- **バージョンの単一ソース**は git の semver タグ。`make version` は `git describe` を表示する（`Makefile` の `DOTFILES_VERSION` はタグから導出）
+- **`tag.yaml` はリリース作成後に `gh workflow run push.yaml --ref <tag>` を実行** — tag push イベントだけに依存しない
+- **`push.yaml` は `main` 単独 push では走らない** — `latest` と Release 済みイメージのズレを防ぐ
+- **`schedule`（毎日）** — プラットフォーム・flavor 別の GitHub Actions BuildKit キャッシュ更新のみ。`latest` / semver タグは付けない。concurrency は `scheduled-cache-refresh` で `workflow_dispatch`（main）と分離
+- **`lint.yaml`** — 全 branch の push で `mise-tasks/lint/` を実行。文書のリンク、見出し、パス、`make` / `mise run` の名前（外部 URL は見ない）、workflow（arbitre）、Dockerfile（hadolint。除く規則と理由は `.hadolint.yaml`）、shell script（shellcheck）、cloud-init（公式の schema）
+- **`secrets.yaml`** — 全 push で gitleaks（バージョンとチェックサム固定）が履歴全体を検査。履歴に残る既知の検出は `.gitleaksignore` に列挙してあり、新しい検出だけが失敗になる。ローカルは `gitleaks git .`
+- **アクションは commit SHA で固定**し、`.github/dependabot.yml` が週次で更新 PR を出す
+- 非 semver タグ（例: `push`）は `tag.yaml` の対象外。リモートに上げないこと
 
-1. 変更された正本ファイルと適用先を特定する
-2. `mise dot status` と `mise bootstrap plan` の出力を確認する
-3. `mise config ls` で、読まれている役割と OS の設定を確認する
-4. OS、architecture、CI / Docker profile の分岐を確認する
-5. CI では失敗した job の最初のエラーと step summary を確認する
-6. 秘密情報を削除した再現ログだけを保存する
+## 失敗した時の見る順
 
-## 完了条件
-
-- 変更に対応する最小の検証コマンドを実行した
-- 変更した platform / profile の境界を検証した
-- 失敗時のログに秘密情報が含まれていない
-- README、architecture、tech、directory、security の参照が壊れていない
-- workflow 変更では該当 job の実行結果を確認した
-
-## 統合後の追加検証
-
-- profile 変更: `mise config ls`、対象 platform の dry-run。package の状態確認は `mise bootstrap packages status`（Linux は apt、macOS は brew / brew-cask）。
-- xrdp / GUI 変更: Ubuntu VM と Docker を分けて session smoke test
-- 配置の変更: `make test`、`make verify`
-- VCS / keybind / skill manager 変更: 実設定ファイルと対象 command の動作確認
+1. 失敗した job の最初のエラーと、step summary を見る
+2. 手元なら `make doctor` で、ずれの原因を見る
+3. `mise config ls` で、読まれている役割と OS の設定を確かめる
+4. 再現した log を残す時は、秘密を消す

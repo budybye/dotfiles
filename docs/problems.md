@@ -1,159 +1,71 @@
 ---
 name: problems
-description: 環境差の吸収における注意点、プラットフォーム差、ライブラリの癖
+description: OS やツールの癖と、困った時の直し方
 ---
 
-# 環境差の吸収と注意点 - dotfiles
+# 困った時
 
-このドキュメントは、環境（macOS / Linux / WSL2 / Windows / Docker / CI）による差異を吸収する際の注意点と、プラットフォーム・ライブラリの癖をまとめています。新規設定追加時やトラブルシューティング時の参照用です。
+まず `make doctor` を動かす。ずれの原因と直し方が 1 行ずつ出る。
 
-## 1. プラットフォーム差
+## 配置
 
-### OS 検出
+### `make apply` が「上書きしない」と止まる
 
-| 項目             | 内容                                                                                                         |
-| ---------------- | ------------------------------------------------------------------------------------------------------------ |
-| mise             | `auto_env` が `config.{macos,linux,windows}.toml` を選ぶ                                                     |
-| shell            | `uname` は `Darwin` / `Linux`                                                                                |
-| WSL2             | WSL2 上では Linux として検出される。Ubuntu と区別する場合は `WSL_DISTRO_NAME` や hostname で判定できる（現在 WSL の分岐は無い） |
-
-参照: [要件定義](requirements.md)
-
-### アーキテクチャ
-
-| 項目             | 内容                                                                                                 |
-| ---------------- | ---------------------------------------------------------------------------------------------------- |
-| 表記の違い       | `dpkg` は `amd64` / `arm64`、`uname -m` は `x86_64` / `arm64`（macOS）か `aarch64`（Linux）          |
-| GitHub Releases  | リリースによって `x86_64` 表記を使う場合がある。必要に応じてマッピングする（例: `amd64` → `x86_64`） |
-
-参照: [docs/tech.md](tech.md), [home/.aliases](../home/.aliases)
-
-### アーキテクチャ取得（シェルスクリプト）
-
-| 環境                  | コマンド                    |
-| --------------------- | --------------------------- |
-| Linux (Debian/Ubuntu) | `dpkg --print-architecture` |
-| macOS / その他        | `uname -m`                  |
-
-スクリプトで両方に対応する例: `ARCH=${ARCH:-$(dpkg --print-architecture 2>/dev/null || uname -m)}`
-
-参照: [home/.profile](../home/.profile), [setup:docker-repo](../mise-config/tasks/setup/docker-repo)
-
-### パス
-
-| 環境                     | パス例                                                   |
-| ------------------------ | -------------------------------------------------------- |
-| Homebrew (Apple Silicon) | `/opt/homebrew/bin`, `/opt/homebrew/sbin`                |
-| Homebrew (Intel)         | `/usr/local/bin`, `/usr/local/sbin`                      |
-| Linux                    | apt/snap 系。`~/.local/bin`, `~/.local/share/*/shims` 等 |
-
-参照: [home/.zshenv](../home/.zshenv), [home/.config/zsh/.zprofile](../home/.config/zsh/.zprofile)
-
-## 2. 環境検出（CI / コンテナ）
-
-CI やコンテナを環境変数で検出して、配る物を変えることはしない。`MISE_ENV` に `ssh` と `secrets` を入れなければ、SSH の設定も鍵も配られない。
-
-参照: [アーキテクチャ](architecture.md)
-
-## 3. ファイル配置の注意点
-
-### ~/.local/bin スクリプト
-
-- `home/.local/bin/` に配置するスクリプトは、`chmod +x` してから commit する。リンクで配るので、repo の実行権限がそのまま効く
-
-参照: [docs/directory.md](directory.md#配置ルール)
-
-### リンクが実ファイルに変わったとき
-
-別名で保存してから置き換えるプログラムは、リンクを実ファイルに変える。`make verify` が失敗し、`make apply` は上書きを拒んで止まる。
+別名で保存してから置き換えるプログラムは、リンクを実ファイルに変える。
 
 - 編集を残す: `mise dot add <path>` で repo に取り込む
 - 編集を捨てる: 実ファイルを消して `make apply`
 - `make init` は `--force-dotfiles` を付けるので、確かめずに上書きする。先に差を見る
 
-リンクのまま書き込むプログラムもある（`gh auth switch`、`git config --global`、pi）。checkout に差分が残り、同じ file が更新されていると `make update` の取り込みが止まる。差分を commit するか捨ててから更新する。
+### `make update` が取り込まずに止まる
 
-### .zshenv
+リンクのまま書き込むプログラムがある（`gh auth switch`、`git config --global`、pi）。checkout に差分が残るので、commit するか捨ててから更新する。jj では、`main` に無い commit があると進めない。出た案内のとおりに載せ直す。
 
-- `$HOME/.zshenv` に必ず配置する
-- ZDOTDIR の設定はここで行う。ZDOTDIR 配下のファイルでは zsh 起動時に読み込まれない
+### project の中だけ「No version is set」で tool が動かない
 
-参照: [home/.zshenv](../home/.zshenv)
+project が自分の `MISE_ENV` や `.miserc.toml` を持つと、マシンの役割が置き換わる。その project の `.miserc.local.toml` に、マシンの役割も書く。
 
-### OS・役割別の除外
+## shell
 
-- OS 別ファイルは `home-macos/`、`home-linux/`、役割別ファイルは `home-ssh/`、`home-rdp/`、`home-secrets/` に分離する
-- 共通ツリー内の除外は `mise-config/conf.d/dotfiles.unix.toml` の `exclude` に書く
+- AI エージェントは `bash --login -c` でコマンドを動かし、毎回 `.profile` を読む。対話ではないので alias は使えない。pi だけは `shellCommandPrefix` で `.aliases` を読む（[pi の設定](../home/.config/pi/agent/settings.json)。`rm`、`cp`、`mv` を除く）
+- `.zshenv` は必ず `~/` に置く。`ZDOTDIR` を決める所なので、その中に置くと読まれない
+- 対話かどうかは、zsh では `[[ -o interactive ]]` で見る。bash の `[ -z "$PS1" ]` は、zsh で誤る
+- zsh から `.profile` を読むときは `emulate sh -c "source ..."` を使う（[.zprofile](../home/.config/zsh/.zprofile)）
+- エディタの端末で自動で動かす script は、`TERM_PROGRAM` を見て止める
 
-参照: [mise-config/conf.d/dotfiles.unix.toml](../mise-config/conf.d/dotfiles.unix.toml)
+## CPU と OS の名前
 
-### スクリプトの OS 分岐
+| 聞き方 | Mac | Linux（Intel / ARM） |
+| --- | --- | --- |
+| `uname -m` | `arm64` | `x86_64` / `aarch64` |
+| `dpkg --print-architecture` | 無い | `amd64` / `arm64` |
 
-- mise の `auto_env` が `config.{macos,linux,windows}.toml` を選ぶ
-- hook は package を入れた後、`[bootstrap.files]` を書く前に動く。hook が読む file は hook の中で書く
+両方で動かすなら `ARCH="$(dpkg --print-architecture 2>/dev/null || uname -m)"`。WSL は Linux に見える。分けたいときは `WSL_DISTRO_NAME` を見る。
+
+## mise の設定
+
+- hook は、package を入れた後、`[bootstrap.files]` を書く前に動く。hook が読む file は、hook の中で書く
 - `[bootstrap.apt.sources]` には template を書けない
-- project が自分の `MISE_ENV` や `.miserc.toml` を持つと、マシンの役割が置き換わり、役割の tool が「No version is set」で止まる。その project の `.miserc.local.toml` に、マシンの役割も書く
+- `[bootstrap.repos]` で commit を指定するとき、`depth` を付けない。警告だけ出て取得されない
+- tool は並行して入る。同じ directory を作る `install -D` や `cp -r` は、先に `mkdir -p` する
 
-参照: [miserc.toml](../mise-config/miserc.toml)
+## GitHub CLI
 
-## 4. テンプレート・スクリプトの癖
+token は OS の鍵の保管庫に入る。保管庫が無い所（Docker、CI、VM）では、`~/.config/gh/hosts.yml` に**平文で**書かれる。この file は repo へのリンクなので、commit の前に token が入っていないかを見る。確かめるには `gh auth status`。
 
-| ツール/設定                 | 癖                                                                                                                                                                  | 対処例                                                                                                                    |
-| --------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------- |
-| zsh .profile 読み込み       | zsh では `source` が bash 由来の構文。`emulate sh -c "source ..."` で bash 互換モードにして読み込む                                                                 | [home/.config/zsh/.zprofile](../home/.config/zsh/.zprofile)                                   |
-| bash 非インタラクティブシェル（AI エージェント） | omp や pi などの AI エージェントは bash をログインシェル（`bash --login -c "..."`）として起動するため `.profile` は読まれ、`.bash_profile` 経由で `.bashrc` も読まれる（`.bashrc` の早期終了 guard は無効化中）。ただし非対話 bash はエイリアスを展開しないため、エイリアスは使えない。フルコマンドを使うこと。pi は `shellCommandPrefix` で `.aliases` の alias を読み込む（`rm` / `cp` / `mv` を除く）。 | [pi settings](../home/.config/pi/agent/settings.json) |
-| 対話シェル判定              | Bash の `[ -z "$PS1" ]` は Zsh で誤動作する（PS1 が未設定の場合がある）。`[[ -o interactive ]]` を使用する                                                          | [home/.config/zsh/.zlogin](../home/.config/zsh/.zlogin)                                       |
-| dpkg                        | Linux (Debian/Ubuntu) 専用。macOS では存在しない。スクリプト内で `dpkg --print-architecture` を使う場合は、Linux 専用スクリプトに限定するかフォールバックを用意する | [setup:docker-repo](../mise-config/tasks/setup/docker-repo) |
+隔離されたアプリや container からは保管庫が見えず、未ログインになる。`GH_TOKEN` を渡す。
 
-## 5. ライブラリ・ツール固有の癖
+## Docker
 
-| ツール         | 癖                                                                                   | 備考                                                                                                  |
-| -------------- | ------------------------------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------- |
-| Starship       | OS ごとにアイコン定義が異なる（Windows, Linux 等）                                   | [home/.config/starship/starship.toml](../home/.config/starship/starship.toml)   |
-| Docker         | `ARCH` は `.profile` が `dpkg --print-architecture`（無ければ `uname -m`）で export する。WSL では dpkg が利用可能。同じ `.profile` が OrbStack / Docker Desktop / Podman のソケットを検出すると `DOCKER_HOST` / `DOCKER_CONTEXT` を export するため、新しいシェルでは `docker context use` より環境変数が優先される | [home/.profile](../home/.profile)                 |
-| Karabiner      | macOS 専用。`pbpaste` 等の macOS コマンドに依存する                                  | `home-macos/` に分離 |
-| fcitx5, Fusuma | Linux 専用。macOS では適用しない                                                      | `home-linux/` に分離 |
-| Actions runner（ubuntu-26.04） | clean-space で `sudo rm -rf /opt/*` を使わない。image 20261025 以降、runner の Node（`/home/runner/actions-runner/cached/*/externals/node24`）が `/opt/runner-cache` への symlink で、消すと `actions/checkout@v7` が `.../node24/bin/node ... No such file or directory` で落ちる。`/opt/az` / `/opt/google` / `/opt/microsoft` / `/opt/pipx` / `/opt/pipx_bin` だけを消す | [.github/workflows/test.yaml](../.github/workflows/test.yaml) |
+`.profile` が OrbStack や Docker Desktop の socket を見つけて `DOCKER_HOST` と `DOCKER_CONTEXT` を設定する。新しい shell では、`docker context use` よりこちらが勝つ。
 
-### GitHub CLI (gh) 資格情報保存
+## RDP の画面が出ない
 
-gh は認証トークンを**システムのキーリング**に保存する（macOS Keychain、Linux GNOME Keyring、Windows Credential Manager）。キーリングが利用できない場合は `~/.config/gh/hosts.yml` にプレーンテキストでフォールバックする。
+次の順に見る: package が入っているか（`make doctor`）→ `systemctl status xrdp-sesman` → `journalctl -u xrdp-sesman`。
 
-| 項目             | 内容                                                                  |
-| ---------------- | --------------------------------------------------------------------- |
-| 設定ディレクトリ | `~/.config/gh/`（`XDG_CONFIG_HOME` を尊重）                           |
-| ホスト設定       | `hosts.yml`（トークンはキーリング使用時は含まれない）                 |
-| 保存先確認       | `gh auth status` で「keyring」または「config file」と表示             |
-| 環境変数         | `GH_TOKEN` を設定するとキーリングをスキップ（ヘッドレス・自動化向け） |
+- xrdp は `.xsession` から XFCE を起動する。SDDM や GDM は要らない
+- 接続中は、設定を変えても xrdp を再起動しない。ログアウトしてから `make apply`
 
-**サンドボックス化されたアプリで gh が未認証になる理由**: gh がキーリングに保存した認証情報は、**サンドボックス化されたアプリ**（App バンドル、別プロセス、Docker 等）からはアクセスできない。そのため、gh や GitHub API を内部で使うアプリ（例: emdash。現在は導入していない）は起動時に gh が未認証と判定され、GitHub 連携が失敗する。対処としては `GH_TOKEN` を環境変数で渡すか、`--insecure-storage` で `hosts.yml` にトークンを書き出す方法があるが、後者はセキュリティ上推奨されない。
+## GitHub Actions の runner
 
-**hosts.yml の取り扱い**: symlink mode のため `~/.config/gh/hosts.yml` は repo の `home/.config/gh/hosts.yml` への symlink で、gh の書き込みはそのまま作業ツリーに入る（`gh auth switch` による `user:` の変更も同様）。`--insecure-storage` を使わなくても、キーリングが無い環境（Docker、CI、Multipass など）では gh が自動でプレーンテキスト保存にフォールバックする（[gh auth login](https://cli.github.com/manual/gh_auth_login) に記載）。`gh auth login --insecure-storage` 使用時や、このフォールバック時は OAuth トークンが `hosts.yml` にプレーンテキストで書き込まれるため、source tree に token が入りコミットすると漏洩リスクがある。当該ファイルを `.gitignore` に追加するか、配置の対象から外すことを検討する。通常運用ではキーリングを使用し、`--insecure-storage` は避ける。キーリングの無い環境では `hosts.yml` を `git add` する前に差分でトークンの有無を確認する。
-
-参照: [gh auth login](https://cli.github.com/manual/gh_auth_login), [cli/cli#7023](https://github.com/cli/cli/pull/7023)
-
-## 6. チェックリスト（新規設定追加時）
-
-以下の項目を確認してからコミットする。
-
-- [ ] OS で違う設定は `home-<os>/` か `config.<os>.toml` に分けたか
-- [ ] アーキテクチャ依存のバイナリは `dpkg --print-architecture` と `uname -m` の両方に対応しているか
-- [ ] 一部のマシンだけに配る物を、役割（`MISE_ENV`）に分けたか
-- [ ] CI や Docker に配ってよい物か
-- [ ] エディタの統合ターミナルで自動起動するスクリプトは `TERM_PROGRAM` チェックを入れているか
-
-## 関連ドキュメント
-
-- [要件定義](requirements.md) - 対応 OS・ツール要件
-- [アーキテクチャ](architecture.md) - クロスプラットフォーム設計
-- [ディレクトリ構成](directory.md) - 配置ルール
-
-## Ubuntu xrdp / XFCE
-
-- 安定したリモートデスクトップ経路は `xrdp + xorgxrdp + Xorg + XFCE`。
-- xrdp は native Wayland を直接起動せず、`.xsession` / `startwm.sh` から XFCE X11 を起動する。
-- xrdp-only host に SDDM/GDM3/LightDM は不要。ローカル greeter が必要な場合だけ一つ選ぶ。
-- `xrdp`、`xorgxrdp`、`xfce4-session` の導入後に service/user/session 設定を行う。
-- Docker は systemd や display manager を前提にせず、GUI image と CLI image を分離する。
-
-確認順: package convergence → `xrdp-sesman` → Xorg/XFCE session → RDP smoke test。Ubuntu 26.04 の package 名は Resolute の index で確認する。
+`ubuntu-26.04` の掃除で `/opt/*` を丸ごと消さない。runner の Node が `/opt/runner-cache` へのリンクで、消すと `actions/checkout` が動かなくなる。消してよいものは [clean-space.sh](../.github/scripts/clean-space.sh) にある。

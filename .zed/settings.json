@@ -18,6 +18,5 @@
       "*sh.tmpl",
     ],
     "TOML": ["*.toml.tmpl"],
-    "Markdown": ["llms.txt"],
   },
 }

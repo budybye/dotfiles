@@ -32,7 +32,7 @@ description: dotfiles セキュリティ — 脅威モデルとレビューチ�
 | GitHub token | ログ・image layer への混入。ローカルの `.env` / `.devcontainer/.env`（`.gitignore` 済み）に平文の GitHub PAT が残っている | CI の既存 token、local `gh` fallback。`ARG`/`ENV` に保存しない。PAT の失効・再発行は未実施（ユーザー作業） |
 | devcontainer | ビルド時の秘密混入。公開 Full image の既定認証情報（`CMD ["ubuntu", "ubuntu", "yes"]` = パスワード `ubuntu`、`NOPASSWD:ALL`、`EXPOSE 3389`）。Slim image も同様に `CMD ["ubuntu", "ubuntu", "no"]` = パスワード `ubuntu`、`ubuntu` / 開発ユーザーに `NOPASSWD:ALL`、`EXPOSE 22`（`openssh-server` 入り）。第3引数が `no` でも sudoers で付与される | image の `MISE_ENV` に `ssh` と `secrets` を入れない、Dockerfile に secrets なし（BuildKit secret のみ）。既定パスワードは image 側では未対処で、`make docker-run` / compose は `127.0.0.1` にのみ公開する |
 | 外部アーカイブ | tag drift / API rate limit | age GitHub external を使用しない。cheat・WhiteSur ×4 は `[bootstrap.repos]` の commit、fonts は `setup:gui` の sha256 で固定する。`bump` の対象外なので、上げる時は中身の差分を見て手で書き換える |
-| mise 設定 | cwd より上位の `.env` や設定ファイルの混入 | `trusted_config_paths` は `~/dotfiles` のみ。グローバルの `env_file = '.env'` は設定している（`mise-config/conf.d/settings.toml`）。cwd と全ての親ディレクトリの `.env` を trust 確認も変数の絞り込みも無しで読み、`LD_PRELOAD` / `NODE_OPTIONS` 等も export されるため、clone した未信頼 repo の `.env` が緩和なしで効く。`~/.env` は `mise run secrets:unlock` が `secrets/env.age`（age パスフレーズ暗号。公開リポジトリにあり、守るのはパスフレーズのみ）から配置し、mise は dotenv を復号できない。`yes` は設定しない（`paranoid` は無効）。リポジトリ直下 `mise.toml` の `[env] _.file = '.env'` はコメントアウト中 |
+| mise 設定 | cwd より上位の `.env` や設定ファイルの混入 | `trusted_config_paths` は `~/dotfiles` のみ。グローバルの `env_file = '.env'` は設定している（`mise-config/conf.d/settings.toml`。理由は [architecture](architecture.md#env-を確認なしで読む)）。cwd と全ての親ディレクトリの `.env` を trust 確認も変数の絞り込みも無しで読み、`LD_PRELOAD` / `NODE_OPTIONS` 等も export されるため、clone した未信頼 repo の `.env` が緩和なしで効く。`~/.env` は `mise run secrets:unlock` が `secrets/env.age`（age パスフレーズ暗号。公開リポジトリにあり、守るのはパスフレーズのみ）から配置し、mise は dotenv を復号できない。`yes` は設定しない（`paranoid` は無効）。リポジトリ直下 `mise.toml` の `[env] _.file = '.env'` はコメントアウト中 |
 | macOS Gatekeeper | 未確認アプリの実行ダイアログ | 緩和なし。`config.macos.toml` の `LSQuarantine = false` で意図的に無効化している |
 
 
@@ -67,20 +67,30 @@ description: dotfiles セキュリティ — 脅威モデルとレビューチ�
 - Dev Container は `privileged` で動く。Docker in Docker に要る。手元の開発用に限る
 - グローバルの `env_file = '.env'` が、trust 確認なしで親ディレクトリの `.env` を読む
 
-## 関連
+## GitHub token を差し替える
 
-- [README.md の Platform rules](../README.md#platform-rules)
-- `mise-config/conf.d/dotfiles.unix.toml`, `mise-config/tasks/secrets/unlock`
-- `mise-config/conf.d/settings.toml`（`age.key_file`）
-- [ROADMAP.md](../ROADMAP.md)
+現状は、スコープなしの classic PAT が次の 3 か所に同じ値で入っています。差し替えるときは全てそろえ、確認してから旧 token を revoke します。
 
-## 監査チェックリスト
+| 場所 | 変数 | 差し替え方 |
+| --- | --- | --- |
+| `~/.env`（`secrets/env.age` から展開） | `MISE_GITHUB_TOKEN` | `~/.env` を編集後 `mise run secrets:seal env`。暗号文が変わるので commit して push する |
+| GitHub Actions の repo secret | `MISE_GITHUB_TOKEN` | `gh secret set` |
+| 実行中の shell | `MISE_GITHUB_TOKEN` | `export`、または新しい shell を開く |
 
-変更後に、次を確認する:
+```sh
+# 1. 新しい token を作る: fine-grained PAT、Public repositories (read-only)、権限なし、期限あり
+#    https://github.com/settings/personal-access-tokens/new
+# 2. 画面にも履歴にも残さず読み込む (zsh)
+read -s "NEW?new token: "
+# 3. 差し替える
+# ~/.env の MISE_GITHUB_TOKEN を書き換えてから暗号化する（age の passphrase が要る）
+mise run secrets:seal env
+GH_TOKEN="$(env -u GITHUB_TOKEN gh auth token --user budybye)" \
+  gh secret set MISE_GITHUB_TOKEN --repo budybye/dotfiles --body "$NEW"
+export MISE_GITHUB_TOKEN="$NEW"
+# 4. 確認する
+GH_TOKEN="$MISE_GITHUB_TOKEN" gh api /user --jq .login
+# 5. 確認後に旧 token を revoke する: https://github.com/settings/tokens
+```
 
-1. `mise dot status` と `[dotfile_groups.*]` の所有境界
-2. `secrets/*.age`、CI/Docker の secret 除外、外部 URL の固定
-3. package parity と二重 apply の冪等性
-4. `make verify`、秘密情報を含まないログ、rollback 手順
-
-詳細な実施順序は `ROADMAP.md` の「各段階の最後に確かめること」に従う。
+PAT は API から消せないため、revoke は GitHub の画面で行います。

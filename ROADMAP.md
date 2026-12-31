@@ -7,7 +7,7 @@ description: 残りの作業と順番、終わりの条件
 
 **目標**: いつ、どの環境でも、自分用の設定をすぐ使える状態を保つ。
 
-上から順に進める。決めた理由は [architecture](docs/architecture.md) と [security](docs/security.md) に、使っているものは [tech](docs/tech.md) に書き、ここには作業だけを置く。終わった段階は最後の表に 1 行で残す。細かい記録は `git show 0.8.215:ROADMAP.md` で読める。
+上から順に進める。決めた理由は [architecture](docs/architecture.md) と [security](docs/security.md) に書き、ここには作業だけを置く。終わった段階は最後の表に 1 行で残す。細かい記録は `git show 0.8.215:ROADMAP.md` で読める。
 
 ## 1. 秘密を守る
 

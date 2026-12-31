@@ -1,7 +1,7 @@
 #cloud-config
 hostname: rpi
 manage_etc_hosts: true
-# package の一覧は home/private_dot_config/mise/config.*.toml だけに置く。ここは、make init を始めるのに要るものだけ。
+# package の一覧は mise-config/config.*.toml だけに置く。ここは、make init を始めるのに要るものだけ。
 # 画面、RDP、Docker は make init の後から使える
 packages:
 - ca-certificates
