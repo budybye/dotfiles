@@ -143,7 +143,6 @@ wacli = "latest"         # WhatsApp CLI (Go)
 flyctl = "latest"
 
 # dotfiles / tasks / docs
-chezmoi = "latest"
 cmdx = "latest"
 task = "latest"
 oapi-codegen = "latest"

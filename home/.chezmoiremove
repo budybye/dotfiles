@@ -1,4 +1,0 @@
-# 名前が変わった・無くなった配置先。古い symlink が切れたまま残らないように消す
-.config/mise/conf.d/tools.toml
-.config/mise.toml
-.config/Brewfile

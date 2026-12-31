@@ -16,9 +16,6 @@
       "Bash(jj log *)",
       "Bash(jj show *)",
       "Bash(jj file list *)",
-      "Bash(chezmoi verify *)",
-      "Bash(chezmoi managed *)",
-      "Bash(chezmoi ignored *)",
       "Bash(mise ls *)",
       "Bash(mise which *)",
       "Bash(make test)",
@@ -47,9 +44,7 @@
       "Bash(git push -f *)",
       "Bash(git push * -f *)",
       "Bash(git push * -f)",
-      "Bash(git reset --hard *)",
-      "Bash(chezmoi purge *)",
-      "Bash(chezmoi destroy *)"
+      "Bash(git reset --hard *)"
     ],
     "ask": [
       "Bash(chezmoi execute-template *)",

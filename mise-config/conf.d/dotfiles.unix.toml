@@ -9,8 +9,6 @@ root = "home"
 exclude = [
   ".DS_Store",
   "**/.DS_Store",
-  ".chezmoi*",
-  "key.txt.age",
 ]
 
 [dotfile_groups.home.entries]
