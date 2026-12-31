@@ -53,6 +53,7 @@ agents:
       - "prototype"
       - "setup-matt-pocock-skills"
       - "triage"
+      # - "loop-me" # 削除推奨: 使っていない。配布元でも作りかけ (in-progress)
     "rivet-dev/skills":
       - "rivet-actors"
       - "rivet-agentos"
@@ -61,6 +62,7 @@ agents:
       - "rivet-dynamic-apps"
       - "rivet-deploy-image"
       - "sandbox-agent"
+      # - "rivet-sandbox-agent" # 削除推奨: sandbox-agent と役割が重なる。配布元にも今は無い
     # "bobmatnyc/claude-mpm-skills":
       # - "drizzle"
       # - "playwright-e2e-testing"
@@ -110,6 +112,7 @@ agents:
       # - "mermaid-diagrams"
       - "react-dev"
       - "react-useeffect"
+      # - "feedback-mastery" # 削除推奨: 使っていない
 
     # "nextlevelbuilder/ui-ux-pro-max-skill":
       # - "ui-ux-pro-max" # CRITICAL
@@ -233,6 +236,7 @@ agents:
     "coderabbitai/skills":
       - "coderabbit-autofix" # high
       - "code-review"
+      # - "autofix" # 削除推奨: coderabbit-autofix と役割が重なる。配布元にも今は無い
     "lobehub/lobehub": 
       - "i18n"
     "backnotprop/bro":
@@ -288,6 +292,8 @@ agents:
       - "daisyui"
     "mengto/skills":
       - "cobejs"
+    # "eachlabs/skills": # 配布元と見られるが、今は 3d-model-generation が無い
+      # - "3d-model-generation" # 削除推奨: 使っていない。外部サービス each::sense が要る
     # "nutlope/hallmark":
       # - "hallmark" # CRITICAL
     "thedotmack/claude-mem":
