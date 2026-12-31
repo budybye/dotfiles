@@ -315,7 +315,8 @@ if command -v brew >/dev/null 2>&1; then
     mise bootstrap packages apply
   }
   function bcf() {
-    mise bootstrap packages prune --manager brew
+    # mise は、一度でも読んだ全ての設定を見る。信頼していないものがあると止まるので、project と一時 file は除く
+    MISE_IGNORED_CONFIG_PATHS="${HOME}/Developer:/var/folders:/private/var/folders:/tmp:/private/tmp" mise bootstrap packages prune --manager brew
   }
   function bcp() {
     bcf && brew autoremove && brew cleanup --prune=all
