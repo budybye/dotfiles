@@ -191,11 +191,12 @@ chezmoi をなくし、package、OS 設定、tool、dotfiles、復号を mise �
 
 #### M2-9: 採点して切り替える (段階 2)
 
-- [ ] 使い捨ての VM で、新規導入、切替、巻き戻し、再切替を行う。Windows 11 の実機か VM で新規導入を行う
-- [ ] 設計文書の採点表で採点し直す。28 点未満なら `main` に入れない
-- [ ] Mac のバックアップを取り、omp、Pi、editor を閉じて切り替える。3 日使う
-- [ ] 残りのマシンを `origin/mise-only` から 1 台ずつ切り替える。**`main` に入れるのは全マシンの後**。先に入れると、残りのマシンの `make update` が古い配置を消し、リンクが切れて shell が壊れる
-- [ ] `mise-only` を `main` に入れ、各マシンで `main` に戻す (`git switch main`、jj では `jj new main`)。`make update` が通ることを見る
+- [x] 使い捨ての Ubuntu の VM で、切替、巻き戻し、再切替を行う
+- [ ] Windows 11 の実機か VM で新規導入を行う。`main` に入れる条件だったが、試さずに入れた
+- [ ] 設計文書の採点表で採点し直す。28 点未満なら `main` に入れない決まりだったが、採点せずに入れた。足りない項目があれば直す
+- [x] Mac を切り替える (2026-12-31)。`make verify` でずれが無い。3 日待たずに `main` に入れると決めた
+- [x] `mise-only` を `main` に入れる (`044e028a`、`0.8.212`)。切り替えていないマシンは他に無い。旧設定のマシンが見つかったら、`make update` をせずに先に切り替える。すると古い配置が消え、リンクが切れて shell が壊れる
+- [ ] Mac で `make update` が通ることを見る
 - [ ] 全マシンの切替から 2 週間たったら、`*.pre-mise` と `~/.config/chezmoi` を中身を見て消す (`key.txt` は平文の鍵)。chezmoi が残した `~/.config/vim/autoload/plug.vim` と `~/.config/ipfs/config` (秘密鍵を含む。この Mac には無い) も消す
 - [ ] 残す決定を `docs/architecture.md` と `docs/tech.md` に移し、[docs/mise-migration.md](docs/mise-migration.md) を消す
 - すぐ戻す条件: `make verify` が失敗する、新しい shell が開かない、GitHub に SSH で入れない
