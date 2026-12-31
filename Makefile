@@ -84,10 +84,8 @@ test: ## Run dotfiles placement tests in a temporary HOME
 	./tests/dotfiles.sh
 	@echo "✓ Tests completed"
 
-doctor: ## Run mise doctor (health check)
-	@echo "Running mise doctor..."
-	mise doctor
-	@echo "✓ Doctor completed"
+doctor: ## Show each drift with its cause and fix (fails if any)
+	@./scripts/doctor.sh
 
 audit: ## Check mise tools for known vulnerabilities (fails if any are found)
 	mise audit

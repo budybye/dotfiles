@@ -299,7 +299,7 @@ M2 に取り込んだもの: 対照を付けた RDP と server の test、接続
 
 M2 の後に判断するもの:
 
-- [ ] `make doctor` を、ずれの原因と直し方を 1 行ずつ出す検査にする。`mise bootstrap plan` では見えない xrdp、sshd、sheldon の lock も見る
+- [x] `make doctor` を、ずれの原因と直し方を 1 行ずつ出す検査にする。`mise bootstrap plan` では見えない xrdp、sshd、sheldon の lock も見る
 - [ ] CI の LXD を、Ubuntu の archive の incus に替える。今は `latest/edge` を使い、版が固定されていない
 - [x] sheldon の plugin が全て `rev` を持つことを `lint:config` で確かめる
 

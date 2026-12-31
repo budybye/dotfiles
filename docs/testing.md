@@ -34,7 +34,7 @@ mise run lint:config
 - `make check` / `make status`: `mise dot status` で、配置したファイルの状態を見る。ずれがあっても失敗しない
 - `make test`: `tests/dotfiles.sh` が、作業ツリーの内容を一時的な HOME に配置し、切れたリンク、実行権限、役割ごとの分離を確かめる。package、tool、秘密の復号は対象外で、CI は `make test` を実行しない
 - `make verify`: 配置のずれ（`mise dot status --missing`）か、package と OS の設定に適用していない変更（`mise bootstrap plan`）があれば失敗する
-- `make doctor`: `mise doctor` による環境診断
+- `make doctor`: ずれの原因と直し方を 1 行ずつ出し、1 件でもあれば失敗する。何も変えない。`make verify` では見えない、未導入の tool、zsh の plugin の版、`server` の sshd と firewall、`rdp` の xrdp も見る（`server` では sudo を使う）
 - `make audit`: `mise audit` で導入中の tool の既知の脆弱性を調べ、1 件でもあれば失敗する（修正版が未公開のものも含む。CI では実行しない）
 - `mise run lint:docs`: 文書のリンク、見出し、パス、コマンド名が実在するか調べる
 - `mise run lint:workflows`: workflow を arbitre、Dockerfile を hadolint で調べる

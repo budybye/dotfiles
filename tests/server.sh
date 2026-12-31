@@ -37,7 +37,10 @@ check() {
   done
   as_root 'systemctl is-active -q docker' || fail "docker が動いていない"
 }
-check; echo "ok   sshd と firewall"
+doctor() { as_user 'cd ~/src && ./scripts/doctor.sh' >/tmp/doctor.txt 2>&1 || true; } # tool は入れていないので、終了コードは見ない
+check
+doctor; grep -q '^ok   sshd と firewall' /tmp/doctor.txt || { cat /tmp/doctor.txt; fail "make doctor が、正しい状態をずれと言う"; }
+echo "ok   sshd と firewall"
 
 echo "== SSH は鍵だけ"
 as_root "ssh-keygen -q -t ed25519 -N '' -f /root/k && cat /root/k.pub >> $home/.ssh/authorized_keys"
@@ -58,6 +61,7 @@ echo "== 先に読まれる設定がパスワードを許すと、適用が失�
 as_root "echo 'PasswordAuthentication yes' > /etc/ssh/sshd_config.d/00-weak.conf"
 if as_user "$apply" >/tmp/server.log 2>&1; then fail "弱い設定に気づかない"; fi
 grep -q 'passwordauthentication no」が効いていない' /tmp/server.log || { tail -30 /tmp/server.log; fail "別の理由で止まった"; }
+doctor; grep -q '^NG .*passwordauthentication no' /tmp/doctor.txt || { cat /tmp/doctor.txt; fail "make doctor が弱い設定に気づかない"; }
 as_root 'rm /etc/ssh/sshd_config.d/00-weak.conf'
 echo "ok   対照"
 
