@@ -79,6 +79,13 @@ hyperfine -N --warmup 3 --runs 12 "$E -i -c exit" "$E -l -i -c exit" "$E -l -c t
 | 2026-12-08 | `eval "$(tool init)"` のキャッシュと `mkcert -CAROOT` の 1 回化（ロード平均 4） | 0.984 s ± 0.056 | 2.072 s ± 0.222 | 0.309 s ± 0.024 |
 | 2026-12-08 | 上に加えて、uv / omp の補完を fpath のファイルにし、atuin / zoxide を `zsh-defer` で遅延 | 0.727 s ± 0.014 | 1.718 s ± 0.167 | 0.283 s ± 0.019 |
 
+`.profile` だけの時間。AI エージェントの `bash --login -c` が、コマンドのたびに払う。
+
+| 日付 | 変更 | bash | zsh |
+|---|---|---|---|
+| 2026-12-31 | 変更前（何も読まない bash は 9 ms） | 198 ms ± 5 | 187 ms ± 3 |
+| 2026-12-31 | `mkcert` を起動しない。directory と file は、無い時だけ作る | 32 ms ± 6 | 28 ms ± 3 |
+
 - キャッシュは `$XDG_CACHE_HOME/zsh/init/`（`.zshrc` の `_zsh_cached_eval`）。実行ファイルが新しいか、mise の installs に新しい版が入ると作り直す。`mise dot apply` のたびに `post-dotfiles` hook が消す。
 - 補完は `$XDG_CACHE_HOME/zsh/completions/_uv`・`_omp`（`_zsh_refresh_completion`）。起動時には作らず、最初のプロンプトの後に更新する。新しい版の補完は次のシェルから効く。`mise dot apply` では消さない。
 - atuin / zoxide の init は `sheldon/plugins.toml` の `zsh-defer` で、最初のプロンプトの後に評価する（vim-mode・fzf・zsh-z より前の順序は変えない）。

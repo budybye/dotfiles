@@ -32,7 +32,7 @@ description: 残りの作業と順番、終わりの条件
 
 ## 3. 軽くする
 
-- [ ] `.profile` を環境変数だけにする。今は `command -v` を 70 回、`mkdir -p` を 64 回動かし、mpd も起動する。AI は、コマンドのたびにこれを読む
+- [x] `.profile` を軽くする。外部コマンドは要る時だけ動かす
 - [ ] Slim image を小さくする (tool だけで約 13 GB)
 - [ ] CI と image の作成を速くする。CI の LXD は `latest/edge` をやめ、版を固定できるものにする
 

@@ -6,44 +6,57 @@
 # 全体的にXDG BASED_DIRECTORYに設定する
 # export は環境変数
 
-HOSTNAME="$(uname -n)"
-export HOSTNAME
+# AI エージェントはコマンドのたびにこの file を読む。外部コマンドは 1 回 1〜5 ms かかるので、無い時だけ動かす
+_dir() {
+  for _path in "$@"; do
+    [ -d "${_path}" ] || mkdir -p "${_path}"
+  done
+}
+_file() {
+  for _path in "$@"; do
+    [ -e "${_path}" ] || touch "${_path}"
+  done
+}
 
-ARCH="unknown"
+# OS ホスト名 CPU の順
+_uname="$(uname -snm)"
+_os="${_uname%% *}"
+ARCH="${_uname##* }"
+_uname="${_uname#* }"
+export HOSTNAME="${_uname%% *}"
 if command -v dpkg >/dev/null 2>&1; then
   ARCH="$(dpkg --print-architecture)"
-elif command -v uname >/dev/null 2>&1; then
-  ARCH="$(uname -m)"
 fi
 export ARCH
 
 # 非 XDG標準だがよく使われるし 使ってる PATH
-mkdir -p "${HOME}/.local/bin"
-chmod 755 "${HOME}/.local/bin"
+_dir "${HOME}/.local/bin" "${HOME}/Public"
+chmod 755 "${HOME}/.local/bin" "${HOME}/Public"
 export XDG_BIN_HOME="${HOME}/.local/bin"
 
 # パスを再設定 — mise shims 等を足し、非インタラクティブシェル（AI エージェント含む）でもツールを使えるようにする
 # 後段で bun / go / cargo / java を先頭に前置するので shims は先頭にならない（zsh は zprofile で並べ直す）
 export PATH="${HOME}/.local/share/mise/shims:${HOME}/.local/bin:${HOME}/.local/share/cargo/bin:${HOME}/.local/share/go/bin:/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin:${PATH}"
 
-# sshディレクトリのパーミッションを700に設定
-if [ -d "${HOME}/.ssh" ]; then
-  chmod 700 "${HOME}/.ssh"
-fi
-
 # XDG DIRECTORY を作成して権限を700に設定
-mkdir -p \
+_dir \
   "${HOME}/.config" \
   "${HOME}/.local/share" \
   "${HOME}/.local/state" \
   "${HOME}/.cache"
+_private="${HOME}/.config"
+if [ -d "${HOME}/.ssh" ]; then
+  _private="${HOME}/.ssh"
+fi
 chmod 700 \
+  "${_private}" \
   "${HOME}/.config" \
   "${HOME}/.local/share" \
   "${HOME}/.local/state" \
   "${HOME}/.cache"
+unset _private
 
-touch "${HOME}/.config/user-dirs.dirs"
+_file "${HOME}/.config/user-dirs.dirs"
 
 # XDG DIRECTORY
 export XDG_CONFIG_HOME="${HOME}/.config"
@@ -54,19 +67,20 @@ export XDG_CACHE_HOME="${HOME}/.cache"
 export XDG_DATA_DIRS="${XDG_DATA_DIRS:-/usr/local/share:/usr/share}"
 export XDG_CONFIG_DIRS="${XDG_CONFIG_DIRS:-/etc/xdg}"
 
-XDG_RUNTIME_DIR_CANDIDATE="/run/user/$(id -u)"
-if [ -d "${XDG_RUNTIME_DIR_CANDIDATE}" ]; then
-  export XDG_RUNTIME_DIR="${XDG_RUNTIME_DIR_CANDIDATE}"
+if [ -d /run/user ]; then
+  XDG_RUNTIME_DIR_CANDIDATE="/run/user/$(id -u)"
+  if [ -d "${XDG_RUNTIME_DIR_CANDIDATE}" ]; then
+    export XDG_RUNTIME_DIR="${XDG_RUNTIME_DIR_CANDIDATE}"
+  fi
+  unset XDG_RUNTIME_DIR_CANDIDATE
 fi
-unset XDG_RUNTIME_DIR_CANDIDATE
 
-mkdir -p \
+_dir \
   "${HOME}/Desktop" \
   "${HOME}/Downloads" \
   "${HOME}/Documents" \
   "${HOME}/Music" \
   "${HOME}/Movies" \
-  "${HOME}/Public" \
   "${HOME}/Pictures" \
   "${HOME}/Projects" \
   "${HOME}/Templates"
@@ -77,7 +91,6 @@ export XDG_DOCUMENTS_DIR="${HOME}/Documents"
 export XDG_MUSIC_DIR="${HOME}/Music"
 export XDG_VIDEOS_DIR="${HOME}/Movies"
 export XDG_PUBLICSHARE_DIR="${HOME}/Public"
-chmod 755 "${HOME}/Public"
 export XDG_PICTURES_DIR="${HOME}/Pictures"
 export XDG_PROJECTS_DIR="${HOME}/Projects"
 export XDG_TEMPLATES_DIR="${HOME}/Templates"
@@ -88,14 +101,15 @@ export TZ="Asia/Tokyo"
 export LANG="ja_JP.UTF-8"
 
 # TERMINFO は端末が渡すので上書きしない。TERM は、このマシンが知らない端末 (SSH 先など) の時だけ替える
-mkdir -p "${XDG_DATA_HOME}/terminfo"
+_dir "${XDG_DATA_HOME}/terminfo"
 export TERMINFO_DIRS="${XDG_DATA_HOME}/terminfo:${TERMINFO_DIRS:-/usr/share/terminfo}"
-if [ -n "${TERM:-}" ] && ! infocmp "${TERM}" > /dev/null 2>&1; then
-  export TERM="xterm-256color"
-fi
+case "${TERM:-}" in
+  "" | dumb | xterm-256color) ;;
+  *) infocmp "${TERM}" > /dev/null 2>&1 || export TERM="xterm-256color" ;;
+esac
 
-mkdir -p "${XDG_STATE_HOME}/less" "${XDG_STATE_HOME}/zsh"
-touch "${XDG_STATE_HOME}/less/history"
+_dir "${XDG_STATE_HOME}/less" "${XDG_STATE_HOME}/zsh"
+_file "${XDG_STATE_HOME}/less/history"
 export LESSHISTFILE="${XDG_STATE_HOME}/less/history"
 
 # if [ -d "/tmp" ]; then
@@ -107,8 +121,8 @@ if [ -f "${XDG_RUNTIME_DIR}/Xauthority" ]; then
   export XAUTHORITY="${XDG_RUNTIME_DIR}/Xauthority"
 fi
 
-if [ "$(uname)" = "Linux" ]; then
-  mkdir -p \
+if [ "${_os}" = "Linux" ]; then
+  _dir \
     "${XDG_DATA_HOME}/Trash" \
     "${XDG_DATA_HOME}/fonts" \
     "${XDG_DATA_HOME}/backgrounds" \
@@ -116,12 +130,12 @@ if [ "$(uname)" = "Linux" ]; then
     "${XDG_DATA_HOME}/icons"
 fi
 
-if [ "$(uname)" = "Darwin" ]; then
-  mkdir -p "${XDG_DATA_HOME}/trash"
+if [ "${_os}" = "Darwin" ]; then
+  _dir "${XDG_DATA_HOME}/trash"
 fi
 
 # よく使うディレクトリを作成
-mkdir -p \
+_dir \
   "${HOME}/Applications" \
   "${HOME}/Developer/docs"
 
@@ -154,7 +168,7 @@ if command -v brew >/dev/null 2>&1; then
 fi
 
 if command -v mise >/dev/null 2>&1; then
-  mkdir -p "${XDG_CONFIG_HOME}/mise"
+  _dir "${XDG_CONFIG_HOME}/mise"
   export MISE_INSTALL_PATH="${HOME}/.local/bin/mise"
   export MISE_CONFIG_DIR="${XDG_CONFIG_HOME}/mise"
   export MISE_CACHE_DIR="${XDG_CACHE_HOME:-$HOME/.cache}/mise"
@@ -164,29 +178,29 @@ fi
 
 # mise 経由などで PATH に無くても、移行済みデータがあれば設定する
 if command -v codex >/dev/null 2>&1 || [ -f "${XDG_CONFIG_HOME}/codex/config.toml" ]; then
-  mkdir -p "${XDG_CONFIG_HOME}/codex"
+  _dir "${XDG_CONFIG_HOME}/codex"
   export CODEX_HOME="${XDG_CONFIG_HOME}/codex"
   export CODEX_CONFIG_DIR="${XDG_CONFIG_HOME}/codex"
 fi
 
 if command -v pi >/dev/null 2>&1; then
-  mkdir -p "${XDG_CONFIG_HOME}/pi/agent"
+  _dir "${XDG_CONFIG_HOME}/pi/agent"
   export PI_CODING_AGENT_DIR="${XDG_CONFIG_HOME}/pi/agent"
   export PI_TELEMETRY=false
 fi
 
 if command -v omp >/dev/null 2>&1; then
-  mkdir -p "${XDG_CONFIG_HOME}/omp/profiles/god/agent"
+  _dir "${XDG_CONFIG_HOME}/omp/profiles/god/agent"
   export PI_CONFIG_DIR=".config/omp" #default は ~/.omp XDGに ~/.config/omp 
   export OMP_PROFILE="god" # PI_CODING_AGENT_DIR を無視する為に
   export PI_NATIVES_DIR="${XDG_CONFIG_HOME}/omp/profiles/god/natives" # ネイティブアドオンの置き場 (default は ~/.omp/natives 固定)
 fi
 
 if command -v docker >/dev/null 2>&1; then
-  mkdir -p "${XDG_CONFIG_HOME}/docker"
+  _dir "${XDG_CONFIG_HOME}/docker"
   export DOCKER_CONFIG="${XDG_CONFIG_HOME}/docker"
 
-  mkdir -p "${XDG_DATA_HOME}/docker/machine"
+  _dir "${XDG_DATA_HOME}/docker/machine"
   export MACHINE_STORAGE_PATH="${XDG_DATA_HOME}/docker/machine"
 
   if [ -S "${HOME}/.orbstack/run/docker.sock" ]; then
@@ -218,7 +232,7 @@ if command -v orb >/dev/null 2>&1; then
 fi
 
 if command -v kubectl >/dev/null 2>&1; then
-  mkdir -p "${XDG_CONFIG_HOME}/kube" "${XDG_CACHE_HOME}/kube"
+  _dir "${XDG_CONFIG_HOME}/kube" "${XDG_CACHE_HOME}/kube"
   export KUBECONFIG="${XDG_CONFIG_HOME}/kube/config"
   # OrbStack(GUI) は環境変数を継承せず ~/.kube/config へ書くため併記する
   if [ -f "${HOME}/.kube/config" ]; then
@@ -228,38 +242,38 @@ if command -v kubectl >/dev/null 2>&1; then
 fi
 
 if command -v minikube >/dev/null 2>&1; then
-  mkdir -p "${XDG_DATA_HOME}/minikube"
+  _dir "${XDG_DATA_HOME}/minikube"
   export MINIKUBE_HOME="${XDG_DATA_HOME}/minikube"
 fi
 
 if command -v npm >/dev/null 2>&1; then
-  mkdir -p "${XDG_CONFIG_HOME}/npm/config"
-  touch "${XDG_CONFIG_HOME}/npm/config/npm-init.js"
-  touch "${XDG_CONFIG_HOME}/npm/npmrc"
+  _dir "${XDG_CONFIG_HOME}/npm/config"
+  _file "${XDG_CONFIG_HOME}/npm/config/npm-init.js"
+  _file "${XDG_CONFIG_HOME}/npm/npmrc"
   export NPM_CONFIG_USERCONFIG="${XDG_CONFIG_HOME}/npm/npmrc"
-  mkdir -p \
+  _dir \
     "${XDG_CACHE_HOME}/npm" \
     "${XDG_DATA_HOME}/npm" \
     "${XDG_DATA_HOME}/node"
-  touch "${XDG_DATA_HOME}/node/node_repl_history"
+  _file "${XDG_DATA_HOME}/node/node_repl_history"
   export NODE_REPL_HISTORY="${XDG_DATA_HOME}/node/node_repl_history"
 fi
 
 if command -v pnpm >/dev/null 2>&1; then
-  mkdir -p "${XDG_DATA_HOME}/pnpm"
+  _dir "${XDG_DATA_HOME}/pnpm"
   export PNPM_HOME="${XDG_DATA_HOME}/pnpm"
-  mkdir -p "${XDG_DATA_HOME}/pnpm-store"
+  _dir "${XDG_DATA_HOME}/pnpm-store"
 fi
 
 if command -v bun >/dev/null 2>&1; then
-  mkdir -p "${XDG_DATA_HOME}/bun"
+  _dir "${XDG_DATA_HOME}/bun"
   export BUN_INSTALL="${XDG_DATA_HOME}/bun"
   export PATH="${BUN_INSTALL}/bin:${PATH}"
 fi
 
 if command -v mkcert >/dev/null 2>&1; then
-  # mkcert -CAROOT は 0.13 秒かかるので 1 回だけ呼ぶ
-  _mkcert_root="$(mkcert -CAROOT)"
+  # mkcert -CAROOT は起動に 0.1 秒かかるので呼ばない。mkcert も XDG_DATA_HOME から同じ場所を決める
+  _mkcert_root="${CAROOT:-${XDG_DATA_HOME}/mkcert}"
   if [ -f "${_mkcert_root}/rootCA.pem" ]; then
     NODE_EXTRA_CA_CERTS="${_mkcert_root}/rootCA.pem"
     export NODE_EXTRA_CA_CERTS
@@ -268,14 +282,14 @@ if command -v mkcert >/dev/null 2>&1; then
 fi
 
 if command -v gpg >/dev/null 2>&1; then
-  mkdir -p "${XDG_DATA_HOME}/gnupg"
+  _dir "${XDG_DATA_HOME}/gnupg"
   # gpg は homedir が 700 でないと警告する（既存ディレクトリにも適用する）
   chmod 700 "${XDG_DATA_HOME}/gnupg"
   export GNUPGHOME="${XDG_DATA_HOME}/gnupg"
 fi
 
 if command -v go >/dev/null 2>&1; then
-  mkdir -p "${XDG_DATA_HOME}/go" "${XDG_CACHE_HOME}/go/mod"
+  _dir "${XDG_DATA_HOME}/go" "${XDG_CACHE_HOME}/go/mod"
   export GOPATH="${XDG_DATA_HOME}/go"
   export GOMODCACHE="${XDG_CACHE_HOME}/go/mod"
   export GOCACHE="${XDG_CACHE_HOME}/go/go-build"
@@ -284,47 +298,47 @@ fi
 
 # Rust toolchain は mise (core:rust) が管理。ホームは XDG に固定して
 # ~/.cargo / ~/.rustup と混ぜない（mise settings rust.cargo_home / rust.rustup_home と一致）。
-mkdir -p "${XDG_DATA_HOME}/cargo" "${XDG_DATA_HOME}/rustup"
+_dir "${XDG_DATA_HOME}/cargo" "${XDG_DATA_HOME}/rustup"
 export CARGO_HOME="${XDG_DATA_HOME}/cargo"
 export RUSTUP_HOME="${XDG_DATA_HOME}/rustup"
 # cargo install / cargo-binstall のバイナリ用（rustc 本体は mise activate/shims）
 export PATH="${CARGO_HOME}/bin:${PATH}"
 
 if command -v gem >/dev/null 2>&1; then
-  mkdir -p "${XDG_DATA_HOME}/gem" "${XDG_CACHE_HOME}/gem"
+  _dir "${XDG_DATA_HOME}/gem" "${XDG_CACHE_HOME}/gem"
   export GEM_HOME="${XDG_DATA_HOME}/gem"
   export GEM_SPEC_CACHE="${XDG_CACHE_HOME}/gem"
 fi
 
 if command -v python3 >/dev/null 2>&1; then
-  mkdir -p "${XDG_DATA_HOME}/python" "${XDG_CACHE_HOME}/python" "${XDG_CONFIG_HOME}/python" "${XDG_STATE_HOME}/python"
+  _dir "${XDG_DATA_HOME}/python" "${XDG_CACHE_HOME}/python" "${XDG_CONFIG_HOME}/python" "${XDG_STATE_HOME}/python"
   export PYTHONUSERBASE="${XDG_DATA_HOME}/python"
   export PYTHON_HISTORY="${XDG_STATE_HOME}/python/history"
   export PYTHONPYCACHEPREFIX="${XDG_CACHE_HOME}/python"
 fi
 
 if command -v pipx >/dev/null 2>&1; then
-  mkdir -p "${XDG_DATA_HOME}/pipx/venvs"
+  _dir "${XDG_DATA_HOME}/pipx/venvs"
   export PIPX_HOME="${XDG_DATA_HOME}/pipx"
   export PIPX_HOME_ALLOW_SPACE=true
 fi
 
 if command -v poetry >/dev/null 2>&1; then
-  mkdir -p "${XDG_CONFIG_HOME}/poetry" "${XDG_CACHE_HOME}/poetry"
+  _dir "${XDG_CONFIG_HOME}/poetry" "${XDG_CACHE_HOME}/poetry"
   export POETRY_HOME="${XDG_CONFIG_HOME}/poetry"
   export POETRY_CACHE="${XDG_CACHE_HOME}/poetry"
   export POETRY_VIRTUALENVS_IN_PROJECT=true
 fi
 
 if command -v jupyter >/dev/null 2>&1; then
-  mkdir -p "${XDG_CONFIG_HOME}/jupyter"
+  _dir "${XDG_CONFIG_HOME}/jupyter"
   export JUPYTER_CONFIG_DIR="${XDG_CONFIG_HOME}/jupyter"
   export IPYTHONDIR="${XDG_CONFIG_HOME}/jupyter"
 fi
 
 if command -v java >/dev/null 2>&1; then
   # macOSの場合
-  if [ -z "${JAVA_HOME}" ] && [ "$(uname)" = "Darwin" ]; then
+  if [ -z "${JAVA_HOME}" ] && [ "${_os}" = "Darwin" ]; then
     # JAVA_HOMEが未設定の場合のみ実行
     _JAVA_HOME_CANDIDATE="$(/usr/libexec/java_home 2>/dev/null)"
     if [ -n "${_JAVA_HOME_CANDIDATE}" ]; then
@@ -343,7 +357,7 @@ if command -v java >/dev/null 2>&1; then
   if [ -n "${JAVA_HOME}" ]; then
     export PATH="${JAVA_HOME}/bin:${PATH}"
   fi
-  mkdir -p "${XDG_CONFIG_HOME}/java"
+  _dir "${XDG_CONFIG_HOME}/java"
   # _JAVA_OPTIONS もJAVA_HOMEが有効な場合のみ設定する
   if [ -n "${JAVA_HOME}" ]; then
     export _JAVA_OPTIONS="-Djava.util.prefs.userRoot=${XDG_CONFIG_HOME}/java"
@@ -351,9 +365,9 @@ if command -v java >/dev/null 2>&1; then
 fi
 
 if command -v mvn >/dev/null 2>&1; then
-  mkdir -p "${XDG_CONFIG_HOME}/maven"
+  _dir "${XDG_CONFIG_HOME}/maven"
   export MAVEN_CONFIG="${XDG_CONFIG_HOME}/maven"
-  mkdir -p "${XDG_DATA_HOME}/maven/repository"
+  _dir "${XDG_DATA_HOME}/maven/repository"
   export MAVEN_OPTS="-Dmaven.repo.local=${XDG_DATA_HOME}/maven/repository"
   # 設定ファイルが存在する場合はMVN引数に設定（mvn は起動しない）
   if [ -f "${MAVEN_CONFIG}/settings.xml" ]; then
@@ -362,7 +376,7 @@ if command -v mvn >/dev/null 2>&1; then
 fi
 
 if command -v psql >/dev/null 2>&1; then
-  mkdir -p "${XDG_CONFIG_HOME}/pg" "${XDG_CACHE_HOME}/pg"
+  _dir "${XDG_CONFIG_HOME}/pg" "${XDG_CACHE_HOME}/pg"
   export PSQLRC="${XDG_CONFIG_HOME}/pg/psqlrc"
   export PGPASSFILE="${XDG_CONFIG_HOME}/pg/pgpass"
   export PGSERVICEFILE="${XDG_CONFIG_HOME}/pg/pg_service.conf"
@@ -370,13 +384,13 @@ if command -v psql >/dev/null 2>&1; then
 fi
 
 if command -v redis-cli >/dev/null 2>&1; then
-  mkdir -p "${XDG_CONFIG_HOME}/redis" "${XDG_DATA_HOME}/redis"
+  _dir "${XDG_CONFIG_HOME}/redis" "${XDG_DATA_HOME}/redis"
   export REDISCLI_HISTFILE="${XDG_DATA_HOME}/redis/rediscli_history"
   export REDISCLI_RCFILE="${XDG_CONFIG_HOME}/redis/redisclirc"
 fi
 
 if command -v wine >/dev/null 2>&1; then
-  mkdir -p "${XDG_DATA_HOME}/wineprefixes"
+  _dir "${XDG_DATA_HOME}/wineprefixes"
   export WINEPREFIX="${XDG_DATA_HOME}/wineprefixes/default"
 fi
 
@@ -388,7 +402,7 @@ fi
 # fi
 
 if command -v spacemacs >/dev/null 2>&1; then
-  mkdir -p "${XDG_CONFIG_HOME}/spacemacs"
+  _dir "${XDG_CONFIG_HOME}/spacemacs"
   export SPACEMACSDIR="${XDG_CONFIG_HOME}/spacemacs"
   if [ -f "${HOME}/.spacemacs" ]; then
     mv "${HOME}/.spacemacs" "${SPACEMACSDIR}/init.el"
@@ -396,42 +410,42 @@ if command -v spacemacs >/dev/null 2>&1; then
 fi
 
 if command -v starship >/dev/null 2>&1; then
-  mkdir -p "${XDG_CACHE_HOME}/starship" "${XDG_CONFIG_HOME}/starship"
+  _dir "${XDG_CACHE_HOME}/starship" "${XDG_CONFIG_HOME}/starship"
   export STARSHIP_CONFIG="${XDG_CONFIG_HOME}/starship/starship.toml"
   export STARSHIP_CACHE="${XDG_CACHE_HOME}/starship"
 fi
 
 # zsh-z は command -v では検出できない（alias を定義するプラグイン）ため無条件に設定する
-touch "${XDG_DATA_HOME}/z"
+_file "${XDG_DATA_HOME}/z"
 export _Z_DATA="${XDG_DATA_HOME}/z"
 
 # enhancd は sheldon プラグインで command -v に出ない
 if [ -d "${XDG_DATA_HOME}/sheldon/repos/github.com/b4b4r07/enhancd" ]; then
-  mkdir -p "${XDG_STATE_HOME}/enhancd"
+  _dir "${XDG_STATE_HOME}/enhancd"
   export ENHANCD_DIR="${XDG_STATE_HOME}/enhancd"
 fi
 
 if command -v fzf >/dev/null 2>&1; then
-  mkdir -p "${XDG_CONFIG_HOME}/fzf"
+  _dir "${XDG_CONFIG_HOME}/fzf"
 fi
 
 if command -v rg >/dev/null 2>&1; then
-  mkdir -p "${XDG_CONFIG_HOME}/ripgrep"
+  _dir "${XDG_CONFIG_HOME}/ripgrep"
   export RIPGREP_CONFIG_PATH="${XDG_CONFIG_HOME}/ripgrep/config"
 fi
 
 if command -v tldr >/dev/null 2>&1; then
-  mkdir -p "${XDG_CACHE_HOME}/tldr"
+  _dir "${XDG_CACHE_HOME}/tldr"
   export TLDR_CACHE_DIR="${XDG_CACHE_HOME}/tldr"
 fi
 
 if command -v ffmpeg >/dev/null 2>&1; then
-  mkdir -p "${XDG_DATA_HOME}/ffmpeg"
+  _dir "${XDG_DATA_HOME}/ffmpeg"
   export FFMPEG_DATADIR="${XDG_DATA_HOME}/ffmpeg"
 fi
 
 if command -v conan >/dev/null 2>&1; then
-  mkdir -p "${XDG_CONFIG_HOME}/conan"
+  _dir "${XDG_CONFIG_HOME}/conan"
   export CONAN_HOME="${XDG_CONFIG_HOME}/conan"
 fi
 
@@ -442,50 +456,53 @@ if command -v curl >/dev/null 2>&1; then
 fi
 
 if command -v ghq >/dev/null 2>&1; then
-  mkdir -p "${XDG_DATA_HOME}/ghq"
+  _dir "${XDG_DATA_HOME}/ghq"
   export GHQ_ROOT="${XDG_DATA_HOME}/ghq"
 fi
 
 if command -v sampler >/dev/null 2>&1; then
-  mkdir -p "${XDG_CONFIG_HOME}/sampler"
-  touch "${XDG_CONFIG_HOME}/sampler/config.yaml"
+  _dir "${XDG_CONFIG_HOME}/sampler"
+  _file "${XDG_CONFIG_HOME}/sampler/config.yaml"
   alias sampler='sampler --config "${XDG_CONFIG_HOME}"/sampler/config.yaml'
 fi
 
 if command -v aws >/dev/null 2>&1; then
-  mkdir -p "${XDG_CONFIG_HOME}/aws"
-  touch "${XDG_CONFIG_HOME}/aws/credentials"
+  _dir "${XDG_CONFIG_HOME}/aws"
+  _file "${XDG_CONFIG_HOME}/aws/credentials"
   export AWS_SHARED_CREDENTIALS_FILE="${XDG_CONFIG_HOME}/aws/credentials"
-  touch "${XDG_CONFIG_HOME}/aws/config"
+  _file "${XDG_CONFIG_HOME}/aws/config"
   export AWS_CONFIG_FILE="${XDG_CONFIG_HOME}/aws/config"
 fi
 
 if command -v vp >/dev/null 2>&1; then
-  mkdir -p "${XDG_CONFIG_HOME}/vite-plus"
+  _dir "${XDG_CONFIG_HOME}/vite-plus"
   export VITE_PLUS_HOME="${XDG_CONFIG_HOME}/vite-plus"
 fi
 
 if command -v discord >/dev/null 2>&1; then
-  mkdir -p "${XDG_DATA_HOME}/discord"
+  _dir "${XDG_DATA_HOME}/discord"
   export DISCORD_USER_DATA_DIR="${XDG_DATA_HOME}/discord"
 fi
 
 if command -v opensrc >/dev/null 2>&1; then
-  mkdir -p "${XDG_DATA_HOME}/opensrc"
+  _dir "${XDG_DATA_HOME}/opensrc"
   export OPENSRC_HOME="${XDG_DATA_HOME}/opensrc"
 fi
 
 if command -v w3m >/dev/null 2>&1; then
-  mkdir -p "${XDG_CONFIG_HOME}/w3m"
+  _dir "${XDG_CONFIG_HOME}/w3m"
   export W3M_DIR="${XDG_CONFIG_HOME}/w3m"
 fi
 
 # agent-browser: config を XDG 配下に移動。target/session ファイルは ~/.agent-browser 固定
 # skills は npm パッケージ同梱の skill-data/ を使う（AGENT_BROWSER_SKILLS_DIR で上書きしない）
 if command -v agent-browser >/dev/null 2>&1; then
-  mkdir -p "${XDG_CONFIG_HOME}/agent-browser"
+  _dir "${XDG_CONFIG_HOME}/agent-browser"
   # config.json が無いと agent-browser は全コマンドを exit 1 で終える
   if [ -f "${XDG_CONFIG_HOME}/agent-browser/config.json" ]; then
     export AGENT_BROWSER_CONFIG="${XDG_CONFIG_HOME}/agent-browser/config.json"
   fi
 fi
+
+unset _uname _os _path
+unset -f _dir _file
