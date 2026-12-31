@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
-#MISE description="cloud-init/ の設定を公式の schema で調べる（cloud-init が入った Linux で動かす）"
+# cloud-init/ の設定を公式の schema で調べる（cloud-init が入った Linux で動かす）
 set -euo pipefail
-cd "$(dirname "$0")/../.."
+cd "$(dirname "$0")/.."
 tmp="$(mktemp -d)"
 trap 'rm -rf "$tmp"' EXIT
 

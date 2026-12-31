@@ -38,7 +38,7 @@ apply() { # apply <HOME> <MISE_ENV> <mise の引数...>
 run_apply() {
   local home_dir="$1"
   mkdir -p "$home_dir/.config"
-  ln -s "$repo/mise-config" "$home_dir/.config/mise"
+  ln -s "$repo/config" "$home_dir/.config/mise"
   ln -s "$repo" "$home_dir/dotfiles"
   apply "$home_dir" "${2:-}" dot apply
 }
@@ -63,7 +63,6 @@ fi
 [ -x "$min_home/.local/bin/jjj" ] || fail ".local/bin/jjj を実行できない"
 [ -x "$min_home/.agents/skills/scouter/bin/scouter" ] || fail ".agents/skills/scouter/bin/scouter を実行できない"
 [ ! -e "$min_home/.ssh" ] || fail "MISE_ENV なしなのに .ssh がある"
-[ ! -e "$min_home/.config/omp/profiles/god/agent/models.yml" ] || fail "MISE_ENV なしなのに omp の models.yml がある"
 echo "ok   最小構成"
 
 echo "== 2. MISE_ENV=ssh（実ファイルは npmrc と authorized_keys だけ）"
@@ -87,13 +86,13 @@ fi
 [ -f "$ssh_home/.config/npm/npmrc" ] && [ ! -L "$ssh_home/.config/npm/npmrc" ] || fail "npmrc が実ファイルでない"
 [ -f "$ssh_home/.ssh/authorized_keys" ] && [ ! -L "$ssh_home/.ssh/authorized_keys" ] || fail "authorized_keys が実ファイルでない"
 
-[ "$(readlink -f "$ssh_home/.ssh/config")" = "$(readlink -f "$repo/home-ssh/.ssh/config")" ] || fail ".ssh/config が repo へのリンクでない"
+[ "$(readlink -f "$ssh_home/.ssh/config")" = "$(readlink -f "$repo/home/ssh/.ssh/config")" ] || fail ".ssh/config が repo へのリンクでない"
 
 # 鍵を失効させても古い鍵が残ると、手放した端末がログインできるままになる
 echo "ssh-ed25519 AAAAOLDKEY revoked" >> "$ssh_home/.ssh/authorized_keys"
 if apply "$ssh_home" ssh dot status --missing >/dev/null 2>&1; then fail "古い鍵が残っているのに、ずれと判定しない"; fi
 apply "$ssh_home" ssh dot apply
-cmp "$repo/home-ssh/.ssh/authorized_keys" "$ssh_home/.ssh/authorized_keys" || fail "再適用で authorized_keys が repo と同じにならない"
+cmp "$repo/home/ssh/.ssh/authorized_keys" "$ssh_home/.ssh/authorized_keys" || fail "再適用で authorized_keys が repo と同じにならない"
 
 extra_files="$(find "$ssh_home" -maxdepth 6 -type f \
   ! -path "$ssh_home/.config/npm/npmrc" \
@@ -110,11 +109,11 @@ echo "ok   ssh 構成"
 
 echo "== 3. Finder が checkout に .DS_Store を作っても、ずれにならない"
 ds_home="$tmp_root/ds"
-run_apply "$ds_home" "ssh,secrets"
-for d in "$repo"/home*/; do
+run_apply "$ds_home" ssh
+for d in "$repo"/home/*/; do
   find "$d" -type d -print | while read -r dir; do echo finder > "$dir/.DS_Store"; done
 done
 find "$ds_home" -type d -not -path '*/mise/*' -print | while read -r dir; do echo home > "$dir/.DS_Store"; done
-apply "$ds_home" "ssh,secrets" dot status --missing >"$tmp_root/ds.log" 2>&1 || { cat "$tmp_root/ds.log"; fail ".DS_Store をずれと言う"; }
-apply "$ds_home" "ssh,secrets" dot apply >"$tmp_root/ds.log" 2>&1 || { cat "$tmp_root/ds.log"; fail ".DS_Store があると適用が止まる"; }
+apply "$ds_home" ssh dot status --missing >"$tmp_root/ds.log" 2>&1 || { cat "$tmp_root/ds.log"; fail ".DS_Store をずれと言う"; }
+apply "$ds_home" ssh dot apply >"$tmp_root/ds.log" 2>&1 || { cat "$tmp_root/ds.log"; fail ".DS_Store があると適用が止まる"; }
 echo "ok   .DS_Store"

@@ -5,8 +5,8 @@ graphify-out/
 
 # サードパーティスキルのコーパス (skills ライブラリのミラー)
 .agents/
-home/.config/omp/
-home/.config/pi/
+home/common/.config/omp/
+home/common/.config/pi/
 
 # secrets — index しない (graphify の sensitive 検出の防御厚分)
 .env

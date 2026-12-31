@@ -129,7 +129,7 @@ hyperfine -N --warmup 3 --runs 12 "$E -i -c exit" "$E -l -i -c exit" "$E -l -c t
 - **`tag.yaml` はリリース作成後に `gh workflow run push.yaml --ref <tag>` を実行** — tag push イベントだけに依存しない
 - **`push.yaml` は `main` 単独 push では走らない** — `latest` と Release 済みイメージのズレを防ぐ
 - **`schedule`（毎日）** — プラットフォーム・flavor 別の GitHub Actions BuildKit キャッシュ更新のみ。`latest` / semver タグは付けない。concurrency は `scheduled-cache-refresh` で `workflow_dispatch`（main）と分離
-- **`lint.yaml`** — 全 branch の push で `mise-tasks/lint/` を実行。文書のリンク、見出し、パス、`make` / `mise run` の名前（外部 URL は見ない）、workflow（arbitre）、Dockerfile（hadolint。除く規則と理由は `.hadolint.yaml`）、shell script（shellcheck）、cloud-init（公式の schema）
+- **`lint.yaml`** — 全 branch の push で `lint/` を実行。文書のリンク、見出し、パス、`make` / `mise run` の名前（外部 URL は見ない）、workflow（arbitre）、Dockerfile（hadolint。除く規則と理由は `.hadolint.yaml`）、shell script（shellcheck）、cloud-init（公式の schema）
 - **`secrets.yaml`** — 全 push で gitleaks（バージョンとチェックサム固定）が履歴全体を検査。履歴に残る既知の検出は `.gitleaksignore` に列挙してあり、新しい検出だけが失敗になる。ローカルは `gitleaks git .`
 - **アクションは commit SHA で固定**し、`.github/dependabot.yml` が週次で更新 PR を出す
 - 非 semver タグ（例: `push`）は `tag.yaml` の対象外。リモートに上げないこと

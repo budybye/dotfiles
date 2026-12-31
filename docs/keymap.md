@@ -32,8 +32,8 @@ Tern（端末） → pi / omp。herdr は要る時だけ、Tern の中で `herdr
 
 ## 既定から変えたもの
 
-- **pi**（[keybindings.json](../home/.config/pi/agent/keybindings.json)）: `Alt+h/j/k/l` で移動、`Alt+b` / `Alt+w` で語の左右。書いた設定は既定を置き換えるので、`Ctrl+←/→` と `Alt+f` での語の移動は使えない
-- **herdr**（[config.toml](../home/.config/herdr/config.toml)）: キーは既定のまま。`default_shell = "zsh"` と `non_login` は、既定の `/bin/zsh` だと pane の中で `findcmd` が落ちるため
+- **pi**（[keybindings.json](../home/common/.config/pi/agent/keybindings.json)）: `Alt+h/j/k/l` で移動、`Alt+b` / `Alt+w` で語の左右。書いた設定は既定を置き換えるので、`Ctrl+←/→` と `Alt+f` での語の移動は使えない
+- **herdr**（[config.toml](../home/common/.config/herdr/config.toml)）: キーは既定のまま。`default_shell = "zsh"` と `non_login` は、既定の `/bin/zsh` だと pane の中で `findcmd` が落ちるため
 - **omp、Zed**: キーは既定のまま
 
 Linux では、日本語入力の切替が `Ctrl+Shift` と `半角/全角`（fcitx5）、3 本指のドラッグと 4 本指の作業場所の切替が touchpad（fusuma）。どちらも、上のキーとは重ならない。

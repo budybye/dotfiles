@@ -10,7 +10,7 @@ Mise-managed dotfiles (macOS / Ubuntu, XDG-aligned).
 - Shell scripts: `#!/usr/bin/env bash`, `set -eu`, check tool availability with `command -v`.
 - Use `ssh` / `age` for encryption, Bitwarden for passwords, mise for env management.
 - Keep zsh, Rust CLI tooling, and Docker setups aligned across macOS and Ubuntu.
-- Tools and packages live only in `mise-config/`; do not copy their lists into docs. To remove one, comment out its line with the reason.
+- Tools and packages live only in `config/`; do not copy their lists into docs. To remove one, comment out its line with the reason.
 
 ## Workflow
 

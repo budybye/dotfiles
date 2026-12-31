@@ -25,4 +25,4 @@
 post-packages = "{{ mise_config_dir }}/tasks/setup/rdp"
 
 [dotfile_groups.rdp]
-root = "home-rdp"
+root = "home/rdp"

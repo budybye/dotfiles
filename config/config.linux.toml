@@ -96,4 +96,4 @@ group = "root"
 phase = "pre-packages"
 
 [dotfile_groups.linux]
-root = "home-linux"
+root = "home/linux"

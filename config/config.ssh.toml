@@ -1,5 +1,5 @@
 [dotfile_groups.ssh]
-root = "home-ssh"
+root = "home/ssh"
 exclude = [".DS_Store", "**/.DS_Store"] # Finder が作る
 
 [dotfile_groups.ssh.entries]

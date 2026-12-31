@@ -5,7 +5,7 @@ dotfiles.root = "~/dotfiles"
 post-dotfiles = 'rm -rf "${XDG_CACHE_HOME:-$HOME/.cache}/zsh/init"'
 
 [dotfile_groups.home]
-root = "home"
+root = "home/common"
 exclude = [
   ".DS_Store",
   "**/.DS_Store",
@@ -13,9 +13,9 @@ exclude = [
 
 [dotfile_groups.home.entries]
 "~/.config/npm/npmrc" = { mode = "copy", permissions = "0600", create_if_missing = true }
-"~/.config/pi/agent/AGENTS.md" = { source = "../shared/AGENTS.md" }
-"~/.config/omp/profiles/god/agent/RULES.md" = { source = "../shared/AGENTS.md" }
-"~/.gemini/AGENTS.md" = { source = "../shared/AGENTS.md" }
+"~/.config/pi/agent/AGENTS.md" = { source = "../../shared/AGENTS.md" }
+"~/.config/omp/profiles/god/agent/RULES.md" = { source = "../../shared/AGENTS.md" }
+"~/.gemini/AGENTS.md" = { source = "../../shared/AGENTS.md" }
 
 # commit で固定する。depth は付けない (付けると、警告だけ出て取得されない)
 [bootstrap.repos."~/.config/cheat/community"]

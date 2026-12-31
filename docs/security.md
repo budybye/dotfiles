@@ -15,8 +15,8 @@ description: dotfiles セキュリティ — 脅威モデルとレビューチ�
 | passphrase | `secrets/*.age` の復号 | **ユーザー** | `mise run secrets:unlock` の実行時に手動入力。どこにも保存しない |
 | Mise direct-age | ランタイム API キー（age 暗号化した env 値は未使用） | **mise** | `~/.config/age/mise.txt`（raw identity） |
 | GitHub token | Mise の公開 GitHub metadata 取得 | **外部 credential** | CI の `MISE_GITHUB_TOKEN`（repo secret、権限なし。Docker build にも BuildKit secret として渡す）、local の `gh` credential fallback |
-| SSH の公開鍵 | `~/.ssh/authorized_keys` と `.pub` 3 件 | **repo** | commit した鍵をそのまま配る。GitHub の鍵を替えたら、`home-ssh/.ssh/` の該当 file も直して各マシンで適用する。Tern の remote も、つなぐ端末の鍵を接続先の `authorized_keys` に足す。一覧に無い鍵は次の適用で消える（`copy` で上書きされる）ので、端末の公開鍵 (`tern@…`) を先にここへ足し、手放した端末の行は消す。2026-12-31 より前からある Ubuntu のマシンは、先に `make init` を 1 回実行する (しないと、適用が確認待ちで止まることがある)。適用が成功するまで、古い鍵でログインできる |
-| CI / Docker | secrets、private key | **役割の境界** | `MISE_ENV` に `ssh` と `secrets` を入れない。復号は手で動かす task だけなので、暗号文のまま残る |
+| SSH の公開鍵 | `~/.ssh/authorized_keys` と `.pub` 3 件 | **repo** | commit した鍵をそのまま配る。GitHub の鍵を替えたら、`home/ssh/.ssh/` の該当 file も直して各マシンで適用する。Tern の remote も、つなぐ端末の鍵を接続先の `authorized_keys` に足す。一覧に無い鍵は次の適用で消える（`copy` で上書きされる）ので、端末の公開鍵 (`tern@…`) を先にここへ足し、手放した端末の行は消す。2026-12-31 より前からある Ubuntu のマシンは、先に `make init` を 1 回実行する (しないと、適用が確認待ちで止まることがある)。適用が成功するまで、古い鍵でログインできる |
+| CI / Docker | secrets、private key | **役割の境界** | `MISE_ENV` に `ssh` を入れない。復号は手で動かす task だけなので、暗号文のまま残る |
 
 `.age` は標準の age 形式なので、task が壊れても `age -d` で復号できる。新しいマシンでは passphrase を 5 回打つ。負担になったら fnox を検討する（1 回で済むが、5 件の登録し直しと新しい鍵が要る）。
 
@@ -30,9 +30,9 @@ description: dotfiles セキュリティ — 脅威モデルとレビューチ�
 | Mise age identity | CI/Docker への混入 | `~/.config/age/mise.txt` を image/source に含めない |
 | SSH private key | パーミッション不備。暗号化済みの鍵（`secrets/id_*.age`。履歴には `key.txt.age` も残る）は公開リポジトリにあり、2026-12 までの履歴は IPFS にも pin されていたため、オフライン総当たりに晒され、漏えいしても履歴から撤回できない（ROADMAP の 1）。安全性は passphrase の強度だけに依存する。`ipfs` の設定はツリーから削除済みだが、旧 PrivKey は git 履歴と過去の IPFS mirror に残る | scrypt passphrase、`secrets:unlock` が `0600`（`.ssh` は `0700`）で置く |
 | GitHub token | ログ・image layer への混入。ローカルの `.env` / `.devcontainer/.env`（`.gitignore` 済み）に平文の GitHub PAT が残っている | CI の既存 token、local `gh` fallback。`ARG`/`ENV` に保存しない。PAT の失効・再発行は未実施（ユーザー作業） |
-| devcontainer | ビルド時の秘密混入。公開 Full image の既定認証情報（`CMD ["ubuntu", "ubuntu", "yes"]` = パスワード `ubuntu`、`NOPASSWD:ALL`、`EXPOSE 3389`）。Slim image も同様に `CMD ["ubuntu", "ubuntu", "no"]` = パスワード `ubuntu`、`ubuntu` / 開発ユーザーに `NOPASSWD:ALL`、`EXPOSE 22`（`openssh-server` 入り）。第3引数が `no` でも sudoers で付与される | image の `MISE_ENV` に `ssh` と `secrets` を入れない、Dockerfile に secrets なし（BuildKit secret のみ）。既定パスワードは image 側では未対処で、`make docker-run` / compose は `127.0.0.1` にのみ公開する |
+| devcontainer | ビルド時の秘密混入。公開 Full image の既定認証情報（`CMD ["ubuntu", "ubuntu", "yes"]` = パスワード `ubuntu`、`NOPASSWD:ALL`、`EXPOSE 3389`）。Slim image も同様に `CMD ["ubuntu", "ubuntu", "no"]` = パスワード `ubuntu`、`ubuntu` / 開発ユーザーに `NOPASSWD:ALL`、`EXPOSE 22`（`openssh-server` 入り）。第3引数が `no` でも sudoers で付与される | image の `MISE_ENV` に `ssh` を入れない、Dockerfile に secrets なし（BuildKit secret のみ）。既定パスワードは image 側では未対処で、`make docker-run` / compose は `127.0.0.1` にのみ公開する |
 | 外部アーカイブ | tag drift / API rate limit | age GitHub external を使用しない。cheat・WhiteSur ×4 は `[bootstrap.repos]` の commit、fonts は `setup:gui` の sha256 で固定する。`bump` の対象外なので、上げる時は中身の差分を見て手で書き換える |
-| mise 設定 | cwd より上位の `.env` や設定ファイルの混入 | `trusted_config_paths` は `~/dotfiles` のみ。グローバルの `env_file = '.env'` は設定している（`mise-config/conf.d/settings.toml`。理由は [architecture](architecture.md#env-を確認なしで読む)）。cwd と全ての親ディレクトリの `.env` を trust 確認も変数の絞り込みも無しで読み、`LD_PRELOAD` / `NODE_OPTIONS` 等も export されるため、clone した未信頼 repo の `.env` が緩和なしで効く。`~/.env` は `mise run secrets:unlock` が `secrets/env.age`（age パスフレーズ暗号。公開リポジトリにあり、守るのはパスフレーズのみ）から配置し、mise は dotenv を復号できない。`yes` は設定しない（`paranoid` は無効）。リポジトリ直下 `mise.toml` の `[env] _.file = '.env'` はコメントアウト中 |
+| mise 設定 | cwd より上位の `.env` や設定ファイルの混入 | `trusted_config_paths` は `~/dotfiles` のみ。グローバルの `env_file = '.env'` は設定している（`config/conf.d/settings.toml`。理由は [architecture](architecture.md#env-を確認なしで読む)）。cwd と全ての親ディレクトリの `.env` を trust 確認も変数の絞り込みも無しで読み、`LD_PRELOAD` / `NODE_OPTIONS` 等も export されるため、clone した未信頼 repo の `.env` が緩和なしで効く。`~/.env` は `mise run secrets:unlock` が `secrets/env.age`（age パスフレーズ暗号。公開リポジトリにあり、守るのはパスフレーズのみ）から配置し、mise は dotenv を復号できない。`yes` は設定しない（`paranoid` は無効）。リポジトリ直下 `mise.toml` の `[env] _.file = '.env'` はコメントアウト中 |
 | macOS Gatekeeper | 未確認アプリの実行ダイアログ | 緩和なし。`config.macos.toml` の `LSQuarantine = false` で意図的に無効化している |
 
 
@@ -42,12 +42,12 @@ description: dotfiles セキュリティ — 脅威モデルとレビューチ�
 |---|------|------|
 | S1 | `home*/` に平文秘密がない | `gitleaks git .` |
 | S2 | `secrets/*.age` が passphrase で復号できる | 空のフォルダを `TARGET_HOME` に渡して `mise run secrets:unlock` |
-| S3 | CI/Docker に秘密を配らない | `make test`（役割なしの HOME に `.ssh` と `models.yml` が無いことを見る） |
+| S3 | CI/Docker に秘密を配らない | `make test`（役割なしの HOME に `.ssh` が無いことを見る） |
 | S4 | Dockerfile に private key/token がない | Dockerfile / build log 確認 |
 | S5 | GitHub token が source state/image layer にない | `GITHUB_TOKEN` / `MISE_GITHUB_TOKEN` の経路確認 |
 | S6 | age identity の権限が `600` | `stat ~/.config/age/mise.txt` |
 | S7 | Mise `age.strict` が意図せず無効化されていない | Mise config review |
-| S8 | 外部 URL と install script が supply-chain 境界内にある | `[bootstrap.repos]`、`mise-config/tasks/setup/`、`scripts/` の review |
+| S8 | 外部 URL と install script が supply-chain 境界内にある | `[bootstrap.repos]`、`config/tasks/setup/`、`scripts/` の review |
 
 ### 実施ゲート
 

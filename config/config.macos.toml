@@ -214,7 +214,3 @@ adopt = false
 
 [bootstrap.hooks]
 pre-packages = "{{ mise_config_dir }}/tasks/setup/homebrew"
-
-[dotfile_groups.macos]
-root = "home-macos"
-exclude = [".DS_Store", "**/.DS_Store"] # Finder が作る

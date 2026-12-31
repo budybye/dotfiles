@@ -26,11 +26,11 @@ link() { # link <実体> <リンク>
   ln -s "$1" "$2"
 }
 link "$here" "$HOME/dotfiles"
-link "$here/mise-config" "$HOME/.config/mise"
+link "$here/config" "$HOME/.config/mise"
 
 # リンク先が group 書き込み可だと、ssh が設定を拒否することがある
-if [ -f "$here/home-ssh/.ssh/config" ]; then
-  chmod go-w "$here/home-ssh/.ssh/config"
+if [ -f "$here/home/ssh/.ssh/config" ]; then
+  chmod go-w "$here/home/ssh/.ssh/config"
 fi
 
 # tool は final hook で入れる。初回導入では /etc/skel 由来の .bashrc / .profile 等を上書きする

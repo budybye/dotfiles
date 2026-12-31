@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
-#MISE description="tool、mise 本体、base image の版を上げる（公開から 3 日たったものだけ。入れるのは uv だけ）"
+# tool、mise 本体、base image の版を上げる（公開から 3 日たったものだけ。入れるのは uv だけ）
 set -euo pipefail
 cd "$(dirname "$0")/.."
-config="$PWD/mise-config"
+config="$PWD/config"
 
 # 手元の ~/.config/mise ではなく、この checkout の設定を使う
 export MISE_TRUSTED_CONFIG_PATHS="$PWD"
@@ -35,4 +35,4 @@ for image in ubuntu:26.04 debian:trixie-slim; do
   IMAGE="$image" DIGEST="$digest" perl -pi -e 's/\Q$ENV{IMAGE}\E\@sha256:[0-9a-f]{64}/$ENV{IMAGE}\@$ENV{DIGEST}/g' \
     .devcontainer/Dockerfile .devcontainer/slim.Dockerfile .devcontainer/debian-image
 done
-mise-tasks/lint/config
+lint/config

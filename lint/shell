@@ -1,8 +1,7 @@
 #!/usr/bin/env bash
-#MISE description="追跡している shell script を shellcheck で調べる（zsh と .tmpl は除く）"
-#MISE tools={shellcheck="0.12.0"}
+# 追跡している shell script を shellcheck で調べる（zsh と .tmpl は除く）
 set -euo pipefail
-cd "$(dirname "$0")/../.."
+cd "$(dirname "$0")/.."
 files=()
 while IFS= read -r -d '' f; do
   case "$f" in *.tmpl | *.age) continue ;; esac

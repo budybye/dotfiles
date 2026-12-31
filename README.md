@@ -16,7 +16,7 @@ make init
 
 | マシン | 初回のコマンド |
 | --- | --- |
-| 自分の Mac | `MISE_ENV=ssh,secrets,appstore make init` |
+| 自分の Mac | `MISE_ENV=ssh,appstore make init` |
 | 画面つきの Linux（RDP で入る） | `MISE_ENV=gui,docker,rdp make init` |
 | SSH でも入る Linux の VM | `MISE_ENV=gui,docker,rdp,server make init` |
 | CLI だけの Linux | `make init` |

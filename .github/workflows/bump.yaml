@@ -25,12 +25,12 @@ jobs:
         with:
           persist-credentials: false
       - id: mise
-        run: sed -n 's/^min_version = .*soft = "\([^"]*\)".*/version=\1/p' mise-config/config.toml >> "$GITHUB_OUTPUT"
+        run: sed -n 's/^min_version = .*soft = "\([^"]*\)".*/version=\1/p' config/config.toml >> "$GITHUB_OUTPUT"
       - uses: jdx/mise-action@409a78585f16b1cb5a75497118d8054c35839b01 # v5.6.2
         with:
           version: ${{ steps.mise.outputs.version }}
           install: false
-      - run: mise-tasks/bump
+      - run: scripts/bump
         env:
           GH_TOKEN: ${{ github.token }}
       - run: |

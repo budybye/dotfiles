@@ -27,10 +27,10 @@ project が自分の `MISE_ENV` や `.miserc.toml` を持つと、マシンの�
 
 ## shell
 
-- AI エージェントは `bash --login -c` でコマンドを動かし、毎回 `.profile` を読む。対話ではないので alias は使えない。pi だけは `shellCommandPrefix` で `.aliases` を読む（[pi の設定](../home/.config/pi/agent/settings.json)。`rm`、`cp`、`mv` を除く）
+- AI エージェントは `bash --login -c` でコマンドを動かし、毎回 `.profile` を読む。対話ではないので alias は使えない。pi だけは `shellCommandPrefix` で `.aliases` を読む（[pi の設定](../home/common/.config/pi/agent/settings.json)。`rm`、`cp`、`mv` を除く）
 - `.zshenv` は必ず `~/` に置く。`ZDOTDIR` を決める所なので、その中に置くと読まれない
 - 対話かどうかは、zsh では `[[ -o interactive ]]` で見る。bash の `[ -z "$PS1" ]` は、zsh で誤る
-- zsh から `.profile` を読むときは `emulate sh -c "source ..."` を使う（[.zprofile](../home/.config/zsh/.zprofile)）
+- zsh から `.profile` を読むときは `emulate sh -c "source ..."` を使う（[.zprofile](../home/common/.config/zsh/.zprofile)）
 - エディタの端末で自動で動かす script は、`TERM_PROGRAM` を見て止める
 
 ## CPU と OS の名前

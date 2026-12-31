@@ -20,7 +20,7 @@ jobs:
         with:
           fetch-depth: 0 # 消した名前への言及も見つける
           persist-credentials: false
-      - run: python3 mise-tasks/lint/docs # mise を入れずに済むよう、直接動かす
+      - run: python3 lint/docs # mise を入れずに済むよう、直接動かす
 
   code:
     runs-on: ubuntu-26.04
@@ -35,7 +35,7 @@ jobs:
         with:
           persist-credentials: false
       - id: mise
-        run: sed -n 's/^min_version = .*soft = "\([^"]*\)".*/version=\1/p' mise-config/config.toml >> "$GITHUB_OUTPUT"
+        run: sed -n 's/^min_version = .*soft = "\([^"]*\)".*/version=\1/p' config/config.toml >> "$GITHUB_OUTPUT"
       - uses: jdx/mise-action@409a78585f16b1cb5a75497118d8054c35839b01 # v5.6.2
         with:
           version: ${{ steps.mise.outputs.version }}

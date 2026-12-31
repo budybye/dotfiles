@@ -6,7 +6,7 @@ patch="$1"
 
 git apply --index "$patch"
 # 版のファイル以外が変わっていたら、何かがおかしいので止める
-unexpected="$(git diff --cached --name-only | grep -vE '^(mise-config/(mise(\.gui)?\.lock|config\.toml|locks/.+)|scripts/mise\.sha256|\.devcontainer/(Dockerfile|slim\.Dockerfile|debian-image))$' || true)"
+unexpected="$(git diff --cached --name-only | grep -vE '^(config/(mise(\.gui)?\.lock|config\.toml|locks/.+)|scripts/mise\.sha256|\.devcontainer/(Dockerfile|slim\.Dockerfile|debian-image))$' || true)"
 [ -z "$unexpected" ] || { echo "想定外の変更: $unexpected" >&2; exit 1; }
 
 git config user.name "github-actions[bot]"

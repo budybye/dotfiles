@@ -17,12 +17,12 @@ package、OS の設定、配置のどれかが失敗すると、全体が失敗�
 
 | 決めるもの | 書く所 |
 | --- | --- |
-| 設定ファイル | `home/`、`home-<OS や役割>/`。形がそのまま `~/` になる |
-| 配置のしかた | `mise-config/conf.d/dotfiles.unix.toml`、`mise-config/config.<名前>.toml` の `[dotfile_groups.*]` |
-| tool | `mise-config/conf.d/tools.unix.toml`。画面のアプリは `config.gui.toml` |
-| package と OS の設定 | `mise-config/config.<名前>.toml` の `[bootstrap.*]` |
+| 設定ファイル | `home/common/` と `home/<OS や役割>/`。その中の形が、そのまま `~/` になる |
+| 配置のしかた | `config/conf.d/dotfiles.unix.toml`、`config/config.<名前>.toml` の `[dotfile_groups.*]` |
+| tool | `config/conf.d/tools.unix.toml`。画面のアプリは `config.gui.toml` |
+| package と OS の設定 | `config/config.<名前>.toml` の `[bootstrap.*]` |
 | 外から取る repo | `[bootstrap.repos]`。commit で固定する |
-| 配布された skill | `mise-config/agents.yaml`。自作は `home/.agents/skills/` |
+| 配布された skill | `config/agents.yaml`。自作は `home/common/.agents/skills/` |
 | 秘密 | `secrets/*.age`。`mise run secrets:unlock` だけが開く（[セキュリティ](security.md)） |
 
 tool や package の一覧は、設定ファイルだけに置く。文書に写さない。外すときは行を消さず、理由を書いてコメントにする。
@@ -38,10 +38,9 @@ OS の分（`config.linux.toml`、`config.macos.toml`、`config.windows.toml`）
 | `rdp` | xrdp。TLS だけで、root は入れない |
 | `server` | SSH は鍵だけ、firewall |
 | `ssh` | SSH の設定と公開鍵 |
-| `secrets` | 自分のマシンだけに配る設定 |
 | `appstore` | 自分の Mac だけのアプリ |
 
-CI、Docker、クラウドの環境には `ssh` と `secrets` を渡さない。だから、鍵も設定も配られない。
+CI、Docker、クラウドの環境には `ssh` を渡さない。だから、SSH の設定も公開鍵も配られない。
 
 ## 置き場所の決まり
 
@@ -49,13 +48,13 @@ CI、Docker、クラウドの環境には `ssh` と `secrets` を渡さない。
 
 | 置き場所 | 使う相手 |
 | --- | --- |
-| `mise-config/tasks/` | 各マシンの導入。設定で書けない処理だけ |
-| `mise-tasks/` | この repo の開発（検査、版の更新） |
-| `scripts/` | `make` と `install.sh` |
+| `config/tasks/` | 各マシンの導入。設定で書けない処理だけ |
+| `lint/` | この repo の検査。一覧は `mise tasks` |
+| `scripts/` | `make`、`install.sh`、版の更新（`mise run bump`） |
 | `.github/scripts/` | CI だけ |
 | `tests/` | 手元と CI の検査 |
 
-- 自作のコマンドは `home/.local/bin/` に、実行できる状態で commit する
+- 自作のコマンドは `home/common/.local/bin/` に、実行できる状態で commit する
 - Docker の説明は `.devcontainer/README.md`、仮想マシンの説明は `cloud-init/README.md` に書く
 - 配置先は、`XDG_CONFIG_HOME` の値にかかわらず `~/.config`
 
@@ -64,14 +63,14 @@ CI、Docker、クラウドの環境には `ssh` と `secrets` を渡さない。
 上から順に選ぶ。template は最後の手段にする。mise の `template` も実ファイルを書くので、使うと編集が repo に戻らない。
 
 1. tool 自身の条件分岐（git の `includeIf`、ssh の `Match`）
-2. OS か役割の directory（`home-<名前>/`）
+2. OS か役割の directory（`home/<名前>/`）
 3. mise の `variants`
 4. repo に入れない local ファイル
 5. template
 
 ### 名前の制約
 
-- mise の設定の directory を `mise/` や `.config/mise/` にしない。mise が、この repo 自身の設定として読んでしまう
+- `config/` を `mise/` や `.config/mise/` という名前にしない。mise が、この repo 自身の設定として読んでしまう
 - 役割に `debian`、`wsl`、`linux` などの名前を付けない。`auto_env` が使う名前で、`debian` は Ubuntu でも有効になる
 
 ### 実ファイルで置く 2 件
@@ -132,7 +131,7 @@ winget install --id Git.Git -e
 irm https://mise.run/powershell | iex
 # ここで PowerShell を開き直す
 git clone https://github.com/budybye/dotfiles.git $HOME\dotfiles
-$env:MISE_CONFIG_DIR = "$HOME\dotfiles\mise-config"
+$env:MISE_CONFIG_DIR = "$HOME\dotfiles\config"
 $env:MISE_TRUSTED_CONFIG_PATHS = "$HOME\dotfiles"
 cd $HOME
 mise bootstrap --dry-run # 入る物を見る

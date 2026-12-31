@@ -56,7 +56,7 @@ if command -v sheldon >/dev/null && [ -e "$plugins" ]; then
   section "$n" "zsh の plugin"
 fi
 
-roles="${MISE_ENV:-}" saved="$repo/mise-config/miserc.local.toml"
+roles="${MISE_ENV:-}" saved="$repo/config/miserc.local.toml"
 if [ -z "$roles" ] && [ -e "$saved" ]; then
   if ! roles="$(mise config get env -f "$saved" 2>/dev/null)" || ! roles="$(jq -er 'join(",")' <<<"$roles" 2>/dev/null)"; then
     roles=""; ng "マシンの役割を読めないので、server と rdp を調べていない" "$saved を直す"
@@ -71,7 +71,7 @@ if [ "$(uname)" = Linux ] && [[ $roles == *" server "* ]]; then
   if ! $sudo true; then
     ng "sudo を使えないので、sshd と firewall を調べられない" "sudo を使える利用者で make doctor"
   else
-    out="$("$repo/mise-config/tasks/setup/sshd-keys-only" 2>&1)" || ng "${out##*$'\n'}" "直した後に sudo systemctl restart ssh"
+    out="$("$repo/config/tasks/setup/sshd-keys-only" 2>&1)" || ng "${out##*$'\n'}" "直した後に sudo systemctl restart ssh"
     # ufw は LC_ALL より LANGUAGE を優先し、日本語で答える
     if ! out="$($sudo env LC_ALL=C LANGUAGE=C ufw status 2>&1)"; then
       ng "firewall を調べられない: ${out%%$'\n'*}" "make apply (ufw が無ければ入る)"

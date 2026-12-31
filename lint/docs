@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# MISE description="文書のリンク、見出し、パス、make / mise run のコマンド名が実在するかを調べる"
+# 文書のリンク、見出し、パス、make / mise run のコマンド名が実在するかを調べる
 """外部 URL は調べない。ROADMAP の済んだ項目 (`- [x]`) は、消した物の記録なので対象外。"""
 import os
 import re
@@ -8,7 +8,7 @@ import sys
 from pathlib import Path
 from urllib.parse import unquote
 
-ROOT = Path(sys.argv[1] if len(sys.argv) > 1 else Path(__file__).parents[2]).resolve()
+ROOT = Path(sys.argv[1] if len(sys.argv) > 1 else Path(__file__).parents[1]).resolve()
 os.chdir(ROOT)
 DOCS = [Path(p) for p in ("README.md", "AGENTS.md", "ROADMAP.md", ".devcontainer/README.md", "cloud-init/README.md")] + sorted(Path("docs").glob("*.md"))
 SHELL_FENCES = {"sh", "bash", "zsh", "shell", "console"}
@@ -41,7 +41,7 @@ def git(*args):
 
 def mise_tasks():
     yield from re.findall(r'^\[tasks\."?([^\]"]+)"?\]', Path("mise.toml").read_text(), re.M)
-    for base in (Path("mise-tasks"), Path("mise-config/tasks")):
+    for base in (Path("config/tasks"),):
         if base.exists():
             for p in base.rglob("*"):
                 if p.is_file():

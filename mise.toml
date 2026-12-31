@@ -7,3 +7,30 @@
 description = 'help command'
 run = "make help"
 alias = 'h' # `mise h or mise run h`
+
+# 検査は、mise を入れない CI からも直接動かす
+[tasks."lint:docs"]
+description = "文書のリンク、見出し、パス、make / mise run の名前が実在するか"
+file = "lint/docs"
+
+[tasks."lint:config"]
+description = "mise の版、base image の digest、sheldon の plugin が固定されているか"
+file = "lint/config"
+
+[tasks."lint:shell"]
+description = "追跡している shell script（zsh は除く）"
+file = "lint/shell"
+tools = {shellcheck = "0.12.0"}
+
+[tasks."lint:workflows"]
+description = "workflow と Dockerfile"
+file = "lint/workflows"
+tools = {arbitre = "3.1.0", hadolint = "2.17.0", shellcheck = "0.12.0"}
+
+[tasks."lint:cloud-init"]
+description = "cloud-init/ の設定。cloud-init が入った Linux で動かす"
+file = "lint/cloud-init"
+
+[tasks.bump]
+description = "tool、mise 本体、base image の版を上げる"
+file = "scripts/bump"

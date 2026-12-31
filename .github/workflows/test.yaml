@@ -151,7 +151,7 @@ jobs:
           persist-credentials: false
       - id: mise
         shell: bash
-        run: sed -n 's/^min_version = .*soft = "\([^"]*\)".*/version=\1/p' mise-config/config.toml >> "$GITHUB_OUTPUT"
+        run: sed -n 's/^min_version = .*soft = "\([^"]*\)".*/version=\1/p' config/config.toml >> "$GITHUB_OUTPUT"
       - uses: jdx/mise-action@409a78585f16b1cb5a75497118d8054c35839b01 # v5.6.2
         with:
           version: ${{ steps.mise.outputs.version }}
@@ -159,7 +159,7 @@ jobs:
       - name: mise bootstrap (dry run)
         shell: bash
         env:
-          MISE_CONFIG_DIR: ${{ github.workspace }}/mise-config
+          MISE_CONFIG_DIR: ${{ github.workspace }}/config
           MISE_TRUSTED_CONFIG_PATHS: ${{ github.workspace }}
         run: |
           # arm64 の runner には winget が無く、件数だけが出る

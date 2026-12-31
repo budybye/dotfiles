@@ -46,7 +46,7 @@ prepare_session() {
   local user_name="$1" user_home source
   user_home="$(getent passwd "$user_name" | cut -d: -f6)"
   $sudo install -d -m 700 -o "$user_name" -g "$user_name" "/run/user/$(id -u "$user_name")"
-  source="$(getent passwd ubuntu | cut -d: -f6)/dotfiles/home/dot_xsession"
+  source="$(getent passwd ubuntu | cut -d: -f6)/dotfiles/home/rdp/.xsession"
   if ! $sudo test -e "${user_home}/.xsession" && $sudo test -f "$source"; then
     $sudo install -m 644 -o "$user_name" -g "$user_name" "$source" "${user_home}/.xsession"
   fi

@@ -11,7 +11,7 @@ ENV LANG=ja_JP.UTF-8
 ENV LC_ALL=ja_JP.UTF-8
 ENV LANGUAGE=ja_JP:ja
 
-# package の一覧は mise-config/config.*.toml だけに置き、install.sh が入れる。
+# package の一覧は config/config.*.toml だけに置き、install.sh が入れる。
 # ここは、dotfiles を clone して make init を始めるのに要るものだけ。
 # 以前だけ入れていたもの: byobu, gawk, pwgen, apt-transport-https, software-properties-common
 RUN apt-get update -y && \
