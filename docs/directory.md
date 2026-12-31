@@ -95,7 +95,6 @@ description: directory ファイル情報説明
 ├── secrets/                        # age で暗号化した .env と SSH 秘密鍵 4 件
 ├── shared/
 │   └── AGENTS.md                   # 全エージェント共通のルール
-├── .chezmoiversion                 # 旧設定のマシンの chezmoi update を止める
 ├── .editorconfig                   # エディタ設定
 ├── .gitignore                      # Git除外設定
 ├── mise-tasks/                     # mise task の本体（bump、lint/ の docs / config / workflows / shell / cloud-init）
@@ -131,7 +130,6 @@ description: directory ファイル情報説明
 
 - **SSH 公開鍵・設定**: `home-ssh/.ssh/`（`MISE_ENV` に `ssh` を含めたときだけ配置）
 - **暗号化ファイル**: `secrets/*.age` で保持。パスワードは Bitwarden アプリで管理
-- **未切替マシン保護**: repo 直下の `.chezmoiversion` (`99.0.0`) で旧 chezmoi からの更新を停止
 
 ## Mise 設計とワークフロー
 

@@ -156,8 +156,6 @@ Mise owns everything: dotfile placement, tool versions, OS packages, macOS UI de
 
 Files are symlinked into the home directory, so edits show up as changes in this repository. `~/.ssh/authorized_keys` and `~/.config/npm/npmrc` are copied instead. No Mise env value is age-encrypted yet. The Mise runtime age key and the passphrase of `secrets/*.age` stay independent.
 
-`.chezmoiversion` (`99.0.0`) stays in the repository root so that a machine still on the old chezmoi setup stops instead of applying a tree it cannot read.
-
 ## 設計の理由
 
 chezmoi から mise へ移したとき（2026-12）に決めたことのうち、設定やコードを見ても分からないもの。個々の設定の理由は、その file のコメントに書く。
