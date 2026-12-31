@@ -78,7 +78,6 @@ tmtags
 Session.vim
 Sessionx.vim
 .netrwhist
-tags
 [._]*.un~
 
 # Visual Studio Code.
@@ -109,11 +108,6 @@ graphify-out
 # openspec
 # openspec/*
 # !openspec/config.yaml
-
-# musubi
-steering
-templates
-storage
 
 .decapod
 .AppleDesktop
