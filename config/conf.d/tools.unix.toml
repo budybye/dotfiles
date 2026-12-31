@@ -76,9 +76,11 @@ viteplus = "latest"      # Vite+ 統合ツールチェーン（npm:vite-plus）
 "npm:@hono/cli" = "next" # hono docs/test
 "npm:ccxt-cli" = "latest" # trade
 "npm:mygo-cli" = "latest" # Go 製デスクトップアプリ framework の CLI
-"npm:workers-fetch" = "latest"
+# 削除推奨: 使っていない
+# "npm:workers-fetch" = "latest"
 "npm:localflare" = "latest"
-"npm:zenn-cli" = "latest"
+# 削除推奨: 使っていない
+# "npm:zenn-cli" = "latest"
 "npm:rnsec" = "latest"
 "npm:skills" = "latest" # agent skills
 # "npm:rosie-skills" = "latest" # skills
@@ -89,9 +91,11 @@ viteplus = "latest"      # Vite+ 統合ツールチェーン（npm:vite-plus）
 "npm:npkill" = "latest" #
 "npm:react-doctor" = "latest"
 "npm:codeburn" = "latest" # AI コーディングのコスト / トークン集計
-"npm:jj-stack" = "latest"
+# 削除推奨: 使っていない
+# "npm:jj-stack" = "latest"
 "npm:@testsprite/testsprite-cli" = "latest" # test
-"npm:@cyberstrike-io/cyberstrike" = "latest"
+# 削除推奨: 使っていない
+# "npm:@cyberstrike-io/cyberstrike" = "latest"
 
 # "npm:omp-web" = "latest" 
 # "npm:spynel" = "latest" # agents
@@ -142,7 +146,8 @@ age = "latest"
 doppler = "latest"       # DopplerHQ/cli (Go)
 stripe = "latest"        # stripe/stripe-cli (Go)
 wacli = "latest"         # WhatsApp CLI (Go)
-flyctl = "latest"
+# 削除推奨: 使っていない
+# flyctl = "latest"
 
 # dotfiles / tasks / docs
 # 削除推奨: 設定ファイルは mise が配る。巻き戻しに使うので、全マシンの切替が終わったら行ごと消す
@@ -212,7 +217,8 @@ gitleaks = "latest" # git系
 "github:pranshuparmar/witr" = "latest" # プロセス / ポートの起源調査（why is this running）
 # 削除推奨: もう使わない
 # "github:gcla/termshark" = "latest" # tshark の TUI
-"github:go-gitea/gitea" = "latest" # git系
+# 削除推奨: 使っていない
+# "github:go-gitea/gitea" = "latest" # git系
 # "github:agent0ai/spynel" = "latest" # 複数コーディングエージェントの管理
 # "github:egoist/mygo" = "latest" # frontend
 # "github:daichirata/hammer" = "latest" # gcloud
@@ -308,13 +314,15 @@ ast-grep = "latest"
 "github:orhun/halp" = "latest" # 
 "github:dmmulroy/jj-starship" = "latest" # ps1
 "github:jnsahaj/lumen" = "latest" # diff
-"github:t8y2/dbx" = "latest" # Tauri 製 GUI アプリ（CLI ではない）。MCP は別パッケージ @dbx-app/mcp-server
+# 削除推奨: 使っていない。画面のアプリで、コマンドとしては動かない
+# "github:t8y2/dbx" = "latest" # Tauri 製 GUI アプリ（CLI ではない）。MCP は別パッケージ @dbx-app/mcp-server
 "github:pimalaya/himalaya" = "latest" # mail
 "github:vi/websocat" = { version = "latest", rename_exe = "websocat" } # websocket。資産名 websocat.aarch64-apple-darwin のままでは PATH に出ない
 "github:DecapodLabs/decapod" = "latest" # エージェント作業のガバナンス（context / plan）
 # "github:meilisearch/meilisearch" = "latest" # search
 # "github:GyulyVGC/sniffnet" = "latest" # monitor。Linux AppImage を取得して macOS で起動不可
-"github:EasyTier/EasyTier" = "latest" # VPN
+# 削除推奨: 使っていない
+# "github:EasyTier/EasyTier" = "latest" # VPN
 # 削除推奨: もう使わない
 # "github:fish-shell/fish-shell" = { version = "latest", os = ["linux"] } # fish 4+ は Rust。macOS の release 資産はソース tarball のみで Linux のみ
 "github:asciinema/asciinema" = "latest" # recorder
@@ -382,7 +390,8 @@ mpv = { version = "latest", os = ["linux"] }
 
 "pipx:pytest" = "latest" # test
 # "pipx:opendoor" = "latest" # Python 3.15 非対応。uv tool install --python 3.14 opendoor
-"pipx:marimo" = "latest" # note
+# 削除推奨: 使っていない
+# "pipx:marimo" = "latest" # note
 "pipx:observal-cli" = "latest"
 "pipx:graphifyy" = { version = "latest", python = "3.14" } # tree-sitter の cp315 wheel 待ち
 "pipx:trafilatura" = "latest"
@@ -460,7 +469,8 @@ java = "latest"
 # Other languages — 特殊ランタイム / 少数派
 # =============================================================================
 ruby = "latest"
-dotnet = "latest"
+# 削除推奨: 使っていない。1.8 GB あり、.NET のプロジェクトも無い
+# dotnet = "latest"
 # flutter = "latest"
 # php = "latest"
 # cocoapods = "latest"

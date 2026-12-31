@@ -3647,11 +3647,6 @@ url = "https://github.com/DopplerHQ/cli/releases/download/3.77.1/doppler_3.77.1_
 url_api = "https://api.github.com/repos/DopplerHQ/cli/releases/assets/666340971"
 provenance = "github-attestations"
 
-[[tools.dotnet]]
-version = "11.0.101"
-backend = "core:dotnet"
-specifiers = ["latest"]
-
 [[tools.dust]]
 version = "1.2.8"
 backend = "aqua:bootandy/dust"
@@ -3717,28 +3712,6 @@ provenance = "github-attestations"
 checksum = "sha256:81bf98a16d3d7230e4a9123fcede243d71ea31a577113476ed43f1cdf4773162"
 url = "https://github.com/sharkdp/fd/releases/download/v10.5.2/fd-v10.5.2-aarch64-apple-darwin.tar.gz"
 url_api = "https://api.github.com/repos/sharkdp/fd/releases/assets/719971048"
-
-[[tools.flyctl]]
-version = "0.5.42"
-backend = "aqua:superfly/flyctl"
-specifiers = ["latest"]
-
-[tools.flyctl."platforms.linux-arm64"]
-checksum = "sha256:5051072d31c00eca513ede9fb9ec78b5de8c2c1e8ffba0755e19d5abe8a67e27"
-checksum_source = "mise-versions"
-url = "https://github.com/superfly/flyctl/releases/download/v0.5.42/flyctl_0.5.42_Linux_arm64.tar.gz"
-url_api = "https://api.github.com/repos/superfly/flyctl/releases/assets/936303939"
-
-[tools.flyctl."platforms.linux-x64"]
-checksum = "sha256:d6f84b79fc986403c0f569b55164e59348d80d2a6645ca618a507b7e3c658493"
-checksum_source = "mise-versions"
-url = "https://github.com/superfly/flyctl/releases/download/v0.5.42/flyctl_0.5.42_Linux_x86_64.tar.gz"
-url_api = "https://api.github.com/repos/superfly/flyctl/releases/assets/936303933"
-
-[tools.flyctl."platforms.macos-arm64"]
-checksum = "sha256:ba3534b08c9479bb2f543f391e9cc5b35f8a73eefc634585146b5b63d938b87a"
-url = "https://github.com/superfly/flyctl/releases/download/v0.5.42/flyctl_0.5.42_macOS_arm64.tar.gz"
-url_api = "https://api.github.com/repos/superfly/flyctl/releases/assets/936303938"
 
 [[tools.fnox]]
 version = "1.55.0"
@@ -3898,29 +3871,6 @@ checksum = "sha256:6c930f89f68f9c39398bdbbfa676c59efc3a60c4b4b8912bf1a9e837f7cf9
 checksum_source = "mise-versions"
 url = "https://github.com/DecapodLabs/decapod/releases/download/v0.204.1/decapod-aarch64-apple-darwin.tar.xz"
 url_api = "https://api.github.com/repos/DecapodLabs/decapod/releases/assets/949729524"
-
-[[tools."github:EasyTier/EasyTier"]]
-version = "2.7.2"
-backend = "github:EasyTier/EasyTier"
-specifiers = ["latest"]
-
-[tools."github:EasyTier/EasyTier"."platforms.linux-arm64"]
-checksum = "sha256:61e122eb92a778f8128629ebf4e606ba9f16adf1ca734e0b8a120cef0cd22234"
-checksum_source = "mise-versions"
-url = "https://github.com/EasyTier/EasyTier/releases/download/v2.7.2/easytier-linux-aarch64-v2.7.2.zip"
-url_api = "https://api.github.com/repos/EasyTier/EasyTier/releases/assets/928039889"
-
-[tools."github:EasyTier/EasyTier"."platforms.linux-x64"]
-checksum = "sha256:5778924eea15fc83f5019cbc26f578bb7d20e9e597c9306244d3561304b1329f"
-checksum_source = "mise-versions"
-url = "https://github.com/EasyTier/EasyTier/releases/download/v2.7.2/easytier-linux-x86_64-v2.7.2.zip"
-url_api = "https://api.github.com/repos/EasyTier/EasyTier/releases/assets/928039911"
-
-[tools."github:EasyTier/EasyTier"."platforms.macos-arm64"]
-checksum = "sha256:03f862277038030a58b875c2d091a3933727669bc1ad1ec77dda90bd15ccf9ab"
-checksum_source = "mise-versions"
-url = "https://github.com/EasyTier/EasyTier/releases/download/v2.7.2/easytier-macos-aarch64-v2.7.2.zip"
-url_api = "https://api.github.com/repos/EasyTier/EasyTier/releases/assets/928039903"
 
 [[tools."github:JohnnyMorganz/luau-lsp"]]
 version = "1.71.0"
@@ -4143,29 +4093,6 @@ provenance = "github-attestations"
 checksum = "sha256:fa7c6113e162ab1d979f72e7dde3e907b87e4b30c518af178768e577d180324d"
 url = "https://github.com/gleam-lang/gleam/releases/download/v1.19.2/gleam-v1.19.2-aarch64-apple-darwin.tar.gz"
 url_api = "https://api.github.com/repos/gleam-lang/gleam/releases/assets/633423162"
-provenance = "github-attestations"
-
-[[tools."github:go-gitea/gitea"]]
-version = "28.5.0"
-backend = "github:go-gitea/gitea"
-specifiers = ["latest"]
-
-[tools."github:go-gitea/gitea"."platforms.linux-arm64"]
-checksum = "sha256:1823472792c101c23fb2c3241a62a1b49d1f18774762e6a8f3da522fa8090afe"
-url = "https://github.com/go-gitea/gitea/releases/download/v28.5.0/gitea-28.5.0-linux-arm64"
-url_api = "https://api.github.com/repos/go-gitea/gitea/releases/assets/898247883"
-provenance = "github-attestations"
-
-[tools."github:go-gitea/gitea"."platforms.linux-x64"]
-checksum = "sha256:0f42727ad4b1ead8183b4dc73e6c5163a8c95ecb4317e766e6548cd81dc2c78b"
-url = "https://github.com/go-gitea/gitea/releases/download/v28.5.0/gitea-28.5.0-linux-amd64"
-url_api = "https://api.github.com/repos/go-gitea/gitea/releases/assets/898247348"
-provenance = "github-attestations"
-
-[tools."github:go-gitea/gitea"."platforms.macos-arm64"]
-checksum = "sha256:7f69e4c66e1450a52f9016cd37dc83b2f86ad1e683c79bb560912862f17d217d"
-url = "https://github.com/go-gitea/gitea/releases/download/v28.5.0/gitea-28.5.0-darwin-arm64"
-url_api = "https://api.github.com/repos/go-gitea/gitea/releases/assets/898246998"
 provenance = "github-attestations"
 
 [[tools."github:iofficeai/officecli"]]
@@ -4704,28 +4631,6 @@ checksum = "sha256:03b1a6e64ee32d953d3f4739e6e5134eb8ad6595045a55c1961427e47f3b7
 url = "https://github.com/syncthing/syncthing/releases/download/v2.2.0/syncthing-macos-arm64-v2.2.0.zip"
 url_api = "https://api.github.com/repos/syncthing/syncthing/releases/assets/849897574"
 provenance = "github-attestations"
-
-[[tools."github:t8y2/dbx"]]
-version = "0.6.85"
-backend = "github:t8y2/dbx"
-specifiers = ["latest"]
-
-[tools."github:t8y2/dbx"."platforms.linux-arm64"]
-checksum = "sha256:7214bd2708fd6783edf021b24acbbd743c3c7654e5f230201d75c51d36ed5b1a"
-checksum_source = "mise-versions"
-url = "https://github.com/t8y2/dbx/releases/download/v0.6.85/DBX_0.6.85_arm64-browser-static.tar.gz"
-url_api = "https://api.github.com/repos/t8y2/dbx/releases/assets/936378058"
-
-[tools."github:t8y2/dbx"."platforms.linux-x64"]
-checksum = "sha256:cbce0d08eda0d8f72c05067758f6cbe2a8639263b4be3f90bc8af9f3bccec488"
-checksum_source = "mise-versions"
-url = "https://github.com/t8y2/dbx/releases/download/v0.6.85/DBX_0.6.85_x64-browser-static.tar.gz"
-url_api = "https://api.github.com/repos/t8y2/dbx/releases/assets/936234082"
-
-[tools."github:t8y2/dbx"."platforms.macos-arm64"]
-checksum = "sha256:7214bd2708fd6783edf021b24acbbd743c3c7654e5f230201d75c51d36ed5b1a"
-url = "https://github.com/t8y2/dbx/releases/download/v0.6.85/DBX_0.6.85_arm64-browser-static.tar.gz"
-url_api = "https://api.github.com/repos/t8y2/dbx/releases/assets/936378058"
 
 [[tools."github:tsl0922/ttyd"]]
 version = "1.7.7"
@@ -5723,12 +5628,6 @@ aube = { path = "locks/npm-bitwarden-cli/2026.11.2", digest = "sha256:54698a1701
 backend = "npm:@bitwarden/cli"
 specifiers = ["latest"]
 
-[[tools."npm:@cyberstrike-io/cyberstrike"]]
-version = "2.0.0"
-aube = { path = "locks/npm-cyberstrike-io-cyberstrike/2.0.0", digest = "sha256:33e4f7f05beae26d3d9fab7818cfe95c64d7fe443e868befdaf24284f8046fb7" }
-backend = "npm:@cyberstrike-io/cyberstrike"
-specifiers = ["latest"]
-
 [[tools."npm:@fission-ai/openspec"]]
 version = "2.4.2"
 aube = { path = "locks/npm-fission-ai-openspec/2.4.2", digest = "sha256:e635c497e0a71430795c0e4ba5314d4640d80895e2dd4af4aed4b632e9bfa46a" }
@@ -5825,12 +5724,6 @@ aube = { path = "locks/npm-greptile/4.1.0", digest = "sha256:829018e07a22e20a7ab
 backend = "npm:greptile"
 specifiers = ["latest"]
 
-[[tools."npm:jj-stack"]]
-version = "1.2.1"
-aube = { path = "locks/npm-jj-stack/1.2.1", digest = "sha256:b103a5c433110dea07a42b0b54616abc262c38b4031ada96d4a7ad94776d39fe" }
-backend = "npm:jj-stack"
-specifiers = ["latest"]
-
 [[tools."npm:just-scrape"]]
 version = "1.1.0"
 aube = { path = "locks/npm-just-scrape/1.1.0", digest = "sha256:21dd54abebc85f2e27cf459a099f5bd3b895fef29718a63ef0ea424530114735" }
@@ -5915,22 +5808,10 @@ aube = { path = "locks/npm-vscode-langservers-extracted/4.10.0", digest = "sha25
 backend = "npm:vscode-langservers-extracted"
 specifiers = ["latest"]
 
-[[tools."npm:workers-fetch"]]
-version = "0.0.3"
-aube = { path = "locks/npm-workers-fetch/0.0.3", digest = "sha256:1a7886c0a0bad775699658d6b2dffb67ca71f48d505c78c2b55cb536a7f528fc" }
-backend = "npm:workers-fetch"
-specifiers = ["latest"]
-
 [[tools."npm:yaml-language-server"]]
 version = "2.0.0"
 aube = { path = "locks/npm-yaml-language-server/2.0.0", digest = "sha256:f074596384a9c3336cda6a03b347a45b2a864738ae3fc008a3ca92f98de283bc" }
 backend = "npm:yaml-language-server"
-specifiers = ["latest"]
-
-[[tools."npm:zenn-cli"]]
-version = "0.5.20"
-aube = { path = "locks/npm-zenn-cli/0.5.20", digest = "sha256:671c81a1f9928484d222cb65519be09eba939955568901c36de818c5e61d6935" }
-backend = "npm:zenn-cli"
 specifiers = ["latest"]
 
 [[tools.oapi-codegen]]
@@ -6037,12 +5918,6 @@ uv = { path = "locks/pipx-graphifyy/0.9.134~a3ac51e6", digest = "sha256:2e5cc6ae
 
 [tools."pipx:graphifyy".options]
 python = "3.14"
-
-[[tools."pipx:marimo"]]
-version = "0.26.1"
-backend = "pipx:marimo"
-specifiers = ["latest"]
-uv = { path = "locks/pipx-marimo/0.26.1", digest = "sha256:a9885aa042a4b128eda0bf6a2e2603c87efdf5a76333d705fe76cf4ff101ef7d" }
 
 [[tools."pipx:observal-cli"]]
 version = "1.17.1"
