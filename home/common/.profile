@@ -415,15 +415,15 @@ if command -v starship >/dev/null 2>&1; then
   export STARSHIP_CACHE="${XDG_CACHE_HOME}/starship"
 fi
 
-# zsh-z は command -v では検出できない（alias を定義するプラグイン）ため無条件に設定する
-_file "${XDG_DATA_HOME}/z"
-export _Z_DATA="${XDG_DATA_HOME}/z"
+# 削除推奨: zsh-z を外した。zoxide と役割が重なる
+# _file "${XDG_DATA_HOME}/z"
+# export _Z_DATA="${XDG_DATA_HOME}/z"
 
-# enhancd は sheldon プラグインで command -v に出ない
-if [ -d "${XDG_DATA_HOME}/sheldon/repos/github.com/b4b4r07/enhancd" ]; then
-  _dir "${XDG_STATE_HOME}/enhancd"
-  export ENHANCD_DIR="${XDG_STATE_HOME}/enhancd"
-fi
+# 削除推奨: enhancd を外した。zoxide と役割が重なる
+# if [ -d "${XDG_DATA_HOME}/sheldon/repos/github.com/b4b4r07/enhancd" ]; then
+#   _dir "${XDG_STATE_HOME}/enhancd"
+#   export ENHANCD_DIR="${XDG_STATE_HOME}/enhancd"
+# fi
 
 if command -v fzf >/dev/null 2>&1; then
   _dir "${XDG_CONFIG_HOME}/fzf"

@@ -80,7 +80,7 @@ hyperfine -N --warmup 3 --runs 12 "$E -i -c exit" "$E -l -i -c exit" "$E -l -c t
 
 - キャッシュは `$XDG_CACHE_HOME/zsh/init/`（`.zshrc` の `_zsh_cached_eval`）。実行ファイルが新しいか、mise の installs に新しい版が入ると作り直す。`mise dot apply` のたびに `post-dotfiles` hook が消す。
 - 補完は `$XDG_CACHE_HOME/zsh/completions/_uv`・`_omp`（`_zsh_refresh_completion`）。起動時には作らず、最初のプロンプトの後に更新する。新しい版の補完は次のシェルから効く。`mise dot apply` では消さない。
-- atuin / zoxide の init は `sheldon/plugins.toml` の `zsh-defer` で、最初のプロンプトの後に評価する（vim-mode・fzf・zsh-z より前の順序は変えない）。
+- atuin / zoxide の init は `sheldon/plugins.toml` の `zsh-defer` で、最初のプロンプトの後に評価する（vim-mode・fzf より前の順序は変えない）。
 - キャッシュしないもの: `mise activate`（PATH を含む）、`sheldon source`（plugins.toml を含む）、`thefuck --alias`（約 0.06 秒）。
 - 残る遅さ: `atuin uuid`（約 0.12 秒、遅延になったが初回のプロンプト直後に走る）、`mise hook-env`、`sheldon source`、`.zlogin` の Node 製の表示。
 

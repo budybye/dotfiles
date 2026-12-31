@@ -150,7 +150,7 @@ if command -v starship > /dev/null 2>&1; then
   _zsh_cached_eval starship starship init zsh
 fi
 
-# zoxide の init は sheldon/plugins.toml で遅延評価する（zsh-z より前に評価する順序を保つ）
+# zoxide の init は sheldon/plugins.toml で遅延評価する
 
 # atuin
 if command -v atuin > /dev/null 2>&1; then
