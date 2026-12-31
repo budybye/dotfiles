@@ -27,7 +27,7 @@ description: 技術スタック パッケージ管理 ライブラリ説明
 - **macOS Sequoia**
 - **Ubuntu 26.04 LTS** (Docker image・GitHub Actions runner で確認済み。CI の範囲は [testing.md](testing.md) の表。OrbStack は image ピン未指定)
 - **Docker / Dev Container**
-- **Windows（予定）**: Winget の一覧（`config.windows.toml`）だけ。CI は dry run で一覧を読めることまで確かめる
+- **Windows 11**: Winget の一覧（`config.windows.toml`）だけ。設定ファイルは配らない。2026-12-31 に実機で導入した。CI は dry run で一覧を読めることまで確かめる
 
 ## パッケージ管理
 
@@ -60,8 +60,20 @@ description: 技術スタック パッケージ管理 ライブラリ説明
 ### Windows
 
 - 設定: `mise-config/config.windows.toml`
-- 役割:
-  - 使い方: repository を clone し、`MISE_CONFIG_DIR` をその `mise-config` にして `mise bootstrap` を実行する。設定ファイルは配らない
+- 使い方: git と mise を入れ、PowerShell を開き直してから（開き直さないと PATH が通らない）、clone して適用する。設定ファイルは配らない
+
+```powershell
+winget install --id Git.Git -e
+irm https://mise.run/powershell | iex
+# ここで PowerShell を開き直す
+git clone https://github.com/budybye/dotfiles.git $HOME\dotfiles
+$env:MISE_CONFIG_DIR = "$HOME\dotfiles\mise-config"
+$env:MISE_TRUSTED_CONFIG_PATHS = "$HOME\dotfiles"
+cd $HOME
+mise bootstrap --dry-run # 入る物を見る
+mise bootstrap -y
+```
+
 - 配布 skill の一覧は `mise-config/agents.yaml`（`setup:skills` が、変わったときだけ入れる）。Windows には入れない
 
 ### Aqua（補助）
