@@ -66,7 +66,7 @@ cache_prune_age = "1d"
 # disable_tools = ['rust']
 
 # cwd と全ての親ディレクトリの .env を環境変数にする（近い .env が勝つ。~/.env は mise run secrets:unlock が
-# encrypted_private_dot_env.age から配置する）。trust 確認も変数の絞り込みも無いので、clone した
+# secrets/env.age から配置する）。trust 確認も変数の絞り込みも無いので、clone した
 # 未信頼 repo の .env（LD_PRELOAD / NODE_OPTIONS 等）も自動で export される。
 env_file = '.env'
 

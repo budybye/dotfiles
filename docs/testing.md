@@ -5,7 +5,7 @@ description: dotfiles のローカル・CI・環境別検証ガイド
 
 # 検証ガイド
 
-この文書は、Chezmoi、Mise、bootstrap、CI workflow の変更をどの境界で検証するかを定義します。
+この文書は、dotfiles の配置、Mise、bootstrap、CI workflow の変更をどの境界で検証するかを定義します。
 
 ## 正本
 
@@ -31,15 +31,14 @@ mise run lint:shell
 mise run lint:config
 ```
 
-- `make check`: `chezmoi diff --exclude=encrypted,externals` で適用差分を確認（暗号化ファイル・external は除外）
-- `make status`: `chezmoi status --exclude=encrypted,externals` で変更状態を確認（暗号化ファイル・external は除外）
-- `make test`: 空の一時 destination に `chezmoi apply --dry-run --exclude=encrypted,externals` を実行する。`--source` や `--config` は渡さないため、chezmoi が既定で使う source（通常 `~/.local/share/chezmoi`。`~/dotfiles` はその symlink）と、この環境の chezmoi 設定（`.chezmoi.toml.tmpl` から生成された data）で、現在の OS / profile で適用対象の template を描画する。作業ツリーが別の場所にあるとそちらは検証されない。暗号化ファイルと external は除外し、描画エラーで失敗する。他 OS・CI・Docker 限定の template は対象外で、CI は `make test` を実行しない
-- `make verify`: `chezmoi verify` で適用先が source と一致するか確認し、差分があれば失敗する（script の構文検証ではない）
-- `make doctor`: Chezmoi の環境診断
+- `make check` / `make status`: `mise dot status` で、配置したファイルの状態を見る。ずれがあっても失敗しない
+- `make test`: `tests/dotfiles.sh` が、作業ツリーの内容を一時的な HOME に配置し、切れたリンク、実行権限、役割ごとの分離を確かめる。package、tool、秘密の復号は対象外で、CI は `make test` を実行しない
+- `make verify`: 配置のずれ（`mise dot status --missing`）か、package と OS の設定に適用していない変更（`mise bootstrap plan`）があれば失敗する
+- `make doctor`: `mise doctor` による環境診断
 - `make audit`: `mise audit` で導入中の tool の既知の脆弱性を調べ、1 件でもあれば失敗する（修正版が未公開のものも含む。CI では実行しない）
 - `mise run lint:docs`: 文書のリンク、見出し、パス、コマンド名が実在するか調べる
 - `mise run lint:workflows`: workflow を arbitre、Dockerfile を hadolint で調べる
-- `mise run lint:shell`: 追跡している shell script を shellcheck で調べる。`.tmpl` と zsh の file は対象外
+- `mise run lint:shell`: 追跡している shell script を shellcheck で調べる。zsh の file は対象外
 - `mise run lint:config`: mise の版（`min_version`）と base image の digest が固定されているかを調べる
 - `mise run lint:cloud-init`: `cloud-init/` を公式の schema で調べる。非推奨の書き方も失敗にする。cloud-init と netplan が入った Linux で動かす（macOS では動かない）
 
@@ -58,8 +57,8 @@ make init
 初期化後に最低限確認するもの:
 
 ```bash
-chezmoi doctor
-chezmoi diff
+make doctor
+make verify
 mise config ls
 ```
 
@@ -93,7 +92,7 @@ hyperfine -N --warmup 3 --runs 12 "$E -i -c exit" "$E -l -i -c exit" "$E -l -c t
 | dotfiles 配置 / `dotfile_groups` | `make test`、`make check`、`make verify` |
 | shell / lifecycle script | `bash -n` または `zsh -n`、対象範囲の `shellcheck`、`make test` |
 | package / Mise profile | `mise config ls`、対象 profile の bootstrap status、platform matrix |
-| secrets / encrypted file | 平文を作らないこと、`chezmoi ignored`、秘密情報を含まないログ |
+| `secrets/*.age` | 平文を repo に作らないこと、`gitleaks git .`、秘密情報を含まないログ |
 | Dockerfile / Compose | `make docker-build` または `make up`、起動後の service smoke test（build は GitHub 上の `DOTFILES_REF`、既定 `main` を clone するため、未 push の変更は対象外） |
 | VM / cloud-init | 対象環境で create → provision 完了 → OS / service の確認 |
 | GitHub Actions workflow | YAML 構文、変更 job の実行、失敗時の log / summary |
@@ -115,7 +114,7 @@ hyperfine -N --warmup 3 --runs 12 "$E -i -c exit" "$E -l -i -c exit" "$E -l -c t
 | `image` | Docker（amd64、手動で動かしたときだけ） | Full と Slim の image を build し、導入できていない tool が無い（公開しない）。Full は `tests/desktop.sh` で RDP のログイン、日本語入力、音、アプリの起動を見る |
 | `windows` | Windows（arm64 / `windows-2025`） | `mise bootstrap --dry-run` で Winget の一覧を読める |
 
-`ubuntu` と `darwin` は、最後に `mise dr` と `chezmoi doctor` を出力します。job の結果には影響しません。`tag.yaml` は `test.yaml` 成功後に tag と release を作って `push.yaml` を起動します。`push.yaml` の日次 schedule は image を公開せず cache を更新するだけです。
+`ubuntu` と `darwin` は、最後に `mise dr` を出力します。job の結果には影響しません。`tag.yaml` は `test.yaml` 成功後に tag と release を作って `push.yaml` を起動します。`push.yaml` の日次 schedule は image を公開せず cache を更新するだけです。
 
 ## Docker 検証
 
@@ -132,8 +131,8 @@ make up
 ## 失敗時の確認順
 
 1. 変更された正本ファイルと適用先を特定する
-2. `chezmoi diff` と `chezmoi execute-template` の出力を確認する
-3. `chezmoi ignored` で意図しない除外を確認する
+2. `mise dot status` と `mise bootstrap plan` の出力を確認する
+3. `mise config ls` で、読まれている役割と OS の設定を確認する
 4. OS、architecture、CI / Docker profile の分岐を確認する
 5. CI では失敗した job の最初のエラーと step summary を確認する
 6. 秘密情報を削除した再現ログだけを保存する
@@ -150,5 +149,5 @@ make up
 
 - profile 変更: `mise config ls`、対象 platform の dry-run。package の状態確認は `mise bootstrap packages status`（Linux は apt、macOS は brew / brew-cask）。
 - xrdp / GUI 変更: Ubuntu VM と Docker を分けて session smoke test
-- template 変更: `chezmoi execute-template`、`chezmoi verify`、`chezmoi diff`
+- 配置の変更: `make test`、`make verify`
 - VCS / keybind / skill manager 変更: 実設定ファイルと対象 command の動作確認

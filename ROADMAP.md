@@ -19,8 +19,8 @@ README.md と docs/ が運用・設計の正本です。
 
 ## 現在地
 
-- Chezmoi がテンプレート、設定、暗号化ファイル、OS・host 分岐を管理する。これを mise に移し、chezmoi をなくす (M2。未着手)
-- Mise がツール、Linux (apt) と macOS (brew / brew-cask) の package bootstrap、macOS defaults を持つ。darwin の bootstrap script は `mise bootstrap packages apply --manager brew` / `--manager brew-cask` で適用し、`brew bundle` と mas はコメントアウト中。`Brewfile` は `bf` / `bcf` / `bb` だけが読む別の一覧で、`mise.toml` と重複して内容が一致しない
+- Mise が dotfiles の配置、package、OS の設定、tool、秘密の復号を担う。chezmoi からの移行は 2026-12-31 に `main` へ入れた (M2)。残りは M2-9
+- package の一覧は `mise-config/config.<名前>.toml` だけ。Linux は apt、macOS は brew / brew-cask / mas を `mise bootstrap` が入れる
 - Makefile は既存利用者と CI の互換入口として維持する
 - GitHub Actions の `test.yaml` は複数 OS で `make init` を実行し、LXD で cloud-init を起動する (`powershell` / `windows` は package 導入または checkout のみ)。Docker image の build と GHCR 公開は `push.yaml` (SemVer tag push と手動実行。日次の schedule は BuildKit cache の更新のみ) が行い、`test.yaml` は image を build しない
 - SemVer git tag がリリースバージョンの単一ソースである
@@ -32,13 +32,13 @@ README.md と docs/ が運用・設計の正本です。
 | 期間 | 順 | 目標 | 依存・補足 |
 |---|---|---|---|
 | 完了 | - | M1 ドキュメントと正本の整理 | 残タスクは短期6へ移行 |
-| 短期 | 1 | M2 段階 0・1: 検証の土台、版の固定、script、安全設定、template | M2-1 〜 M2-5。chezmoi を残したまま進める。Ubuntu の安定化、profile の境界、cloud-init の修正を含む |
+| 短期 | 1 | M2 段階 0・1: 検証の土台、版の固定、script、安全設定、template | 済 (M2-1 〜 M2-5) |
 | 短期 | 4 | Obsidian vault の git 管理 | 独立 |
 | 短期 | 5 | クロスプラットフォーム設計の前提整理 | M2 の `MISE_ENV` の表で決めた。残りは長期 M5 |
 | 短期 | 6 | ドキュメント参照リンクの自動チェック | 済 (M8-5)。CI での動作は次の push で確かめる |
 | 短期 | 7 | 公開 repo の secret 露出の是正 | M8-1。他に依存しない。最優先 |
 | 短期 | 9 | GitHub 既定アカウントの `budybye` 統一 | 独立。gh `hosts.yml` の `user:` が `boborder` のまま |
-| 中期 | 1 | M2 段階 2: 配置と復号を mise へ移し、chezmoi を消す | M2-6 〜 M2-9。段階 1 の確認 (M2-5) が終わってから |
+| 中期 | 1 | M2 段階 2: 配置と復号を mise へ移し、chezmoi を消す | `main` に入れた。M2-9 の残りだけ |
 | 廃止 | - | M3 Chezmoi 機能の標準化 | chezmoi をなくすため、M2 に統合 |
 | 中期 | 3 | M4 品質・セキュリティ監査 | 継続 |
 | 中期 | 4 | M6 Mise 最適化と軽量化 | M2 完了後 |
@@ -194,7 +194,7 @@ chezmoi をなくし、package、OS 設定、tool、dotfiles、復号を mise �
 - [x] 使い捨ての Ubuntu の VM で、切替、巻き戻し、再切替を行う
 - [ ] Windows 11 の実機か VM で新規導入を行う。`main` に入れる条件だったが、試さずに入れた
 - [x] 設計文書の採点表で採点し直す。採点せずに `main` に入れた後で測り、24 点だった (条件は 28 点以上)
-- [ ] 足りない項目を直す: 文書から chezmoi の説明を消す (F3)、omp の自動更新を止めるか決める (B3)、Windows (A4)。theme、font、cheat の抜け (B4) と `dx` の `--privileged` (D2) は直した
+- [x] 足りない項目を直す: theme、font、cheat の抜け (B4)、`dx` の `--privileged` (D2)、文書に残った chezmoi の説明 (F3)、omp の自動更新 (B3)。28 点になった。残る 1 点は Windows (A4)
 - [x] Mac を切り替える (2026-12-31)。`make verify` でずれが無い。3 日待たずに `main` に入れると決めた
 - [x] `mise-only` を `main` に入れる (`044e028a`、`0.8.212`)。切り替えていないマシンは他に無い。旧設定のマシンが見つかったら、`make update` をせずに先に切り替える。すると古い配置が消え、リンクが切れて shell が壊れる
 - [ ] Mac で `make update` が通ることを見る

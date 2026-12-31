@@ -529,12 +529,12 @@ echo "巻き戻し完了"
 | # | 理由 | 状態 |
 | --- | --- | --- |
 | A4 | Windows の CI は一覧を読むだけで、設定を適用しない。実機や VM でも導入していない | 残る |
-| B3 | omp の `config.yml` の `marketplace.autoUpdate` と `update.auto` が、各マシンで版を上げる | 残る |
+| B3 | omp の `config.yml` の `marketplace.autoUpdate` と `update.auto` が、各マシンで版を上げる | `notify` と `false` にした。omp 本体の版は `mise.lock` で決まり、プラグインは手で上げる |
 | B4 | 上の「固定する値」の theme、font、cheat を入れる設定が、chezmoi を消したときに抜けた | `[bootstrap.repos]` と `setup:gui` で戻した |
 | D2 | alias の `dx` が、desktop container を `--privileged` で起動していた | 外した |
-| F3 | `docs/architecture.md` と `DESIGN.md` が、まだ chezmoi での配置を説明している | 残る |
+| F3 | `docs/` の 7 件と `DESIGN.md` が、まだ chezmoi での配置を説明している | 実装に合わせて直した |
 
-B4 と D2 を直して 26 点。
+A4 以外を直して 28 点。
 
 ### 対応環境
 

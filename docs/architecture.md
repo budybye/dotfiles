@@ -3,11 +3,11 @@ name: architecture
 description: dotfiles アーキテクチャ・詳細設計
 ---
 
-# アーキテクチャ設計 - Chezmoi Dotfiles Management System
+# アーキテクチャ設計 - dotfiles
 
 ## プロジェクト概要
 
-このリポジトリは、**chezmoi**を使用した dotfiles 管理システムです。macOS と Ubuntu の設定ファイルを統合管理し、セキュリティとクロスプラットフォーム対応を重視しています。
+このリポジトリは、**mise** だけで dotfiles、package、OS の設定、tool を管理します。macOS と Ubuntu の設定ファイルを統合管理し、セキュリティとクロスプラットフォーム対応を重視しています。
 
 ## 設計方針
 
@@ -22,7 +22,7 @@ description: dotfiles アーキテクチャ・詳細設計
 2. **クロスプラットフォーム対応**
 
    - OS 固有設定の分離
-   - テンプレート変数による環境別制御
+   - `MISE_ENV` で選ぶ役割による制御
    - XDG Base Directory Specification 準拠
 
 3. **保守性と拡張性**
@@ -34,37 +34,38 @@ description: dotfiles アーキテクチャ・詳細設計
 
 詳細は[ディレクトリ構成](./directory.md)を参照してください。
 
-- `home/`: chezmoi 管理下の設定ファイル
+- `home/`: どのマシンにも配る設定ファイル
+- `home-{macos,linux}/`: その OS にだけ配る設定ファイル
+- `home-{ssh,secrets,rdp}/`: `MISE_ENV` で選んだマシンにだけ配る設定ファイル
+- `mise-config/`: mise の設定。`~/.config/mise` からリンクする
+- `secrets/`: age で暗号化した `.env` と SSH 秘密鍵
 - `docs/`: プロジェクトドキュメント
 - `.devcontainer/`: 開発環境設定
 - `cloud-init/`: クラウド初期化設定
 
 ### セキュリティ設計
 
-- **Chezmoi encrypted files**: age passphrase/symmetric
-- **Mise runtime secrets**: direct age の identity パスを `age.key_file`（`~/.config/mise/age.txt`）で設定済み。age 暗号化した env 値はまだ使っていない（ROADMAP M2）
+- **暗号化した file**: `secrets/*.age`（age の passphrase 暗号）。`mise run secrets:unlock` で復号する。導入や更新では自動で動かない
+- **Mise runtime secrets**: direct age の identity パスを `age.key_file`（`~/.config/age/mise.txt`）で設定済み。age 暗号化した env 値はまだ使っていない（ROADMAP M2）
 - **GitHub tokens**: CI の `MISE_GITHUB_TOKEN`（repo secret、権限なし。Docker build にも BuildKit secret として渡す）、local の `gh` credential fallback
 - **アクセス制御**: ファイル属性による権限管理
 
 詳細は [セキュリティ](security.md) を参照。
 
-### 移行計画の境界
-
-- Chezmoi は passphrase/symmetric の暗号化ファイルとテンプレートを保持する
-- Mise は package bootstrap と tool version を担当する（runtime age secret は ROADMAP M2 の未完了項目）
+### 環境ごとの境界
 - profile は `MISE_ENV` で選ぶ（「Bootstrap and profile boundaries」）。CI は画面、Docker、RDP を含む全部を入れて確かめる
 - Docker は SDDM と private key、GitHub token、Mise age identity を持たない
 - 詳細な順序と未完了項目は [ROADMAP.md](../ROADMAP.md) に記録する
 
 ### クロスプラットフォーム設計
 
-- **OS 検出**: `{{ .chezmoi.os }}`による自動検出
-- **環境変数**: `GITHUB_ACTIONS`, `CODESPACES`, `DOCKER`等による環境別分岐
-- **パッケージ管理**: OS 別のパッケージマネージャー統合
+- **OS の違い**: mise の `auto_env` と `env_conf_d`（`mise-config/miserc.toml`）が、`config.<os>.toml` と `conf.d/*.<os>.toml` を選ぶ
+- **役割の違い**: `MISE_ENV` で選ぶ。`ssh` と `secrets` を選ばない CI、Docker、クラウドの環境には、SSH の設定も鍵も配られない
+- **テンプレートは使わない**: 配る file はそのままの形で置く。OS で変わる物は `home-<os>/` に分けるか、shell の中で `uname` を見る
 
 #### XDG Base Directory Specification
 
-設定ファイルの配置は [XDG Base Directory Specification](https://specifications.freedesktop.org/basedir/latest/) に沿う。このプロジェクトでは設定ファイルを `home/.config/` に置き、chezmoi は `XDG_CONFIG_HOME` の値にかかわらず常に `~/.config` へ配置する。
+設定ファイルの配置は [XDG Base Directory Specification](https://specifications.freedesktop.org/basedir/latest/) に沿う。このプロジェクトでは設定ファイルを `home/.config/` に置き、`XDG_CONFIG_HOME` の値にかかわらず常に `~/.config` へ配置する。
 
 ## 技術スタック
 
@@ -73,9 +74,8 @@ description: dotfiles アーキテクチャ・詳細設計
 
 ### コア技術
 
-- **Chezmoi**: ドットファイル管理システム
-- **Age**: Chezmoi passphrase と Mise direct-age
-- **Mise**: ツール・package bootstrap・GitHub token resolution
+- **Mise**: dotfiles の配置、ツール、package bootstrap、GitHub token resolution
+- **Age**: `secrets/*.age` の passphrase 暗号と Mise direct-age
 - **XDG Base Directory**: 設定ファイル標準
 
 ### 対応環境
@@ -99,10 +99,10 @@ Makefile は dotfiles、開発環境（Docker / Multipass）、関連インフ�
 
 ### 注意点
 
-- `make test` / `make verify`: 暗号化ファイルと external を除外して実行するため age passphrase は不要。`make test` は現在の OS / profile で適用対象の template の描画エラー、`make verify` は適用先と source の差分で失敗する
+- `make test` / `make verify`: どちらも age passphrase は不要。`make test` は一時的な HOME に配置して、リンク、権限、役割の分離を確かめる。`make verify` は、この HOME の配置のずれか、package と OS の設定に適用していない変更があると失敗する
 - `make docker-build` / `make docker-slim-build`: `GITHUB_TOKEN` が必須（BuildKit secret として渡す）。ローカル build のみで、GHCR への push は CI が行う
 - `make docker-run`: `docker-build` に依存し、ローカル build 済み image を `ubuntu-dev` として起動する。`make docker-ghcr-run` は公開済み image を pull して `ubuntu-dev-ghcr` として起動する。両者は同じ `DOCKER_PORTS`（`127.0.0.1:33389`）を使うため同時には起動できず、`.devcontainer/compose.yaml`（コンテナ名 `ubuntu-dev`、既定 33389）とも共存できない。`docker-pull` は同じ `$(DOCKER_IMAGE)` タグのローカル build を上書きする
-- `make age-keygen`: Mise direct-age 用の raw identity を `~/.config/mise/age.txt` に生成する。Chezmoi の passphrase とは別物で、既存ファイルがある場合は上書きせずに失敗する。Chezmoi encrypted files の passphrase は `chezmoi apply` 時に手動入力する
+- `make age-keygen`: Mise direct-age 用の raw identity を `~/.config/age/mise.txt` に生成する。`secrets/*.age` の passphrase とは別物で、既存ファイルがある場合は上書きせずに失敗する
 - `make clean`: `clean-docker` に加え、`.git` と `.jj` を除くリポジトリ配下の `*.tmp` / `*.log` を削除する
 - `make clean-docker`: 未使用のコンテナ・イメージ・ボリュームを prune する（ボリュームも消える）
 
@@ -117,11 +117,11 @@ Makefile は dotfiles、開発環境（Docker / Multipass）、関連インフ�
 - [要件定義](./requirements.md)
 - [ロードマップ](../ROADMAP.md)
 - [技術スタック](./tech.md) - パッケージ管理
-- [ディレクトリ構成](./directory.md) - Chezmoi スクリプト設計
+- [ディレクトリ構成](./directory.md) - 配置ルール
 
 ## 参考資料
 
-- [Chezmoi 公式ドキュメント](https://www.chezmoi.io/user-guide/setup/)
+- [Mise dotfiles](https://mise.jdx.dev/dotfiles.html)
 - [Mise age secrets](https://mise.jdx.dev/environments/secrets/age.html)
 - [Mise GitHub tokens](https://mise.jdx.dev/dev-tools/github-tokens.html)
 
@@ -130,37 +130,43 @@ Makefile は dotfiles、開発環境（Docker / Multipass）、関連インフ�
 `make init` is the compatibility entry point:
 
 ```text
-install.sh → chezmoi init --apply → scripts/bootstrap.sh (mise bootstrap) → tools → skills
+install.sh → scripts/install-mise.sh → ~/dotfiles と ~/.config/mise のリンク → mise bootstrap (package、OS の設定、dotfiles) → final hook (tool、skill)
 ```
 
 | Machine | `MISE_ENV` |
 |---|---|
-| own Mac | `appstore` |
+| own Mac | `ssh,secrets,appstore` |
 | Ubuntu or Debian desktop, CI on Linux, Full image | `gui,docker,rdp` |
 | Linux VM reached over SSH | add `server` |
 | macOS CI, Slim and Dev images, CLI-only Linux | unset |
 
 The OS part (`config.linux.toml`, `config.macos.toml`) is always applied. The choice is saved in `~/.config/mise/miserc.local.toml` on the first run. A failing package or OS setting fails the whole run; failing tools and skills only warn, and CI turns a missing tool into a failure (`.github/scripts/ci-check-apply.sh`).
 
-## Ownership split (target state)
+## Ownership
 
-| Tool | Owns |
+Mise owns everything: dotfile placement, tool versions, OS packages, macOS UI defaults, agent skills, Windows packages, GUI apps, external repositories and GitHub token resolution.
+
+| Part | Defined in |
 |---|---|
-| Mise | tool versions, OS packages, macOS UI defaults, agent skills, Windows packages, GUI apps, age-encrypted runtime env values, GitHub token resolution |
-| Chezmoi | templated dotfiles, passphrase-encrypted files, SSH config, VS Code extensions, external resources |
+| Dotfile placement | `[dotfile_groups.*]` in `mise-config/conf.d/dotfiles.unix.toml` and `mise-config/config.<name>.toml` |
+| Packages and OS settings | `[bootstrap.*]` in `mise-config/config.<name>.toml` |
+| Tools | `mise-config/conf.d/tools.unix.toml`, `mise-config/config.gui.toml` |
+| External repositories | `[bootstrap.repos]`, pinned by commit |
+| Secrets | `secrets/*.age`, decrypted only by `mise run secrets:unlock` |
 
-`install.sh` installs Mise through `scripts/install-mise.sh`. Chezmoi scripts remain only for `age` (needed to decrypt until ROADMAP M2-7) and the zsh cache. VS Code extension install is disabled in `run_onchange_after_vscode.sh.tmpl`, and no Mise env value is age-encrypted yet. Mise runtime age keys and the Chezmoi passphrase stay independent.
+Files are symlinked into the home directory, so edits show up as changes in this repository. `~/.ssh/authorized_keys` and `~/.config/npm/npmrc` are copied instead. No Mise env value is age-encrypted yet. The Mise runtime age key and the passphrase of `secrets/*.age` stay independent.
+
+`.chezmoiversion` (`99.0.0`) stays in the repository root so that a machine still on the old chezmoi setup stops instead of applying a tree it cannot read.
 
 ## Machine profile and GitHub identity
 
-- A hostname → profile map (`desktop` / `minimal` / `darwin`) does not exist in `.chezmoidata` yet (ROADMAP short-term goal); the Linux GUI is installed only when `MISE_ENV` includes `gui`.
+- There is no hostname → profile map. Each machine saves its own `MISE_ENV`; the Linux GUI is installed only when it includes `gui`.
 - git / jj default to `budybye` in every environment, CI and containers included; `~/Developer/dayjobdoor` and `~/Developer/boborder` switch identity through git `includeIf` and jj `[[--scope]]`, with SSH Hosts `github-dayjobdoor` / `github-boborder`. gh `hosts.yml` lists `budybye`, `dayjobdoor` and `boborder` with active user `boborder`; switch with `gh auth switch`. ROADMAP wants `budybye` as the gh default account (still open: the tracked `hosts.yml` has `user: boborder`) and says the default account must not be chosen by a path-based `includeIf`; that already holds, because `includeIf` only applies the org identities under `~/Developer/{dayjobdoor,boborder}`. The `dayjobdoor` key pair is tracked like the other accounts: the public key (`id_ed25519_dayjobdoor.pub`) and the age-encrypted private key (`encrypted_private_id_ed25519_dayjobdoor.age`).
 
-## VCS and template boundaries
+## VCS boundaries
 
 - jj is the preferred local VCS; colocated Git remains for remotes, CI, and compatibility.
 - `home/.local/bin/jjj` owns the repository-specific jj workflow.
-- Chezmoi Go templates use `{{-` / `-}}` only for intentional whitespace trimming; inline values normally omit trim markers.
 - Detailed implementation order belongs in `ROADMAP.md`, not in this architecture reference.
 
 ## Remote desktop boundary

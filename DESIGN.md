@@ -121,7 +121,7 @@ ghostty(ターミナル) → herdr 0.9.5(マルチプレクサ兼スーパーバ
 | zellij | `home/.config/zellij/config.kdl` | 既定(テーマ指定なし) | 端末継承 | 既定のみ(config はコメントのみ。手で起動すると `Ctrl+o/t/p/n/s/h/g/q` + Alt 群が有効) |
 | herdr | `home/.config/herdr/config.toml` | kanagawa | 端末継承 | `Ctrl+b` prefix のみ(direct キーなし) |
 | starship | `home/.config/starship/starship.toml` | Kanagawa Dragon パレット | 端末継承 | — |
-| pi | `home/.config/pi/agent/`(`~/.config/pi/agent`) | dark | 端末継承 | 既定 + `~/.config/pi/agent/keybindings.json`(chezmoi 管理、エディタ移動 6 件を上書き) |
+| pi | `home/.config/pi/agent/`(`~/.config/pi/agent`) | dark | 端末継承 | 既定 + `~/.config/pi/agent/keybindings.json`(repo 管理、エディタ移動 6 件を上書き) |
 | omp | `home/.config/omp/profiles/god/` | dark-monokai | 端末継承 | 全既定(`keybindings.yml` なし) |
 | zed | `home/.config/zed/settings.json` | KD - No Italics / Monokai Pro (CE) | HackGen35 Console NF | `cmd` ベース(GUI 層) |
 
@@ -206,7 +206,7 @@ Raycast 起動ルールは karabiner 側に**存在しない**(ホットキー�
 | キー | 所有者 | 内側・他層の代替 | 備考 |
 |---|---|---|---|
 | `Ctrl+b` | **herdr prefix** | shell・pi・omp では `Ctrl+b` は**文字左移動**(Emacs 系既定。pi の `tui.editor.cursorLeft` 既定は `left`, `ctrl+b` で、pi の docs/keybindings.md で確認。omp も同名のキー設定を持つが既定値は未確認)。代替は `←`。語左移動は `Alt+b`(omp 既定・pi は keybindings.json で維持) | tmux 既定と同じ prefix(`tmux.conf` は prefix を `Ctrl+q` に変更済み) |
-| `Ctrl+q` | omp followUp(既定 `ctrl+q` / `ctrl+enter`) | tmux 内では tmux prefix(`C-q`)が消費する。`Ctrl+Enter` で代替できるかは未確認 | zsh は `setopt no_flow_control`(`dot_zshrc:40`)で `Ctrl+s`/`Ctrl+q` の flow control を ZLE 上で無効化済み |
+| `Ctrl+q` | omp followUp(既定 `ctrl+q` / `ctrl+enter`) | tmux 内では tmux prefix(`C-q`)が消費する。`Ctrl+Enter` で代替できるかは未確認 | zsh は `setopt no_flow_control`(`.zshrc:40`)で `Ctrl+s`/`Ctrl+q` の flow control を ZLE 上で無効化済み |
 | `Alt+b` / `Alt+f` | omp(語左/語右) | ghostty が `Alt+←/→` を `esc:b` / `esc:f` に変換した先 | pi は `~/.config/pi/agent/keybindings.json` が既定を置換し `alt+f` を外しているため、pi では `Alt+→` / `Alt+f` による語右移動は効かない |
 | `Alt+h/j/k/l/w` | pi(エディタ移動の独自割当) | — | 同上 keybindings.json(下記 pi 節) |
 | その他の `Ctrl+文字` / `Alt+文字` | 内側(shell / pi / omp)の既定 | — | herdr direct キーなし・ghostty 非消費 |
@@ -229,7 +229,7 @@ Raycast 起動ルールは karabiner 側に**存在しない**(ホットキー�
 
 ### pi
 
-**`~/.config/pi/agent/keybindings.json`(chezmoi 管理、ユーザー独自のエディタキー)**:
+**`~/.config/pi/agent/keybindings.json`(repo 管理、ユーザー独自のエディタキー)**:
 
 | Action | 現値 |
 |---|---|
@@ -238,7 +238,7 @@ Raycast 起動ルールは karabiner 側に**存在しない**(ホットキー�
 | `tui.editor.cursorWordRight` | `alt+right` + `alt+w` |
 
 - 設定値は既定を**置換**する。pi 既定(pi 本体の `keybindings.md`)は `cursorWordLeft = alt+left, ctrl+left, alt+b` / `cursorWordRight = alt+right, ctrl+right, alt+f` なので、`ctrl+left/right` と `alt+f` による語移動は現在使えない。ghostty は `Alt+→` を `esc:f`(`Alt+f`)として送るため、`cursorWordRight` に `alt+f` を足さない限り pi では `Alt+→` でも語右移動しない。
-- `~/.pi/agent/keybindings.json`(`app.editor.external = alt+e` / `app.message.dequeue = alt+q` の 2 件)は chezmoi 管理外の残存ファイル。`PI_CODING_AGENT_DIR=~/.config/pi/agent`(`dot_profile`)のため pi は読まず、実効なし(削除しても挙動は変わらない)。
+- `~/.pi/agent/keybindings.json`(`app.editor.external = alt+e` / `app.message.dequeue = alt+q` の 2 件)は repo で管理していない残存ファイル。`PI_CODING_AGENT_DIR=~/.config/pi/agent`(`.profile`)のため pi は読まず、実効なし(削除しても挙動は変わらない)。
 
 ### omp(`keybindings.yml` なし)
 
@@ -275,10 +275,10 @@ Raycast 起動ルールは karabiner 側に**存在しない**(ホットキー�
 - **herdr**: `herdr --version`(0.9.5)。設定変更後は `herdr server reload-config` または `prefix+shift+r`。`herdr --default-config` と突合。
 - **omp**: セッション再起動後 `/hotkeys` で有効キーを確認(既定のはず)。
 - **pi**: `/reload`。`Alt+h/j/k/l/w` が効くことを確認。
-- **herdr integration**: `herdr integration status` は `PI_CODING_AGENT_DIR` を見て extension の場所を決めるため、実行する shell で結果が変わる。通常 shell(`PI_CODING_AGENT_DIR=~/.config/pi/agent`)では pi が `current (v9)`・omp が `not installed`(pi の dir を探すため)、omp セッション内(`PI_CODING_AGENT_DIR` が omp profile)では omp が `current (v10)`・pi が `not installed` と表示される。どちらも実体は両方とも導入済み(それぞれの dir に chezmoi 追跡ファイルへのシンボリックリンク)。
+- **herdr integration**: `herdr integration status` は `PI_CODING_AGENT_DIR` を見て extension の場所を決めるため、実行する shell で結果が変わる。通常 shell(`PI_CODING_AGENT_DIR=~/.config/pi/agent`)では pi が `current (v9)`・omp が `not installed`(pi の dir を探すため)、omp セッション内(`PI_CODING_AGENT_DIR` が omp profile)では omp が `current (v10)`・pi が `not installed` と表示される。どちらも実体は両方とも導入済み(それぞれの dir に repo のファイルへのシンボリックリンク)。
 - **ghostty**: 自動再読み込みあり。`super+shift+,` でも再読み込み可。
 
-**復元**: 編集対象は chezmoi 管理で、実体は `~/dotfiles/home/.config/` 配下。過去の設定は git 履歴から復元する(zellij の `config.kdl.bak-*` バックアップは存在しない)。pi の `~/.pi/agent/keybindings.json` は pi が読まない残存ファイル。
+**復元**: `~/.config/` の各ファイルは、`~/dotfiles/home/.config/` へのシンボリックリンク。過去の設定は git 履歴から復元する(zellij の `config.kdl.bak-*` バックアップは存在しない)。pi の `~/.pi/agent/keybindings.json` は pi が読まない残存ファイル。
 
 ## mux 入替時の指針
 
@@ -293,14 +293,14 @@ zellij は 2026-09-22 に不採用化し、herdr を唯一の mux にした(ghos
 **実施済み**:
 
 - herdr 0.9.5 へ更新(`herdr --version` で確認)。
-- herdr integration: pi は v9(`home/.config/pi/agent/extensions/herdr-agent-state.ts`)、omp は v10(`home/.config/omp/profiles/god/agent/extensions/herdr-omp-agent-state.ts`)。いずれも chezmoi 追跡済みで、各 extensions dir にシンボリックリンクとして配置済み。
-- 起動経路: 手で `herdr` を起動する。ふだんの作業を Tern に移したため、`dot_zlogin` / `dot_bash_profile` からの自動起動は 2026-12-29 に廃止。dev プリセット構築と server 初回起動時の再構築を担っていた `herdr-dev` は 2026-12-25 に廃止。
+- herdr integration: pi は v9(`home/.config/pi/agent/extensions/herdr-agent-state.ts`)、omp は v10(`home/.config/omp/profiles/god/agent/extensions/herdr-omp-agent-state.ts`)。いずれも repo で追跡し、各 extensions dir にシンボリックリンクとして配置済み。
+- 起動経路: 手で `herdr` を起動する。ふだんの作業を Tern に移したため、`.zlogin` / `.bash_profile` からの自動起動は 2026-12-29 に廃止。dev プリセット構築と server 初回起動時の再構築を担っていた `herdr-dev` は 2026-12-25 に廃止。
 - zellij `config.kdl` を既定化(コメントのみ)。omp `keybindings.yml` を削除。
-- `stty -ixon` は不要(`setopt no_flow_control`、`dot_zshrc:40`)。
+- `stty -ixon` は不要(`setopt no_flow_control`、`.zshrc:40`)。
 
 **未実施**:
 
-- `home/.config/zellij/`(`config.kdl` + `layouts/dev.kdl`)の source 削除と `chezmoi apply`。
+- `home/.config/zellij/`(`config.kdl` + `layouts/dev.kdl`)の削除と `make apply`。
 - mise `conf.d/tools.unix.toml` の `zellij = "latest"` 削除と `mise uninstall zellij`。
 - `docs/tech.md` / `docs/directory.md` の zellij 記載の整理。
 
@@ -315,6 +315,6 @@ zellij は 2026-09-22 に不採用化し、herdr を唯一の mux にした(ghos
 
 ## 将来対応(本タスク対象外・現状メモ)
 
-- **aliases**: ユーザーメモの話題。シェルエイリアスは zsh が `zsh/dot_functions` と zsh-abbr、bash が `dot_aliases` に定義(未調査・未変更)。mux/キーマップ確定後に別タスクで整理する。
+- **aliases**: ユーザーメモの話題。シェルエイリアスは zsh が `zsh/.functions` と zsh-abbr、bash が `.aliases` に定義(未調査・未変更)。mux/キーマップ確定後に別タスクで整理する。
 - **macOS システム**: `Ctrl+←/→` の macOS 側割当は未検証(入力環境 セクション参照)。Ubuntu 側の `Ctrl+←/→` 割当も未確認。
 - **zed**: 既定キーマップの要点は docs 取得失敗のため未確認。zed 内ターミナルを常用するようになったら再確認する。

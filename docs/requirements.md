@@ -2,11 +2,11 @@
 name: requirements
 description: 要件定義書
 ---
-# 要件定義 - Chezmoi Dotfiles Management System
+# 要件定義 - dotfiles
 
 ## 概要
 
-このドキュメントは、Chezmoi を使用した dotfiles 管理システムの要件定義を記載します。
+このドキュメントは、mise を使用した dotfiles 管理システムの要件定義を記載します。
 
 ## 機能要件
 
@@ -65,7 +65,6 @@ description: 要件定義書
 
 | ツール         | macOS |  Ubuntu   |  Docker   | PowerShell | WSL2 |
 | -------------- | :---: | :-------: | :-------: | :--------: | :--: |
-| Chezmoi        | curl/mise | curl/mise | curl/mise |            |      |
 | Make           | brew  |    apt    |    apt    |            |      |
 | Zsh            | brew  |    apt    |    apt    |            |      |
 | Git            | brew  |    apt    |    apt    |            |      |
@@ -163,4 +162,4 @@ description: 要件定義書
 - workstation は full package / GUI profile として扱う。
 - CI は画面、Docker、RDP を含む全部を入れて確かめる（`MISE_ENV=gui,docker,rdp`）。Full image も同じ。
 - Docker は secret、SDDM、systemd を持ち込まない。Full image は xfce4 / xorgxrdp / xrdp を含み、Slim image の Dockerfile は xrdp を入れない。
-- profile の package 定義は `mise/config.<名前>.toml`。Chezmoi data は extensions だけ。
+- profile の package 定義は `mise-config/config.<名前>.toml`。
