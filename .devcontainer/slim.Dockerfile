@@ -12,7 +12,7 @@ ENV LANG=ja_JP.UTF-8
 ENV LC_ALL=ja_JP.UTF-8
 ENV LANGUAGE=ja_JP:ja
 
-# package の一覧は home/private_dot_config/mise/config.*.toml だけに置き、make init が入れる。
+# package の一覧は mise-config/config.*.toml だけに置き、install.sh が入れる。
 # ここは、dotfiles を clone して make init を始めるのに要るものだけ。
 # 以前だけ入れていたもの: byobu, gawk, pwgen, apt-transport-https, software-properties-common
 RUN --mount=type=cache,target=/var/cache/apt,sharing=locked \
@@ -66,9 +66,12 @@ RUN --mount=type=secret,id=github_token,env=GITHUB_TOKEN \
     if [ "${DOTFILES_REV}" != "unknown" ]; then \
         test "$(git -C dotfiles rev-parse HEAD)" = "${DOTFILES_REV}"; \
     fi
+# package・設定の段（token は渡さない）
+RUN cd dotfiles && ./install.sh --skip final-hook
+# tool の段（rate limit 回避の token はこの段だけに渡す）
 RUN --mount=type=secret,id=github_token,env=GITHUB_TOKEN \
-    export MISE_GITHUB_TOKEN="${GITHUB_TOKEN:-}" && \
-    cd dotfiles && make init
+    export PATH="$HOME/.local/bin:$PATH" MISE_GITHUB_TOKEN="${GITHUB_TOKEN:-}" && \
+    mise install -y
 
 USER root
 # build 後の apt cache を削除

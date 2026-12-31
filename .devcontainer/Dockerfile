@@ -11,7 +11,7 @@ ENV LANG=ja_JP.UTF-8
 ENV LC_ALL=ja_JP.UTF-8
 ENV LANGUAGE=ja_JP:ja
 
-# package の一覧は home/private_dot_config/mise/config.*.toml だけに置き、make init が入れる。
+# package の一覧は mise-config/config.*.toml だけに置き、install.sh が入れる。
 # ここは、dotfiles を clone して make init を始めるのに要るものだけ。
 # 以前だけ入れていたもの: byobu, gawk, pwgen, apt-transport-https, software-properties-common
 RUN apt-get update -y && \
@@ -36,7 +36,7 @@ RUN if ! id "${APP_USER}" >/dev/null 2>&1; then \
 
 USER ${APP_USER}
 WORKDIR /home/${APP_USER}
-# GitHub の dotfiles repository を Chezmoi source にする
+# GitHub の dotfiles repository を clone する
 ARG DOTFILES_REF=main
 ARG DOTFILES_REV=unknown
 RUN --mount=type=secret,id=github_token,env=GITHUB_TOKEN \
@@ -51,10 +51,13 @@ RUN --mount=type=secret,id=github_token,env=GITHUB_TOKEN \
     if [ "${DOTFILES_REV}" != "unknown" ]; then \
         test "$(git -C dotfiles rev-parse HEAD)" = "${DOTFILES_REV}"; \
     fi
-# mise rate limit 回避に GITHUB_TOKEN 設定
+# package・設定の段（token は渡さない）
+RUN export MISE_ENV=gui,docker,rdp && \
+    cd dotfiles && ./install.sh --skip final-hook
+# tool の段（rate limit 回避の token はこの段だけに渡す）
 RUN --mount=type=secret,id=github_token,env=GITHUB_TOKEN \
-    export MISE_GITHUB_TOKEN="${GITHUB_TOKEN:-}" MISE_ENV=gui,docker,rdp && \
-    cd dotfiles && make init
+    export PATH="$HOME/.local/bin:$PATH" MISE_GITHUB_TOKEN="${GITHUB_TOKEN:-}" && \
+    mise install -y
 
 USER root
 # privileged なしの container では Chromium 系の sandbox を作れず、起動しない。この image の menu だけ外す。
