@@ -119,6 +119,7 @@ ZED_UPDATE_EXPLANATION = "更新は mise で行う"
 
 # 導入先は版ごとに変わるので、menu の項目と icon を外へ写し、Exec は mise の shim にする。
 # postinstall の間は tool 自身の directory が PATH の先頭にあるので、最初に戻す。
+# mise は tool を並行して入れる。install -D と、directory を作る cp -r は、同じ directory を同時に作ると失敗するので、先に mkdir -p する。
 # asset_pattern は platform ごとに書く。template で 1 行にすると、mise lock が x64 に arm64 の file を記録した
 
 [tools."github:zed-industries/zed"]
@@ -127,7 +128,7 @@ filter_bins = "zed"
 postinstall = '''
 export PATH=/usr/bin:/bin
 apps="$HOME/.local/share/applications"; icons="$HOME/.local/share/icons/hicolor"; mkdir -p "$apps"
-install -D -m644 "$MISE_TOOL_INSTALL_PATH/share/icons/hicolor/512x512/apps/zed.png" "$icons/512x512/apps/zed.png"
+mkdir -p "$icons/512x512/apps"; install -m644 "$MISE_TOOL_INSTALL_PATH/share/icons/hicolor/512x512/apps/zed.png" "$icons/512x512/apps/zed.png"
 sed -e "s|^TryExec=zed|TryExec=$HOME/.local/share/mise/shims/zed|" -e "s|^Exec=zed|Exec=$HOME/.local/share/mise/shims/zed|" \
   "$MISE_TOOL_INSTALL_PATH/share/applications/dev.zed.Zed.desktop" > "$apps/dev.zed.Zed.desktop"
 '''
@@ -142,7 +143,7 @@ filter_bins = "zen"
 postinstall = '''
 export PATH=/usr/bin:/bin
 apps="$HOME/.local/share/applications"; icons="$HOME/.local/share/icons/hicolor"; mkdir -p "$apps" "$MISE_TOOL_INSTALL_PATH/distribution"
-install -D -m644 "$MISE_TOOL_INSTALL_PATH/browser/chrome/icons/default/default128.png" "$icons/128x128/apps/zen.png"
+mkdir -p "$icons/128x128/apps"; install -m644 "$MISE_TOOL_INSTALL_PATH/browser/chrome/icons/default/default128.png" "$icons/128x128/apps/zen.png"
 echo '{"policies": {"DisableAppUpdate": true, "DisableTelemetry": true}}' > "$MISE_TOOL_INSTALL_PATH/distribution/policies.json"
 cat > "$apps/zen.desktop" <<EOF
 [Desktop Entry]
@@ -184,7 +185,7 @@ postinstall = '''
 export PATH=/usr/bin:/bin
 apps="$HOME/.local/share/applications"; icons="$HOME/.local/share/icons/hicolor"; mkdir -p "$apps" "$MISE_TOOL_INSTALL_PATH/bin"
 ln -sf ../obsidian "$MISE_TOOL_INSTALL_PATH/bin/obsidian"
-install -D -m644 "$MISE_TOOL_INSTALL_PATH/resources/icon.png" "$icons/512x512/apps/obsidian.png"
+mkdir -p "$icons/512x512/apps"; install -m644 "$MISE_TOOL_INSTALL_PATH/resources/icon.png" "$icons/512x512/apps/obsidian.png"
 cat > "$apps/obsidian.desktop" <<EOF
 [Desktop Entry]
 Type=Application
@@ -211,7 +212,7 @@ apps="$HOME/.local/share/applications"; icons="$HOME/.local/share/icons/hicolor"
 cd "$MISE_TOOL_INSTALL_PATH" && ./Vicinae.AppImage --appimage-extract >/dev/null && mv squashfs-root app && rm Vicinae.AppImage
 printf '#!/bin/sh\nexec "%s/app/AppRun" "$@"\n' "$MISE_TOOL_INSTALL_PATH" > bin/vicinae
 chmod +x bin/vicinae
-install -D -m644 app/usr/share/icons/hicolor/512x512/apps/vicinae.png "$icons/512x512/apps/vicinae.png"
+mkdir -p "$icons/512x512/apps"; install -m644 app/usr/share/icons/hicolor/512x512/apps/vicinae.png "$icons/512x512/apps/vicinae.png"
 cat > "$apps/vicinae.desktop" <<EOF
 [Desktop Entry]
 Type=Application
@@ -236,7 +237,7 @@ apps="$HOME/.local/share/applications"; icons="$HOME/.local/share/icons/hicolor"
 dpkg-deb -x "$MISE_TOOL_INSTALL_PATH/Ferdium" "$MISE_TOOL_INSTALL_PATH/root"
 rm -f "$MISE_TOOL_INSTALL_PATH/Ferdium"
 ln -sf ../root/opt/Ferdium/ferdium "$MISE_TOOL_INSTALL_PATH/bin/ferdium"
-mkdir -p "$icons"; cp -r "$MISE_TOOL_INSTALL_PATH/root/usr/share/icons/hicolor/." "$icons/"
+cd "$MISE_TOOL_INSTALL_PATH/root/usr/share/icons/hicolor"; find . -type d -exec mkdir -p "$icons/{}" \;; cp -r . "$icons/"
 cat > "$apps/ferdium.desktop" <<EOF
 [Desktop Entry]
 Type=Application
@@ -263,7 +264,7 @@ cd "$MISE_TOOL_INSTALL_PATH"
 deb="$(ls | grep -m1 -i desktop)"
 dpkg-deb -x "$deb" root && rm -f "$deb"
 ln -sf ../root/usr/lib/github-desktop/github-desktop bin/github-desktop
-cp -r root/usr/share/icons/hicolor/. "$icons/"
+(cd root/usr/share/icons/hicolor; find . -type d -exec mkdir -p "$icons/{}" \;; cp -r . "$icons/")
 cat > "$apps/github-desktop.desktop" <<EOF
 [Desktop Entry]
 Type=Application
