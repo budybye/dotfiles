@@ -452,7 +452,7 @@ clean || die "~/dotfiles に未保存の変更がある"
 git -C "$D" fetch -q --tags origin
 at "$OLD" || die "今の版が $OLD ではない"
 [ ! -e ~/.config/mise.pre-mise ] || die "前回の退避 ~/.config/mise.pre-mise が残っている"
-min=$(git -C "$D" show "$NEW:mise-config/config.toml" | sed -n 's/^min_version = "\(.*\)"$/\1/p')
+min=$(git -C "$D" show "$NEW:mise-config/config.toml" | sed -n 's/^min_version = .*hard = "\([^"]*\)".*/\1/p')
 have=$(mise --version | awk '{print $1; exit}')
 [ -n "$min" ] || die "$NEW に min_version がない"
 [ "$(printf '%s\n' "$min" "$have" | sort -V | head -n 1)" = "$min" ] || die "mise $have は古い ($min 以上)"
@@ -492,6 +492,7 @@ set -eu
 D="$HOME/dotfiles"
 if [ -L "$D" ] || [ -d "$D" ]; then :; elif [ -d ~/.local/share/chezmoi ]; then ln -s ~/.local/share/chezmoi "$D"; fi
 if [ -L ~/.config/mise ]; then rm ~/.config/mise; fi
+rm -f "$D/mise-config/miserc.local.toml" # 残すと、再切替が「未保存の変更」で止まる
 c=$(git -C "$D" rev-parse "pre-mise^{commit}")
 if [ -d "$D/.jj" ]; then jj -R "$D" new --quiet "$c"
 else
