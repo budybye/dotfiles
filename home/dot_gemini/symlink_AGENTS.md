@@ -1,1 +1,0 @@
-../.config/pi/agent/AGENTS.md

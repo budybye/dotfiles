@@ -15,3 +15,4 @@ rclone.conf
 config.yml.lock
 
 tmp
+*.local.toml

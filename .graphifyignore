@@ -1,0 +1,15 @@
+# graphify 自身の出力と生成物
+graphify-out/
+
+.jj/
+
+# サードパーティスキルのコーパス (skills ライブラリのミラー)
+.agents/
+home/private_dot_config/omp/
+home/private_dot_config/pi/
+
+# secrets — index しない (graphify の sensitive 検出の防御厚分)
+.env
+home/encrypted_private_dot_env.age
+home/key.txt.age
+home/private_dot_ssh/encrypted_*
