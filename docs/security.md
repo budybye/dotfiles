@@ -16,7 +16,7 @@ description: dotfiles セキュリティ — 脅威モデルとレビューチ�
 | Chezmoi passphrase | encrypted dotfile の復号 | **ユーザー** | `chezmoi apply` / `chezmoi decrypt` 時に手動入力。`run_once_before_age.sh.tmpl` は `key.txt.age` を passphrase で復号し、平文 identity `~/.config/chezmoi/key.txt`（`600`）を生成する（`.chezmoi.toml.tmpl` の `[age]` はこの identity を参照しない） |
 | Mise direct-age | ランタイム API キー（age 暗号化した env 値は未使用、ROADMAP M2） | **mise** | `~/.config/age/mise.txt`（raw identity） |
 | GitHub token | Mise の公開 GitHub metadata 取得 | **外部 credential** | CI の `MISE_GITHUB_TOKEN`（repo secret、権限なし。Docker build にも BuildKit secret として渡す）、local の `gh` credential fallback |
-| SSH の公開鍵 | `~/.ssh/authorized_keys` と `.pub` 3 件 | **repo** | commit した鍵をそのまま配る。GitHub の鍵を替えたら、`home-ssh/.ssh/` の該当 file も直して各マシンで適用する。Tern の remote も、つなぐ端末の鍵を接続先の `authorized_keys` に足す。一覧に無い鍵だと次の適用が確認待ちで止まるので、端末の公開鍵 (`tern@…`) を先にここへ足し、手放した端末の行は消す。M2-5 より前からある Ubuntu のマシンは、先に `make init` を 1 回実行する (しないと、適用が確認待ちで止まることがある)。適用が成功するまで、古い鍵でログインできる |
+| SSH の公開鍵 | `~/.ssh/authorized_keys` と `.pub` 3 件 | **repo** | commit した鍵をそのまま配る。GitHub の鍵を替えたら、`home-ssh/.ssh/` の該当 file も直して各マシンで適用する。Tern の remote も、つなぐ端末の鍵を接続先の `authorized_keys` に足す。一覧に無い鍵は次の適用で消える（`copy` で上書きされる）ので、端末の公開鍵 (`tern@…`) を先にここへ足し、手放した端末の行は消す。M2-5 より前からある Ubuntu のマシンは、先に `make init` を 1 回実行する (しないと、適用が確認待ちで止まることがある)。適用が成功するまで、古い鍵でログインできる |
 | CI / Docker | secrets、private key | **テンプレート境界** | `GITHUB_ACTIONS=true`、`DOCKER=true`、encrypted files ignore |
 
 **原則:** Chezmoi は passphrase/symmetric のファイル暗号化を維持。Mise direct-age は runtime env 専用。両者の passphrase/key は共用しない。

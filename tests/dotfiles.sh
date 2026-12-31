@@ -13,12 +13,9 @@ fi
 tmp_root="$(mktemp -d)"
 trap 'rm -rf "$tmp_root"' EXIT
 
-run_apply() {
-  local home_dir="$1"
-  local mise_env="${2:-}"
-  mkdir -p "$home_dir/.config"
-  ln -s "$repo/mise-config" "$home_dir/.config/mise"
-  ln -s "$repo" "$home_dir/dotfiles"
+apply() { # apply <HOME> <MISE_ENV> <mise の引数...>
+  local home_dir="$1" mise_env="$2"
+  shift 2
   env -u MISE_ENV \
     HOME="$home_dir" \
     XDG_CONFIG_HOME="$home_dir/.config" \
@@ -27,7 +24,15 @@ run_apply() {
     MISE_CONFIG_DIR="$home_dir/.config/mise" \
     MISE_YES=1 \
     ${mise_env:+MISE_ENV="$mise_env"} \
-    mise dot apply
+    mise "$@"
+}
+
+run_apply() {
+  local home_dir="$1"
+  mkdir -p "$home_dir/.config"
+  ln -s "$repo/mise-config" "$home_dir/.config/mise"
+  ln -s "$repo" "$home_dir/dotfiles"
+  apply "$home_dir" "${2:-}" dot apply
 }
 
 echo "== 1. MISE_ENV なし（最小構成）"
@@ -71,6 +76,14 @@ fi
 
 [ -f "$ssh_home/.config/npm/npmrc" ] && [ ! -L "$ssh_home/.config/npm/npmrc" ] || fail "npmrc が実ファイルでない"
 [ -f "$ssh_home/.ssh/authorized_keys" ] && [ ! -L "$ssh_home/.ssh/authorized_keys" ] || fail "authorized_keys が実ファイルでない"
+
+[ "$(readlink -f "$ssh_home/.ssh/config")" = "$(readlink -f "$repo/home-ssh/.ssh/config")" ] || fail ".ssh/config が repo へのリンクでない"
+
+# 鍵を失効させても古い鍵が残ると、手放した端末がログインできるままになる
+echo "ssh-ed25519 AAAAOLDKEY revoked" >> "$ssh_home/.ssh/authorized_keys"
+if apply "$ssh_home" ssh dot status --missing >/dev/null 2>&1; then fail "古い鍵が残っているのに、ずれと判定しない"; fi
+apply "$ssh_home" ssh dot apply
+cmp "$repo/home-ssh/.ssh/authorized_keys" "$ssh_home/.ssh/authorized_keys" || fail "再適用で authorized_keys が repo と同じにならない"
 
 extra_files="$(find "$ssh_home" -maxdepth 6 -type f \
   ! -path "$ssh_home/.config/npm/npmrc" \

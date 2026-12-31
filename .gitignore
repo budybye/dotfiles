@@ -17,3 +17,5 @@ config.yml.lock
 
 tmp
 *.local.toml
+
+.DS_Store
