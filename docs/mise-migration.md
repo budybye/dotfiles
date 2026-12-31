@@ -507,6 +507,7 @@ for d in .config/cheat/community .local/share/fonts/HackGen \
   if [ -d ~/"$d.pre-mise" ]; then rm -rf ~/"${d:?}"; mv ~/"$d.pre-mise" ~/"$d"; fi
 done
 (cd "$HOME" && mise install -y --locked chezmoi) # 切替後の mise prune で消えていることがある
+PATH="$(cd "$HOME" && mise bin-paths chezmoi | head -n 1):$PATH" # 切替後に開いた端末の PATH には無い
 chezmoi apply --force --exclude=encrypted,externals,scripts --source="$HOME/dotfiles"
 chezmoi verify --exclude=encrypted,externals,scripts --source="$HOME/dotfiles"
 echo "巻き戻し完了"
