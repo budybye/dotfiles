@@ -4,9 +4,9 @@ set -euo pipefail
 cd "$(dirname "$0")/../.."
 fail() { echo "FAIL $*" >&2; exit 1; }
 
-grep -qE '^min_version = \{ hard = "[0-9]+\.[0-9]+\.[0-9]+", soft = "[0-9]+\.[0-9]+\.[0-9]+" \}$' home/private_dot_config/mise/config.toml ||
-  fail "home/private_dot_config/mise/config.toml に min_version の hard と soft がない"
-soft="$(sed -n 's/^min_version = .*soft = "\([^"]*\)".*/\1/p' home/private_dot_config/mise/config.toml)"
+grep -qE '^min_version = \{ hard = "[0-9]+\.[0-9]+\.[0-9]+", soft = "[0-9]+\.[0-9]+\.[0-9]+" \}$' mise-config/config.toml ||
+  fail "mise-config/config.toml に min_version の hard と soft がない"
+soft="$(sed -n 's/^min_version = .*soft = "\([^"]*\)".*/\1/p' mise-config/config.toml)"
 [ "$(grep -cE "^[0-9a-f]{64}  mise-v${soft//./\\.}-(linux-x64|linux-arm64|macos-arm64)$" scripts/mise.sha256)" -eq 3 ] ||
   fail "scripts/mise.sha256 に mise $soft の 3 件がない"
 # CI の mise は min_version から読む。版を直接書くと、bump で置いていかれる
@@ -14,7 +14,7 @@ uses="$(cat .github/workflows/*.yaml | grep -c 'uses: jdx/mise-action@' || true)
 refs="$(cat .github/workflows/*.yaml | grep -cF 'version: ${{ steps.mise.outputs.version }}' || true)"
 [ "$uses" -gt 0 ] && [ "$uses" = "$refs" ] || fail "mise-action は $uses か所、min_version を読むのは $refs か所"
 
-if grep -nB1 -E '^version = "latest"' home/private_dot_config/mise/mise.lock; then fail "mise.lock に版の決まっていない tool がある"; fi
+if grep -nB1 -E '^version = "latest"' mise-config/mise.lock; then fail "mise.lock に版の決まっていない tool がある"; fi
 
 digest='@sha256:[0-9a-f]{64}$'
 for f in .devcontainer/Dockerfile .devcontainer/slim.Dockerfile; do
@@ -30,6 +30,6 @@ loose="$(awk '
   /^(github|gitlab|git|gist|remote)[ =]/ { src = 1 }
   /^rev *= *"[0-9a-f]+"/ && match($0, /"[0-9a-f]+"/) && RLENGTH == 42 { rev = 1 }
   END { done_() }
-' home/private_dot_config/sheldon/plugins.toml)"
+' home/.config/sheldon/plugins.toml)"
 [ -z "$loose" ] || fail "sheldon の plugin に rev がない: $loose"
 echo "ok mise の版、base image の digest、sheldon の plugin"

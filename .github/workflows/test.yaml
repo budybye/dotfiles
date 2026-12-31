@@ -52,7 +52,7 @@ jobs:
         run: |
           export PATH="$HOME/.local/bin:$PATH"
           mise dr || true
-          chezmoi doctor || true
+          mise doctor || true
 
   # 最小構成の Debian(curl・sudo が無い root)から make init が通ることの確認。
   # job container ではなく docker run にするのは、act でも同じ手順で動かすため
@@ -133,7 +133,7 @@ jobs:
         run: |
           export PATH="$HOME/.local/bin:$PATH"
           mise dr || true
-          chezmoi doctor || true
+          mise doctor || true
 
   # package の一覧を読めるかまで。実際には入れない
   windows:
@@ -151,7 +151,7 @@ jobs:
           persist-credentials: false
       - id: mise
         shell: bash
-        run: sed -n 's/^min_version = .*soft = "\([^"]*\)".*/version=\1/p' home/private_dot_config/mise/config.toml >> "$GITHUB_OUTPUT"
+        run: sed -n 's/^min_version = .*soft = "\([^"]*\)".*/version=\1/p' mise-config/config.toml >> "$GITHUB_OUTPUT"
       - uses: jdx/mise-action@409a78585f16b1cb5a75497118d8054c35839b01 # v5.6.2
         with:
           version: ${{ steps.mise.outputs.version }}
@@ -159,7 +159,7 @@ jobs:
       - name: mise bootstrap (dry run)
         shell: bash
         env:
-          MISE_CONFIG_DIR: ${{ github.workspace }}/home/private_dot_config/mise
+          MISE_CONFIG_DIR: ${{ github.workspace }}/mise-config
           MISE_TRUSTED_CONFIG_PATHS: ${{ github.workspace }}
         run: |
           # arm64 の runner には winget が無く、件数だけが出る

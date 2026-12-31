@@ -2,7 +2,7 @@
 #MISE description="tool、mise 本体、base image の版を上げる（公開から 3 日たったものだけ。入れるのは uv だけ）"
 set -euo pipefail
 cd "$(dirname "$0")/.."
-config="$PWD/home/private_dot_config/mise"
+config="$PWD/mise-config"
 
 # 手元の ~/.config/mise ではなく、この checkout の設定を使う
 export MISE_TRUSTED_CONFIG_PATHS="$PWD"
