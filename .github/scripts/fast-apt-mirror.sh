@@ -22,6 +22,7 @@ done
 echo "使う mirror: $best"
 if [ "$best" != "$current" ]; then
   files="$(sudo grep -rlF "$current" /etc/apt || true)"
-  [ -n "$files" ] || { echo "$current が /etc/apt に無い" >&2; exit 1; }
+  # 元から azure を使わない runner もある。速くするためだけの処理なので、test は止めない
+  [ -n "$files" ] || { echo "::warning::$current が /etc/apt に無いので、mirror を替えない"; exit 0; }
   while IFS= read -r f; do sudo sed -i "s/${current//./\\.}/$best/g" "$f"; done <<<"$files"
 fi
