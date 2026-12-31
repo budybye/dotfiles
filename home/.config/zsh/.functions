@@ -199,9 +199,3 @@ if command -v rj >/dev/null 2>&1 && command -v jq >/dev/null 2>&1; then
     rj "${API_URL}" | jq -r '.data'
   }
 fi
-
-# 猫のASCIIアート
-CAT_FILE="${HOME}/cat.txt"
-if [ -f "${CAT_FILE}" ]; then
-  alias x='cat "${CAT_FILE}"'
-fi
