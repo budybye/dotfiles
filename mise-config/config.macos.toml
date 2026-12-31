@@ -192,3 +192,6 @@ adopt = false
 
 [bootstrap.hooks]
 pre-packages = "{{ mise_config_dir }}/tasks/setup/homebrew"
+
+[dotfile_groups.macos]
+root = "home-macos"

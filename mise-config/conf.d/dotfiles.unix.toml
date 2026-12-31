@@ -1,0 +1,24 @@
+[settings]
+dotfiles.root = "~/dotfiles"
+
+[bootstrap.hooks]
+post-dotfiles = 'rm -rf "${XDG_CACHE_HOME:-$HOME/.cache}/zsh/init"'
+
+[dotfile_groups.home]
+root = "home"
+exclude = [
+  ".DS_Store",
+  "**/.DS_Store",
+  ".chezmoi*",
+  "key.txt.age",
+  ".config/Code/**",
+  ".config/Code",
+]
+
+[dotfile_groups.home.entries]
+"~/.config/npm/npmrc" = { mode = "copy", permissions = "0600", create_if_missing = true }
+"~/.config/pi/agent/AGENTS.md" = { source = "../shared/AGENTS.md" }
+"~/.config/claude/CLAUDE.md" = { source = "../shared/AGENTS.md" }
+"~/.config/opencode/AGENTS.md" = { source = "../shared/AGENTS.md" }
+"~/.config/omp/profiles/god/agent/RULES.md" = { source = "../shared/AGENTS.md" }
+"~/.gemini/AGENTS.md" = { source = "../shared/AGENTS.md" }

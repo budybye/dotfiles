@@ -47,7 +47,7 @@ if [ -n "$broken" ]; then
 fi
 
 [ -x "$min_home/.local/bin/jjj" ] || fail ".local/bin/jjj を実行できない"
-[ -x "$min_home/.local/bin/scouter" ] || fail ".local/bin/scouter を実行できない"
+[ -x "$min_home/.agents/skills/scouter/bin/scouter" ] || fail ".agents/skills/scouter/bin/scouter を実行できない"
 [ ! -e "$min_home/.ssh" ] || fail "MISE_ENV なしなのに .ssh がある"
 [ ! -e "$min_home/.config/omp/profiles/god/agent/models.yml" ] || fail "MISE_ENV なしなのに omp の models.yml がある"
 echo "ok   最小構成"

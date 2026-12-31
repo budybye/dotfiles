@@ -13,3 +13,6 @@
 [bootstrap.hooks]
 # final に置くと、tool の導入で止まったとき、弱い初期設定のまま残る
 post-packages = "{{ mise_config_dir }}/tasks/setup/rdp"
+
+[dotfile_groups.rdp]
+root = "home-rdp"
