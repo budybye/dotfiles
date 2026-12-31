@@ -65,7 +65,8 @@ description: dotfiles セキュリティ — 脅威モデルとレビューチ�
 - 公開 Full / Slim image の既定パスワード `ubuntu` と `NOPASSWD:ALL`。image 側では未対処で、`make docker-run` / compose が `127.0.0.1` にのみ公開することでしのいでいる
 - 暗号化済み秘密鍵が公開リポジトリと過去の IPFS mirror に残り、安全性が passphrase の強度だけに依存する（ROADMAP の 1）
 - Dev Container は `privileged` で動く。Docker in Docker に要る。手元の開発用に限る
-- グローバルの `env_file = '.env'` が、trust 確認なしで親ディレクトリの `.env` を読む
+- グローバルの `env_file = '.env'` が、trust 確認なしで親ディレクトリの `.env` を読む。残すと決めた（理由は [architecture](architecture.md#env-を確認なしで読む)）
+- `~/.env` の `XRPL_SEED` が、全ての端末と、そこから動かす AI に見える。残すと決めた。控えがあり、失っても困らない額しか入れない
 
 ## GitHub token を差し替える
 

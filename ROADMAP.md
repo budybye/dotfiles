@@ -13,14 +13,14 @@ description: 残りの作業と順番、終わりの条件
 
 置き場所は Bitwarden、渡すのは fnox にする (2026-12-31 に決定)。repo には「どこにあるか」だけを書く。
 
-- [ ] `XRPL_SEED` を `~/.env` から外す。全ての端末と、そこから動かす AI に見えている
 - [ ] 偽の秘密で fnox と Bitwarden を試す (macOS、Linux、Windows。オフラインの時も)
 - [ ] SSH の鍵の置き場所を決める (Bitwarden の SSH agent か、`fnox files`)
-- [ ] 端末全体への `~/.env` の読み込みをやめ、要るコマンドにだけ渡す
 - [ ] SSH の鍵とトークンを 1 つずつ替え、古いものを無効にする
 - [ ] `secrets/` と `mise run secrets:*` を外す
 
-**終わり**: 公開した暗号文が全て開かれても、困るものが無い。
+`~/.env` を端末全体に読み込むことと、その中の `XRPL_SEED` は、残すと決めた ([理由](docs/security.md#open-findings))。
+
+**終わり**: 公開した暗号文が全て開かれても、`XRPL_SEED` のほかに困るものが無い。
 
 ## 2. 整理する
 
