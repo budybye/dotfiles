@@ -12,11 +12,11 @@ description: dotfiles セキュリティ — 脅威モデルとレビューチ�
 | 種類 | 例 | 担当 | パス / 取得方法 |
 |------|-----|------|-----------------|
 | Chezmoi encrypted dotfile | SSH 鍵、`.env` | **chezmoi** | `encrypted_*`、age passphrase/symmetric |
-| age 暗号化済み identity（通常の source ファイル） | `home/key.txt.age` | **スクリプト** | `encrypted_*` ではなく、`.chezmoiignore` の `key.txt*` で deploy 対象外の平文名ファイル。chezmoi は処理せず、`run_once_before_age.sh.tmpl`（`age` が true のときのみ）が `chezmoi age decrypt --passphrase` で `~/.config/chezmoi/key.txt` に復号する。復号後の identity を使う設定・script は repo 内に無い |
+| 暗号化済み秘密ファイル | `secrets/*.age` | **mise task** | `mise run secrets:unlock` / `secrets:seal` で passphrase 復号・暗号化（`0600`、既存ファイルは不変、TTY 必須） |
 | Chezmoi passphrase | encrypted dotfile の復号 | **ユーザー** | `chezmoi apply` / `chezmoi decrypt` 時に手動入力。`run_once_before_age.sh.tmpl` は `key.txt.age` を passphrase で復号し、平文 identity `~/.config/chezmoi/key.txt`（`600`）を生成する（`.chezmoi.toml.tmpl` の `[age]` はこの identity を参照しない） |
-| Mise direct-age | ランタイム API キー（age 暗号化した env 値は未使用、ROADMAP M2） | **mise** | `~/.config/mise/age.txt`（raw identity、Chezmoi と分離） |
+| Mise direct-age | ランタイム API キー（age 暗号化した env 値は未使用、ROADMAP M2） | **mise** | `~/.config/age/mise.txt`（raw identity） |
 | GitHub token | Mise の公開 GitHub metadata 取得 | **外部 credential** | CI の `MISE_GITHUB_TOKEN`（repo secret、権限なし。Docker build にも BuildKit secret として渡す）、local の `gh` credential fallback |
-| SSH の公開鍵 | `~/.ssh/authorized_keys` と `.pub` 3 件 | **repo** | commit した鍵をそのまま配る。GitHub の鍵を替えたら、`home/private_dot_ssh/` の該当 file も直して各マシンで適用する。Tern の remote も、つなぐ端末の鍵を接続先の `authorized_keys` に足す。一覧に無い鍵だと次の適用が確認待ちで止まるので、端末の公開鍵 (`tern@…`) を先にここへ足し、手放した端末の行は消す。M2-5 より前からある Ubuntu のマシンは、先に `make init` を 1 回実行する (しないと、適用が確認待ちで止まることがある)。適用が成功するまで、古い鍵でログインできる |
+| SSH の公開鍵 | `~/.ssh/authorized_keys` と `.pub` 3 件 | **repo** | commit した鍵をそのまま配る。GitHub の鍵を替えたら、`home-ssh/.ssh/` の該当 file も直して各マシンで適用する。Tern の remote も、つなぐ端末の鍵を接続先の `authorized_keys` に足す。一覧に無い鍵だと次の適用が確認待ちで止まるので、端末の公開鍵 (`tern@…`) を先にここへ足し、手放した端末の行は消す。M2-5 より前からある Ubuntu のマシンは、先に `make init` を 1 回実行する (しないと、適用が確認待ちで止まることがある)。適用が成功するまで、古い鍵でログインできる |
 | CI / Docker | secrets、private key | **テンプレート境界** | `GITHUB_ACTIONS=true`、`DOCKER=true`、encrypted files ignore |
 
 **原則:** Chezmoi は passphrase/symmetric のファイル暗号化を維持。Mise direct-age は runtime env 専用。両者の passphrase/key は共用しない。
@@ -31,7 +31,7 @@ description: dotfiles セキュリティ — 脅威モデルとレビューチ�
 | GitHub token | ログ・image layer への混入。ローカルの `.env` / `.devcontainer/.env`（`.gitignore` 済み）に平文の GitHub PAT が残っている | CI の既存 token、local `gh` fallback。`ARG`/`ENV` に保存しない。PAT の失効・再発行は未実施（ユーザー作業） |
 | devcontainer | ビルド時の秘密混入。公開 Full image の既定認証情報（`CMD ["ubuntu", "ubuntu", "yes"]` = パスワード `ubuntu`、`NOPASSWD:ALL`、`EXPOSE 3389`）。Slim image も同様に `CMD ["ubuntu", "ubuntu", "no"]` = パスワード `ubuntu`、`ubuntu` / 開発ユーザーに `NOPASSWD:ALL`、`EXPOSE 22`（`openssh-server` 入り）。第3引数が `no` でも sudoers で付与される | `DOCKER=true`、encrypted files ignore、Dockerfile に secrets なし（BuildKit secret のみ）。既定パスワードは image 側では未対処で、`make docker-run` / compose は `127.0.0.1` にのみ公開する |
 | 外部アーカイブ | tag drift / API rate limit | age GitHub external を使用しない。`.chezmoiexternal.toml` の cheat・WhiteSur ×4 は commit、fonts は sha256 で固定する。`bump` の対象外なので、上げる時は中身の差分を見て手で書き換える |
-| mise 設定 | cwd より上位の `.env` や設定ファイルの混入 | `trusted_config_paths` は `~/dotfiles` と `~/.local/share/chezmoi` のみ。グローバルの `env_file = '.env'` は設定している（`mise/conf.d/settings.toml`）。cwd と全ての親ディレクトリの `.env` を trust 確認も変数の絞り込みも無しで読み、`LD_PRELOAD` / `NODE_OPTIONS` 等も export されるため、clone した未信頼 repo の `.env` が緩和なしで効く。`~/.env` は chezmoi が `encrypted_private_dot_env.age`（age パスフレーズ暗号。公開リポジトリにあり、守るのはパスフレーズのみ）から配置し、mise は dotenv を復号できない。`yes` は設定しない（`paranoid` は無効）。リポジトリ直下 `mise.toml` の `[env] _.file = '.env'` はコメントアウト中 |
+| mise 設定 | cwd より上位の `.env` や設定ファイルの混入 | `trusted_config_paths` は `~/dotfiles` と `~/.local/share/chezmoi` のみ。グローバルの `env_file = '.env'` は設定している（`mise-config/conf.d/settings.toml`）。cwd と全ての親ディレクトリの `.env` を trust 確認も変数の絞り込みも無しで読み、`LD_PRELOAD` / `NODE_OPTIONS` 等も export されるため、clone した未信頼 repo の `.env` が緩和なしで効く。`~/.env` は chezmoi が `encrypted_private_dot_env.age`（age パスフレーズ暗号。公開リポジトリにあり、守るのはパスフレーズのみ）から配置し、mise は dotenv を復号できない。`yes` は設定しない（`paranoid` は無効）。リポジトリ直下 `mise.toml` の `[env] _.file = '.env'` はコメントアウト中 |
 | macOS Gatekeeper | 未確認アプリの実行ダイアログ | 緩和なし。`config.macos.toml` の `LSQuarantine = false` で意図的に無効化している |
 
 
@@ -68,8 +68,8 @@ description: dotfiles セキュリティ — 脅威モデルとレビューチ�
 ## 関連
 
 - [README.md の Platform rules](../README.md#platform-rules)
-- `home/.chezmoi.toml.tmpl`, `home/.chezmoiignore`
-- `home/private_dot_config/mise/conf.d/settings.toml`（`age.key_file`）
+- `mise-config/conf.d/dotfiles.unix.toml`, `mise-config/tasks/secrets/unlock`
+- `mise-config/conf.d/settings.toml`（`age.key_file`）
 - [ROADMAP.md](../ROADMAP.md)
 
 ## 監査チェックリスト

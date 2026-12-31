@@ -383,7 +383,7 @@ exec mise "${args[@]}" "$@"
 | `clear-init-cache.sh` | `post-dotfiles` hook | なし |
 | `watch.sh` | CI の診断 step | なし |
 
-Windows 11 は `config.windows.toml` に WinGet の 8 件を書く: `Microsoft.PowerShell`、`Microsoft.PowerToys`、`Docker.DockerDesktop`、`Brave.Brave`、`Fastfetch-cli.Fastfetch`、`jj-vcs.jj`、`ZedIndustries.Zed`、`Git.Git`。設定ファイルは今と同じく配らない。次の手順は M2-6 で `mise-config/` ができてから使える。それまでの CI では、checkout した `home/private_dot_config/mise` を `--config-dir` に指定する。
+Windows 11 は `config.windows.toml` に WinGet の 8 件を書く: `Microsoft.PowerShell`、`Microsoft.PowerToys`、`Docker.DockerDesktop`、`Brave.Brave`、`Fastfetch-cli.Fastfetch`、`jj-vcs.jj`、`ZedIndustries.Zed`、`Git.Git`。設定ファイルは今と同じく配らない。次の手順は M2-6 で `mise-config/` ができてから使える。それまでの CI では、checkout した旧 mise 設定ディレクトリを `--config-dir` に指定する。
 
 ```powershell
 $env:MISE_INSTALL_SHIMS_PATH = "1"

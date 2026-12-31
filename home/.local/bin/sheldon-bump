@@ -1,0 +1,23 @@
+#!/usr/bin/env bash
+# sheldon の plugins.toml の rev を各 repo の最新にし、見るべき差分の URL を出す。入れるのは `sheldon lock`。
+set -euo pipefail
+
+file="${1:-${XDG_CONFIG_HOME:-${HOME}/.config}/sheldon/plugins.toml}"
+repo=''
+out=''
+while IFS= read -r line; do
+  if [[ "${line}" =~ ^github\ *=\ *[\"\']([^\"\']+) ]]; then
+    repo="${BASH_REMATCH[1]}"
+  elif [[ "${line}" =~ ^rev\ *=\ *\"([0-9a-f]{40})\" ]]; then
+    old="${BASH_REMATCH[1]}"
+    new="$(git ls-remote "https://github.com/${repo}" HEAD | cut -f1)"
+    [[ "${new}" =~ ^[0-9a-f]{40}$ ]] || { echo "${repo}: 最新の版を取れないので、何も変えません" >&2; exit 1; }
+    if [ "${new}" != "${old}" ]; then
+      echo "https://github.com/${repo}/compare/${old:0:12}...${new:0:12}"
+      line="rev = \"${new}\""
+    fi
+  fi
+  out+="${line}"$'\n'
+done < "${file}"
+# mv だと、dotfiles へのリンクが普通のファイルに置き換わる。
+printf '%s' "${out}" > "${file}"

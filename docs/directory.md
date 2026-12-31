@@ -312,95 +312,26 @@ description: directory ファイル情報説明
 
 ### 設定ファイル管理
 
-- **XDG 準拠設定**: `home/private_dot_config/` に配置
-- **シェルスクリプト**: `home/.chezmoiscripts/` に配置
-- **実行可能スクリプト**: `home/dot_local/bin/` に配置。`executable_` プレフィックスで適用時に chmod +x を付与
-- **package**: `home/private_dot_config/mise/config.{macos,appstore,linux,gui,docker,rdp,server,windows}.toml` の `[bootstrap.packages]`。詳細は docs/tech.md「mise bootstrap」
-- **暗号化ファイル**: `*.age` 拡張子で暗号化
-- **テンプレートファイル**: `*.tmpl` 拡張子で管理
-
-### Chezmoi 管理
-
-- **外部リソース**: `home/.chezmoiexternal.toml`
-- **除外設定**: `home/.chezmoiignore`
-- **データ設定**: `home/.chezmoidata/`
+- **XDG 準拠設定**: `home/.config/` に配置（OS・役割別は `home-macos/`, `home-linux/`, `home-ssh/`, `home-rdp/`, `home-secrets/`）
+- **実行可能スクリプト**: `home/.local/bin/` に配置（実行権限付き）
+- **package**: `mise-config/config.{macos,appstore,linux,gui,docker,rdp,server,windows}.toml` の `[bootstrap.packages]`。詳細は `docs/tech.md`「mise bootstrap」
+- **暗号化ファイル**: `secrets/*.age` に配置し、`mise run secrets:unlock` / `secrets:seal` で復号・暗号化
+- **共有ルール**: `shared/AGENTS.md` を各エージェント設定から symlink
 
 ### 環境別設定
 
-- **OS や役割ごとの導入**: `home/private_dot_config/mise/config.<名前>.toml` と `home/private_dot_config/mise/tasks/setup/`
-- **環境変数**: テンプレート変数で制御
-- **シークレット管理**: Chezmoi は age passphrase/symmetric、Mise runtime は `~/.config/mise/age.txt`
+- **OS や役割ごとの導入**: `mise-config/config.<名前>.toml` と `mise-config/tasks/setup/`
+- **役割の保存**: 初回の `MISE_ENV=... make init` で `mise-config/miserc.local.toml` に保存
+- **シークレット管理**: `secrets/*.age` は age passphrase 暗号、Mise runtime は `~/.config/age/mise.txt`
 
 ### セキュリティ
 
-- **SSH 鍵**: `home/private_dot_ssh/` で暗号化管理
-- **暗号化ファイル**: `age` で暗号化
-- **シークレット**: `age` 暗号化ファイルで保持。パスワードは Bitwarden アプリで管理し、template からは参照しない
-- **OS 別分岐**: テンプレート変数による環境別設定
+- **SSH 公開鍵・設定**: `home-ssh/.ssh/`（`MISE_ENV` に `ssh` を含めたときだけ配置）
+- **暗号化ファイル**: `secrets/*.age` で保持。パスワードは Bitwarden アプリで管理
+- **未切替マシン保護**: repo 直下の `.chezmoiversion` (`99.0.0`) で旧 chezmoi からの更新を停止
 
-## Chezmoi 設計とワークフロー
+## Mise 設計とワークフロー
 
-このプロジェクトは、[twpayne/dotfiles](https://github.com/twpayne/dotfiles)と chezmoi のベストプラクティスに基づいて構築されています。
-
-### コアディレクトリ
-
-- `home/`: ホームディレクトリ設定ファイル（chezmoi ソース状態）
-- `.chezmoiroot`: Chezmoi ルートディレクトリマーカー（`home`を指す）
-- `mise.toml`（ルート）: mise task 定義（`help` のみ。`lint:*` は `mise-tasks/lint/`）。`.env` を読む `[env] _.file = '.env'` はコメントアウト中
-
-### Chezmoi 設定ファイル
-
-- `.chezmoiexternal.toml`: 外部ファイルとアーカイブ管理
-- `.chezmoiignore`: chezmoi で無視するファイル
-- `.chezmoiversion`: 必要な chezmoi の最低版。古いと chezmoi が止まる。`install.sh` は `mise.lock` の版を入れる
-- `.chezmoidata/`: テンプレート変数データ
-
-### ファイル属性プレフィックス
-
-Chezmoi はファイル名にメタデータを埋め込んで適切な属性を自動的に適用します：
-
-- `dot_*`: dotfiles になる（例：`dot_zshrc` → `.zshrc`）
-- `private_*`: 制限されたパーミッション用（0600）
-- `encrypted_*`: age 暗号化用
-- `executable_*`: 実行可能スクリプト用
-- `symlink_*`: シンボリックリンク用
-- `readonly_*`: 読み取り専用用（0444）
-
-### スクリプト設計
-
-#### スクリプト実行規則
-
-Chezmoi スクリプトは `.chezmoiscripts/` ディレクトリ内に配置することで、`chezmoi apply` 時に自動的に実行されます。
-
-#### スクリプト命名規則
-
-- `.tmpl`: `chezmoi apply` でテンプレートとして認識されます
-- `run_*`: `chezmoi apply` 中に名前順で実行されます
-- `run_once_*`: `chezmoi apply` 時に一度だけ実行されます
-- `run_onchange_*`: 前回の `chezmoi apply` から変更があった場合に実行されます
-- `run_before_*`: ファイルインストール前に実行されます
-- `run_after_*`: ファイルインストール後に実行されます
-
-各スクリプト名から `after_`、`before_`、`onchange_`、`once_`、`run_`、`.tmpl` などの chezmoi 構文を除いた名前が実際のスクリプト名になります。
-
-### スクリプト一覧と OS 対応
-
-| Chezmoi Script                         | macOS | Ubuntu | WSL | PowerShell |
-| -------------------------------------- | :---: | :----: | :-: | :--------: |
-| run_once_before_age.sh.tmpl            |  ✅   |   ✅   |     |            |
-| run_after_clear-init-cache.sh          |  ✅   |   ✅   |     |            |
-
-### Chezmoiignore 設計
-
-`home/.chezmoiignore` で `chezmoi apply` 時に除外するファイルを管理できます。除外されたファイルは `chezmoi ignored` コマンドで確認できます。
-
-#### 除外設定例
-
-```txt
-# template構文を使用できます
-
-{{ if ne .chezmoi.os "linux" }}
-.config/fcitx5
-.config/fusuma
-{{ end }}
-```
+- `home/` および `home-{macos,linux,ssh,rdp,secrets}/`: `mise dot` が symlink で配置するソースツリー
+- `mise-config/`: `~/.config/mise` から symlink される mise 設定、lockfile、`tasks/{setup,secrets}/`
+- `mise.toml`（ルート）: repo 開発用のタスク定義（`mise-tasks/lint/` 等）

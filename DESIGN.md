@@ -117,13 +117,13 @@ ghostty(ターミナル) → herdr 0.9.5(マルチプレクサ兼スーパーバ
 
 | コンポーネント | 設定ファイル(dotfiles ソース) | テーマ | フォント | キー所有 |
 |---|---|---|---|---|
-| ghostty | `home/private_dot_config/ghostty/config` | Kanagawa Dragon + 独自 bg/fg | HackGen35 Console NF 13pt | plain `ctrl+文字` は消費しない |
-| zellij | `home/private_dot_config/zellij/config.kdl` | 既定(テーマ指定なし) | 端末継承 | 既定のみ(config はコメントのみ。手で起動すると `Ctrl+o/t/p/n/s/h/g/q` + Alt 群が有効) |
-| herdr | `home/private_dot_config/herdr/config.toml` | kanagawa | 端末継承 | `Ctrl+b` prefix のみ(direct キーなし) |
-| starship | `home/private_dot_config/starship/starship.toml` | Kanagawa Dragon パレット | 端末継承 | — |
-| pi | `home/private_dot_config/pi/agent/`(`~/.config/pi/agent`) | dark | 端末継承 | 既定 + `~/.config/pi/agent/keybindings.json`(chezmoi 管理、エディタ移動 6 件を上書き) |
-| omp | `home/private_dot_config/omp/profiles/god/` | dark-monokai | 端末継承 | 全既定(`keybindings.yml` なし) |
-| zed | `home/private_dot_config/zed/settings.json` | KD - No Italics / Monokai Pro (CE) | HackGen35 Console NF | `cmd` ベース(GUI 層) |
+| ghostty | `home/.config/ghostty/config` | Kanagawa Dragon + 独自 bg/fg | HackGen35 Console NF 13pt | plain `ctrl+文字` は消費しない |
+| zellij | `home/.config/zellij/config.kdl` | 既定(テーマ指定なし) | 端末継承 | 既定のみ(config はコメントのみ。手で起動すると `Ctrl+o/t/p/n/s/h/g/q` + Alt 群が有効) |
+| herdr | `home/.config/herdr/config.toml` | kanagawa | 端末継承 | `Ctrl+b` prefix のみ(direct キーなし) |
+| starship | `home/.config/starship/starship.toml` | Kanagawa Dragon パレット | 端末継承 | — |
+| pi | `home/.config/pi/agent/`(`~/.config/pi/agent`) | dark | 端末継承 | 既定 + `~/.config/pi/agent/keybindings.json`(chezmoi 管理、エディタ移動 6 件を上書き) |
+| omp | `home/.config/omp/profiles/god/` | dark-monokai | 端末継承 | 全既定(`keybindings.yml` なし) |
+| zed | `home/.config/zed/settings.json` | KD - No Italics / Monokai Pro (CE) | HackGen35 Console NF | `cmd` ベース(GUI 層) |
 
 ## Do's and Don'ts
 
@@ -165,7 +165,7 @@ ghostty(ターミナル) → herdr 0.9.5(マルチプレクサ兼スーパーバ
 
 ### macOS: karabiner / Raycast / システムホットキー
 
-**karabiner**(`home/private_dot_config/karabiner/karabiner.json`): JIS キーボード運用のリマップ群。扱うキー群は全て mandatory 修飾(`fn` / `right_option` / 左Cmd / 左Ctrl)をホールドした状態で発動し、素キーは原則不変(例外は下記)。現環境では Karabiner-Elements 自体が未導入(package の一覧に無く、設定ファイルのみ配備):
+**karabiner**(`home-macos/.config/karabiner/karabiner.json`): JIS キーボード運用のリマップ群。扱うキー群は全て mandatory 修飾(`fn` / `right_option` / 左Cmd / 左Ctrl)をホールドした状態で発動し、素キーは原則不変(例外は下記)。現環境では Karabiner-Elements 自体が未導入(package の一覧に無く、設定ファイルのみ配備):
 
 | ルール群 | 対象キー |
 |---|---|
@@ -278,7 +278,7 @@ Raycast 起動ルールは karabiner 側に**存在しない**(ホットキー�
 - **herdr integration**: `herdr integration status` は `PI_CODING_AGENT_DIR` を見て extension の場所を決めるため、実行する shell で結果が変わる。通常 shell(`PI_CODING_AGENT_DIR=~/.config/pi/agent`)では pi が `current (v9)`・omp が `not installed`(pi の dir を探すため)、omp セッション内(`PI_CODING_AGENT_DIR` が omp profile)では omp が `current (v10)`・pi が `not installed` と表示される。どちらも実体は両方とも導入済み(それぞれの dir に chezmoi 追跡ファイルへのシンボリックリンク)。
 - **ghostty**: 自動再読み込みあり。`super+shift+,` でも再読み込み可。
 
-**復元**: 編集対象は chezmoi 管理で、実体は `~/dotfiles/home/private_dot_config/` 配下。過去の設定は git 履歴から復元する(zellij の `config.kdl.bak-*` バックアップは存在しない)。pi の `~/.pi/agent/keybindings.json` は pi が読まない残存ファイル。
+**復元**: 編集対象は chezmoi 管理で、実体は `~/dotfiles/home/.config/` 配下。過去の設定は git 履歴から復元する(zellij の `config.kdl.bak-*` バックアップは存在しない)。pi の `~/.pi/agent/keybindings.json` は pi が読まない残存ファイル。
 
 ## mux 入替時の指針
 
@@ -293,14 +293,14 @@ zellij は 2026-09-22 に不採用化し、herdr を唯一の mux にした(ghos
 **実施済み**:
 
 - herdr 0.9.5 へ更新(`herdr --version` で確認)。
-- herdr integration: pi は v9(`home/private_dot_config/pi/agent/extensions/herdr-agent-state.ts`)、omp は v10(`home/private_dot_config/omp/profiles/god/agent/extensions/herdr-omp-agent-state.ts`)。いずれも chezmoi 追跡済みで、各 extensions dir にシンボリックリンクとして配置済み。
+- herdr integration: pi は v9(`home/.config/pi/agent/extensions/herdr-agent-state.ts`)、omp は v10(`home/.config/omp/profiles/god/agent/extensions/herdr-omp-agent-state.ts`)。いずれも chezmoi 追跡済みで、各 extensions dir にシンボリックリンクとして配置済み。
 - 起動経路: 手で `herdr` を起動する。ふだんの作業を Tern に移したため、`dot_zlogin` / `dot_bash_profile` からの自動起動は 2026-12-29 に廃止。dev プリセット構築と server 初回起動時の再構築を担っていた `herdr-dev` は 2026-12-25 に廃止。
 - zellij `config.kdl` を既定化(コメントのみ)。omp `keybindings.yml` を削除。
 - `stty -ixon` は不要(`setopt no_flow_control`、`dot_zshrc:40`)。
 
 **未実施**:
 
-- `home/private_dot_config/zellij/`(`config.kdl` + `layouts/dev.kdl`)の source 削除と `chezmoi apply`。
+- `home/.config/zellij/`(`config.kdl` + `layouts/dev.kdl`)の source 削除と `chezmoi apply`。
 - mise `conf.d/tools.unix.toml` の `zellij = "latest"` 削除と `mise uninstall zellij`。
 - `docs/tech.md` / `docs/directory.md` の zellij 記載の整理。
 

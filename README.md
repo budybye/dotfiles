@@ -1,6 +1,6 @@
 # dotfiles
 
-Chezmoi で管理する個人 dotfiles。macOS と Ubuntu の設定を統合し、XDG Base Directory に沿って配置します。
+Mise で管理する個人 dotfiles。macOS と Ubuntu の設定を統合し、XDG Base Directory に沿って配置します。
 
 ## 管理対象
 
@@ -24,14 +24,14 @@ make init
 
 | マシン | 初回のコマンド |
 | --- | --- |
-| 自分の Mac | `MISE_ENV=appstore make init` |
+| 自分の Mac | `MISE_ENV=ssh,secrets,appstore make init` |
 | 画面つきの Linux（RDP で入る） | `MISE_ENV=gui,docker,rdp make init` |
 | SSH でも入る Linux の VM | 上に `server` を足す: `MISE_ENV=gui,docker,rdp,server make init` |
 | CLI だけの Linux | `make init` |
 
-`make init` は `install.sh` を実行します。checkout が `~/dotfiles` 以外にある場合だけ、`~/dotfiles` をその checkout への symlink として作ります（上の例のように `~/dotfiles` に clone した場合は symlink を作りません。`~/dotfiles` が既にあって別の場所を指していれば異常終了します）。そのうえで `~/dotfiles` を Chezmoi の source directory として登録します。実体の source tree は `.chezmoiroot` により `home/` です。リモートから初期化した場合の source directory は `~/.local/share/chezmoi` になります。
+`make init` は `install.sh` を実行します。checkout が `~/dotfiles` 以外にある場合だけ、`~/dotfiles` をその checkout への symlink として作り、`~/.config/mise` を `mise-config/` へリンクしたうえで `mise bootstrap` を実行します。
 
-配置は `mode = "symlink"` です。テンプレート、暗号化ファイル、`private_*` のファイル（`~/.ssh/config` など）、`executable_*` のファイル（`~/.local/bin/jjj` や `~/.local/bin/xrp` など）は symlink にならず実体のコピーになります。それ以外は repo の `home/` 配下への symlink になるため、適用先のファイルを編集（またはアプリが書き換え）すると repo の作業ツリーを直接変更します。コピーになるファイルを編集しても repo は変わらないので、source 側を編集して `chezmoi apply` してください。
+配置は `mise dot` による symlink です。実ファイルで残すのは `~/.config/npm/npmrc` と `~/.ssh/authorized_keys` の 2 件だけです。それ以外は repo 配下への symlink になるため、適用先のファイルを編集すると repo の作業ツリーに直接反映されます。
 
 ## よく使うコマンド
 
@@ -51,7 +51,7 @@ make audit
 make help
 ```
 
-`make check` は `chezmoi diff --exclude=encrypted,externals`、`make status` は `chezmoi status --exclude=encrypted,externals`、`make test` は一時 destination への `chezmoi apply --dry-run --exclude=encrypted,externals`（現在の OS / profile で適用対象の template を描画し、失敗すれば異常終了）、`make verify` は `chezmoi verify --exclude=encrypted,externals` で適用先と source の差分検出（差分があれば失敗）を実行します。
+`make check` / `make status` は `mise dot status`、`make test` は一時 HOME への `./tests/dotfiles.sh`、`make verify` は `mise dot status --missing` と `mise bootstrap plan --detailed-exitcode` を実行します。
 
 ## Docker
 
@@ -95,7 +95,7 @@ make docker-slim-build
 make up
 ```
 
-GitHub Actions では repo secret の `MISE_GITHUB_TOKEN` を BuildKit secret として渡します。workflow の `secrets.GITHUB_TOKEN` は image を公開できるので、外部のツールを動かす build には渡しません。token を `.env`、Dockerfile の `ARG` / `ENV`、image layer に保存しないでください。`.env` と `.devcontainer/.env` は `.gitignore` 済み（追跡されるのは `.env.example` のみ）ですが、平文のため使いません。ルートの `mise.toml` の `[env] _.file = '.env'` はコメントアウトしてありますが、グローバルの `env_file = '.env'`（`mise/conf.d/settings.toml`）が cwd と全ての親ディレクトリの `.env` を、trust 確認も変数の絞り込みも無しで読み込みます。token を要求するのは `make docker-build` / `docker-slim-build`（これらに依存する `docker-run` を含む）で、`MISE_GITHUB_TOKEN` も `GITHUB_TOKEN` も無いと失敗します。`docker-pull` / `docker-slim-pull` / `docker-ghcr-run` は要求しません。
+GitHub Actions では repo secret の `MISE_GITHUB_TOKEN` を BuildKit secret として渡します。workflow の `secrets.GITHUB_TOKEN` は image を公開できるので、外部のツールを動かす build には渡しません。token を `.env`、Dockerfile の `ARG` / `ENV`、image layer に保存しないでください。`.env` と `.devcontainer/.env` は `.gitignore` 済み（追跡されるのは `.env.example` のみ）ですが、平文のため使いません。ルートの `mise.toml` の `[env] _.file = '.env'` はコメントアウトしてありますが、グローバルの `env_file = '.env'`（`mise-config/conf.d/settings.toml`）が cwd と全ての親ディレクトリの `.env` を、trust 確認も変数の絞り込みも無しで読み込みます。token を要求するのは `make docker-build` / `docker-slim-build`（これらに依存する `docker-run` を含む）で、`MISE_GITHUB_TOKEN` も `GITHUB_TOKEN` も無いと失敗します。`docker-pull` / `docker-slim-pull` / `docker-ghcr-run` は要求しません。
 
 ### GitHub token の差し替え
 
@@ -103,7 +103,7 @@ GitHub Actions では repo secret の `MISE_GITHUB_TOKEN` を BuildKit secret �
 
 | 場所 | 変数 | 差し替え方 |
 | --- | --- | --- |
-| `~/.env`（`home/encrypted_private_dot_env.age` から展開） | `MISE_GITHUB_TOKEN` | `chezmoi edit --apply ~/.env`。暗号文が変わるので commit して push する |
+| `~/.env`（`secrets/env.age` から展開） | `MISE_GITHUB_TOKEN` | `~/.env` を編集後 `mise run secrets:seal env`。暗号文が変わるので commit して push する |
 | GitHub Actions の repo secret | `MISE_GITHUB_TOKEN` | `gh secret set` |
 | 実行中の shell | `MISE_GITHUB_TOKEN` | `export`、または新しい shell を開く |
 
@@ -113,7 +113,8 @@ GitHub Actions では repo secret の `MISE_GITHUB_TOKEN` を BuildKit secret �
 # 2. 画面にも履歴にも残さず読み込む (zsh)
 read -s "NEW?new token: "
 # 3. 差し替える
-chezmoi edit --apply ~/.env   # MISE_GITHUB_TOKEN の行を新しい値にして保存する。age の passphrase が要る
+# ~/.env の MISE_GITHUB_TOKEN を書き換えてから暗号化する（age の passphrase が要る）
+mise run secrets:seal env
 GH_TOKEN="$(env -u GITHUB_TOKEN gh auth token --user budybye)" \
   gh secret set MISE_GITHUB_TOKEN --repo budybye/dotfiles --body "$NEW"
 export MISE_GITHUB_TOKEN="$NEW"
@@ -150,7 +151,7 @@ OrbStack用のcloud-initはCLI中心で、xrdpやデスクトップ環境を含�
 
 ```sh
 # 使い捨て machine に dotfiles を適用する(age / SSH 鍵は使わない)。
-# `/Users` のマウント上のリポジトリを直接使わない。chezmoi は symlink で配備するため、machine 内の書き込みが Mac の作業ツリーを書き換える。
+# `/Users` のマウント上のリポジトリを直接使わない。mise dot は symlink で配備するため、machine 内の書き込みが Mac の作業ツリーを書き換える。
 # 作業ツリーを machine にコピーして適用する(.env は含めない)。
 # GITHUB_TOKEN が無いと GitHub API の匿名 rate limit (60 回/時) で mise が失敗する。
 REPO=$PWD
@@ -158,7 +159,7 @@ orb -m orb-dev -u root su "$USER" -s /bin/bash -c \
   "mkdir -p ~/dotfiles && tar -C $REPO --exclude=.git --exclude=.jj --exclude=graphify-out --exclude=tmp --exclude=.env --exclude=.DS_Store -cf - . | tar -C ~/dotfiles -xf - && cd ~/dotfiles && SANDBOX=1 GITHUB_TOKEN=$MISE_GITHUB_TOKEN bash install.sh"
 ```
 
-- 適用後の再実行は `chezmoi apply --force`(`.local/share` の変更確認が tty を要求するため)。
+- 適用後の再実行は `make apply`。
 - 適用後は login shell が zsh になる。`orb -m orb-dev` で入れる。
 
 ## 対応プラットフォーム
@@ -174,9 +175,11 @@ WSL2、Windows、FreeBSD は将来対応予定です。対応範囲と package �
 
 ## 構成
 
-- `home/`: Chezmoi の source tree。設定は XDG 配下へ配置します
-- `home/.chezmoidata/`: OS、package、環境差分のデータ
-- `home/private_dot_config/mise/`: Mise の tool 設定
+- `home/`: macOS / Linux 共通の dotfiles。設定は XDG 配下へ配置します
+- `home-macos/`、`home-linux/`、`home-ssh/`、`home-rdp/`、`home-secrets/`: OS・役割別の dotfiles
+- `mise-config/`: Mise の設定、lockfile、setup / secrets タスク
+- `secrets/`: passphrase 付き age 暗号化ファイル（`mise run secrets:unlock` で復号）
+- `shared/AGENTS.md`: 各エージェント設定からリンクする共通ルール
 - `.devcontainer/`: Dockerfile、Compose、Dev Container 設定
 - `.github/workflows/`: test、release、GHCR build、secret scan の workflow
 - `docs/`: 設計、運用、セキュリティ、トラブルシューティング
@@ -186,10 +189,10 @@ WSL2、Windows、FreeBSD は将来対応予定です。対応範囲と package �
 | ドキュメント | 内容 |
 | --- | --- |
 | [要件定義](docs/requirements.md) | 目的、制約、対応範囲 |
-| [アーキテクチャ](docs/architecture.md) | Chezmoi、Mise、bootstrap、レイヤー設計 |
+| [アーキテクチャ](docs/architecture.md) | Mise、dotfile groups、bootstrap、レイヤー設計 |
 | [検証ガイド](docs/testing.md) | ローカル、CI、OS別の検証 |
 | [技術スタック](docs/tech.md) | 技術選定と設定の正本 |
-| [ディレクトリ構成](docs/directory.md) | Chezmoi の配置と命名規則 |
+| [ディレクトリ構成](docs/directory.md) | ディレクトリ構成と配置規則 |
 | [セキュリティ](docs/security.md) | age、SSH、secret、CI |
 | [mise への移行](docs/mise-migration.md) | chezmoi をなくす移行の設計。終わったら消す |
 | [環境差の注意点](docs/problems.md) | platform 差分と troubleshooting |
@@ -202,12 +205,12 @@ WSL2、Windows、FreeBSD は将来対応予定です。対応範囲と package �
 
 | 関心事 | 正本 |
 | --- | --- |
-| macOS の Homebrew と defaults | `home/private_dot_config/mise/config.macos.toml`。自分の Mac だけのアプリと App Store は `config.appstore.toml`（`bf` が適用、`bcf` が宣言に無い formula を削除） |
-| Linux の apt | `home/private_dot_config/mise/config.linux.toml`。画面、Docker、RDP は `config.{gui,docker,rdp,server}.toml` |
-| CLI ツール、runtime | `home/private_dot_config/mise/conf.d/tools.unix.toml` |
-| 配布 skill、Windows の winget | `home/private_dot_config/mise/agents.yaml`、`config.windows.toml` |
-| VS Code 拡張 | `.devcontainer/devcontainer.json`（Dev Container）、`.vscode/extensions.json`（推奨） |
-| 暗号化ファイル | Chezmoi の `encrypted_*` |
+| macOS の Homebrew と defaults | `mise-config/config.macos.toml`。自分の Mac だけのアプリと App Store は `config.appstore.toml`（`bf` が適用、`bcf` が宣言に無い formula を削除） |
+| Linux の apt | `mise-config/config.linux.toml`。画面、Docker、RDP は `config.{gui,docker,rdp,server}.toml` |
+| CLI ツール、runtime | `mise-config/conf.d/tools.unix.toml` |
+| 配布 skill、Windows の winget | `mise-config/agents.yaml`、`config.windows.toml` |
+| Dev Container 設定 | `.devcontainer/devcontainer.json` |
+| 暗号化ファイル | `secrets/*.age`（`mise run secrets:unlock` / `secrets:seal`） |
 | 開発タスク | `Makefile`（root の `mise.toml` は `help` task の stub のみ。`.env` を読む `[env]` はコメントアウト中） |
 
 ### Platform rules
@@ -225,14 +228,14 @@ WSL2、Windows、FreeBSD は将来対応予定です。対応範囲と package �
 - `bump.yaml`: 週 1 回、tool、mise 本体、base image の版を上げる PR を作り、検査を起動（手元では `mise run bump`）
 - `secrets.yaml`: push ごとに gitleaks で履歴全体を検査（既知の検出は `.gitleaksignore`）
 
-## Chezmoi の基本操作
+## 日常の基本操作
 
 ```sh
-chezmoi init --apply budybye   # リモート初期化。`make init` の場合は不要
-chezmoi cd
-chezmoi diff
-chezmoi apply
-chezmoi update
+make check    # 配置の差分確認 (mise dot status)
+make test     # 一時 HOME での配置テスト (tests/dotfiles.sh)
+make apply    # 設定と bootstrap の適用
+make update   # pull して適用
+make verify   # 差分と bootstrap plan の検証
 ```
 
 設定変更後は、まず `make check` で差分を確認し、必要に応じて `make test` と `make verify` を実行します。

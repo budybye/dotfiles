@@ -10,10 +10,10 @@ description: 技術スタック パッケージ管理 ライブラリ説明
 - 詳細な手順と文書索引は `../README.md`、参照リンク集は `references.md` に集約する
 - `references.md` のタグ（`active` / `optional` / `legacy`）は参照の温度感を示す補助情報で、採用判断の正本は本ファイルと設定ファイルに置く
 - source of truth は次の4つ
-  - `home/private_dot_config/mise/conf.d/tools.unix.toml`（ツール定義）
-  - `home/private_dot_config/mise/conf.d/settings.toml`（mise 設定）
-  - `home/private_dot_config/mise/config.{macos,appstore,linux,gui,docker,rdp,server,windows}.toml`（`mise bootstrap`: package と OS の設定）
-  - `home/private_dot_config/aquaproj-aqua/aqua.yaml`
+  - `mise-config/conf.d/tools.unix.toml`（ツール定義）
+  - `mise-config/conf.d/settings.toml`（mise 設定）
+  - `mise-config/config.{macos,appstore,linux,gui,docker,rdp,server,windows}.toml`（`mise bootstrap`: package と OS の設定）
+  - `home/.config/aquaproj-aqua/aqua.yaml`
 
 ## コア技術
 
@@ -34,14 +34,14 @@ description: 技術スタック パッケージ管理 ライブラリ説明
 
 ### Mise（主軸）
 
-- **ツール定義**: `home/private_dot_config/mise/conf.d/tools.unix.toml`（数は `mise ls`。コメントアウト行は再有効化用に残す。macOS で動かない `ttyd` / `fish-shell` は `os = ["linux"]` で Linux のみ）
-- **設定**: `home/private_dot_config/mise/conf.d/settings.toml`。`config.toml` は `min_version` と shell alias
+- **ツール定義**: `mise-config/conf.d/tools.unix.toml`（数は `mise ls`。コメントアウト行は再有効化用に残す。macOS で動かない `ttyd` / `fish-shell` は `os = ["linux"]` で Linux のみ）
+- **設定**: `mise-config/conf.d/settings.toml`。`config.toml` は `min_version` と shell alias
 - **運用**:
-  - ほぼ全て `latest` 指定。`lockfile = true`（`~/.config/mise/mise.lock` は `home/private_dot_config/mise/mise.lock` への symlink で、pipx 系と npm 系の依存は隣の `locks/` に入る。新規マシン・CI・Docker も lock の版を入れ、checksum があるものは照合する。対象は `lockfile_platforms` の macOS arm64 / Linux x64・arm64。自動更新や `mise up` はリポジトリの差分になるので commit する）
+  - ほぼ全て `latest` 指定。`lockfile = true`（`~/.config/mise/mise.lock` は `mise-config/mise.lock` への symlink で、pipx 系と npm 系の依存は隣の `locks/` に入る。新規マシン・CI・Docker も lock の版を入れ、checksum があるものは照合する。対象は `lockfile_platforms` の macOS arm64 / Linux x64・arm64。自動更新や `mise up` はリポジトリの差分になるので commit する）
   - `minimum_release_age = "3d"`（公開から 3d 未満の版は採用しない。リリース日を返さない `http:` tool には効かない。`node` / `pi` / `oh-my-pi` / `viteplus` は除外）
   - mise 本体と tool は、各マシンでは自動更新しない。週 1 回の `bump.yaml`（手元では `mise run bump`）が版を上げる PR を作る。mise 本体の版は `config.toml` の `min_version` で、`soft` は毎週上がって警告だけ、`hard` より古いと全ての mise が止まる。`make init`、`make update`、`make apply` が `scripts/install-mise.sh` で `soft` の版に揃える
   - project の依存は `mdu`（`mise deps upgrade --minimum-release-age 3d`）で上げる。npm・pnpm・Bun・Yarn・uv・Cargo・Go・Bundler の lockfile に対応し、書き換えるのは lockfile だけで、導入はしない。`mdu npm --bump` で `package.json` の範囲も上げ、`--pr` で PR まで作る
-  - グローバルの `env_file = '.env'` を設定している（意図的）。cwd と全ての親ディレクトリの `.env` を読み（近い方が勝つ。`mise.toml` は不要）、全ての `[env]` の後に適用して上書きする。trust 確認も変数の絞り込みも無く、`LD_PRELOAD` / `NODE_OPTIONS` 等も通るため、clone した未信頼 repo の `.env` も自動で export される。cwd が `$HOME` 配下なら `~/.env`（`home/encrypted_private_dot_env.age` から chezmoi が配置。age パスフレーズ暗号で公開 repo にあり、守るのはパスフレーズのみ）も読む。mise は dotenv を復号できない。トップレベルの `env_file` キーは deprecated（2027.4.0 で削除予定）だが `[settings]` の形式は対象外。`yes` は設定しない（未信頼の `mise.toml` を自動 trust してしまうため）。リポジトリ直下 `mise.toml` の `[env] _.file = '.env'` はコメントアウト中で何も足さない
+  - グローバルの `env_file = '.env'` を設定している（意図的）。cwd と全ての親ディレクトリの `.env` を読み（近い方が勝つ。`mise.toml` は不要）、全ての `[env]` の後に適用して上書きする。trust 確認も変数の絞り込みも無く、`LD_PRELOAD` / `NODE_OPTIONS` 等も通るため、clone した未信頼 repo の `.env` も自動で export される。cwd が `$HOME` 配下なら `~/.env`（`secrets/env.age` から chezmoi が配置。age パスフレーズ暗号で公開 repo にあり、守るのはパスフレーズのみ）も読む。mise は dotenv を復号できない。トップレベルの `env_file` キーは deprecated（2027.4.0 で削除予定）だが `[settings]` の形式は対象外。`yes` は設定しない（未信頼の `mise.toml` を自動 trust してしまうため）。リポジトリ直下 `mise.toml` の `[env] _.file = '.env'` はコメントアウト中で何も足さない
   - `activate_aggressive = false`（毎プロンプトで tool の PATH を先頭へ戻さない。venv 等が足した PATH を潰さないため）
   - 慣習的バージョンファイル（`.nvmrc` 等）は node / python / ruby / go のみ有効。`legacy_version_file` / `asdf_compat` は廃止済みで使わない
   - バックエンド: `cargo.binstall = true`、`pypi.uvx = true`、`npm.package_manager = "aube"`（依存まで lock できる）
@@ -51,23 +51,23 @@ description: 技術スタック パッケージ管理 ライブラリ説明
 
 ### mise bootstrap（macOS / Linux パッケージ）
 
-- **設定**: `home/private_dot_config/mise/config.<名前>.toml`。OS の分（`macos`、`linux`、`windows`）は `miserc.toml` の `auto_env` が選び、役割の分（`gui`、`docker`、`rdp`、`server`、`appstore`）は `MISE_ENV` で選ぶ
+- **設定**: `mise-config/config.<名前>.toml`。OS の分（`macos`、`linux`、`windows`）は `miserc.toml` の `auto_env` が選び、役割の分（`gui`、`docker`、`rdp`、`server`、`appstore`）は `MISE_ENV` で選ぶ
 - **役割**:
   - `[bootstrap.macos.*]`: キーボード・トラックパッド・Dock・Finder・`defaults` の設定
   - `[bootstrap.packages]`: `apt:`（Linux）、`brew:` / `brew-cask:`（macOS）、`mas:`（`appstore` の役割）。OS は file で分け、値は全て `"latest"`
-- **適用**: `make init`、`make update`、`make apply` が、chezmoi の後に `scripts/bootstrap.sh` を呼ぶ。package と OS の設定の失敗は全体の失敗にし、tool と skill の失敗は警告にする。設定で書けない処理は `mise/tasks/setup/` にあり、hook から呼ばれる
+- **適用**: `make init`（`install.sh`）、`make update`、`make apply` が `mise bootstrap` を呼ぶ。package と OS の設定の失敗は全体の失敗にし、tool と skill の失敗は警告にする。設定で書けない処理は `mise-config/tasks/setup/` にあり、hook から呼ばれる
 - **Homebrew の alias**: `bf` は宣言した package を入れ、`bcf` は宣言に無い formula を消す（`mise bootstrap packages`）
 
 ### Windows
 
-- 設定: `home/private_dot_config/mise/config.windows.toml`
+- 設定: `mise-config/config.windows.toml`
 - 役割:
-  - 使い方: repository を clone し、`MISE_CONFIG_DIR` をその `home/private_dot_config/mise` にして `mise bootstrap` を実行する。設定ファイルは配らない
+  - 使い方: repository を clone し、`MISE_CONFIG_DIR` をその `mise-config` にして `mise bootstrap` を実行する。設定ファイルは配らない
 - 配布 skill の一覧は `mise/agents.yaml`（`setup:skills` が、変わったときだけ入れる）。VS Code の設定は配らない（もう使わない。ROADMAP M2-6 で消す）
 
 ### Aqua（補助）
 
-- **設定ファイル**: `home/private_dot_config/aquaproj-aqua/aqua.yaml`
+- **設定ファイル**: `home/.config/aquaproj-aqua/aqua.yaml`
 - **役割**: 宣言的な追加 CLI 配布管理
 - **現在の定義**:
   - `b3nj5m1n/xdg-ninja@v0.2.0.2` (XDG Base Directory チェックツール)
@@ -107,8 +107,8 @@ description: 技術スタック パッケージ管理 ライブラリ説明
 - **act**（GitHub Actions ローカル実行）
 - **task**（Taskfile / make 代替。導入のみで `Taskfile.yml` は無く、実体は Makefile）
 - **pre-commit**
-- **pi / oh-my-pi（omp）**（コーディングエージェント。設定は `private_dot_config/pi/`・`omp/`）
-  - pi 拡張 `private_dot_config/pi/agent/extensions/secrets/`: omp の `secrets.enabled` に倣い、モデルへ送る payload（`before_provider_request`）と、自前のストリームを使うプロバイダ（agy の bridge など）向けの文脈（`context_with_system`）中の秘密値（名前に KEY / TOKEN / SECRET / PASSWORD などを含む 8 文字以上の環境変数と、主要なトークン形式）を `$$NAME_HASH$$` に置換し、`tool_call` の引数で元の値へ戻す。鍵は `~/.config/pi/agent/secret-placeholder.key`（状態ファイル。chezmoi 管理外）。単体テストは `bun test core.test.ts`（`make test` には含まれない）
+- **pi / oh-my-pi（omp）**（コーディングエージェント。設定は `home/.config/pi/`・`omp/`）
+  - pi 拡張 `home/.config/pi/agent/extensions/secrets/`: omp の `secrets.enabled` に倣い、モデルへ送る payload（`before_provider_request`）と、自前のストリームを使うプロバイダ（agy の bridge など）向けの文脈（`context_with_system`）中の秘密値（名前に KEY / TOKEN / SECRET / PASSWORD などを含む 8 文字以上の環境変数と、主要なトークン形式）を `$$NAME_HASH$$` に置換し、`tool_call` の引数で元の値へ戻す。鍵は `~/.config/pi/agent/secret-placeholder.key`（状態ファイル。chezmoi 管理外）。単体テストは `bun test core.test.ts`（`make test` には含まれない）
 - **lumen / octorus**（diff / PR レビュー TUI）
 - **graphify**（コードベース知識グラフ。除外は、追跡していない `.graphifyignore`）
 - **github actions（workflow）** — 下記「GitHub Actions パイプライン」

@@ -1,6 +1,6 @@
 # Agent guidelines
 
-Chezmoi-managed dotfiles (macOS / Ubuntu, XDG-aligned).
+Mise-managed dotfiles (macOS / Ubuntu, XDG-aligned).
 
 ## Rules
 

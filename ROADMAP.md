@@ -130,7 +130,7 @@ chezmoi をなくし、package、OS 設定、tool、dotfiles、復号を mise �
 
 - [x] `config.rdp.toml` と `setup:rdp`: TLS だけ、root 不可、汎用の転送 session を消す。xrdp の再起動は設定が変わったときだけで、RDP で接続中なら後に回す
 - [x] 音は apt の `pipewire-module-xrdp` と `pulseaudio-utils`。後者は `apt autoremove` に消されるので、手動で入れた印を付ける
-- [x] `~/.xsession` を設定 file にした (`home/dot_xsession`)。ログアウトで PipeWire を終わらせる。`entrypoint.sh` と cloud-init から `.xsession` を書く処理を消した
+- [x] `~/.xsession` を設定 file にした (`home-rdp/.xsession`)。ログアウトで PipeWire を終わらせる。`entrypoint.sh` と cloud-init から `.xsession` を書く処理を消した
 - [x] 日本語入力: im-config を使わず、変数は `/etc/X11/Xsession.d`、fcitx5 の起動は `/etc/xdg/autostart` に置いた
 - [x] `config.server.toml`: sshd は鍵だけ。鍵が無い、root で適用した、22 以外で待っている、のどれかなら設定を書く前に止まる。書いた後に `sshd -T` で効いているかを見る。どちらも package と service の hook なので、M2-6 で動かす必要はない
 - [x] `ufw allow 3389` を消し、private network だけ (IPv4 3 件、IPv6 2 件) に開く。Tern の remote が使う UDP `8376` も同じ範囲に開く
@@ -165,28 +165,28 @@ chezmoi をなくし、package、OS 設定、tool、dotfiles、復号を mise �
 
 #### M2-6: 配置と入口を mise に移す (段階 2)
 
-- [ ] `tests/` の `dotfiles.sh` を先に書き、失敗を確かめる。一時 HOME に適用し、次を見る: ずれが無い、切れたリンクが無い、実 file が `npmrc` と `authorized_keys` だけ、`~/.local/bin/jjj` と `scouter` を実行できる、`MISE_ENV` なしでは `~/.ssh` と omp の `models.yml` が無い
-- [ ] `home/` を設計文書の配置へ移す。改名だけで 1 commit。`.gitignore` に `*.local.toml` を足す
-- [ ] `install.sh` を設計文書の版に替え、`make` の中身を `mise dot` に替える。`make verify` は `mise dot status --missing` と `mise bootstrap plan --detailed-exitcode`
-- [ ] `mpd/mpd.conf` を共通部分と OS 別の `output.conf` に分け、`mpd` が読み込むことを見る
+- [x] `tests/` の `dotfiles.sh` を先に書き、失敗を確かめる。一時 HOME に適用し、次を見る: ずれが無い、切れたリンクが無い、実 file が `npmrc` と `authorized_keys` だけ、`~/.local/bin/jjj` と `scouter` を実行できる、`MISE_ENV` なしでは `~/.ssh` と omp の `models.yml` が無い
+- [x] `home/` を設計文書の配置へ移す。改名だけで 1 commit。`.gitignore` に `*.local.toml` を足す
+- [x] `install.sh` を設計文書の版に替え、`make` の中身を `mise dot` に替える。`make verify` は `mise dot status --missing` と `mise bootstrap plan --detailed-exitcode`
+- [x] `mpd/mpd.conf` を共通部分と OS 別の `output.conf` に分け、`mpd` が読み込むことを見る
 - [x] theme、font、cheat を commit か checksum で固定した (今は `.chezmoiexternal.toml`。mise に移す時も同じ値を使う)
 - [ ] Zen、Zed、Vicinae、Obsidian、Ferdium、GitHub Desktop の `curl | sh` と checksum なしの download をやめ、`github:` tool にする。Electron アプリには AppArmor の profile を置く
-- [ ] Dockerfile の package の段と tool の段を分け、token は tool の段だけに渡す
-- [ ] VS Code を消す (もう使わない。2026-12-31 に配置と導入だけを止めた): `home/private_dot_config/Code/`、`run_onchange_after_vscode.sh.tmpl`、`home/.chezmoidata/extensions.yaml`、`.vscode/`、`config.windows.toml` と `cloud-init/template.cfg` のコメント。Dev Container は残し、`devcontainer.json` の VS Code の設定だけを見直す
+- [x] Dockerfile の package の段と tool の段を分け、token は tool の段だけに渡す
+- [x] VS Code を消す (もう使わない。2026-12-31 に配置と導入だけを止めた): `home/.config/Code/`、`run_onchange_after_vscode.sh.tmpl`、`home/.chezmoidata/extensions.yaml`、`.vscode/`、`config.windows.toml` と `cloud-init/template.cfg` のコメント。Dev Container は残し、`devcontainer.json` の VS Code の設定だけを見直す
 - 完了条件: `pre-mise` を chezmoi で適用した HOME と、内容と実行権限が一致する
 
 #### M2-7: 復号を mise の task に移す (段階 2)
 
 - [ ] 切替前に、5 つの `.age` を自分の Mac で復号できるか確かめる。内容は出さず、今の file と hash を比べる
-- [ ] `secrets:unlock` と `secrets:seal` を作る。既存の file は変えない。`0600` で一時 file から rename し、端末が無ければ失敗する
-- [ ] `home/key.txt.age` を消す。`age.key_file` を `~/.config/age/mise.txt` に移し、Claude の `settings.json` の拒否 path も合わせる
+- [x] `secrets:unlock` と `secrets:seal` を作る。既存の file は変えない。`0600` で一時 file から rename し、端末が無ければ失敗する
+- [x] `home/key.txt.age` を消す。`age.key_file` を `~/.config/age/mise.txt` に移し、Claude の `settings.json` の拒否 path も合わせる
 - 完了条件: 試験用の暗号文で、既存 file が変わらず、誤った passphrase では何も残らない
 
 #### M2-8: chezmoi を消す (段階 2)
 
-- [ ] `.chezmoi*` と `.chezmoiroot`、tool の chezmoi を消す。repo 直下に `99.0.0` と書いた `.chezmoiversion` を置き、切り替えていないマシンの `chezmoi update` を止める。`pre-mise` を適用した HOME で、`chezmoi update` と `apply --dry-run` が版不足で止まることを見る
-- [ ] README、AGENTS.md、docs、`.agents/skills/dotfiles/SKILL.md`、alias、`cheat` を直す。`docs/directory.md` の、実在しない `output-styles` などの記述も直す
-- [ ] `mise-tasks/lint/docs` から、`home/` を起点とみなす規則を外す
+- [x] `.chezmoi*` と `.chezmoiroot`、tool の chezmoi を消す。repo 直下に `99.0.0` と書いた `.chezmoiversion` を置き、切り替えていないマシンの `chezmoi update` を止める。`pre-mise` を適用した HOME で、`chezmoi update` と `apply --dry-run` が版不足で止まることを見る
+- [x] README、AGENTS.md、docs、`.agents/skills/dotfiles/SKILL.md`、alias、`cheat` を直す。`docs/directory.md` の、実在しない `output-styles` などの記述も直す
+- [x] `mise-tasks/lint/docs` から、`home/` を起点とみなす規則を外す
 - 完了条件: `git grep -il chezmoi` に残るのが、停止用の file、移行の記録、履歴、外部リンク集だけ。Full と Slim の image を branch から build でき、Slim に xrdp と docker が入っていない
 
 #### M2-9: 採点して切り替える (段階 2)
@@ -203,7 +203,7 @@ chezmoi をなくし、package、OS 設定、tool、dotfiles、復号を mise �
 #### 以前の M2 で済んだこと
 
 - [x] ssh_setup を明示実行のみ・非破壊に保つ (`chezmoi apply` で SSH 鍵を生成・置換しない。新規生成は `ssh_setup --generate`。`.chezmoiscripts` からは呼ばれず、既存の鍵は上書きしない)
-- [x] age 暗号化した `~/.ssh/id_ed25519_dayjobdoor` を source に加えた (`home/private_dot_ssh/encrypted_private_id_ed25519_dayjobdoor.age`。公開鍵 `id_ed25519_dayjobdoor.pub` と `github-dayjobdoor` Host も追加済み)
+- [x] age 暗号化した `~/.ssh/id_ed25519_dayjobdoor` を source に加えた (`home-ssh/.ssh/encrypted_private_id_ed25519_dayjobdoor.age`。公開鍵 `id_ed25519_dayjobdoor.pub` と `github-dayjobdoor` Host も追加済み)
 
 M2 の後に残すもの: mise の `[env]` に age で暗号化した値を置く runtime secret。使う前に、鍵の分離を `docs/security.md` に書く。
 
@@ -221,7 +221,7 @@ chezmoi をなくすので行わない。生きている項目は M2 に移し�
 - [x] mise の `lockfile = true` (`lockfile_platforms` は macOS arm64 と Linux x64・arm64、グローバル tool は `mise lock --global`) を有効化
 - [x] グローバルの mise `yes` を削除し `activate_aggressive = false` にした。`env_file = '.env'` は意図的に復活させた (cwd と全ての親ディレクトリの `.env` を trust 確認・変数の絞り込み無しで読むため、未信頼 repo の `.env` も効く)。root `mise.toml` の `[env] _.file = '.env'` はコメントアウトしてあり何も足さない
 - [x] claude `settings.json` の `permissions.allow` を read-only・開発ループのコマンドに絞り、`ask` (git push、`chezmoi execute-template`) と `deny` (secret・破壊的操作) を追加
-- [x] `home/private_dot_config/ipfs/` を tree から削除した (PrivKey は公開 git 履歴と過去の IPFS pin に残る。`ipfs.yaml` も廃止した)
+- [x] `home/.config/ipfs/` を tree から削除した (PrivKey は公開 git 履歴と過去の IPFS pin に残る。`ipfs.yaml` も廃止した)
 
 ### M6: Mise 最適化と軽量化
 
@@ -247,7 +247,7 @@ chezmoi をなくすので行わない。生きている項目は M2 に移し�
 #### M8-1: 公開 repo の secret 露出 (短期 7)
 
 - [x] cloud-init の平文 `passwd:` を削除した。鍵だけで入り、RDP 用 password は起動後に `passwd` で設定する (旧い値は履歴に残る)。公開 GHCR image の既定 `ubuntu:ubuntu` と NOPASSWD sudo は仕様として維持する
-- [x] 秘密鍵と `key.txt` の age 暗号文 (`home/private_dot_ssh/encrypted_private_id_{ed25519,ed25519_boborder,ed25519_dayjobdoor,rsa}.age`、`home/key.txt.age`) は公開 repo に置き続ける (現状維持)。防壁は passphrase の強度だけで、後から取り消せない。記録は `docs/security.md` の脅威表。外す場合は各マシンで `ssh_setup --generate` し、公開鍵だけを template で配る
+- [x] 秘密鍵と `key.txt` の age 暗号文 (`home-ssh/.ssh/encrypted_private_id_{ed25519,ed25519_boborder,ed25519_dayjobdoor,rsa}.age`、`home/key.txt.age`) は公開 repo に置き続ける (現状維持)。防壁は passphrase の強度だけで、後から取り消せない。記録は `docs/security.md` の脅威表。外す場合は各マシンで `ssh_setup --generate` し、公開鍵だけを template で配る
 - [x] `.gitignore` に `age.txt`、`*.pem`、`*.key`、`rclone.conf`、`*.local` を足した
 - [x] 送る前に gitleaks で検査する `jj push` を置いた (jj は Git の hook を動かさないため、`.githooks` ではなく jj の alias にした。`jj git push` は検査しない。CI は `secrets.yaml` が push ごとに履歴全体を検査する)
 - [x] repo ルートの `.env` と `.devcontainer/.env` から GitHub PAT の複製を消した。置き場は `~/.env` の `MISE_GITHUB_TOKEN` だけで、`make` が Docker build へ渡す (スコープなしで、公開履歴にも無いため、再発行は任意)
@@ -260,7 +260,7 @@ chezmoi をなくすので行わない。生きている項目は M2 に移し�
 
 #### M8-3: shell 起動コスト (M6)
 
-- 根拠: `docs/problems.md` によれば AI agent は bash を login shell で起動し、毎回 `.profile` を読む。`.profile` だけを `env -i HOME=<tmp> sh -c '. ~/.profile'` で 5 回測ると、`home/dot_profile` は 0.06〜0.14 秒 (2026-11-01、初回のみ 0.14 秒。毎回の `chmod -R 755 ~/.local/share/mise/installs` を削除して、以前の 0.17〜0.26 秒から短縮した)、djd の `.profile` は 0.06〜0.09 秒 (macOS)。`home/dot_profile` は `command -v` を 70 回、`mkdir -p` を 64 回実行し、毎回 mpd の起動 (496 行〜) と `mkcert -CAROOT` (289 行) も行う
+- 根拠: `docs/problems.md` によれば AI agent は bash を login shell で起動し、毎回 `.profile` を読む。`.profile` だけを `env -i HOME=<tmp> sh -c '. ~/.profile'` で 5 回測ると、`home/.profile` は 0.06〜0.14 秒 (2026-11-01、初回のみ 0.14 秒。毎回の `chmod -R 755 ~/.local/share/mise/installs` を削除して、以前の 0.17〜0.26 秒から短縮した)、djd の `.profile` は 0.06〜0.09 秒 (macOS)。`home/.profile` は `command -v` を 70 回、`mkdir -p` を 64 回実行し、毎回 mpd の起動 (496 行〜) と `mkcert -CAROOT` (289 行) も行う
 - [ ] `.profile` を export のみにし、`mkdir` / `touch` / mpd 起動を mise の hook へ移す (M2-3 の後) (`chmod -R` は削除済み)
 - [x] `LC_ALL` と `TERM`、`TERMINFO` の強制をやめた (`LANG` のみ)。mise は `bootstrap` の出力を英語前提で解析する箇所があり、djd は日本語ロケールで ufw の判定が壊れた (mise 2026.10.23)。bootstrap の実行時は、M2-3 で `LC_ALL=C.UTF-8` を付ける
 - [x] `.zprofile` から `.zshrc` を再読み込みしない (済: 対話 shell では読まず、非対話 login (`zsh -lc`) だけ読む。mux の自動起動は `.zlogin`)

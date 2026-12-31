@@ -64,12 +64,12 @@ description: dotfiles アーキテクチャ・詳細設計
 
 #### XDG Base Directory Specification
 
-設定ファイルの配置は [XDG Base Directory Specification](https://specifications.freedesktop.org/basedir/latest/) に沿う。このプロジェクトでは設定ファイルを `home/private_dot_config/` に置き、chezmoi は `XDG_CONFIG_HOME` の値にかかわらず常に `~/.config` へ配置する。
+設定ファイルの配置は [XDG Base Directory Specification](https://specifications.freedesktop.org/basedir/latest/) に沿う。このプロジェクトでは設定ファイルを `home/.config/` に置き、chezmoi は `XDG_CONFIG_HOME` の値にかかわらず常に `~/.config` へ配置する。
 
 ## 技術スタック
 
 詳細は[技術スタック](./tech.md)を参照してください。
-参照リンクの `active / optional / legacy` タグは補助情報で、採用判断の正本は `docs/tech.md` と実設定ファイル（`home/private_dot_config/mise/conf.d/tools.unix.toml` など）です。
+参照リンクの `active / optional / legacy` タグは補助情報で、採用判断の正本は `docs/tech.md` と実設定ファイル（`mise-config/conf.d/tools.unix.toml` など）です。
 
 ### コア技術
 
@@ -159,7 +159,7 @@ The OS part (`config.linux.toml`, `config.macos.toml`) is always applied. The ch
 ## VCS and template boundaries
 
 - jj is the preferred local VCS; colocated Git remains for remotes, CI, and compatibility.
-- `home/dot_local/bin/executable_jjj` owns the repository-specific jj workflow.
+- `home/.local/bin/jjj` owns the repository-specific jj workflow.
 - Chezmoi Go templates use `{{-` / `-}}` only for intentional whitespace trimming; inline values normally omit trim markers.
 - Detailed implementation order belongs in `ROADMAP.md`, not in this architecture reference.
 

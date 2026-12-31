@@ -41,9 +41,11 @@ def git(*args):
 
 def mise_tasks():
     yield from re.findall(r'^\[tasks\."?([^\]"]+)"?\]', Path("mise.toml").read_text(), re.M)
-    for p in Path("mise-tasks").rglob("*"):
-        if p.is_file():
-            yield ":".join(p.relative_to("mise-tasks").parts)
+    for base in (Path("mise-tasks"), Path("mise-config/tasks")):
+        if base.exists():
+            for p in base.rglob("*"):
+                if p.is_file():
+                    yield ":".join(p.relative_to(base).parts)
 
 
 targets = set(re.findall(r"^([a-z][\w-]*):", Path("Makefile").read_text(), re.M))

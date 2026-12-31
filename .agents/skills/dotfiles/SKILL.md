@@ -1,11 +1,11 @@
 ---
 name: dotfiles
-description: "Single entry for chezmoi-managed home layouts and XDG roles: bootstrap/sync, track vs refresh-from-disk, naming in source trees. macOS/Ubuntu. [Triggers: dotfiles, chezmoi, XDG, new machine]"
+description: "Single entry for mise-managed home layouts and XDG roles: bootstrap/sync, dotfile groups, and secret handling. macOS/Ubuntu. [Triggers: dotfiles, mise, XDG, new machine]"
 ---
 
 # Dotfiles
 
-**Separation of roles** (what belongs where) plus **chezmoi as the glue** between a Git-managed tree and `$HOME`.
+**Separation of roles** (what belongs where) plus **mise (`mise dot` / `mise bootstrap`)** as the glue between a Git-managed tree and `$HOME`.
 
 ## Path roles
 
@@ -16,31 +16,20 @@ description: "Single entry for chezmoi-managed home layouts and XDG roles: boots
 | Cache | Regenerable scratch | `XDG_CACHE_HOME` (~/.cache) |
 | State | Logs, machine-local state | `XDG_STATE_HOME` (~/.local/state) |
 
-Prefer env vars in shell init; where apps ignore XDG, bridge with template logic or documented symlinks—keep OS drift in chezmoi templates, not one-off edits in `$HOME`.
+Prefer env vars in shell init; separate OS and role drift via `home/`, `home-macos/`, `home-linux/`, `home-ssh/`, `home-rdp/`, `home-secrets/`.
 
-## Chezmoi flow
+## Mise flow
 
 ```bash
-chezmoi diff && chezmoi status
-chezmoi add ~/.path/to/file     # first registration
-chezmoi re-add                  # push changes from destination back into source
-chezmoi apply
-chezmoi update                  # pull + apply (when remote is the source of truth)
-cd "$(chezmoi source-path)" && git add … && git commit && git push
+make check          # mise dot status
+make test           # tests/dotfiles.sh in temp HOME
+make apply          # mise bootstrap -y --skip tools
+make update         # git pull --ff-only + mise bootstrap
+make verify         # mise dot status --missing + mise bootstrap plan
 ```
 
-Work from `chezmoi source-path` for history; treat `$HOME` as the expanded view.
-
-## Source naming (mental model)
-
-| Pattern | Meaning |
-|---------|---------|
-| `dot_*` | Leading `.` in destination |
-| `private_*` | Tight permissions |
-| `executable_*` | Executable bit |
-| `*.tmpl` | Go-template expansion |
-| `run_once_*` / `run_after_*` | Scripted lifecycle around apply |
+Edit files directly under `~/dotfiles` (symlinked into `$HOME`).
 
 ## Repo truth
 
-Project docs under `docs/` (layout, design) override ad-hoc guesses. Do not store raw secrets in source; use chezmoi-age/secret patterns already defined in this repo.
+Project docs under `docs/` (layout, design) override ad-hoc guesses. Do not store raw secrets in source; use `secrets/*.age` with `mise run secrets:unlock` / `secrets:seal`.

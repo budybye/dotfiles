@@ -10,6 +10,7 @@ age.txt
 *.key
 rclone.conf
 *.local
+!.local/
 
 # omp が実行時に作る lock（symlink 経由で repo に書かれる）
 config.yml.lock
