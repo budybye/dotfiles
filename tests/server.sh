@@ -37,8 +37,11 @@ check() {
   done
   as_root 'systemctl is-active -q docker' || fail "docker が動いていない"
 }
-doctor() { as_user 'cd ~/src && ./scripts/doctor.sh' >/tmp/doctor.txt 2>&1 || true; } # tool は入れていないので、終了コードは見ない
+# tool は入れていないので、終了コードは見ない。as_user は .profile を読まないので、mise の場所を渡す
+# shellcheck disable=SC2016 # 変数は container の中で展開する
+doctor() { as_user 'cd ~/src && PATH="$HOME/.local/bin:$PATH" ./scripts/doctor.sh' >/tmp/doctor.txt 2>&1 || true; }
 check
+as_root 'command -v jq || { apt-get update && apt-get install -y jq; }' >/tmp/jq.log 2>&1 || { tail -20 /tmp/jq.log; fail "doctor に要る jq を入れられない"; }
 doctor; grep -q '^ok   sshd と firewall' /tmp/doctor.txt || { cat /tmp/doctor.txt; fail "make doctor が、正しい状態をずれと言う"; }
 echo "ok   sshd と firewall"
 
