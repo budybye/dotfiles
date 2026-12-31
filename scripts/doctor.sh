@@ -24,7 +24,9 @@ command -v mise >/dev/null || { ng "mise が無い" "make init"; exit 1; }
 command -v jq >/dev/null || { ng "jq が無い" "mise install"; exit 1; }
 
 n=$bad
-while read -r x; do ng "$x" "mise doctor の説明を読む"; done < <(mise doctor 2>&1 | sed -nE '/problems? found:$/,$ s/^ *[0-9]+\. //p')
+out="$(mise doctor 2>&1)"; rc=$?
+while read -r x; do ng "$x" "mise doctor の説明を読む"; done < <(sed -nE '/problems? found:$/,$ s/^ *[0-9]+\. //p' <<<"$out")
+[ "$rc" -eq 0 ] || [ "$bad" -ne "$n" ] || ng "mise doctor が失敗した (終了コード $rc)" "mise doctor の出力を読む"
 section "$n" "mise"
 
 n=$bad
@@ -54,14 +56,28 @@ if command -v sheldon >/dev/null && [ -e "$plugins" ]; then
   section "$n" "zsh の plugin"
 fi
 
-roles=" ${MISE_ENV:-$(mise config get env -f "$repo/mise-config/miserc.local.toml" 2>/dev/null | jq -r 'join(",")' 2>/dev/null)} "
-roles="${roles//,/ }"
+roles="${MISE_ENV:-}" saved="$repo/mise-config/miserc.local.toml"
+if [ -z "$roles" ] && [ -e "$saved" ]; then
+  if ! roles="$(mise config get env -f "$saved" 2>/dev/null)" || ! roles="$(jq -er 'join(",")' <<<"$roles" 2>/dev/null)"; then
+    roles=""; ng "マシンの役割を読めないので、server と rdp を調べていない" "$saved を直す"
+  fi
+fi
+echo "     マシンの役割: ${roles:-なし}"
+roles=" ${roles//,/ } "
 sudo=""; [ "$(id -u)" -eq 0 ] || sudo="sudo"
 
 if [ "$(uname)" = Linux ] && [[ $roles == *" server "* ]]; then
   n=$bad
-  out="$("$repo/mise-config/tasks/setup/sshd-keys-only" 2>&1)" || ng "${out##*$'\n'}" "直した後に sudo systemctl restart ssh"
-  grep -q '^Status: active' <<<"$($sudo env LC_ALL=C ufw status 2>/dev/null)" || ng "firewall が動いていない" "make apply"
+  if ! $sudo true; then
+    ng "sudo を使えないので、sshd と firewall を調べられない" "sudo を使える利用者で make doctor"
+  else
+    out="$("$repo/mise-config/tasks/setup/sshd-keys-only" 2>&1)" || ng "${out##*$'\n'}" "直した後に sudo systemctl restart ssh"
+    if ! out="$($sudo env LC_ALL=C ufw status 2>&1)"; then
+      ng "firewall を調べられない: ${out%%$'\n'*}" "make apply (ufw が無ければ入る)"
+    elif ! grep -q '^Status: active' <<<"$out"; then
+      ng "firewall が動いていない" "make apply"
+    fi
+  fi
   section "$n" "sshd と firewall"
 fi
 
