@@ -109,12 +109,12 @@ providers:
           cacheWrite: 2.5
           input: 2
           output: 10
-        id: claude-sonnet-5-5
+        id: claude-sonnet-5-6
         input:
           - text
           - image
         maxTokens: 128000
-        name: Claude Sonnet 5.5 · authrophic-cf
+        name: Claude Sonnet 5.6 · authrophic-cf
         reasoning: true
         thinking:
           efforts:
@@ -130,12 +130,12 @@ providers:
           cacheWrite: 5
           input: 4
           output: 20
-        id: claude-opus-5-5
+        id: claude-opus-5-6
         input:
           - text
           - image
         maxTokens: 128000
-        name: Claude Opus 5.5 · authrophic-cf
+        name: Claude Opus 5.6 · authrophic-cf
         reasoning: true
         thinking:
           efforts:
@@ -267,12 +267,12 @@ providers:
     apiKey: CLOUDFLARE_API_KEY
     models:
       - contextWindow: 922000
-        id: aws-bedrock/global.openai.gpt-6.2-astra
+        id: aws-bedrock/global.openai.gpt-6.3-astra
         input:
           - text
           - image
         maxTokens: 128000
-        name: GPT-6.2 Astra (Global) · cloudflare-ai-gateway
+        name: GPT-6.3 Astra (Global) · cloudflare-ai-gateway
         reasoning: true
         thinking:
           efforts:
@@ -283,12 +283,12 @@ providers:
             - max
           mode: effort
       - contextWindow: 922000
-        id: aws-bedrock/global.openai.gpt-6.2-sol
+        id: aws-bedrock/global.openai.gpt-6.3-sol
         input:
           - text
           - image
         maxTokens: 128000
-        name: GPT-6.2 Sol (Global) · cloudflare-ai-gateway
+        name: GPT-6.3 Sol (Global) · cloudflare-ai-gateway
         reasoning: true
         thinking:
           efforts:
