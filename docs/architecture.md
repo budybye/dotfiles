@@ -46,7 +46,7 @@ description: dotfiles アーキテクチャ・詳細設計
 ### セキュリティ設計
 
 - **暗号化した file**: `secrets/*.age`（age の passphrase 暗号）。`mise run secrets:unlock` で復号する。導入や更新では自動で動かない
-- **Mise runtime secrets**: direct age の identity パスを `age.key_file`（`~/.config/age/mise.txt`）で設定済み。age 暗号化した env 値はまだ使っていない（ROADMAP M2）
+- **Mise runtime secrets**: direct age の identity パスを `age.key_file`（`~/.config/age/mise.txt`）で設定済み。age 暗号化した env 値は使っていない
 - **GitHub tokens**: CI の `MISE_GITHUB_TOKEN`（repo secret、権限なし。Docker build にも BuildKit secret として渡す）、local の `gh` credential fallback
 - **アクセス制御**: ファイル属性による権限管理
 

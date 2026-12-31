@@ -47,11 +47,11 @@ description: 要件定義書
 - **Ubuntu**: 26.04 LTS - Linux 開発環境（CI の範囲は [testing.md](testing.md) の表）
 - **Docker**: ^24.0.0 - コンテナ化環境
 - **Multipass**: ^1.13.0 - 軽量 VM 管理
-- **WSL2**: 将来対応（未検証・ROADMAP M5）
+- **WSL2**: 将来対応（未検証・ROADMAP の 5）
 
 ### 将来対応予定
 
-- **Kali Linux**: 計画のみ（ROADMAP M7。全項目未着手で、Kali 用のコードはまだ無い）。想定経路は Docker GUI image と LXD 経路のみ（`images:kali/current/cloud`）。multipass は Ubuntu 専用、OrbStack machine は Ubuntu / Debian 専用のため VM は LXD のみ。RDP は Ubuntu と同一の `xrdp + xorgxrdp + Xorg + XFCE` 経路
+- **Kali Linux**: 計画のみ（ROADMAP の 6。全項目未着手で、Kali 用のコードはまだ無い）。想定経路は Docker GUI image と LXD 経路のみ（`images:kali/current/cloud`）。multipass は Ubuntu 専用、OrbStack machine は Ubuntu / Debian 専用のため VM は LXD のみ。RDP は Ubuntu と同一の `xrdp + xorgxrdp + Xorg + XFCE` 経路
 - **Omarchy**: 候補（未検証）。Arch + Hyprland（Wayland）構成のため xrdp は直接対応せず、リモートアクセスは wayvnc など別経路が前提。Docker / LXD より VM / 実機向き
 - **Windows**: ネイティブ Windows サポート（予定）
 - **FreeBSD**: FreeBSD + jail 対応（構想のみ。コードも ROADMAP の milestone も無い）
