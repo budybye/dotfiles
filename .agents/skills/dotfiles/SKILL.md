@@ -24,7 +24,7 @@ Prefer env vars in shell init; separate OS and role drift via `home/`, `home-mac
 make check          # mise dot status
 make test           # tests/dotfiles.sh in temp HOME
 make apply          # mise bootstrap -y --skip tools
-make update         # git pull --ff-only + mise bootstrap
+make update         # main の最新まで進めて mise bootstrap
 make verify         # mise dot status --missing + mise bootstrap plan
 ```
 

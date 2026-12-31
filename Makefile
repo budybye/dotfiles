@@ -59,7 +59,7 @@ init: ## Initialize dotfiles with mise
 
 update: ## Update dotfiles from remote repository
 	@echo "Updating dotfiles..."
-	git pull --ff-only
+	./scripts/pull.sh
 	cd "$$HOME" && LC_ALL=C.UTF-8 mise bootstrap -y --skip tools
 	@echo "✓ Dotfiles updated successfully"
 
