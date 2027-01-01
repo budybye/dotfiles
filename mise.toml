@@ -18,6 +18,10 @@ depends = ["lint:config", "lint:docs", "lint:pi", "lint:shell", "lint:workflows"
 description = "文書のリンク、見出し、パス、make / mise run の名前が実在するか"
 file = "lint/docs"
 
+[tasks."lint:archived"]
+description = "使っている repo と Homebrew の package の更新が止まっていないか。GitHub に聞くので、lint には含めない"
+file = "lint/archived"
+
 [tasks."lint:config"]
 description = "mise の版、base image の digest、sheldon の plugin が固定されているか"
 file = "lint/config"

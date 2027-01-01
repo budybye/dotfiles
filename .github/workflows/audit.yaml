@@ -1,5 +1,5 @@
 name: Audit tools
-# 週 1 回、入れている tool の既知の脆弱性を調べ、Security の Code scanning に載せる
+# 週 1 回、入れている tool の既知の脆弱性を調べて Security の Code scanning に載せ、更新の止まった配布元が無いかを見る
 on:
   schedule:
     - cron: "0 22 * * 5" # 土曜 7:00 JST。bump.yaml の後
@@ -13,6 +13,17 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  archived:
+    runs-on: ubuntu-26.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - run: python3 lint/archived
+        env:
+          GH_TOKEN: ${{ github.token }}
+
   audit:
     runs-on: ubuntu-26.04
     timeout-minutes: 10

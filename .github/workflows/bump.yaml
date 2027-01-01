@@ -30,16 +30,26 @@ jobs:
         with:
           version: ${{ steps.mise.outputs.version }}
           install: false
+      # 脆弱性があると終了コードは 1。読めたかどうかは audit-diff.sh が見る
+      - run: mise audit --json > "$RUNNER_TEMP/before.json" || true
+        env: &audit
+          MISE_CONFIG_DIR: ${{ github.workspace }}/config
+          MISE_ENV: gui
       - run: scripts/bump
         env:
           GH_TOKEN: ${{ github.token }}
+      - run: mise audit --json > "$RUNNER_TEMP/after.json" || true
+        env: *audit
       - run: |
+          .github/scripts/audit-diff.sh "$RUNNER_TEMP/before.json" "$RUNNER_TEMP/after.json" > "$RUNNER_TEMP/audit.md"
           git add -A
           git diff --cached --binary > "$RUNNER_TEMP/bump.patch"
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:
           name: bump
-          path: ${{ runner.temp }}/bump.patch
+          path: |
+            ${{ runner.temp }}/bump.patch
+            ${{ runner.temp }}/audit.md
           retention-days: 7
 
   pr:
@@ -61,4 +71,4 @@ jobs:
         with:
           name: bump
           path: ${{ runner.temp }}
-      - run: bash .github/scripts/open-bump-pr.sh "$RUNNER_TEMP/bump.patch"
+      - run: bash .github/scripts/open-bump-pr.sh "$RUNNER_TEMP/bump.patch" "$RUNNER_TEMP/audit.md"
