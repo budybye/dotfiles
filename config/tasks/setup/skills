@@ -9,11 +9,28 @@ export PATH="$HOME/.local/bin:$HOME/.local/share/mise/shims:$PATH"
 entries="$(yq -r '.agents.skills | to_entries | .[] | .key as $repo | .value[] | $repo + "\t" + .' "$list")"
 [ -n "$entries" ] || { echo "$list に skill がない" >&2; exit 1; }
 
+# skill ごとに GitHub から clone すると 10 分を超えるので、repo ごとに 1 回、先に並べて取る
+export GIT_TERMINAL_PROMPT=0
+cache="$(mktemp -d)"
+trap 'rm -rf "$cache"' EXIT
+cut -f1 <<<"$entries" | sort -u | xargs -P 8 -I{} git -c http.lowSpeedLimit=1000 -c http.lowSpeedTime=60 \
+  clone -q --bare --depth 1 "https://github.com/{}.git" "$cache/{}.git" ||
+  echo "先に取れない repo があった。その分は skills add が GitHub から取る" >&2
+
+# ログインした gh か token があると、skills は 1 件ごとに GitHub の API も呼び、数秒かかる。記録は clone だけで作れる
+unset GITHUB_TOKEN GH_TOKEN
+export GH_CONFIG_DIR="$cache/gh"
+
 failed=() removed=() high=()
 scan=1; command -v skillspector >/dev/null 2>&1 || { scan=0; echo "skillspector が無いので、安全性の検査を飛ばす" >&2; }
 while IFS=$'\t' read -r repo skill <&3; do
+  # 取ってある repo だけ、clone の向き先を替える。skills の記録には GitHub の URL が残る
+  redirect=()
+  if [ -d "$cache/$repo.git" ]; then
+    redirect=(GIT_CONFIG_COUNT=1 "GIT_CONFIG_KEY_0=url.$cache/$repo.insteadOf" "GIT_CONFIG_VALUE_0=https://github.com/$repo")
+  fi
   # -a zed だと ~/.agents/skills に入り、各 agent への symlink は作られない
-  if ! skills add "$repo" -s "$skill" -a zed -y -g; then failed+=("$repo: $skill"); continue; fi
+  if ! env ${redirect[@]+"${redirect[@]}"} skills add "$repo" -s "$skill" -a zed -y -g; then failed+=("$repo: $skill"); continue; fi
   [ "$scan" -eq 1 ] || continue
   out="$(skillspector scan "$HOME/.agents/skills/$skill" --no-llm 2>&1)" || true
   if [[ "$out" != *"SkillSpector Security Report"* ]]; then
