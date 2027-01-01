@@ -155,6 +155,9 @@ WarnOnEmptyTrash = false
 [bootstrap.brew]
 adopt = false
 
+[bootstrap.brew.taps]
+"dayjobdoor/tap" = "https://github.com/dayjobdoor/homebrew-tap.git"
+
 [bootstrap.packages]
 "brew:automake" = "latest"
 "brew:bash" = "latest"
@@ -179,6 +182,7 @@ adopt = false
 
 "brew-cask:bitwarden" = "latest"
 "brew-cask:brave-browser" = "latest"
+"brew-cask:dayjobdoor/tap/wallgoat" = "latest"
 "brew-cask:font-hackgen-nerd" = "latest"
 # 削除推奨: もう使わない。端末は Tern
 # "brew-cask:ghostty" = "latest"
