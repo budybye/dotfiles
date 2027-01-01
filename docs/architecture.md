@@ -42,6 +42,35 @@ OS の分（`config.linux.toml`、`config.macos.toml`、`config.windows.toml`）
 
 CI、Docker、クラウドの環境には `ssh` を渡さない。だから、SSH の設定も公開鍵も配られない。
 
+### 役割を外す
+
+`gui` を外して `docker` と `rdp` を残す例。`make apply` だけでは、外した役割の file が残る。
+
+```sh
+cd ~
+mise bootstrap unapply gui --dry-run # 消える物を見る
+mise bootstrap unapply gui
+MISE_ENV=docker,rdp make -C ~/dotfiles apply # 残す役割を全て書く
+mise dot apply --prune # 残ったリンクを消す
+```
+
+- 1 つも残さないときは、3 つ目の代わりに `rm ~/dotfiles/config/miserc.local.toml` と `make -C ~/dotfiles apply`
+- package、service、firewall の規則は残る。要らなければ `apt` や `ufw` で消す
+- `server` を外すと、sshd がまたパスワードを受け付けることがある。ログアウトする前に `sudo sshd -T | grep passwordauthentication` で確かめる
+
+### 全て外す
+
+先に、選んだ役割を上の手順で外す。次のコマンドは元に戻せない。
+
+```sh
+cd ~
+mise dot unapply # リンクと、手を加えていない実ファイルを消す
+sudo chsh -s /bin/bash "$USER" # Linux だけ
+rm ~/.config/mise # リンク
+```
+
+`~/dotfiles`、tool（`~/.local/share/mise`）、置き換える前の file（`~/.local/state/mise/dotfiles-backups/`）は残る。要る物を戻してから手で消す。
+
 ## 置き場所の決まり
 
 使う相手の隣に置く。

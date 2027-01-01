@@ -107,8 +107,25 @@ apply "$ds_home" ssh dot status --missing >"$tmp_root/ds.log" 2>&1 || { cat "$tm
 apply "$ds_home" ssh dot apply >"$tmp_root/ds.log" 2>&1 || { cat "$tmp_root/ds.log"; fail ".DS_Store があると適用が止まる"; }
 echo "ok   .DS_Store"
 
+echo "== 4. 役割を外すと、その役割の file だけが消える"
+apply "$ssh_home" ssh bootstrap unapply ssh --yes >"$tmp_root/unapply.log" 2>&1 || { cat "$tmp_root/unapply.log"; fail "役割を外せない"; }
+apply "$ssh_home" "" dot apply --prune >"$tmp_root/unapply.log" 2>&1 || { cat "$tmp_root/unapply.log"; fail "残ったリンクを消せない"; }
+[ -z "$(find "$ssh_home/.ssh" ! -type d ! -name .DS_Store 2>/dev/null)" ] || fail "外した役割の file が .ssh に残っている"
+apply "$ssh_home" "" dot status --missing || fail "役割を外すと、ほかの file がずれる"
+echo "ok   役割を外す"
+
+echo "== 5. 既にある file は、退避してから置き換える"
+old_home="$tmp_root/old"
+mkdir -p "$old_home/.config/git"
+echo "元からある設定" | tee "$old_home/.bashrc" >"$old_home/.config/git/config"
+if run_apply "$old_home" >/dev/null 2>&1; then fail "既にある file を、断らずに置き換えた"; fi
+apply "$old_home" "" dot apply --force >/dev/null 2>&1 || fail "--force で適用できない"
+[ -L "$old_home/.bashrc" ] || fail ".bashrc がリンクになっていない"
+[ "$(grep -rl '元からある設定' "$old_home/.local/state/mise/dotfiles-backups" | wc -l)" -eq 2 ] || fail "元の file が退避されていない"
+echo "ok   退避"
+
 if zsh_bin="$(command -v zsh 2>/dev/null)"; then
-  echo "== 4. 対話 zsh がエラーなしで起動する"
+  echo "== 6. 対話 zsh がエラーなしで起動する"
   mkdir -p "$min_home/.config/vite-plus/bin"
   zsh_err="$tmp_root/zsh.err"
   # ホストの sheldon / mise を拾って外部通信や hook 出力を混ぜないよう、最小 PATH で試す

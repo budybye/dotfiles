@@ -25,9 +25,11 @@ mise run lint:config
 
 - `make check`: `mise dot status` で、配置したファイルの状態を見る。ずれがあっても失敗しない
 - `make test`: `tests/dotfiles.sh` が、作業ツリーの内容を一時的な HOME に配置し、切れたリンク、実行権限、役割ごとの分離を確かめる。package、tool、秘密の復号は対象外
+- `make test-server`: 使い捨ての Multipass VM を作り、CI の `lxd` と同じ `tests/server.sh` を動かして消す。メモリ 4 GB とディスク約 10 GB を使う。`KEEP=1` を付けると、調べるために VM を残す
 - `make verify`: 配置のずれ（`mise dot status --missing`）か、package と OS の設定に適用していない変更（`mise bootstrap plan`）があれば失敗する
 - `make doctor`: ずれの原因と直し方を 1 行ずつ出し、1 件でもあれば失敗する。何も変えない。`make verify` では見えない、未導入の tool、zsh の plugin の版、`server` の sshd と firewall、`rdp` の xrdp も見る（`server` では sudo を使う）
 - `make audit`: `mise audit` で導入中の tool の既知の脆弱性を調べ、1 件でもあれば失敗する（修正版が未公開のものも含む。CI では実行しない）
+- `mise run lint`: 下の `lint:*` を並べて動かす。Linux が要る `lint:cloud-init` は含まない
 - `mise run lint:docs`: 文書のリンク、見出し、パス、コマンド名が実在するか調べる
 - `mise run lint:workflows`: workflow を arbitre、Dockerfile を hadolint で調べる
 - `mise run lint:shell`: 追跡している shell script を shellcheck で調べる。zsh は構文だけを見る
@@ -132,6 +134,7 @@ hyperfine -N --warmup 3 --runs 12 "$E -i -c exit" "$E -l -i -c exit" "$E -l -c t
 - **`push.yaml` は `main` 単独 push では走らない** — `latest` と Release 済みイメージのズレを防ぐ
 - **`schedule`（毎日）** — プラットフォーム・flavor 別の GitHub Actions BuildKit キャッシュ更新のみ。`latest` / semver タグは付けない。concurrency は `scheduled-cache-refresh` で `workflow_dispatch`（main）と分離
 - **`lint.yaml`** — 全 branch の push で `lint/` を実行。文書のリンク、見出し、パス、`make` / `mise run` の名前（外部 URL は見ない）、workflow（arbitre）、Dockerfile（hadolint。除く規則と理由は `.hadolint.yaml`）、shell script（shellcheck）、cloud-init（公式の schema）
+- **`audit.yaml`** — 週 1 回、`mise audit` の結果を GitHub の Code scanning に送る。修正版がまだ無い件もあるので、見つかっても失敗にしない。新しい件は Security の画面に出る
 - **`secrets.yaml`** — 全 push で gitleaks（バージョンとチェックサム固定）が履歴全体を検査。履歴に残る既知の検出は `.gitleaksignore` に列挙してあり、新しい検出だけが失敗になる。ローカルは `gitleaks git .`
 - **アクションは commit SHA で固定**し、`.github/dependabot.yml` が週次で更新 PR を出す
 - 非 semver タグ（例: `push`）は `tag.yaml` の対象外。リモートに上げないこと

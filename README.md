@@ -21,7 +21,7 @@ make init
 | SSH でも入る Linux の VM | `MISE_ENV=gui,docker,rdp,server make init` |
 | CLI だけの Linux | `make init` |
 
-役割を変えるときは、新しい値を付けて `make apply` を動かす。Windows は [アーキテクチャ](docs/architecture.md#windows) に手順がある。
+役割を足すときは、全ての役割を付けて `make apply` を動かす。[外す手順](docs/architecture.md#役割を外す)は別にある。Windows は [アーキテクチャ](docs/architecture.md#windows) に手順がある。
 
 ## 毎日使う
 

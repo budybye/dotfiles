@@ -1,16 +1,40 @@
 #!/usr/bin/env bash
-# LXD の container で server の役割を適用し、SSH、firewall、Docker の公開範囲を確かめる。
-# 使い方: tests/server.sh <LXD の container> <sudo を使える利用者>
+# LXD の container か Multipass の VM で server の役割を適用し、SSH、firewall、Docker の公開範囲を確かめる。
+# 使い方: [VM=multipass] tests/server.sh <container か VM> <sudo を使える利用者>
 set -euo pipefail
 box="$1" user="$2"
 fail() { echo "FAIL $*" >&2; exit 1; }
-as_user() { lxc exec "$box" -- sudo -H -u "$user" env MISE_ENV="${ROLE:-server,docker}" MISE_GITHUB_TOKEN="${MISE_GITHUB_TOKEN:-}" bash -c "cd ~; $1"; }
-as_root() { lxc exec "$box" -- bash -c "$1"; }
+if [ "${VM:-lxd}" = multipass ]; then
+  # Multipass は SSH で入る。mise は SSH_CONNECTION が無いと、締め出しを避けるために firewall を変えない
+  in_box() {
+    local rc
+    for _ in 1 2 3 4 5 6; do
+      rc=0
+      multipass exec "$box" -- sudo --preserve-env=SSH_CONNECTION "$@" 2>/tmp/multipass.err || rc=$?
+      cat /tmp/multipass.err >&2
+      # Mac が混んでいると、命令を始める前に接続が時間切れになる。その時だけやり直す
+      grep -q 'channel creation failed' /tmp/multipass.err || return "$rc"
+      sleep 10
+    done
+    return "$rc"
+  }
+  push() { multipass transfer "$1" "$box:$1"; } # 標準入力で送ると、途中で切れることがある
+  restart() { multipass restart "$box"; }
+else
+  in_box() { lxc exec "$box" -- "$@"; }
+  push() { lxc file push "$1" "$box$1"; }
+  restart() { lxc restart "$box"; }
+fi
+as_user() { in_box sudo --preserve-env=SSH_CONNECTION -H -u "$user" env MISE_ENV="${ROLE:-server,docker}" MISE_GITHUB_TOKEN="${MISE_GITHUB_TOKEN:-}" bash -c "cd ~; $1"; }
+as_root() { in_box bash -c "$1"; }
 dropin=/etc/ssh/sshd_config.d/10-dotfiles.conf
 home="$(as_root "getent passwd $user | cut -d: -f6")"
 apply='cd ~/src && GITHUB_ACTIONS=true ./install.sh --skip final-hook'
 
-tar -cf - --exclude=.jj . | lxc exec "$box" -- sudo -u "$user" sh -c "rm -rf $home/dotfiles $home/src; mkdir -p $home/src && tar -xf - -C $home/src"
+# Mac の tar が足す ._* を混ぜない。mise が、配る file と見なして衝突する
+COPYFILE_DISABLE=1 tar --no-xattrs -cf /tmp/src.tar --exclude=.git --exclude=.jj --exclude='*.local.toml' .
+push /tmp/src.tar
+as_root "chmod 644 /tmp/src.tar && sudo -u $user sh -c 'rm -rf $home/dotfiles $home/src; mkdir -p $home/src && tar -xf /tmp/src.tar -C $home/src'"
 
 echo "== 鍵が無ければ、sshd を変える前に止まる"
 as_root "mv $home/.ssh/authorized_keys $home/keys.bak"
@@ -24,10 +48,12 @@ echo "== 適用を 2 回"
 for n in 1 2; do as_user "$apply" >/tmp/server.log 2>&1 || { tail -40 /tmp/server.log; fail "$n 回目の適用"; }; done
 echo "ok   適用"
 
+# ufw は LC_ALL より LANGUAGE を優先し、日本語で答える
+ufw_status() { as_root 'LC_ALL=C LANGUAGE=C ufw status verbose' >/tmp/ufw.txt; }
 check() {
   as_root 'sshd -T' >/tmp/sshd.txt
   for want in 'passwordauthentication no' 'kbdinteractiveauthentication no' 'permitrootlogin no'; do grep -qx "$want" /tmp/sshd.txt || fail "sshd: $want"; done
-  as_root 'LC_ALL=C ufw status verbose' >/tmp/ufw.txt
+  ufw_status
   grep -q '^Status: active' /tmp/ufw.txt || fail "firewall が動いていない"
   grep -q 'deny (incoming)' /tmp/ufw.txt || fail "外からの接続を既定で断っていない"
   grep -qE '^22/tcp +ALLOW IN' /tmp/ufw.txt || { cat /tmp/ufw.txt; fail "22 が開いていない (回数の制限も付けない)"; }
@@ -69,6 +95,14 @@ as_root 'rm /etc/ssh/sshd_config.d/00-weak.conf'
 echo "ok   対照"
 
 echo "== 再起動の後"
-lxc restart "$box"; lxc exec "$box" -- cloud-init status --wait >/dev/null 2>&1 || true
-as_root 'systemctl is-system-running --wait' >/dev/null 2>&1 || true
+restart
+# multipass exec は、出力を直接 /dev/null に向けると止まらなくなる
+as_root 'cloud-init status --wait; systemctl is-system-running --wait' 2>&1 | cat >/dev/null || true
 check; echo "ok   再起動しても同じ"
+
+echo "== 役割を外す"
+as_user 'PATH="$HOME/.local/bin:$PATH" LC_ALL=C.UTF-8 mise bootstrap unapply server docker --yes' >/tmp/server.log 2>&1 || { tail -30 /tmp/server.log; fail "役割を外せない"; }
+if as_root "test -e $dropin"; then fail "sshd の設定が残った"; fi
+ufw_status
+grep -q '^Status: active' /tmp/ufw.txt || fail "役割を外すと firewall が止まる (docs/architecture.md と違う)"
+echo "ok   役割を外す"

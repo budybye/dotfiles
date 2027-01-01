@@ -34,7 +34,7 @@ MP_MEMORY := 8G
 MP_DISK := 42G
 MP_TIMEOUT := 43210
 
-.PHONY: help version init update apply check test doctor audit verify
+.PHONY: help version init update apply check test test-server doctor audit verify
 .PHONY: docker-build docker-slim-build docker-pull docker-slim-pull docker-run docker-ghcr-run up down exec logs
 .PHONY: vm-create vm-info vm-stop vm-start ssh
 .PHONY: age-keygen
@@ -79,6 +79,9 @@ check: ## Check dotfiles configuration
 test: ## Run dotfiles placement tests in a temporary HOME
 	./tests/dotfiles.sh
 	@echo "✓ Tests completed"
+
+test-server: ## Test the server role in a throwaway Multipass VM (KEEP=1 keeps the VM)
+	./tests/server-vm.sh
 
 doctor: ## Show each drift with its cause and fix (fails if any)
 	@./scripts/doctor.sh
