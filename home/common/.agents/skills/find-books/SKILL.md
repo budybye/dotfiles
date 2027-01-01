@@ -33,10 +33,10 @@ NDLサーチ（ndlsearch.ndl.go.jp）の書誌APIとNDLデジタルコレクシ�
 
 ### Step 1: NDLサーチで書誌検索
 
-検索スクリプトの使用:
+検索スクリプトの使用（`scripts/` は、この SKILL.md のあるディレクトリからの相対パス）:
 
 ```bash
-bash .agents/skills/find-books/scripts/search-ndl.sh 一握の砂 5
+bash scripts/search-ndl.sh 一握の砂 5
 ```
 
 直接SRU APIを使う場合:
@@ -50,14 +50,13 @@ ax "https://ndlsearch.ndl.go.jp/api/sru?operation=searchRetrieve&maximumRecords=
 
 1. クエリを `title="<キーワード>"` でSRU検索する
 2. `<numberOfRecords>` をヒット件数として出力
-3. 各 `<recordData>` から `<dc:title>`, `<dc:creator>`, `<dc:identifier>` を抽出
+3. 各 `<recordData>` から題名、著者、デジタルコレクションの ID を抽出
 4. `info:ndljp/pid/xxxxxxx` 形式のIDを出力
 5. 429エラーを検出して、混雑時にメッセージを返す
 
 ### Step 2: デジタルコレクションのアイテムを特定
 
-書誌レコードの `dc:identifier` に `info:ndljp/pid/xxxxxxx` の形式で
-デジタルコレクションIDが含まれることが多い。
+デジタル化された資料なら、検索結果に `ID: info:ndljp/pid/xxxxxxx` が出る。
 
 アイテムページのURLは以下の形式である。
 
@@ -171,7 +170,7 @@ markitdown 仕様書.pdf > 仕様書.md
 
 ## ツール
 
-- **検索**: `ax`（`scripts/search-ndl.sh`経由）
+- **検索**: `python3`（`scripts/search-ndl.sh`経由）
 - **全文抽出**: `python3`（`scripts/fetch-full-text.py`経由）
 - **PDF→Markdown**: `markitdown`
 - **大量クロール（任意）**: `katana`（標準では使わない）

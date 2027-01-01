@@ -19,6 +19,8 @@ query, maxrec = sys.argv[1], sys.argv[2]
 url = "https://ndlsearch.ndl.go.jp/api/sru?" + urllib.parse.urlencode({
     "operation": "searchRetrieve",
     "maximumRecords": maxrec,
+    # 既定の dc には、デジタルコレクションの ID が入らない
+    "recordSchema": "dcndl",
     # NDLサーチのCQLは dc.title= ではなく title= を使う
     "query": f'title="{query}"',
 })
@@ -37,18 +39,18 @@ if grep -q '<code>429</code>' <<<"$RESPONSE"; then
 fi
 
 echo "$RESPONSE" | python3 -c '
-import sys, re
+import html, sys, re
 d = sys.stdin.read()
 n = re.search(r"<numberOfRecords>(\d+)</numberOfRecords>", d)
 print(f"ヒット件数: {n.group(1) if n else 0}")
-# レコードは <recordData> 内の DC。タイトル・著者・識別子を順に対にする。
 records = re.findall(r"<recordData>(.*?)</recordData>", d, re.S)
 for i, rec in enumerate(records, 1):
-    title = re.search(r"<dc:title>(.*?)</dc:title>", rec, re.S)
+    rec = html.unescape(rec)  # recordData の中の XML は、文字列として入っている
+    title = re.search(r"<dcterms:title>(.*?)</dcterms:title>", rec, re.S)
     creator = re.search(r"<dc:creator>(.*?)</dc:creator>", rec, re.S)
-    ident = re.findall(r"<dc:identifier>(.*?)</dc:identifier>", rec, re.S)
-    ndl = next((x for x in ident if "ndljp" in x), ident[0] if ident else "")
-    print(f"{i}. {title.group(1).strip() if title else \"(no title)\"}")
+    pid = re.search(r"(?:info:ndljp|dl\.ndl\.go\.jp)/pid/(\d+)", rec)
+    name = title.group(1).strip() if title else "(no title)"
+    print(f"{i}. {name}")
     if creator: print(f"   著者: {creator.group(1).strip()}")
-    if ndl: print(f"   ID: {ndl.strip()}")
+    if pid: print(f"   ID: info:ndljp/pid/{pid.group(1)}")
 '
