@@ -268,12 +268,6 @@ shell = ["jj-starship"]
 style = "fg:dd bg:gray"
 format = "[$output]($style bold) "
 
-[custom.devcontainer]
-command = "echo dev"
-when = "test -n \"$REMOTE_CONTAINERS\""
-style = "fg:cyan"
-format = "[ $output]($style bold)"
-
 [gcloud]
 disabled = true
 

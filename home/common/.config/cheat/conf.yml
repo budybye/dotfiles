@@ -1,4 +1,3 @@
-editor: nvim
 colorize: true
 style: monokai
 formatter: terminal256

@@ -287,7 +287,6 @@ agents:
       - "tanstack-table"
       - "tanstack-form"
       - "tanstack-virtual"
-      - "tanstack-table"
     "saadeghi/daisyui":
       - "daisyui"
     "mengto/skills":

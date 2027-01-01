@@ -1,22 +1,6 @@
 {
   "format_on_save": "on",
   "file_types": {
-    "Shell Script": [
-      "dot_bashrc",
-      "dot_bash_profile",
-      "dot_profile",
-      "dot_aliases",
-      "dot_functions",
-      "dot_zlogin",
-      "dot_zlogout",
-      "*rc",
-      "*profile",
-      "*aliases",
-      "*zshenv",
-      "*zlogin",
-      "*zlogout",
-      "*sh.tmpl",
-    ],
-    "TOML": ["*.toml.tmpl"],
+    "Shell Script": ["*rc", "*profile", "*aliases", ".functions", "*zshenv", "*zlogin", "*zlogout"],
   },
 }
