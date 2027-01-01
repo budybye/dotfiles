@@ -15,7 +15,7 @@ description: 残りの作業と順番、終わりの条件
 
 - [x] 偽の秘密で fnox と Bitwarden を macOS で試す ([結果](docs/security.md#fnox-と-bitwarden-の試作2027-01-01))
 - [ ] 同じ試作を Linux と Windows で行う
-- [ ] `~/.env` の token を Bitwarden に登録し、使うコマンドを `fnox exec` に替える
+- [ ] 使うコマンドを `fnox exec` に替え、`~/.env` から token を消す ([手順](docs/security.md#env-の-token-を-bitwarden-から使う)。値は Bitwarden に移した)
 - [ ] SSH の鍵を Bitwarden の SSH agent に置けるか試す (`fnox files` では鍵が壊れる)
 - [ ] SSH の鍵とトークンを 1 つずつ替え、古いものを無効にする
 - [ ] `secrets/` と `mise run secrets:*` を外す

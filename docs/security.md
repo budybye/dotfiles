@@ -34,6 +34,46 @@ description: dotfiles セキュリティ — 脅威モデルとレビューチ�
 
 **原則:** `secrets/*.age` は passphrase 暗号、Mise direct-age は runtime env 専用。両者の passphrase/key は共用しない。
 
+### `~/.env` の token を Bitwarden から使う
+
+値は Bitwarden に移してある。`~/.env` の行は、次の手順を 1 件ずつ終えてから消す。`XRPL_SEED` と、秘密でない項目（接続先の host や port）は `~/.env` に残す。
+
+1. ロックを解除する。
+
+   ```sh
+   export BW_SESSION="$(bw unlock --raw)"
+   bw sync
+   ```
+
+2. `~/.config/fnox/config.toml` の `[secrets]` に、置き場所だけを書く。値は書かない。`項目名` だけならパスワード欄、`項目名/欄の名前` ならその欄を読む。
+
+   ```toml
+   CLOUDFLARE_API_KEY = { value = "項目名" }
+   CLOUDFLARE_API_TOKEN = { value = "項目名/欄の名前" }
+   ```
+
+3. 読めることを確かめ、オフライン用の控え（この Mac の鍵で暗号化したもの）を作る。値は表示されない。
+
+   ```sh
+   fnox check
+   fnox sync --provider cache --global
+   ```
+
+4. 使うコマンドにだけ渡す。
+
+   ```sh
+   fnox exec --only CARGO_REGISTRY_TOKEN -- cargo publish
+   fnox exec --only CLOUDFLARE_API_KEY -- omp # pi も同じ
+   fnox exec --only MISE_GITHUB_TOKEN -- make docker-build
+   ```
+
+5. 動いたら、`~/.env` からその行を消し、新しい端末で `env | cut -d= -f1` に名前が出ないことを見る。
+
+- 先に `~/.env` から消さない。omp と pi の Cloudflare の接続先は `CLOUDFLARE_API_KEY` を、Docker の build は `MISE_GITHUB_TOKEN` を読む
+- Bitwarden で値を替えたら、3 をもう一度行う。控えは古い値のまま残る
+- `~/.env` は平文で置いてあった。移し終えたら、token を発行し直して古いものを無効にする
+- `~/.config/fnox/` は repo に入れない。`age.txt` は控えを開く鍵
+
 ## 脅威モデル（要約）
 
 | 資産 | 脅威 | 緩和 |
