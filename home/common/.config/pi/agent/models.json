@@ -370,46 +370,6 @@
       "apiKey": "$CLOUDFLARE_API_KEY",
       "models": [
         {
-          "contextWindow": 922000,
-          "id": "aws-bedrock/global.openai.gpt-6.3-astra",
-          "input": [
-            "text",
-            "image"
-          ],
-          "maxTokens": 128000,
-          "name": "GPT-6.3 Astra (Global) · cloudflare-ai-gateway",
-          "reasoning": true,
-          "thinkingLevelMap": {
-            "high": "high",
-            "low": "low",
-            "max": "max",
-            "medium": "medium",
-            "minimal": null,
-            "off": null,
-            "xhigh": "xhigh"
-          }
-        },
-        {
-          "contextWindow": 922000,
-          "id": "aws-bedrock/global.openai.gpt-6.3-sol",
-          "input": [
-            "text",
-            "image"
-          ],
-          "maxTokens": 128000,
-          "name": "GPT-6.3 Sol (Global) · cloudflare-ai-gateway",
-          "reasoning": true,
-          "thinkingLevelMap": {
-            "high": "high",
-            "low": "low",
-            "max": "max",
-            "medium": "medium",
-            "minimal": null,
-            "off": null,
-            "xhigh": "xhigh"
-          }
-        },
-        {
           "contextWindow": 1048576,
           "cost": {
             "cacheRead": 0.15,

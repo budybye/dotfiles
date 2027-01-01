@@ -244,34 +244,6 @@
               "prompt_cache_key": false,
               "chat_completions": true
             }
-          },
-          {
-            "name": "aws-bedrock/global.openai.gpt-6.3-astra",
-            "display_name": "GPT-6.3 Astra (Global) · cloudflare-ai-gateway",
-            "max_tokens": 922000,
-            "max_output_tokens": 128000,
-            "reasoning_effort": "low",
-            "capabilities": {
-              "tools": true,
-              "images": true,
-              "parallel_tool_calls": false,
-              "prompt_cache_key": false,
-              "chat_completions": false
-            }
-          },
-          {
-            "name": "aws-bedrock/global.openai.gpt-6.3-sol",
-            "display_name": "GPT-6.3 Sol (Global) · cloudflare-ai-gateway",
-            "max_tokens": 922000,
-            "max_output_tokens": 128000,
-            "reasoning_effort": "low",
-            "capabilities": {
-              "tools": true,
-              "images": true,
-              "parallel_tool_calls": false,
-              "prompt_cache_key": false,
-              "chat_completions": false
-            }
           }
         ]
       }
