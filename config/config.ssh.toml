@@ -1,3 +1,7 @@
+# リンクを置く時に作ると 755 になる
+[bootstrap.directories."~/.ssh"]
+mode = "0700"
+
 [dotfile_groups.ssh]
 root = "home/ssh"
 exclude = [".DS_Store", "**/.DS_Store"] # Finder が作る

@@ -28,6 +28,12 @@ link() { # link <実体> <リンク>
 link "$here" "$HOME/dotfiles"
 link "$here/config" "$HOME/.config/mise"
 
+# 推測はしない。違うマシンに鍵の設定や画面を入れるより、足りないほうが直しやすい
+if [ -z "${MISE_ENV:-}" ] && [ ! -e "$here/config/miserc.local.toml" ]; then
+  roles="$(cd "$here/config" && printf '%s\n' config.*.toml | sed -E 's/^config\.(.*)\.toml$/\1/' | grep -vxE 'linux|macos|windows|local' | paste -sd' ' -)"
+  echo "役割が選ばれていないので、CLI だけを入れる。足すときは MISE_ENV=<役割,役割> make init (役割: $roles)" >&2
+fi
+
 # リンク先が group 書き込み可だと、ssh が設定を拒否することがある
 if [ -f "$here/home/ssh/.ssh/config" ]; then
   chmod go-w "$here/home/ssh/.ssh/config"

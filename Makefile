@@ -34,7 +34,7 @@ MP_MEMORY := 8G
 MP_DISK := 42G
 MP_TIMEOUT := 43210
 
-.PHONY: help version init update apply check test test-server doctor audit verify
+.PHONY: help version init update apply check diff test test-server doctor audit verify
 .PHONY: docker-build docker-slim-build docker-pull docker-slim-pull docker-run docker-ghcr-run up down exec logs
 .PHONY: vm-create vm-info vm-stop vm-start ssh
 .PHONY: age-keygen
@@ -75,6 +75,10 @@ check: ## Check dotfiles configuration
 	@echo "Checking dotfiles configuration..."
 	cd "$$HOME" && LC_ALL=C.UTF-8 mise dot status
 	@echo "✓ Configuration check completed"
+
+diff: ## Show what apply would change (files, packages and OS settings)
+	cd "$$HOME" && LC_ALL=C.UTF-8 mise dot diff
+	cd "$$HOME" && LC_ALL=C.UTF-8 mise bootstrap plan | grep -v '^unchanged'
 
 test: ## Run dotfiles placement tests in a temporary HOME
 	./tests/dotfiles.sh

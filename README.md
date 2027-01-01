@@ -27,6 +27,7 @@ make init
 
 ```sh
 make update   # main の最新を取り込んで適用する
+make diff     # 適用すると変わるものを見る
 make apply    # 手元の変更を適用する
 make doctor   # ずれの原因と直し方を出す
 make test     # 一時 HOME に配置して確かめる
