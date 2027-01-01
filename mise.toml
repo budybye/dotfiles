@@ -1,5 +1,5 @@
 # make docker-* の token は、Makefile が ~/.env の MISE_GITHUB_TOKEN から渡す。~/.env は
-# グローバルの env_file = '.env'（mise/conf.d/settings.toml）が読むので、ここに [env] は不要。
+# グローバルの env_file = '.env'（config/conf.d/settings.toml）が読むので、ここに [env] は不要。
 # [env]
 # _.file = '.env'
 
@@ -18,9 +18,14 @@ description = "mise の版、base image の digest、sheldon の plugin が固�
 file = "lint/config"
 
 [tasks."lint:shell"]
-description = "追跡している shell script（zsh は除く）"
+description = "追跡している shell script。zsh は構文だけ"
 file = "lint/shell"
 tools = {shellcheck = "0.12.0"}
+
+[tasks."lint:pi"]
+description = "pi の、秘密を伏せる拡張の test"
+run = "bun test ./home/common/.config/pi/agent/extensions/secrets"
+tools = {bun = "1.5.0"}
 
 [tasks."lint:workflows"]
 description = "workflow と Dockerfile"

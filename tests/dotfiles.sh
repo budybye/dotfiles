@@ -47,12 +47,7 @@ echo "== 1. MISE_ENV なし（最小構成）"
 min_home="$tmp_root/min"
 run_apply "$min_home"
 
-env -u MISE_ENV \
-  HOME="$min_home" \
-  XDG_CONFIG_HOME="$min_home/.config" \
-  XDG_STATE_HOME="$min_home/.local/state" \
-  MISE_CONFIG_DIR="$min_home/.config/mise" \
-  mise dot status --missing || fail "最小構成でずれがある"
+apply "$min_home" "" dot status --missing || fail "最小構成でずれがある"
 
 broken="$(find "$min_home" -maxdepth 6 -type l ! -exec test -e {} \; -print)"
 if [ -n "$broken" ]; then
@@ -69,13 +64,7 @@ echo "== 2. MISE_ENV=ssh（実ファイルは npmrc と authorized_keys だけ�
 ssh_home="$tmp_root/ssh"
 run_apply "$ssh_home" "ssh"
 
-env -u MISE_ENV \
-  HOME="$ssh_home" \
-  XDG_CONFIG_HOME="$ssh_home/.config" \
-  XDG_STATE_HOME="$ssh_home/.local/state" \
-  MISE_CONFIG_DIR="$ssh_home/.config/mise" \
-  MISE_ENV="ssh" \
-  mise dot status --missing || fail "ssh 構成でずれがある"
+apply "$ssh_home" ssh dot status --missing || fail "ssh 構成でずれがある"
 
 broken_ssh="$(find "$ssh_home" -maxdepth 6 -type l ! -exec test -e {} \; -print)"
 if [ -n "$broken_ssh" ]; then

@@ -14,7 +14,7 @@ uses="$(cat .github/workflows/*.yaml | grep -c 'uses: jdx/mise-action@' || true)
 refs="$(cat .github/workflows/*.yaml | grep -cF 'version: ${{ steps.mise.outputs.version }}' || true)"
 [ "$uses" -gt 0 ] && [ "$uses" = "$refs" ] || fail "mise-action は $uses か所、min_version を読むのは $refs か所"
 
-if grep -nB1 -E '^version = "latest"' config/mise.lock; then fail "mise.lock に版の決まっていない tool がある"; fi
+if grep -nB1 -E '^version = "latest"' config/mise.lock config/mise.gui.lock; then fail "lock に版の決まっていない tool がある"; fi
 
 digest='@sha256:[0-9a-f]{64}$'
 for f in .devcontainer/Dockerfile .devcontainer/slim.Dockerfile; do
@@ -22,6 +22,12 @@ for f in .devcontainer/Dockerfile .devcontainer/slim.Dockerfile; do
 done
 [ "$(cat .devcontainer/{,slim.}Dockerfile | grep '^ARG BASE_IMAGE=' | sort -u | wc -l)" -eq 1 ] || fail "2 つの Dockerfile の base image が違う"
 grep -qE "^debian:trixie-slim$digest" .devcontainer/debian-image || fail ".devcontainer/debian-image に digest がない"
+
+# cloud-init は file を読めないので、鍵を書き写している。替えた時の直し忘れを見つける
+key="$(cut -d' ' -f1,2 home/ssh/.ssh/id_ed25519.pub)"
+for f in cloud-init/{lxd.yaml,multipass.yaml,template.cfg,user-data}; do
+  grep -qF "$key" "$f" || fail "$f の SSH の公開鍵が home/ssh/.ssh/id_ed25519.pub と違う"
+done
 
 # 外から取る plugin は、対話シェルの中で動く。rev が無いと、作者の最新版が確認なしに入る
 loose="$(awk '
@@ -32,4 +38,4 @@ loose="$(awk '
   END { done_() }
 ' home/common/.config/sheldon/plugins.toml)"
 [ -z "$loose" ] || fail "sheldon の plugin に rev がない: $loose"
-echo "ok mise の版、base image の digest、sheldon の plugin"
+echo "ok mise の版、base image の digest、SSH の公開鍵、sheldon の plugin"

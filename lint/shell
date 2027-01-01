@@ -1,16 +1,19 @@
 #!/usr/bin/env bash
-# 追跡している shell script を shellcheck で調べる（zsh と .tmpl は除く）
+# 追跡している shell script を shellcheck で調べる。zsh は shellcheck が対応していないので、構文だけを見る
 set -euo pipefail
 cd "$(dirname "$0")/.."
-files=()
+files=(home/common/.{profile,bash_profile,bashrc,aliases}) # shebang が無い
 while IFS= read -r -d '' f; do
-  case "$f" in *.tmpl | *.age) continue ;; esac
+  case "$f" in *.age) continue ;; esac
   if [ ! -f "$f" ] || [ -L "$f" ]; then continue; fi
   first=""
   IFS= read -r first <"$f" 2>/dev/null || true
   if [[ "$first" =~ ^#!.*[/\ ](ba|da)?sh($|\ ) ]]; then files+=("$f"); fi
 done < <(git ls-files -z)
 # 一覧を作る処理が壊れて、何も調べずに成功するのを防ぐ
-if [ "${#files[@]}" -lt 10 ]; then echo "調べる script が ${#files[@]} 件しか見つからない" >&2; exit 1; fi
-shellcheck --severity=warning "${files[@]}"
-echo "ok ${#files[@]} 件の shell script"
+if [ "${#files[@]}" -lt 14 ]; then echo "調べる script が ${#files[@]} 件しか見つからない" >&2; exit 1; fi
+shellcheck --severity=warning --shell=bash "${files[@]:0:4}"
+shellcheck --severity=warning "${files[@]:4}"
+zsh_files=(home/common/.zshenv home/common/.config/zsh/.{zshrc,zprofile,zlogin,zlogout,functions})
+for f in "${zsh_files[@]}"; do zsh -n "$f"; done
+echo "ok ${#files[@]} 件の shell script、${#zsh_files[@]} 件の zsh"

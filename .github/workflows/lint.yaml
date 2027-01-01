@@ -42,9 +42,11 @@ jobs:
           install: false
       - run: mise run lint:config
       - run: mise run lint:workflows
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq --no-install-recommends zsh
       - run: mise run lint:shell
+      - run: mise run lint:pi
+      - run: bash tests/dotfiles.sh
       - name: cloud-init
         run: |
-          sudo apt-get update -qq
           sudo apt-get install -y -qq --no-install-recommends cloud-init netplan.io
           mise run lint:cloud-init
