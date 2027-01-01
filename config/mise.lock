@@ -2510,26 +2510,27 @@ url_api = "https://api.github.com/repos/FiloSottile/age/releases/assets/81776528
 provenance = "github-attestations"
 
 [[tools.agy]]
-version = "1.6.4"
+version = "1.6.5"
 backend = "aqua:google-antigravity/antigravity-cli"
 specifiers = ["latest"]
 
 [tools.agy."platforms.linux-arm64"]
-checksum = "sha256:eeade1b2b4f13bb950c1eceea202ba3ed3476ddc09a356ee442c711293361564"
+checksum = "sha256:d6e8f61839a3a4a6fa9e81c2c2621dca02949173f1fa6bc5676f89b8b65abd77"
 checksum_source = "mise-versions"
-url = "https://github.com/google-antigravity/antigravity-cli/releases/download/1.6.4/agy_cli_linux_arm64.tar.gz"
-url_api = "https://api.github.com/repos/google-antigravity/antigravity-cli/releases/assets/932308968"
+url = "https://github.com/google-antigravity/antigravity-cli/releases/download/1.6.5/agy_cli_linux_arm64.tar.gz"
+url_api = "https://api.github.com/repos/google-antigravity/antigravity-cli/releases/assets/962508772"
 
 [tools.agy."platforms.linux-x64"]
-checksum = "sha256:67034c90fbd89a50bf474a1031c2aef8a4af9233ee9bab085a103636cd417ff0"
+checksum = "sha256:308f1921e3148e6bd0a3414c033b2e131eca530016c633bb3a0283c7c2d5130b"
 checksum_source = "mise-versions"
-url = "https://github.com/google-antigravity/antigravity-cli/releases/download/1.6.4/agy_cli_linux_x64.tar.gz"
-url_api = "https://api.github.com/repos/google-antigravity/antigravity-cli/releases/assets/932308958"
+url = "https://github.com/google-antigravity/antigravity-cli/releases/download/1.6.5/agy_cli_linux_x64.tar.gz"
+url_api = "https://api.github.com/repos/google-antigravity/antigravity-cli/releases/assets/962508788"
 
 [tools.agy."platforms.macos-arm64"]
-checksum = "sha256:3efb2d78bd8f0d22fa8114b04c915b242511fe7c857ebba16ab70a7126fa5ad8"
-url = "https://github.com/google-antigravity/antigravity-cli/releases/download/1.6.4/agy_cli_mac_arm64.tar.gz"
-url_api = "https://api.github.com/repos/google-antigravity/antigravity-cli/releases/assets/932308962"
+checksum = "sha256:f90ba4354af22903ceb09fa1ff134eda3ec96613510a7fdd65391550d71c531e"
+checksum_source = "mise-versions"
+url = "https://github.com/google-antigravity/antigravity-cli/releases/download/1.6.5/agy_cli_mac_arm64.tar.gz"
+url_api = "https://api.github.com/repos/google-antigravity/antigravity-cli/releases/assets/962508790"
 
 [[tools.arbitre]]
 version = "3.2.0"
@@ -3668,25 +3669,25 @@ url = "https://github.com/sharkdp/fd/releases/download/v10.5.2/fd-v10.5.2-aarch6
 url_api = "https://api.github.com/repos/sharkdp/fd/releases/assets/719971048"
 
 [[tools.fnox]]
-version = "1.55.0"
+version = "1.56.0"
 backend = "packslip:github.com/jdx/fnox"
 specifiers = ["latest"]
 
 [tools.fnox."platforms.linux-arm64"]
-checksum = "sha256:8ce78051ad9db431afaa07b941005872dab084a0c82b3a1f4e52aad87f7dc020"
-url = "https://github.com/jdx/fnox/releases/download/v1.55.0/fnox-aarch64-unknown-linux-gnu.tar.gz"
+checksum = "sha256:db1042124878b6cf2c896645f39663e6aa7f20c5438b0f175217af8077b55d5c"
+url = "https://github.com/jdx/fnox/releases/download/v1.56.0/fnox-aarch64-unknown-linux-gnu.tar.gz"
 signer = "sigstore-oidc:https://github.com/jdx/fnox/.github/workflows/release.yml"
 repository_ids = { repository = "1078762196" }
 
 [tools.fnox."platforms.linux-x64"]
-checksum = "sha256:f5509433c00514fc4e44f31b186acc0814d11eb2147067f4977cf890a5950f44"
-url = "https://github.com/jdx/fnox/releases/download/v1.55.0/fnox-x86_64-unknown-linux-gnu.tar.gz"
+checksum = "sha256:856e1833cc920e60260e4e7e6adf23a9f81819476902184b2e6dc7783c0c7e8e"
+url = "https://github.com/jdx/fnox/releases/download/v1.56.0/fnox-x86_64-unknown-linux-gnu.tar.gz"
 signer = "sigstore-oidc:https://github.com/jdx/fnox/.github/workflows/release.yml"
 repository_ids = { repository = "1078762196" }
 
 [tools.fnox."platforms.macos-arm64"]
-checksum = "sha256:4e2f81e4db5cafb2d1eaca95fea891e94e90bc0991a5383230f3e698a2b6a6b4"
-url = "https://github.com/jdx/fnox/releases/download/v1.55.0/fnox-aarch64-apple-darwin.tar.gz"
+checksum = "sha256:b218b0352bc66e1610ee745216215babe63cfb2b68d87f9936ecd316415e391b"
+url = "https://github.com/jdx/fnox/releases/download/v1.56.0/fnox-aarch64-apple-darwin.tar.gz"
 signer = "sigstore-oidc:https://github.com/jdx/fnox/.github/workflows/release.yml"
 repository_ids = { repository = "1078762196" }
 
@@ -3804,27 +3805,27 @@ url = "https://github.com/git-lfs/git-lfs/releases/download/v3.8.1/git-lfs-darwi
 url_api = "https://api.github.com/repos/git-lfs/git-lfs/releases/assets/666388058"
 
 [[tools."github:DecapodLabs/decapod"]]
-version = "0.204.1"
+version = "0.206.2"
 backend = "github:DecapodLabs/decapod"
 specifiers = ["latest"]
 
 [tools."github:DecapodLabs/decapod"."platforms.linux-arm64"]
-checksum = "sha256:c9ee06f36a5770ac17ba337449332850d126406de9a52da8f0c7ea8421323185"
+checksum = "sha256:7f86dc4ca04fd208bd3e5560d2cd6e67b5fca7b8e51abef5122909400abb71b9"
 checksum_source = "mise-versions"
-url = "https://github.com/DecapodLabs/decapod/releases/download/v0.204.1/decapod-aarch64-unknown-linux-gnu.tar.xz"
-url_api = "https://api.github.com/repos/DecapodLabs/decapod/releases/assets/949729509"
+url = "https://github.com/DecapodLabs/decapod/releases/download/v0.206.2/decapod-aarch64-unknown-linux-gnu.tar.xz"
+url_api = "https://api.github.com/repos/DecapodLabs/decapod/releases/assets/962382939"
 
 [tools."github:DecapodLabs/decapod"."platforms.linux-x64"]
-checksum = "sha256:109cbb7c627d5aa5e7a87079d9d99633e3dbd56183614c5975a5487bcf0e1fbc"
+checksum = "sha256:44aae8d8a3ee0e8b8e73d65c31e42156b0ae9486794e69d7164699f4028fc338"
 checksum_source = "mise-versions"
-url = "https://github.com/DecapodLabs/decapod/releases/download/v0.204.1/decapod-x86_64-unknown-linux-gnu.tar.xz"
-url_api = "https://api.github.com/repos/DecapodLabs/decapod/releases/assets/949729570"
+url = "https://github.com/DecapodLabs/decapod/releases/download/v0.206.2/decapod-x86_64-unknown-linux-gnu.tar.xz"
+url_api = "https://api.github.com/repos/DecapodLabs/decapod/releases/assets/962383018"
 
 [tools."github:DecapodLabs/decapod"."platforms.macos-arm64"]
-checksum = "sha256:6c930f89f68f9c39398bdbbfa676c59efc3a60c4b4b8912bf1a9e837f7cf9032"
+checksum = "sha256:87e2549f44745032bf372ff4fe88688618c4c7c653a8784ee195aa46045d2413"
 checksum_source = "mise-versions"
-url = "https://github.com/DecapodLabs/decapod/releases/download/v0.204.1/decapod-aarch64-apple-darwin.tar.xz"
-url_api = "https://api.github.com/repos/DecapodLabs/decapod/releases/assets/949729524"
+url = "https://github.com/DecapodLabs/decapod/releases/download/v0.206.2/decapod-aarch64-apple-darwin.tar.xz"
+url_api = "https://api.github.com/repos/DecapodLabs/decapod/releases/assets/962382942"
 
 [[tools."github:JohnnyMorganz/luau-lsp"]]
 version = "1.71.0"
@@ -4027,27 +4028,27 @@ url = "https://github.com/iOfficeAI/OfficeCLI/releases/download/v1.0.167/officec
 url_api = "https://api.github.com/repos/iOfficeAI/OfficeCLI/releases/assets/945441063"
 
 [[tools."github:keploy/keploy"]]
-version = "3.8.9"
+version = "3.8.11"
 backend = "github:keploy/keploy"
 specifiers = ["latest"]
 
 [tools."github:keploy/keploy"."platforms.linux-arm64"]
-checksum = "sha256:316aae39501a6c428a2125ffd62bd18ee5f75b5db08632acb9132a950038ad69"
+checksum = "sha256:7f5ab85747064798fc3776bfb2fe437e5711cdeb38277530874f042fa718090b"
 checksum_source = "mise-versions"
-url = "https://github.com/keploy/keploy/releases/download/v3.8.9/keploy_linux_arm64.tar.gz"
-url_api = "https://api.github.com/repos/keploy/keploy/releases/assets/926450774"
+url = "https://github.com/keploy/keploy/releases/download/v3.8.11/keploy_linux_arm64.tar.gz"
+url_api = "https://api.github.com/repos/keploy/keploy/releases/assets/958522843"
 
 [tools."github:keploy/keploy"."platforms.linux-x64"]
-checksum = "sha256:564130c66a44f3ed84481f6632943d995f661cb45f7944f8199f5d9ceb018798"
+checksum = "sha256:0a29c3ed420feaf5652f1a698616c2f50df6a93ba0b93af63ae9fd8b4dd41bed"
 checksum_source = "mise-versions"
-url = "https://github.com/keploy/keploy/releases/download/v3.8.9/keploy_linux_amd64.tar.gz"
-url_api = "https://api.github.com/repos/keploy/keploy/releases/assets/926450775"
+url = "https://github.com/keploy/keploy/releases/download/v3.8.11/keploy_linux_amd64.tar.gz"
+url_api = "https://api.github.com/repos/keploy/keploy/releases/assets/958522840"
 
 [tools."github:keploy/keploy"."platforms.macos-arm64"]
-checksum = "sha256:c4df10bf493da5fd2b606a49208166c487fa3d79f300fad199fe66376241fdb8"
+checksum = "sha256:af0fe80f4b1acbdc811e36091b5281741ab8d2cb8c5cd2415bf8af49193bb906"
 checksum_source = "mise-versions"
-url = "https://github.com/keploy/keploy/releases/download/v3.8.9/keploy_darwin_arm64.tar.gz"
-url_api = "https://api.github.com/repos/keploy/keploy/releases/assets/926450776"
+url = "https://github.com/keploy/keploy/releases/download/v3.8.11/keploy_darwin_arm64.tar.gz"
+url_api = "https://api.github.com/repos/keploy/keploy/releases/assets/958522841"
 
 [[tools."github:koki-develop/clive"]]
 version = "0.12.18"
@@ -4072,26 +4073,27 @@ url = "https://github.com/koki-develop/clive/releases/download/v0.12.18/clive_Da
 url_api = "https://api.github.com/repos/koki-develop/clive/releases/assets/808135856"
 
 [[tools."github:librespeed/speedtest-cli"]]
-version = "1.0.15"
+version = "1.0.16"
 backend = "github:librespeed/speedtest-cli"
 specifiers = ["latest"]
 
 [tools."github:librespeed/speedtest-cli"."platforms.linux-arm64"]
-checksum = "sha256:ebba182d9bc9cda28f2e1c3be829d71acd2440d4794b7aa7998ce4e40e8a2f0f"
+checksum = "sha256:d7b1880178f7ae35ce81243187509f347872c1a8b6275d87d7ee27c765bba597"
 checksum_source = "mise-versions"
-url = "https://github.com/librespeed/speedtest-cli/releases/download/v1.0.15/librespeed-cli_1.0.15_linux_arm64.tar.gz"
-url_api = "https://api.github.com/repos/librespeed/speedtest-cli/releases/assets/757609021"
+url = "https://github.com/librespeed/speedtest-cli/releases/download/v1.0.16/librespeed-cli_1.0.16_linux_arm64.tar.gz"
+url_api = "https://api.github.com/repos/librespeed/speedtest-cli/releases/assets/962348491"
 
 [tools."github:librespeed/speedtest-cli"."platforms.linux-x64"]
-checksum = "sha256:78c94e6e9cdd69bc4c3fb393ef12a132363a0e9b3f725c5cfd193de5b66e11de"
+checksum = "sha256:7a2560c73d5febbf321249f5a13e00932ef326b6c08cee93ed5205da171a9983"
 checksum_source = "mise-versions"
-url = "https://github.com/librespeed/speedtest-cli/releases/download/v1.0.15/librespeed-cli_1.0.15_linux_amd64.tar.gz"
-url_api = "https://api.github.com/repos/librespeed/speedtest-cli/releases/assets/757608809"
+url = "https://github.com/librespeed/speedtest-cli/releases/download/v1.0.16/librespeed-cli_1.0.16_linux_amd64.tar.gz"
+url_api = "https://api.github.com/repos/librespeed/speedtest-cli/releases/assets/962348443"
 
 [tools."github:librespeed/speedtest-cli"."platforms.macos-arm64"]
-checksum = "sha256:485418766f0f6e3b617323c2025069cb34ed596eeca5ad8f57105880c6d031a1"
-url = "https://github.com/librespeed/speedtest-cli/releases/download/v1.0.15/librespeed-cli_1.0.15_darwin_arm64.tar.gz"
-url_api = "https://api.github.com/repos/librespeed/speedtest-cli/releases/assets/757609011"
+checksum = "sha256:119e0e77508b6a7f770874049c5fac6baa8e4cda1d896f80137fcd4022fa43f8"
+checksum_source = "mise-versions"
+url = "https://github.com/librespeed/speedtest-cli/releases/download/v1.0.16/librespeed-cli_1.0.16_darwin_arm64.tar.gz"
+url_api = "https://api.github.com/repos/librespeed/speedtest-cli/releases/assets/962349330"
 
 [[tools."github:marp-team/marp-cli"]]
 version = "4.5.1"
@@ -4625,26 +4627,26 @@ backend = "go:github.com/cheat/cheat/cmd/cheat"
 specifiers = ["latest"]
 
 [[tools.hadolint]]
-version = "2.17.0"
+version = "2.18.0"
 backend = "aqua:hadolint/hadolint"
 specifiers = ["latest"]
 
 [tools.hadolint."platforms.linux-arm64"]
-checksum = "sha256:10253e832d05a2a0abeae267260d2b046517b7e6249340f55672b6eb300f6ecf"
-url = "https://github.com/hadolint/hadolint/releases/download/v2.17.0/hadolint-linux-arm64"
-url_api = "https://api.github.com/repos/hadolint/hadolint/releases/assets/901831760"
+checksum = "sha256:61f3c19cecbc4f68966210e2af62add08648b7d321ef60e92f3710b8834cce3f"
+url = "https://github.com/hadolint/hadolint/releases/download/v2.18.0/hadolint-linux-arm64"
+url_api = "https://api.github.com/repos/hadolint/hadolint/releases/assets/955624820"
 provenance = "github-attestations"
 
 [tools.hadolint."platforms.linux-x64"]
-checksum = "sha256:f6b18723466c74b16396a3d9a7018a7822592978a7246ddb6f4e2de1357706b3"
-url = "https://github.com/hadolint/hadolint/releases/download/v2.17.0/hadolint-linux-x86_64"
-url_api = "https://api.github.com/repos/hadolint/hadolint/releases/assets/901831763"
+checksum = "sha256:5b4c1223c8490760ac79cc6993233a265c6f939ebd76c6abe86b4780b4753c68"
+url = "https://github.com/hadolint/hadolint/releases/download/v2.18.0/hadolint-linux-x86_64"
+url_api = "https://api.github.com/repos/hadolint/hadolint/releases/assets/955624819"
 provenance = "github-attestations"
 
 [tools.hadolint."platforms.macos-arm64"]
-checksum = "sha256:bb33421eb8104943f62039656aeb8396a2fbc129a3f83f658217c54ca10c04f2"
-url = "https://github.com/hadolint/hadolint/releases/download/v2.17.0/hadolint-macos-arm64"
-url_api = "https://api.github.com/repos/hadolint/hadolint/releases/assets/901831756"
+checksum = "sha256:0b79ded0a6621e0b5d2b03c793dfc7e3112ec6ec56e63505aa9ad16a5eb38bb1"
+url = "https://github.com/hadolint/hadolint/releases/download/v2.18.0/hadolint-macos-arm64"
+url_api = "https://api.github.com/repos/hadolint/hadolint/releases/assets/955624824"
 provenance = "github-attestations"
 
 [[tools.has]]
@@ -5281,25 +5283,25 @@ conda_deps = [
 ]
 
 [[tools.mr-boxington]]
-version = "2.6.0"
+version = "2.6.1"
 backend = "packslip:github.com/jdx/mr-boxington"
 specifiers = ["latest"]
 
 [tools.mr-boxington."platforms.linux-arm64"]
-checksum = "sha256:fce628addd6094518a4df954122e7021b012d586e8067135a8eb5b2ed7912ab2"
-url = "https://github.com/jdx/mr-boxington/releases/download/v2.6.0/mbx-aarch64-unknown-linux-gnu.tar.gz"
+checksum = "sha256:044565c996bbb546239feb792f567256609b9acb26fc2fa5d98a253173eb1cfb"
+url = "https://github.com/jdx/mr-boxington/releases/download/v2.6.1/mbx-aarch64-unknown-linux-gnu.tar.gz"
 signer = "sigstore-oidc:https://github.com/jdx/mr-boxington/.github/workflows/release.yml"
 repository_ids = { repository = "1340721957" }
 
 [tools.mr-boxington."platforms.linux-x64"]
-checksum = "sha256:336bad294f3fbaf1e2a394539622a56cd20674e15048f32287129bdda6206305"
-url = "https://github.com/jdx/mr-boxington/releases/download/v2.6.0/mbx-x86_64-unknown-linux-gnu.tar.gz"
+checksum = "sha256:312a9c80a47797055e9f6ceea6cc714dc4e649a0ff835ca004abac51fe2fe53b"
+url = "https://github.com/jdx/mr-boxington/releases/download/v2.6.1/mbx-x86_64-unknown-linux-gnu.tar.gz"
 signer = "sigstore-oidc:https://github.com/jdx/mr-boxington/.github/workflows/release.yml"
 repository_ids = { repository = "1340721957" }
 
 [tools.mr-boxington."platforms.macos-arm64"]
-checksum = "sha256:d847e58dfbe6c5948a5b5595c937d7660aed541d1da28b623a76b2db1e8f40cd"
-url = "https://github.com/jdx/mr-boxington/releases/download/v2.6.0/mbx-aarch64-apple-darwin.tar.gz"
+checksum = "sha256:140a26857ca580c6dc8623a7112db23b9378dc4741913abeda9260bf45e9bb19"
+url = "https://github.com/jdx/mr-boxington/releases/download/v2.6.1/mbx-aarch64-apple-darwin.tar.gz"
 signer = "sigstore-oidc:https://github.com/jdx/mr-boxington/.github/workflows/release.yml"
 repository_ids = { repository = "1340721957" }
 
@@ -5356,8 +5358,8 @@ backend = "npm:@bitwarden/cli"
 specifiers = ["latest"]
 
 [[tools."npm:@fission-ai/openspec"]]
-version = "2.4.2"
-aube = { path = "locks/npm-fission-ai-openspec/2.4.2", digest = "sha256:e635c497e0a71430795c0e4ba5314d4640d80895e2dd4af4aed4b632e9bfa46a" }
+version = "2.5.0"
+aube = { path = "locks/npm-fission-ai-openspec/2.5.0", digest = "sha256:ff7955ef0fafa232bfca51a42c961d2873441491a7b4d296e53df0a06a360be9" }
 backend = "npm:@fission-ai/openspec"
 specifiers = ["latest"]
 
@@ -5398,8 +5400,8 @@ backend = "npm:ccxt-cli"
 specifiers = ["latest"]
 
 [[tools."npm:codeburn"]]
-version = "0.9.29"
-aube = { path = "locks/npm-codeburn/0.9.29", digest = "sha256:b1395e103988b699433bc4080468ceca9fdef7a66122066e6b006aae54ff96cb" }
+version = "0.10.1"
+aube = { path = "locks/npm-codeburn/0.10.1", digest = "sha256:392a64f23bff0111d705e99eb9455b46799744ed49d3b0203868882f8a11e4d0" }
 backend = "npm:codeburn"
 specifiers = ["latest"]
 
@@ -5638,10 +5640,10 @@ url = "https://github.com/pypa/pipx/releases/download/1.22.0/pipx.pyz"
 url_api = "https://api.github.com/repos/pypa/pipx/releases/assets/906592225"
 
 [[tools."pipx:graphifyy"]]
-version = "0.9.134"
+version = "0.9.137"
 backend = "pipx:graphifyy"
 specifiers = ["latest"]
-uv = { path = "locks/pipx-graphifyy/0.9.134~a3ac51e6", digest = "sha256:2e5cc6aea7e6e0d7544ca97731106eff84af275ee2dc02dc959201aafd767550" }
+uv = { path = "locks/pipx-graphifyy/0.9.137~a3ac51e6", digest = "sha256:313811a6ea4e2b63c93b953d662101f96242c405c2247f266e388c0ee7a2a983" }
 
 [tools."pipx:graphifyy".options]
 python = "3.14"
@@ -6151,25 +6153,25 @@ url = "https://github.com/houseabsolute/ubi/releases/download/v0.14.0/ubi-macOS-
 url_api = "https://api.github.com/repos/houseabsolute/ubi/releases/assets/871094822"
 
 [[tools.usage]]
-version = "7.7.0"
+version = "7.8.0"
 backend = "packslip:github.com/jdx/usage"
 specifiers = ["latest"]
 
 [tools.usage."platforms.linux-arm64"]
-checksum = "sha256:93f0e6ada569430a11e9a5a9be812968dc3ee78f00c41a2d0e8a6ae39a2b82b7"
-url = "https://github.com/jdx/usage/releases/download/v7.7.0/usage-aarch64-unknown-linux-gnu.tar.gz"
+checksum = "sha256:859abde809565d648568b1f5157886e7c79e41e547fb428771bfdb0548ef1d72"
+url = "https://github.com/jdx/usage/releases/download/v7.8.0/usage-aarch64-unknown-linux-gnu.tar.gz"
 signer = "sigstore-oidc:https://github.com/jdx/usage/.github/workflows/publish-cli.yml"
 repository_ids = { repository = "677629099" }
 
 [tools.usage."platforms.linux-x64"]
-checksum = "sha256:0f07db353ff24d79c76826f12ab6e9e46cb87fc38788de7d3f005dd68acfe2af"
-url = "https://github.com/jdx/usage/releases/download/v7.7.0/usage-x86_64-unknown-linux-gnu.tar.gz"
+checksum = "sha256:97b075ec81689095b98e5235d4514bba7537df8bcb0977fbe1a9c3aa42877b51"
+url = "https://github.com/jdx/usage/releases/download/v7.8.0/usage-x86_64-unknown-linux-gnu.tar.gz"
 signer = "sigstore-oidc:https://github.com/jdx/usage/.github/workflows/publish-cli.yml"
 repository_ids = { repository = "677629099" }
 
 [tools.usage."platforms.macos-arm64"]
-checksum = "sha256:b18e2716adeae3a2ce0422fef00b5acc304ef1d963f0239548c83bce55e25147"
-url = "https://github.com/jdx/usage/releases/download/v7.7.0/usage-universal-apple-darwin.tar.gz"
+checksum = "sha256:a466b6ee8c69b23f15b1dfba0dbe83259cd47ef1d99671d2fcf45036a6d895f6"
+url = "https://github.com/jdx/usage/releases/download/v7.8.0/usage-universal-apple-darwin.tar.gz"
 signer = "sigstore-oidc:https://github.com/jdx/usage/.github/workflows/publish-cli.yml"
 repository_ids = { repository = "677629099" }
 
