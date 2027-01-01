@@ -2648,26 +2648,26 @@ url = "https://github.com/sharkdp/bat/releases/download/v0.27.0/bat-v0.27.0-aarc
 url_api = "https://api.github.com/repos/sharkdp/bat/releases/assets/803663887"
 
 [[tools.blood]]
-version = "0.0.25"
+version = "0.0.26"
 backend = "github:anomalyco/blood"
 specifiers = ["latest"]
 
 [tools.blood."platforms.linux-arm64"]
-checksum = "sha256:68a0dd09f4386ee8a39c4120857e015fc94afa1830ca98341bb7a0fb294b2249"
-url = "https://github.com/anomalyco/blood/releases/download/v0.0.25/blood-0.0.25-linux-arm64.tar.gz"
-url_api = "https://api.github.com/repos/anomalyco/blood/releases/assets/950785635"
+checksum = "sha256:5dfb7513c951b806aa32caf6c2bfedefd07e509571634624f5f27062ad219870"
+url = "https://github.com/anomalyco/blood/releases/download/v0.0.26/blood-0.0.26-linux-arm64.tar.gz"
+url_api = "https://api.github.com/repos/anomalyco/blood/releases/assets/960371954"
 provenance = "github-attestations"
 
 [tools.blood."platforms.linux-x64"]
-checksum = "sha256:0c5e90877eda2a174500dbe02f37b35b0c5e771a7e60919b3eb42cb517fd7e84"
-url = "https://github.com/anomalyco/blood/releases/download/v0.0.25/blood-0.0.25-linux-x86_64.tar.gz"
-url_api = "https://api.github.com/repos/anomalyco/blood/releases/assets/950785636"
+checksum = "sha256:48d8559540831112ae35d5699db990eec5176566eee8e3ac29505fd34e62c1e6"
+url = "https://github.com/anomalyco/blood/releases/download/v0.0.26/blood-0.0.26-linux-x86_64.tar.gz"
+url_api = "https://api.github.com/repos/anomalyco/blood/releases/assets/960371946"
 provenance = "github-attestations"
 
 [tools.blood."platforms.macos-arm64"]
-checksum = "sha256:d480f13c805a11a829297fd5dcc9cb0cef71fbcbbacae87725dd3edaabdbe566"
-url = "https://github.com/anomalyco/blood/releases/download/v0.0.25/blood-0.0.25-macos-arm64.tar.gz"
-url_api = "https://api.github.com/repos/anomalyco/blood/releases/assets/950785634"
+checksum = "sha256:d057a989731a975d68da322a5cee546b72dff5a0553ae9a7df0bf3cdbe2bf028"
+url = "https://github.com/anomalyco/blood/releases/download/v0.0.26/blood-0.0.26-macos-arm64.tar.gz"
+url_api = "https://api.github.com/repos/anomalyco/blood/releases/assets/960371957"
 provenance = "github-attestations"
 
 [[tools.bottom]]
@@ -3669,25 +3669,25 @@ url = "https://github.com/sharkdp/fd/releases/download/v10.5.2/fd-v10.5.2-aarch6
 url_api = "https://api.github.com/repos/sharkdp/fd/releases/assets/719971048"
 
 [[tools.fnox]]
-version = "1.56.0"
+version = "1.57.0"
 backend = "packslip:github.com/jdx/fnox"
 specifiers = ["latest"]
 
 [tools.fnox."platforms.linux-arm64"]
-checksum = "sha256:db1042124878b6cf2c896645f39663e6aa7f20c5438b0f175217af8077b55d5c"
-url = "https://github.com/jdx/fnox/releases/download/v1.56.0/fnox-aarch64-unknown-linux-gnu.tar.gz"
+checksum = "sha256:6f74365c2061e9b8780d0d8a192d7a59d92cc4ed2407dc51dca1f8357d905e6d"
+url = "https://github.com/jdx/fnox/releases/download/v1.57.0/fnox-aarch64-unknown-linux-gnu.tar.gz"
 signer = "sigstore-oidc:https://github.com/jdx/fnox/.github/workflows/release.yml"
 repository_ids = { repository = "1078762196" }
 
 [tools.fnox."platforms.linux-x64"]
-checksum = "sha256:856e1833cc920e60260e4e7e6adf23a9f81819476902184b2e6dc7783c0c7e8e"
-url = "https://github.com/jdx/fnox/releases/download/v1.56.0/fnox-x86_64-unknown-linux-gnu.tar.gz"
+checksum = "sha256:802e3131c507aa9edcfccd08bdec4ec342f5d83a27b83a252056e314ac1eb980"
+url = "https://github.com/jdx/fnox/releases/download/v1.57.0/fnox-x86_64-unknown-linux-gnu.tar.gz"
 signer = "sigstore-oidc:https://github.com/jdx/fnox/.github/workflows/release.yml"
 repository_ids = { repository = "1078762196" }
 
 [tools.fnox."platforms.macos-arm64"]
-checksum = "sha256:b218b0352bc66e1610ee745216215babe63cfb2b68d87f9936ecd316415e391b"
-url = "https://github.com/jdx/fnox/releases/download/v1.56.0/fnox-aarch64-apple-darwin.tar.gz"
+checksum = "sha256:2f8117dcb6ffb35ccdab11cf5f2d0eee5b541b3235a52c68ffc9dcd1628eca65"
+url = "https://github.com/jdx/fnox/releases/download/v1.57.0/fnox-aarch64-apple-darwin.tar.gz"
 signer = "sigstore-oidc:https://github.com/jdx/fnox/.github/workflows/release.yml"
 repository_ids = { repository = "1078762196" }
 
@@ -4006,26 +4006,27 @@ url_api = "https://api.github.com/repos/gleam-lang/gleam/releases/assets/6334231
 provenance = "github-attestations"
 
 [[tools."github:iofficeai/officecli"]]
-version = "1.0.167"
+version = "1.0.169"
 backend = "github:iofficeai/officecli"
 specifiers = ["latest"]
 
 [tools."github:iofficeai/officecli"."platforms.linux-arm64"]
-checksum = "sha256:c90042589a2c94a03797bbacbcec79141434fec8940fa970a153d95ce19f446e"
+checksum = "sha256:aa09a82969c5ca671cfeff59d524b60d15c5476b6cf701c44bc1d6d964cc60f3"
 checksum_source = "mise-versions"
-url = "https://github.com/iOfficeAI/OfficeCLI/releases/download/v1.0.167/officecli-linux-arm64"
-url_api = "https://api.github.com/repos/iOfficeAI/OfficeCLI/releases/assets/945441059"
+url = "https://github.com/iOfficeAI/OfficeCLI/releases/download/v1.0.169/officecli-linux-arm64"
+url_api = "https://api.github.com/repos/iOfficeAI/OfficeCLI/releases/assets/963747035"
 
 [tools."github:iofficeai/officecli"."platforms.linux-x64"]
-checksum = "sha256:9ed340e1ca20cb4a99f6d970777d835d01b4f5860dbf48c03551b521912f2505"
+checksum = "sha256:e3649bbb9123e59fe5cb570374a7a4c5b97b0f268ad61f78f2aa8fc9c13e7435"
 checksum_source = "mise-versions"
-url = "https://github.com/iOfficeAI/OfficeCLI/releases/download/v1.0.167/officecli-linux-x64"
-url_api = "https://api.github.com/repos/iOfficeAI/OfficeCLI/releases/assets/945441056"
+url = "https://github.com/iOfficeAI/OfficeCLI/releases/download/v1.0.169/officecli-linux-x64"
+url_api = "https://api.github.com/repos/iOfficeAI/OfficeCLI/releases/assets/963747031"
 
 [tools."github:iofficeai/officecli"."platforms.macos-arm64"]
-checksum = "sha256:1853bbdd313d5b01854ace3a92bccf460f6c9e22290567a8cc2b240242a3093e"
-url = "https://github.com/iOfficeAI/OfficeCLI/releases/download/v1.0.167/officecli-mac-arm64"
-url_api = "https://api.github.com/repos/iOfficeAI/OfficeCLI/releases/assets/945441063"
+checksum = "sha256:5fe01601bef2292b47aae2e0326c5426edc1353184c82dabf22560a010edaed6"
+checksum_source = "mise-versions"
+url = "https://github.com/iOfficeAI/OfficeCLI/releases/download/v1.0.169/officecli-mac-arm64"
+url_api = "https://api.github.com/repos/iOfficeAI/OfficeCLI/releases/assets/963747040"
 
 [[tools."github:keploy/keploy"]]
 version = "3.8.11"
@@ -5347,13 +5348,13 @@ url = "https://nodejs.org/dist/v26.15.1/node-v26.15.1-darwin-arm64.tar.gz"
 
 [[tools."npm:@antfu/ni"]]
 version = "30.7.0"
-aube = { path = "locks/npm-antfu-ni/30.7.0", digest = "sha256:de26637f275928bba0509ebf2b42ffaa17d933790fd13f82f4d3d1fe20fea658" }
+aube = { path = "locks/npm-antfu-ni/30.7.0", digest = "sha256:f7ce80c52ac1a1e12a033cbde0e0c54e9e1455227821faf0c340a8790f225db5" }
 backend = "npm:@antfu/ni"
 specifiers = ["latest"]
 
 [[tools."npm:@bitwarden/cli"]]
 version = "2026.11.2"
-aube = { path = "locks/npm-bitwarden-cli/2026.11.2", digest = "sha256:54698a17012e07f1a9c8273694150369329cbb83161843bfd9a097da9962b54c" }
+aube = { path = "locks/npm-bitwarden-cli/2026.11.2", digest = "sha256:e36ac114a552dd96cc29847feeca9eae1527c968da9ec97aa7e1448bc9fbc87c" }
 backend = "npm:@bitwarden/cli"
 specifiers = ["latest"]
 
@@ -5419,7 +5420,7 @@ specifiers = ["latest"]
 
 [[tools."npm:ctx7"]]
 version = "0.13.9"
-aube = { path = "locks/npm-ctx7/0.13.9", digest = "sha256:7516e47da732f04c99d9f238a20942180bf527bfa5b0e9f296d243c2a0c995cf" }
+aube = { path = "locks/npm-ctx7/0.13.9", digest = "sha256:1244e027ad1504f6351f97727a2cadbb2124115bce25ecf20d18de8750b8a3a4" }
 backend = "npm:ctx7"
 specifiers = ["latest"]
 
@@ -5443,7 +5444,7 @@ specifiers = ["latest"]
 
 [[tools."npm:fortune-cli"]]
 version = "1.0.1"
-aube = { path = "locks/npm-fortune-cli/1.0.1", digest = "sha256:db7833671730eceee8646a31afb9e3ca509de7f59de6732a0fb5e466015f574a" }
+aube = { path = "locks/npm-fortune-cli/1.0.1", digest = "sha256:52111c208bb1aae6eda60a292b057478611db6acc8741ba77d144ab1f95a0d39" }
 backend = "npm:fortune-cli"
 specifiers = ["latest"]
 
@@ -5479,7 +5480,7 @@ specifiers = ["latest"]
 
 [[tools."npm:ndrstnd"]]
 version = "0.2.0"
-aube = { path = "locks/npm-ndrstnd/0.2.0", digest = "sha256:d4fbafddc71fe167f6bbd7bf1c572ffda6adbb84b16b9367da5d4d0da5bb6b18" }
+aube = { path = "locks/npm-ndrstnd/0.2.0", digest = "sha256:4aaadb53f6aeb538d0492690540343e85843d4bbedada0fc2745a518849d76bb" }
 backend = "npm:ndrstnd"
 specifiers = ["latest"]
 
@@ -5503,7 +5504,7 @@ specifiers = ["latest"]
 
 [[tools."npm:react-doctor"]]
 version = "0.9.23"
-aube = { path = "locks/npm-react-doctor/0.9.23", digest = "sha256:3abaf56ca34a00140004b263b41001a8e64419ff60b6975a0b5e58352ac4dc4d" }
+aube = { path = "locks/npm-react-doctor/0.9.23", digest = "sha256:c72e1f85393dbaddc1c9994e773c4d690423548169ce41829d97b8cbee476a47" }
 backend = "npm:react-doctor"
 specifiers = ["latest"]
 
@@ -5514,14 +5515,14 @@ backend = "npm:rnsec"
 specifiers = ["latest"]
 
 [[tools."npm:skills"]]
-version = "1.12.2"
-aube = { path = "locks/npm-skills/1.12.2", digest = "sha256:399f49b0045f3d8a5df8c349488805654f4bbf66ba3e1c604c10a722f3c9eea8" }
+version = "1.13.1"
+aube = { path = "locks/npm-skills/1.13.1", digest = "sha256:177d28f397b0a2cc819bbdde70f92e200dd070e843a5c39e28455aa22d2e41a7" }
 backend = "npm:skills"
 specifiers = ["latest"]
 
 [[tools."npm:taze"]]
 version = "21.4.0"
-aube = { path = "locks/npm-taze/21.4.0", digest = "sha256:97661b4d127ef06324510dcfc0dbb0ce4f30c0a2b08f500764403a20bc20e709" }
+aube = { path = "locks/npm-taze/21.4.0", digest = "sha256:0d7a911ea91bc99bbecb148a75dda0a8f3ab620981caf14a9b7c79d776145c23" }
 backend = "npm:taze"
 specifiers = ["latest"]
 
@@ -5643,7 +5644,7 @@ url_api = "https://api.github.com/repos/pypa/pipx/releases/assets/906592225"
 version = "0.9.137"
 backend = "pipx:graphifyy"
 specifiers = ["latest"]
-uv = { path = "locks/pipx-graphifyy/0.9.137~9b8b8ad0", digest = "sha256:710a44997ae00f3ed876324c929e8ff1b1b48fc4b6eca67ea741318c200be223" }
+uv = { path = "locks/pipx-graphifyy/0.9.137~9b8b8ad0", digest = "sha256:90237ef4eae7d175337d8962f151bd31229aa9e82b78feeb3af328b566e19ac2" }
 
 [tools."pipx:graphifyy".options]
 extras = "sql"
