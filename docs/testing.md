@@ -82,8 +82,9 @@ hyperfine -N --warmup 3 --runs 12 "$E -i -c exit" "$E -l -i -c exit" "$E -l -c t
 - キャッシュは `$XDG_CACHE_HOME/zsh/init/`（`.zshrc` の `_zsh_cached_eval`）。実行ファイルが新しいか、mise の installs に新しい版が入ると作り直す。`mise dot apply` のたびに `post-dotfiles` hook が消す。
 - 補完は `$XDG_CACHE_HOME/zsh/completions/_uv`・`_omp`（`_zsh_refresh_completion`）。起動時には作らず、最初のプロンプトの後に更新する。新しい版の補完は次のシェルから効く。`mise dot apply` では消さない。
 - atuin / zoxide の init は `sheldon/plugins.toml` の `zsh-defer` で、最初のプロンプトの後に評価する（vim-mode・fzf より前の順序は変えない）。
+- `brew shellenv` と `thefuck --alias` も `_zsh_cached_eval` でキャッシュする（`thefuck` はさらに `zsh-defer` で遅延評価）。`~/.config/vite-plus/env` の POSIX 文字列展開は、長い `PATH` の zsh で 2 秒超かかるため `path` 配列操作に置き換えた（対話起動の平均が 2.24 秒 → 0.64 秒に短縮）。
 - キャッシュしないもの: `mise activate`（PATH を含む）、`sheldon source`（plugins.toml を含む）。
-- 残る遅さ: `atuin uuid`（約 0.12 秒、遅延になったが初回のプロンプト直後に走る）、`mise hook-env`、`sheldon source`、`.zlogin` の Node 製の表示。
+- 残る遅さ: `atuin uuid`（約 0.12 秒、遅延になったが初回のプロンプト直後に走る）、`mise hook-env`（約 0.6 秒）、`sheldon source`、`.zlogin` の Node 製の表示。
 
 ## 変更種別ごとの検証
 

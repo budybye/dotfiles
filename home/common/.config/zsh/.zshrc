@@ -135,9 +135,9 @@ _zsh_refresh_completion() {
   fi
 }
 
-# homebrew
+# homebrew（出力は ${PATH+:$PATH} 形式で現在の PATH を保つためキャッシュできる）
 if command -v brew > /dev/null 2>&1; then
-  eval "$(/opt/homebrew/bin/brew shellenv)"
+  _zsh_cached_eval brew brew shellenv
 fi
 
 # direnv
@@ -165,25 +165,35 @@ if command -v sheldon > /dev/null 2>&1; then
   eval "$(sheldon source)"
 fi
 
-# thefuck
+# 最初のプロンプトの後に実行する補助（zsh-defer が無ければその場で実行）
+_zsh_later() { if (( $+functions[zsh-defer] )); then zsh-defer "$@"; else "$@"; fi }
+
+# thefuck（Python 起動が毎回 0.2〜0.9 秒かかるため、キャッシュしつつ遅延評価する）
 if command -v thefuck >/dev/null 2>&1; then
-  eval "$(thefuck --alias)"
+  _zsh_later _zsh_cached_eval thefuck thefuck --alias
 fi
 
 # uv / omp / cf の補完は fpath のファイルにして、最初のプロンプトの後に更新する
-_zsh_later() { if (( $+functions[zsh-defer] )); then zsh-defer "$@"; else "$@"; fi }
 _zsh_later _zsh_refresh_completion _uv uv uv generate-shell-completion zsh
 _zsh_later _zsh_refresh_completion _omp omp omp completions zsh
 _zsh_later _zsh_refresh_completion _cf cf cf complete zsh
 
-
-# if command -v taskctl > /dev/null 2>&1; then
-#     . <(taskctl completion zsh)
-# fi
-
-# Vite+ bin (https://viteplus.dev) — PATH 先頭に prepend する
-if [ -f "${HOME}/.config/vite-plus/env" ]; then
-  . "${HOME}/.config/vite-plus/env"
+# Vite+ bin (https://viteplus.dev) — PATH 先頭に prepend する。
+# ~/.config/vite-plus/env の POSIX 文字列展開は、PATH が長い zsh で 2〜7 秒かかるため
+# path 配列操作と vp() ラッパーを直接定義する
+if [ -d "${HOME}/.config/vite-plus/bin" ]; then
+  typeset -U path
+  path=("${HOME}/.config/vite-plus/bin" $path)
+  vp() {
+    if [ "$1" = "env" ] && [ "$2" = "use" ]; then
+      case " $* " in *" -h "*|*" --help "*) command vp "$@"; return ;; esac
+      local __vp_out
+      __vp_out="$(VITE_PLUS_ENV_USE_EVAL_ENABLE=1 command vp "$@")" || return $?
+      eval "$__vp_out"
+    else
+      command vp "$@"
+    fi
+  }
 fi
 
 # mise — 他の PATH 変更より後に activate（doctor: tool paths first）
