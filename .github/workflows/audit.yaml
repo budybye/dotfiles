@@ -1,0 +1,43 @@
+name: Audit tools
+# 週 1 回、入れている tool の既知の脆弱性を調べ、Security の Code scanning に載せる
+on:
+  schedule:
+    - cron: "0 22 * * 5" # 土曜 7:00 JST。bump.yaml の後
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  audit:
+    runs-on: ubuntu-26.04
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      security-events: write # Code scanning に送る
+    env:
+      MISE_CONFIG_DIR: ${{ github.workspace }}/config
+      MISE_TRUSTED_CONFIG_PATHS: ${{ github.workspace }}
+      MISE_GITHUB_TOKEN: ${{ secrets.MISE_GITHUB_TOKEN }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - id: mise
+        run: sed -n 's/^min_version = .*soft = "\([^"]*\)".*/version=\1/p' config/config.toml >> "$GITHUB_OUTPUT"
+      - uses: jdx/mise-action@c722c743dbd892aaee8cd40b27c07c71f159aa28 # v5.7.0
+        with:
+          version: ${{ steps.mise.outputs.version }}
+          install: false
+      # 1 件でもあると終了コードは 1。調べられなかったときだけ、SARIF が空になり失敗にする
+      - run: |
+          MISE_ENV=gui mise audit --format sarif > "$RUNNER_TEMP/audit.sarif" || true
+          jq -e '.runs | length > 0' "$RUNNER_TEMP/audit.sarif"
+      - uses: github/codeql-action/upload-sarif@536ab0cf61cdc964bbc218ac93b5274e7c297b2c # v4.39.7
+        with:
+          sarif_file: ${{ runner.temp }}/audit.sarif
+          category: mise-audit
