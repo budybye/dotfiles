@@ -89,8 +89,11 @@ if command -v websocat >/dev/null 2>&1; then
   alias ws='websocat'
 fi
 
-if command -v netstat >/dev/null 2>&1; then
-  alias ports="netstat -tuln"  # 開いているポートを表示
+# 開いているポートを表示。macOS の netstat -l は意味が違う
+if [ "$(uname)" = Darwin ]; then
+  alias ports="lsof -iTCP -sTCP:LISTEN -n -P"
+elif command -v netstat >/dev/null 2>&1; then
+  alias ports="netstat -tuln"
 fi
 
 # ip を表示
@@ -169,7 +172,6 @@ fi
 # grep を rg に変更
 if command -v rg >/dev/null 2>&1; then
   alias grep="rg --color=always"
-  alias vv="env | rg ''"
 fi
 
 # find を fd に変更
@@ -267,7 +269,7 @@ if command -v dpkg  >/dev/null 2>&1; then
   alias pkg="dpkg"
 fi
 
-# brew（zsh の dot_functions と同じ定義にそろえる。bf/bcf/bcp/bb の意味をシェル間で変えない）
+# brew（zsh の .functions と同じ定義にそろえる。bf/bcf/bcp/bb の意味をシェル間で変えない）
 if command -v brew >/dev/null 2>&1; then
   alias bs="brew -S"
   alias bi="brew install"

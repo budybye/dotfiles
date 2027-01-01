@@ -73,15 +73,12 @@ if command -v mise > /dev/null 2>&1; then
     eval "$(mise activate bash)"
 fi
 
-# 補完の設定
-if [ -f /etc/bash_completion ]; then
-    . "/etc/bash_completion"
-fi
-
-export BASH_COMPLETION_COMPAT_DIR="${XDG_CONFIG_HOME:-${HOME}/.config}/bash-completion/completions"
-mkdir -p "${BASH_COMPLETION_COMPAT_DIR}/completions"
-touch "${BASH_COMPLETION_COMPAT_DIR}/bash_completion"
-export BASH_COMPLETION_USER_FILE="${BASH_COMPLETION_COMPAT_DIR}/bash_completion"
+# 補完の設定。macOS は Homebrew の bash-completion
+for _path in /etc/bash_completion /opt/homebrew/etc/bash_completion; do
+    # shellcheck disable=SC1090
+    if [ -f "${_path}" ]; then . "${_path}"; break; fi
+done
+unset _path
 
 # aliasファイルの読み込み
 if [ -f "${HOME}/.aliases" ]; then

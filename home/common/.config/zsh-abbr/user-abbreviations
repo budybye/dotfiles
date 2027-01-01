@@ -15,7 +15,7 @@ abbr meminfo='free -h 2>/dev/null || vm_stat'
 abbr diskinfo='df -h'
 
 # 検索・フィルタ
-abbr hg='history | grep'
+abbr hg='history 1 | grep'
 abbr vv='env | grep'
 
 # 区切り線
@@ -103,8 +103,6 @@ abbr sss='sheldon-bump'
 abbr ss='starship explain'
 
 abbr ws='websocat'
-
-abbr ports='netstat -tuln'
 
 abbr st='librespeed-cli'
 

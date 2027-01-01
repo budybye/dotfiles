@@ -6,7 +6,7 @@
 # 全体的にXDG BASED_DIRECTORYに設定する
 # export は環境変数
 
-# AI エージェントはコマンドのたびにこの file を読む。外部コマンドは 1 回 1〜5 ms かかるので、無い時だけ動かす
+# AI エージェントはコマンドのたびにこの file を読む。外部コマンドは 1 回 1〜5 ms かかるので、mkdir と touch は無い時だけ動かす
 _dir() {
   for _path in "$@"; do
     [ -d "${_path}" ] || mkdir -p "${_path}"
@@ -404,9 +404,6 @@ fi
 if command -v spacemacs >/dev/null 2>&1; then
   _dir "${XDG_CONFIG_HOME}/spacemacs"
   export SPACEMACSDIR="${XDG_CONFIG_HOME}/spacemacs"
-  if [ -f "${HOME}/.spacemacs" ]; then
-    mv "${HOME}/.spacemacs" "${SPACEMACSDIR}/init.el"
-  fi
 fi
 
 if command -v starship >/dev/null 2>&1; then
@@ -447,12 +444,6 @@ fi
 if command -v conan >/dev/null 2>&1; then
   _dir "${XDG_CONFIG_HOME}/conan"
   export CONAN_HOME="${XDG_CONFIG_HOME}/conan"
-fi
-
-if command -v curl >/dev/null 2>&1; then
-  if [ -f "${HOME}/.curlrc" ]; then
-    mv "${HOME}/.curlrc" "${XDG_CONFIG_HOME}/.curlrc"
-  fi
 fi
 
 if command -v ghq >/dev/null 2>&1; then
