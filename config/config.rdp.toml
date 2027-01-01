@@ -26,3 +26,4 @@ post-packages = "{{ mise_config_dir }}/tasks/setup/rdp"
 
 [dotfile_groups.rdp]
 root = "home/rdp"
+exclude = [".DS_Store", "**/.DS_Store"] # Finder が作る

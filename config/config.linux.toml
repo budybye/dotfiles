@@ -97,3 +97,4 @@ phase = "pre-packages"
 
 [dotfile_groups.linux]
 root = "home/linux"
+exclude = [".DS_Store", "**/.DS_Store"] # Finder が作る
