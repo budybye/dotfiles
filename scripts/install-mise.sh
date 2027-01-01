@@ -25,7 +25,7 @@ sum="$(awk -v n="$name" '$2 == n { print $1 }' "$here/mise.sha256")"
 mkdir -p "$HOME/.local/bin"
 tmp="$(mktemp "$HOME/.local/bin/.mise.XXXXXX")" # 同じ directory に置き、途中の file を mise として見せない
 trap 'rm -f "$tmp"' EXIT
-curl -fsSL --proto '=https' --tlsv1.2 --retry 3 "https://github.com/jdx/mise/releases/download/v$want/$name" -o "$tmp"
+curl -fsSL --proto '=https' --tlsv1.2 --retry 3 --retry-all-errors "https://github.com/jdx/mise/releases/download/v$want/$name" -o "$tmp"
 if command -v sha256sum >/dev/null 2>&1; then got="$(sha256sum "$tmp")"; else got="$(shasum -a 256 "$tmp")"; fi
 [ "${got%% *}" = "$sum" ] || { echo "checksum mismatch: $name" >&2; exit 1; }
 chmod 755 "$tmp"
