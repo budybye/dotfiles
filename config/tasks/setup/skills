@@ -1,36 +1,54 @@
 #!/usr/bin/env bash
-#MISE description="agents.yaml の配布 skill を ~/.agents/skills に入れる"
-#MISE sources=["{{ mise_config_dir }}/agents.yaml"]
+#MISE description="agents.yaml の配布 skill を、skills.lock の commit で ~/.agents/skills に入れる"
+#MISE sources=["{{ mise_config_dir }}/agents.yaml", "{{ mise_config_dir }}/skills.lock"]
 #MISE outputs={ auto = true }
 set -euo pipefail
-list="${MISE_CONFIG_DIR:-$HOME/.config/mise}/agents.yaml"
+config="${MISE_CONFIG_DIR:-$HOME/.config/mise}"
+list="$config/agents.yaml" lock="$config/skills.lock"
 export PATH="$HOME/.local/bin:$HOME/.local/share/mise/shims:$PATH"
+export XDG_STATE_HOME="${XDG_STATE_HOME:-$HOME/.local/state}"
 
 entries="$(yq -r '.agents.skills | to_entries | .[] | .key as $repo | .value[] | $repo + "\t" + .' "$list")"
 [ -n "$entries" ] || { echo "$list に skill がない" >&2; exit 1; }
+
+# 固定した commit のものが入っていれば飛ばす。記録は skills が書く
+have="$(jq -r '.skills | to_entries[] | .key + "\t" + (.value.commit // "")' "$XDG_STATE_HOME/skills/.skill-lock.json" 2>/dev/null || true)"
+failed=() removed=() high=() todo=() pins=""
+while IFS=$'\t' read -r repo skill; do
+  commit="$(awk -v r="$repo" '$1 == r { print $2 }' "$lock")"
+  if [ -z "$commit" ]; then failed+=("$repo: $skill (skills.lock に無い。mise run bump で足す)"); continue; fi
+  if grep -qxF "$skill"$'\t'"$commit" <<<"$have" && [ -f "$HOME/.agents/skills/$skill/SKILL.md" ]; then continue; fi
+  todo+=("$repo"$'\t'"$skill")
+  pins+="$repo $commit"$'\n'
+done <<<"$entries"
 
 # skill ごとに GitHub から clone すると 10 分を超えるので、repo ごとに 1 回、先に並べて取る
 export GIT_TERMINAL_PROMPT=0
 cache="$(mktemp -d)"
 trap 'rm -rf "$cache"' EXIT
-cut -f1 <<<"$entries" | sort -u | xargs -P 8 -I{} git -c http.lowSpeedLimit=1000 -c http.lowSpeedTime=60 \
-  clone -q --bare --depth 1 "https://github.com/{}.git" "$cache/{}.git" ||
-  echo "先に取れない repo があった。その分は skills add が GitHub から取る" >&2
+export cache
+# shellcheck disable=SC2016 # 変数は sh の中で展開する
+[ -z "$pins" ] || sort -u <<<"${pins%$'\n'}" | xargs -P 8 -L 1 sh -c '
+  dir="$cache/$1.git"
+  git init -q --bare "$dir" && git -C "$dir" symbolic-ref HEAD refs/heads/main
+  for _ in 1 2 3; do
+    git -C "$dir" -c http.lowSpeedLimit=1000 -c http.lowSpeedTime=60 fetch -q --depth 1 "https://github.com/$1.git" "$2" &&
+      git -C "$dir" update-ref refs/heads/main "$2" && exit 0
+  done
+  rm -rf "$dir"; echo "取れない: $1 $2" >&2' _
 
 # ログインした gh か token があると、skills は 1 件ごとに GitHub の API も呼び、数秒かかる。記録は clone だけで作れる
 unset GITHUB_TOKEN GH_TOKEN
 export GH_CONFIG_DIR="$cache/gh"
 
-failed=() removed=() high=()
 scan=1; command -v skillspector >/dev/null 2>&1 || { scan=0; echo "skillspector が無いので、安全性の検査を飛ばす" >&2; }
-while IFS=$'\t' read -r repo skill <&3; do
-  # 取ってある repo だけ、clone の向き先を替える。skills の記録には GitHub の URL が残る
-  redirect=()
-  if [ -d "$cache/$repo.git" ]; then
-    redirect=(GIT_CONFIG_COUNT=1 "GIT_CONFIG_KEY_0=url.$cache/$repo.insteadOf" "GIT_CONFIG_VALUE_0=https://github.com/$repo")
-  fi
-  # -a zed だと ~/.agents/skills に入り、各 agent への symlink は作られない
-  if ! env ${redirect[@]+"${redirect[@]}"} skills add "$repo" -s "$skill" -a zed -y -g; then failed+=("$repo: $skill"); continue; fi
+for entry in ${todo[@]+"${todo[@]}"}; do
+  IFS=$'\t' read -r repo skill <<<"$entry"
+  # GitHub から直に取ると、固定していない最新版が入る
+  if [ ! -d "$cache/$repo.git" ]; then failed+=("$repo: $skill"); continue; fi
+  # clone の向き先だけを替える。skills の記録には GitHub の URL が残る。-a zed だと ~/.agents/skills に入り、各 agent への symlink は作られない
+  if ! GIT_CONFIG_COUNT=1 GIT_CONFIG_KEY_0="url.$cache/$repo.insteadOf" GIT_CONFIG_VALUE_0="https://github.com/$repo" \
+    skills add "$repo" -s "$skill" -a zed -y -g </dev/null; then failed+=("$repo: $skill"); continue; fi
   [ "$scan" -eq 1 ] || continue
   out="$(skillspector scan "$HOME/.agents/skills/$skill" --no-llm 2>&1)" || true
   if [[ "$out" != *"SkillSpector Security Report"* ]]; then
@@ -40,8 +58,9 @@ while IFS=$'\t' read -r repo skill <&3; do
   elif [[ "$out" =~ Severity[[:space:]]+HIGH ]]; then
     high+=("$skill")
   fi
-done 3<<<"$entries"
+done
 
+echo "skill: ${#todo[@]} 件を入れ直した"
 if [ "${#removed[@]}" -gt 0 ]; then printf 'CRITICAL なので消した: %s\n' "${removed[@]}"; fi
 if [ "${#high[@]}" -gt 0 ]; then printf 'HIGH (残した。中身を確かめる): %s\n' "${high[@]}"; fi
 # 失敗を返すと、次の適用でもう一度試す

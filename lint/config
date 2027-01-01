@@ -72,6 +72,20 @@ if orphans:
 if missing:
     errors.append(f"lock が参照する config/locks の directory が無い: {', '.join(missing)}")
 
+# skill の配布元が、全て commit で固定されているか調べる。配布元は 4 桁、skill は 6 桁以上の字下げで書く
+sources, current = set(), None
+for line in (root / "config/agents.yaml").read_text().splitlines():
+    if m := re.match(r'^    "([^"]+/[^"]+)":', line):
+        current = m[1]
+    elif current and re.match(r"^ {4,}- ", line):
+        sources.add(current)
+pins = dict(line.split() for line in (root / "config/skills.lock").read_text().splitlines())
+if sources != set(pins):
+    errors.append(f"config/skills.lock が agents.yaml と合わない (mise run bump で直す): {', '.join(sorted(sources ^ set(pins)))}")
+loose = sorted(r for r, c in pins.items() if not re.fullmatch(r"[0-9a-f]{40}", c))
+if loose:
+    errors.append(f"config/skills.lock に commit でない版がある: {', '.join(loose)}")
+
 # omp の config.yml (fallbackChains) が参照するカスタム provider/model が models.yml に実在するか調べる
 models_path = root / "home/common/.config/omp/profiles/god/agent/models.yml"
 config_path = root / "home/common/.config/omp/profiles/god/agent/config.yml"
@@ -126,4 +140,4 @@ if errors:
     sys.exit(1)
 PY
 
-echo "ok mise の版、base image の digest、SSH の公開鍵、sheldon の plugin、lock 整合、omp 参照"
+echo "ok mise の版、base image の digest、SSH の公開鍵、sheldon の plugin、skill、lock 整合、omp 参照"

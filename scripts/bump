@@ -5,7 +5,7 @@ cd "$(dirname "$0")/.."
 config="$PWD/config"
 
 # 途中で止まると、lock だけが上がった状態で残る
-for tool in mise gh perl docker; do command -v "$tool" >/dev/null || { echo "$tool が要る" >&2; exit 1; }; done
+for tool in mise gh perl docker yq jq; do command -v "$tool" >/dev/null || { echo "$tool が要る" >&2; exit 1; }; done
 
 # 手元の ~/.config/mise ではなく、この checkout の設定を使う
 export MISE_TRUSTED_CONFIG_PATHS="$PWD"
@@ -16,6 +16,16 @@ MISE_CONFIG_DIR="$config" mise plugins install -y asdf:sqlite
 MISE_CONFIG_DIR="$config" mise latest asdf:sqlite
 # gui の tool は別の lock になる
 MISE_CONFIG_DIR="$config" MISE_ENV=gui mise lock --global --bump
+
+# skill は、3 日以上前の最新の commit にする
+until="$(jq -nr 'now - 3 * 86400 | todate')"
+: >"$config/skills.lock.new"
+for repo in $(yq -r '.agents.skills | to_entries[] | select(.value | length > 0) | .key' "$config/agents.yaml" | LC_ALL=C sort -f); do
+  commit="$(gh api "repos/$repo/commits?per_page=1&until=$until" --jq '.[0].sha')"
+  [[ "$commit" =~ ^[0-9a-f]{40}$ ]] || { echo "$repo の commit を読めない: $commit" >&2; exit 1; }
+  echo "$repo $commit" >>"$config/skills.lock.new"
+done
+mv "$config/skills.lock.new" "$config/skills.lock"
 
 # mise 本体。CI と install-mise.sh は min_version の soft を読む
 old="$(sed -n 's/^min_version = .*soft = "\([^"]*\)".*/\1/p' "$config/config.toml")"
