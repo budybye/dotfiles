@@ -406,7 +406,7 @@ mpv = { version = "latest", os = ["linux"] }
 # 削除推奨: 使っていない
 # "pipx:marimo" = "latest" # note
 "pipx:observal-cli" = "latest"
-"pipx:graphifyy" = { version = "latest", python = "3.14" } # tree-sitter の cp315 wheel 待ち
+"pipx:graphifyy" = { version = "latest", python = "3.14", extras = "sql" } # tree-sitter の cp315 wheel 待ち。sql が無いと .sql は警告だけで graph に入らない
 # 削除推奨: 役割が重なる（defuddle / ax を残す）
 # "pipx:trafilatura" = "latest"
 # "pipx:xbridge-cli" = "latest"

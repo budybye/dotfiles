@@ -5643,9 +5643,10 @@ url_api = "https://api.github.com/repos/pypa/pipx/releases/assets/906592225"
 version = "0.9.137"
 backend = "pipx:graphifyy"
 specifiers = ["latest"]
-uv = { path = "locks/pipx-graphifyy/0.9.137~a3ac51e6", digest = "sha256:313811a6ea4e2b63c93b953d662101f96242c405c2247f266e388c0ee7a2a983" }
+uv = { path = "locks/pipx-graphifyy/0.9.137~9b8b8ad0", digest = "sha256:710a44997ae00f3ed876324c929e8ff1b1b48fc4b6eca67ea741318c200be223" }
 
 [tools."pipx:graphifyy".options]
+extras = "sql"
 python = "3.14"
 
 [[tools."pipx:observal-cli"]]
