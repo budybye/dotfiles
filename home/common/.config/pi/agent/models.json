@@ -76,7 +76,7 @@
         }
       ]
     },
-    "authrophic-cf": {
+    "anthropic-cf": {
       "baseUrl": "https://gateway.ai.cloudflare.com/v1/52b4505d443ffc27a507e90c724da11a/ai/anthropic",
       "api": "anthropic-messages",
       "apiKey": "$CLOUDFLARE_API_KEY",
@@ -98,7 +98,7 @@
             "image"
           ],
           "maxTokens": 128000,
-          "name": "Claude Fable 5.2 · authrophic-cf",
+          "name": "Claude Fable 5.2 · anthropic-cf",
           "promptCache": {
             "long": 3600,
             "short": 300
@@ -130,7 +130,7 @@
             "image"
           ],
           "maxTokens": 128000,
-          "name": "Claude Haiku 5.5 · authrophic-cf",
+          "name": "Claude Haiku 5.5 · anthropic-cf",
           "promptCache": {
             "long": 3600,
             "short": 300
@@ -156,13 +156,13 @@
             "input": 2,
             "output": 10
           },
-          "id": "claude-sonnet-5-5",
+          "id": "claude-sonnet-5-6",
           "input": [
             "text",
             "image"
           ],
           "maxTokens": 128000,
-          "name": "Claude Sonnet 5.5 · authrophic-cf",
+          "name": "Claude Sonnet 5.6 · anthropic-cf",
           "promptCache": {
             "long": 3600,
             "short": 300
@@ -188,13 +188,13 @@
             "input": 4,
             "output": 20
           },
-          "id": "claude-opus-5-5",
+          "id": "claude-opus-5-6",
           "input": [
             "text",
             "image"
           ],
           "maxTokens": 128000,
-          "name": "Claude Opus 5.5 · authrophic-cf",
+          "name": "Claude Opus 5.6 · anthropic-cf",
           "promptCache": {
             "long": 3600,
             "short": 300
@@ -239,7 +239,7 @@
           ],
           "maxTokens": 65536,
           "name": "Gemini 2.5 Computer Use Preview 10-2025 · google-cf",
-          "reasoning": true
+          "reasoning": false
         },
         {
           "contextWindow": 1048576,
@@ -371,13 +371,13 @@
       "models": [
         {
           "contextWindow": 922000,
-          "id": "aws-bedrock/global.openai.gpt-6.2-astra",
+          "id": "aws-bedrock/global.openai.gpt-6.3-astra",
           "input": [
             "text",
             "image"
           ],
           "maxTokens": 128000,
-          "name": "GPT-6.2 Astra (Global) · cloudflare-ai-gateway",
+          "name": "GPT-6.3 Astra (Global) · cloudflare-ai-gateway",
           "reasoning": true,
           "thinkingLevelMap": {
             "high": "high",
@@ -391,13 +391,13 @@
         },
         {
           "contextWindow": 922000,
-          "id": "aws-bedrock/global.openai.gpt-6.2-sol",
+          "id": "aws-bedrock/global.openai.gpt-6.3-sol",
           "input": [
             "text",
             "image"
           ],
           "maxTokens": 128000,
-          "name": "GPT-6.2 Sol (Global) · cloudflare-ai-gateway",
+          "name": "GPT-6.3 Sol (Global) · cloudflare-ai-gateway",
           "reasoning": true,
           "thinkingLevelMap": {
             "high": "high",
