@@ -107,7 +107,20 @@ jobs:
             --build-arg DOTFILES_REF="$GITHUB_REF_NAME" --build-arg DOTFILES_REV="$GITHUB_SHA" \
             -t image-test -f ".devcontainer/$DOCKERFILE" .devcontainer
           docker run --rm --entrypoint bash -u ubuntu image-test -lc \
-            'export PATH=~/.local/bin:$PATH; cd ~; test -z "$(mise ls --missing)"; cat ~/.config/mise/miserc.local.toml 2>/dev/null || echo "役割なし"'
+            'set -e; export PATH=~/.local/bin:$PATH; cd ~
+             missing="$(mise ls --missing)"; if [ -n "$missing" ]; then echo "導入できていない tool: $missing"; exit 1; fi
+             if ls /etc/ssh/ssh_host_* 2>/dev/null; then echo "SSH の host 鍵が image に入っている"; exit 1; fi
+             cat ~/.config/mise/miserc.local.toml 2>/dev/null || echo "役割なし"'
+      - name: SSH で待ち受ける
+        if: matrix.dockerfile == 'slim.Dockerfile'
+        run: |
+          docker run -d --name slim -p 127.0.0.1:2222:22 image-test
+          for _ in $(seq 30); do
+            if ssh-keyscan -T 2 -p 2222 127.0.0.1 2>/dev/null | grep ssh-ed25519; then exit 0; fi
+            sleep 1
+          done
+          docker logs slim
+          exit 1
       - name: RDP でログインする
         if: matrix.dockerfile == 'Dockerfile'
         run: bash tests/desktop.sh image-test
