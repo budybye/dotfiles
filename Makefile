@@ -63,9 +63,9 @@ update: ## Update dotfiles from remote repository
 	cd "$$HOME" && LC_ALL=C.UTF-8 mise bootstrap -y --skip tools
 	@echo "✓ Dotfiles updated successfully"
 
-apply: ## Apply dotfiles changes
+apply: ## Apply dotfiles changes (MISE_ENV=... also saves the roles)
 	@echo "Applying dotfiles changes..."
-	cd "$$HOME" && LC_ALL=C.UTF-8 mise bootstrap -y --skip tools
+	cd "$$HOME" && LC_ALL=C.UTF-8 mise bootstrap -y --skip tools $(if $(MISE_ENV),--save-env)
 	@echo "✓ Changes applied successfully"
 
 ##@ Development
