@@ -4,7 +4,7 @@ import { createHmac } from "node:crypto";
 // omp にある衝突対策、replace モード、secrets.yml、フレンドリー名のヒント(:L など)は持たない。
 
 const MIN_LEN = 8;
-const SECRET_NAME = /(KEY|SECRET|TOKEN|PASSWORD|PASS|AUTH|CREDENTIAL|PRIVATE|OAUTH)/i;
+const SECRET_NAME = /(KEY(?!BOARD)|SECRET|TOKEN|PASSWORD|PASS|AUTH(?!OR(?:_|$))|CREDENTIAL|PRIVATE|OAUTH)/i; // GIT_AUTHOR_NAME は秘密でない
 const PLACEHOLDER = /\$\$(?:[A-Z0-9]{1,32}_)?([0-9A-F]{12})\$\$/g;
 
 // 検出は「形が決まっている」ものだけ。JSON キーなどからの推測(エントロピー)は誤検出が多いので持たない。

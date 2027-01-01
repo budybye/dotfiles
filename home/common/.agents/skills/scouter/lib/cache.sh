@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # URL の SHA-256 をキーに取得結果を保存する。bin/scouter から source する。
 
-SCOUTER_CACHE_DIR="${SCOUTER_CACHE_DIR:-/tmp/scouter-cache}"
+SCOUTER_CACHE_DIR="${SCOUTER_CACHE_DIR:-${XDG_CACHE_HOME:-$HOME/.cache}/scouter}"
 SCOUTER_CACHE_TTL="${SCOUTER_CACHE_TTL:-600}"
 
 cache_file() {

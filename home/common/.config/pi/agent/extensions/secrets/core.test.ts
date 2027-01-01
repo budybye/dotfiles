@@ -18,6 +18,7 @@ describe("環境変数の秘密", () => {
 
 	test("8 文字未満の値とパスは対象にしない", () => {
 		expect(collectEnvSecrets(env).map((e) => e.name)).toEqual(["MY_API_TOKEN"]);
+		expect(collectEnvSecrets({ GIT_AUTHOR_NAME: "budybye-long", HTTP_AUTHORIZATION: "long-enough-1", OPENAI_APIKEY: "long-enough-2" }).length).toBe(2);
 		expect(make().obfuscateText("short /private/tmp/agent.sock")).toBe("short /private/tmp/agent.sock");
 	});
 });
