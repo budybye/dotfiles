@@ -34,7 +34,7 @@ MP_MEMORY := 8G
 MP_DISK := 42G
 MP_TIMEOUT := 43210
 
-.PHONY: help version init update apply check test completion doctor audit verify
+.PHONY: help version init update apply check test doctor audit verify
 .PHONY: docker-build docker-slim-build docker-pull docker-slim-pull docker-run docker-ghcr-run up down exec logs
 .PHONY: vm-create vm-info vm-stop vm-start ssh
 .PHONY: age-keygen
@@ -60,6 +60,7 @@ init: ## Initialize dotfiles with mise
 update: ## Update dotfiles from remote repository
 	@echo "Updating dotfiles..."
 	./scripts/pull.sh
+	./scripts/install-mise.sh
 	cd "$$HOME" && LC_ALL=C.UTF-8 mise bootstrap -y --skip tools
 	@echo "✓ Dotfiles updated successfully"
 

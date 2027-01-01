@@ -1,8 +1,11 @@
 #!/usr/bin/env bash
-# tool、mise 本体、base image の版を上げる（公開から 3 日たったものだけ。入れるのは uv だけ）
+# tool、mise 本体、base image の版を上げる（公開から 3 日たったものだけ。入れるのは uv と sqlite の plugin だけ）
 set -euo pipefail
 cd "$(dirname "$0")/.."
 config="$PWD/config"
+
+# 途中で止まると、lock だけが上がった状態で残る
+for tool in mise gh perl docker; do command -v "$tool" >/dev/null || { echo "$tool が要る" >&2; exit 1; }; done
 
 # 手元の ~/.config/mise ではなく、この checkout の設定を使う
 export MISE_TRUSTED_CONFIG_PATHS="$PWD"
