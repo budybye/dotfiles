@@ -1,6 +1,14 @@
 # 自分の Mac だけ。App Store への sign in が要るものと、CI で入れるには重い・入らないアプリ
 # 選び方: MISE_ENV=appstore make init
 
+# 毎日 12 時に、GitHub の main を取り込んでいなければ通知する。適用はしない (sudo を聞かれて止まる)
+[bootstrap.macos.launchd.agents.dotfiles-behind]
+program = "~/dotfiles/scripts/notify-behind"
+environment = { PATH = "/usr/bin:/bin" }
+start_calendar_interval = { hour = 12, minute = 0 }
+stdout_path = "~/Library/Logs/dotfiles-behind.log"
+stderr_path = "~/Library/Logs/dotfiles-behind.log"
+
 [bootstrap.packages]
 "mas:634148309" = "latest" # Logic Pro
 "mas:6757801838" = "latest" # RunCat Neo

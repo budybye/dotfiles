@@ -1,0 +1,10 @@
+#!/usr/bin/env bash
+# GitHub の main を取り込んでいなければ、Mac の通知で知らせる。何も変えない。config.appstore.toml が毎日動かす
+set -euo pipefail
+cd "$(dirname "$0")/.."
+# 作業中の repo に触らないよう、fetch はしない
+remote="$(git ls-remote https://github.com/budybye/dotfiles.git refs/heads/main | cut -f1)"
+[ -n "$remote" ] || { echo "main の commit を読めない" >&2; exit 1; }
+if git merge-base --is-ancestor "$remote" HEAD 2>/dev/null; then echo "main の最新を含む"; exit 0; fi
+echo "main に取り込んでいない更新がある: ${remote:0:8}"
+osascript -e 'display notification "make update で取り込めます" with title "dotfiles に更新があります"'
