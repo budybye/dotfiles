@@ -1,7 +1,7 @@
 # macOS の全てのマシン。CI もこれを使う
 
 # interface_setup: F1/F2, key repeat, press-and-hold, and trackpad input
-[bootstrap.macos.keyboard]
+[bootstrap.settings.macos.keyboard]
 # F1、F2などのキーを標準的なファンクションキーとして使用
 fn_state = true
 # キーリピートを早くする
@@ -9,13 +9,13 @@ key_repeat = 1
 # キー入力の連打を有効化させ
 press_and_hold = false
 
-[bootstrap.macos.trackpad]
+[bootstrap.settings.macos.trackpad]
 # Enable `Tap to click` （タップでクリックを有効にする）
 tap_to_click = true
 # 三本指でドラッグ
 three_finger_drag = true
 
-[bootstrap.macos.dock]
+[bootstrap.settings.macos.dock]
 # Dock を自動で隠す
 autohide = true
 # Dock サイズ
@@ -26,7 +26,7 @@ magnification = true
 largesize = 78
 show_recents = false
 
-[bootstrap.macos.finder]
+[bootstrap.settings.macos.finder]
 # 隠しファイルを表示
 show_all_files = true
 # パスバーを表示する
@@ -38,7 +38,7 @@ show_status_bar = true
 # 拡張機能 警告非表示
 show_extensions_warning = false
 
-[bootstrap.macos.defaults.NSGlobalDomain]
+[bootstrap.settings.macos.defaults.NSGlobalDomain]
 # トラックパッドのナチュラルスクロールをオンにする
 "com.apple.swipescrolldirection" = true
 # マウスの動きを高速化
@@ -69,7 +69,7 @@ QLPanelAnimationDuration = 0.0
 # アカウントインフォ
 AccountInfoValidationCounter = 4
 
-[bootstrap.macos.defaults."com.apple.dock"]
+[bootstrap.settings.macos.defaults."com.apple.dock"]
 # dockの動作を素早くする
 autohide-time-modifier = 0.13
 # Dock が表示されるまでの待ち時間を無効にする
@@ -82,19 +82,19 @@ launchanim = false
 # ウィンドウをアプリアイコンへ最小化する
 minimize-to-application = true
 
-[bootstrap.macos.defaults."com.apple.AppleMultitouchTrackpad"]
+[bootstrap.settings.macos.defaults."com.apple.AppleMultitouchTrackpad"]
 # フルスクリーンアプリケーション間を移動するために4本指でスワイプを有効にする
 TrackpadFourFingerVertSwipeGesture = 2
 # 三本指でドラッグ
 TrackpadThreeFingerDrag = true
 
-[bootstrap.macos.defaults."com.apple.driver.AppleBluetoothMultitouch.trackpad"]
+[bootstrap.settings.macos.defaults."com.apple.driver.AppleBluetoothMultitouch.trackpad"]
 # フルスクリーンアプリケーション間を移動するために4本指でスワイプを有効にする
 TrackpadFourFingerVertSwipeGesture = 2
 # 三本指でドラッグ
 TrackpadThreeFingerDrag = true
 
-[bootstrap.macos.defaults."com.apple.SoftwareUpdate"]
+[bootstrap.settings.macos.defaults."com.apple.SoftwareUpdate"]
 # 他のMacで購入したアプリを自動的にダウンロードする
 ConfigDataInstall = 1
 # 自動更新チェックを有効にする
@@ -106,41 +106,41 @@ AutomaticDownload = 1
 # システムデータファイルとセキュリティ更新プログラムをインストールする
 CriticalUpdateInstall = 1
 
-[bootstrap.macos.defaults."com.apple.terminal"]
+[bootstrap.settings.macos.defaults."com.apple.terminal"]
  # terminalでUTF-8のみを使用する
 StringEncodings = 4
 
-[bootstrap.macos.defaults."com.apple.commerce"]
+[bootstrap.settings.macos.defaults."com.apple.commerce"]
 # ソフトウェアの自動更新を有効化
 AutoUpdate = true
 # 再起動が必要なアプリケーションの場合自動で再起動を有効化する
 AutoUpdateRestartRequired = true
 
-[bootstrap.macos.defaults."com.apple.CrashReporter"]
+[bootstrap.settings.macos.defaults."com.apple.CrashReporter"]
 # クラッシュレポートを無効化する
 DialogType = "none"
 
-[bootstrap.macos.defaults."com.apple.LaunchServices"]
+[bootstrap.settings.macos.defaults."com.apple.LaunchServices"]
 # 未確認のアプリケーションを実行する際のダイアログを無効にする
 LSQuarantine = false
 
-[bootstrap.macos.defaults."com.apple.screencapture"]
+[bootstrap.settings.macos.defaults."com.apple.screencapture"]
 # スクリーンショットをjpgで保存
 type = "jpg"
 
-[bootstrap.macos.defaults."com.apple.desktopservices"]
+[bootstrap.settings.macos.defaults."com.apple.desktopservices"]
 # ネットワークディスクで、`.DS_Store` ファイルを作らない
 DSDontWriteNetworkStores = true
 
-[bootstrap.macos.defaults."com.apple.menuextra.clock"]
+[bootstrap.settings.macos.defaults."com.apple.menuextra.clock"]
 # 日付表示設定、曜日を表示
 DateFormat = "EEE H:mm"
 
-[bootstrap.macos.defaults."com.apple.BluetoothAudioAgent"]
+[bootstrap.settings.macos.defaults."com.apple.BluetoothAudioAgent"]
 # Bluetooth ヘッドフォン・ヘッドセットの音質を向上させる
 "Apple Bitpool Min (editable)" = 40
 
-[bootstrap.macos.defaults."com.apple.finder"]
+[bootstrap.settings.macos.defaults."com.apple.finder"]
 # 新しいウィンドウでデフォルトでホームフォルダを開く（PfHm はパス指定不要）
 NewWindowTarget = "PfHm"
 # Finder のタイトルバーにフルパスを表示する
