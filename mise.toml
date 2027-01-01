@@ -8,6 +8,11 @@ description = 'help command'
 run = "make help"
 alias = 'h' # `mise h or mise run h`
 
+# lint:cloud-init は Linux でしか動かないので入れない
+[tasks.lint]
+description = "手元で動く lint:* を全て"
+depends = ["lint:config", "lint:docs", "lint:pi", "lint:shell", "lint:workflows"]
+
 # 検査は、mise を入れない CI からも直接動かす
 [tasks."lint:docs"]
 description = "文書のリンク、見出し、パス、make / mise run の名前が実在するか"
