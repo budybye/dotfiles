@@ -37,10 +37,6 @@ export cache
   done
   rm -rf "$dir"; echo "取れない: $1 $2" >&2' _
 
-# ログインした gh か token があると、skills は 1 件ごとに GitHub の API も呼び、数秒かかる。記録は clone だけで作れる
-unset GITHUB_TOKEN GH_TOKEN
-export GH_CONFIG_DIR="$cache/gh"
-
 scan=1; command -v skillspector >/dev/null 2>&1 || { scan=0; echo "skillspector が無いので、安全性の検査を飛ばす" >&2; }
 for entry in ${todo[@]+"${todo[@]}"}; do
   IFS=$'\t' read -r repo skill <<<"$entry"
