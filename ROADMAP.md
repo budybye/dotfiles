@@ -13,8 +13,10 @@ description: 残りの作業と順番、終わりの条件
 
 置き場所は Bitwarden、渡すのは fnox にする (2026-12-31 に決定)。repo には「どこにあるか」だけを書く。
 
-- [ ] 偽の秘密で fnox と Bitwarden を試す (macOS、Linux、Windows。オフラインの時も)
-- [ ] SSH の鍵の置き場所を決める (Bitwarden の SSH agent か、`fnox files`)
+- [x] 偽の秘密で fnox と Bitwarden を macOS で試す ([結果](docs/security.md#fnox-と-bitwarden-の試作2027-01-01))
+- [ ] 同じ試作を Linux と Windows で行う
+- [ ] `~/.env` の token を Bitwarden に登録し、使うコマンドを `fnox exec` に替える
+- [ ] SSH の鍵を Bitwarden の SSH agent に置けるか試す (`fnox files` では鍵が壊れる)
 - [ ] SSH の鍵とトークンを 1 つずつ替え、古いものを無効にする
 - [ ] `secrets/` と `mise run secrets:*` を外す
 
@@ -26,7 +28,7 @@ description: 残りの作業と順番、終わりの条件
 
 - [ ] 文書: 重なりを消し、日本語に揃え、実装とのずれを直す
 - [ ] 置き場所: script、task、test、説明を、使う所の近くに置く
-- [ ] gh の既定アカウントを `budybye` にする。`gh auth switch` は、リンクを通して repo の `hosts.yml` を書き換える
+- [ ] gh の既定アカウントを `budybye` にする (`gh auth switch`)
 
 **終わり**: 同じ説明が 2 か所に無く、`mise run lint:docs` が通る。
 

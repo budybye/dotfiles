@@ -20,6 +20,18 @@ description: dotfiles セキュリティ — 脅威モデルとレビューチ�
 
 `.age` は標準の age 形式なので、task が壊れても `age -d` で復号できる。新しいマシンでは passphrase を 5 回打つ。負担になったら fnox を検討する（1 回で済むが、5 件の登録し直しと新しい鍵が要る）。
 
+### fnox と Bitwarden の試作（2027-01-01）
+
+使い捨ての Vaultwarden と偽の秘密で、macOS だけで試した。Linux と Windows はまだ。
+
+| 試したこと | 結果 |
+|---|---|
+| token を、要るコマンドにだけ渡す（`fnox exec`） | できる |
+| Bitwarden に届かない時や施錠中に、手元の控え（age）を使う | できる。先に `fnox sync` が要る |
+| AI に偽の値を渡し、決めた相手にだけ本物を送る（`fnox proxy run --sandbox`） | できる |
+| SSH の鍵を Bitwarden から `fnox files write` で置く | **できない**。最後の改行が消え、ssh が鍵を読めない（fnox 1.56 と 1.59） |
+| SSH の鍵を age で暗号化して fnox に置く | できる |
+
 **原則:** `secrets/*.age` は passphrase 暗号、Mise direct-age は runtime env 専用。両者の passphrase/key は共用しない。
 
 ## 脅威モデル（要約）

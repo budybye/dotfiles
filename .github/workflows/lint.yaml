@@ -41,6 +41,7 @@ jobs:
           version: ${{ steps.mise.outputs.version }}
           install: false
       - run: mise run lint:config
+      - run: bash tests/plan.sh # Linux の役割は、Mac の手元では読めない
       - run: mise run lint:workflows
       - run: sudo apt-get update -qq && sudo apt-get install -y -qq --no-install-recommends zsh
       - run: mise run lint:shell

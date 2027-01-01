@@ -22,7 +22,7 @@ package、OS の設定、配置のどれかが失敗すると、全体が失敗�
 | tool | `config/conf.d/tools.unix.toml`。画面のアプリは `config.gui.toml` |
 | package と OS の設定 | `config/config.<名前>.toml` の `[bootstrap.*]` |
 | 外から取る repo | `[bootstrap.repos]`。commit で固定する |
-| 配布された skill | `config/agents.yaml`。自作は `home/common/.agents/skills/` |
+| 配布された skill | `config/agents.yaml`。版は `config/skills.lock` の commit。自作は `home/common/.agents/skills/` |
 | 秘密 | `secrets/*.age`。`mise run secrets:unlock` だけが開く（[セキュリティ](security.md)） |
 
 tool や package の一覧は、設定ファイルだけに置く。文書に写さない。外すときは行を消さず、理由を書いてコメントにする。
@@ -82,7 +82,7 @@ rm ~/.config/mise # リンク
 | `scripts/` | `make`、`install.sh`、版の更新（`mise run bump`） |
 | `.github/scripts/` | CI だけ |
 | `tests/` | 手元と CI の検査 |
-| `shared/` | 複数のアプリに同じ中身で配る file |
+| `shared/` | 複数のアプリに同じ中身で配る file と、そのままの名前では配らない file |
 
 - 自作のコマンドは `home/common/.local/bin/` に、実行できる状態で commit する
 - Docker の説明は `.devcontainer/README.md`、仮想マシンの説明は `cloud-init/README.md` に書く
@@ -103,12 +103,16 @@ rm ~/.config/mise # リンク
 - `config/` を `mise/` や `.config/mise/` という名前にしない。mise が、この repo 自身の設定として読んでしまう
 - 役割に `debian`、`wsl`、`linux` などの名前を付けない。`auto_env` が使う名前で、`debian` は Ubuntu でも有効になる
 
-### 実ファイルで置く 2 件
+### 実ファイルで置く 4 件
 
 ほかは全てリンク。
 
 - `~/.config/npm/npmrc`: 各マシンの token が書き込まれる
 - `~/.ssh/authorized_keys`: repo の編集ミスで、SSH に入れなくなるのを防ぐ
+- `~/.config/gh/hosts.yml`: ログインしたアカウントが書き込まれる。鍵の保管庫が無いマシンでは token も入る
+- `~/.config/pi/agent/settings.json`: pi が、読んだ更新履歴などの状態も書き込む
+
+下の 2 件は `merge = true` で、repo の file に書いた項目だけを持つ。アプリが足した項目は残る。その項目をアプリの中で変えても、次の適用で repo の値に戻る。pi が選ぶモデルだけは、無い時にしか書かない（`shared/pi-settings.defaults.json`）。
 
 ## 版の決め方
 
@@ -116,6 +120,7 @@ rm ~/.config/mise # リンク
 - 各マシンは勝手に版を上げない。週 1 回の `bump.yaml` が PR を作り、CI が通った版だけを入れる。手元では `mise run bump`
 - 公開から 3 日たっていない版は使わない（`minimum_release_age`）。`node`、`pi`、`oh-my-pi`、`viteplus` は除く。公開日を返さない `http:` の tool には効かない
 - mise 本体は `min_version` で決める。`soft` は毎週上がり、古いと警告が出る。`hard` より古いと全ての mise が止まるので、新しい機能が要る時だけ手で上げる
+- 配布された skill も commit で固定する。週 1 回の `bump.yaml` が、3 日以上前の commit に上げる。入っている commit が同じなら入れ直さない
 - project の依存は `mdu` で上げる。書き換えるのは lockfile だけ。`--bump` で範囲も上げ、`--pr` で PR まで作る
 - Homebrew は、`bf` が宣言した package を入れ、`bcf` が宣言に無いものを消す
 
