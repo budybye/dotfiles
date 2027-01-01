@@ -15,7 +15,7 @@ description: OS やツールの癖と、困った時の直し方
 
 - 編集を残す: `mise dot add <path>` で repo に取り込む
 - 編集を捨てる: 実ファイルを消して `make apply`
-- `make init` は `--force-dotfiles` を付けるので、確かめずに上書きする。先に差を見る
+- 退避して置き換える: `make init`。元の file は `~/.local/state/mise/dotfiles-backups/<日時>/` に、元の path のまま残る
 
 ### `make update` が取り込まずに止まる
 
@@ -48,6 +48,12 @@ project が自分の `MISE_ENV` や `.miserc.toml` を持つと、マシンの�
 - `[bootstrap.apt.sources]` には template を書けない
 - `[bootstrap.repos]` で commit を指定するとき、`depth` を付けない。警告だけ出て取得されない
 - tool は並行して入る。同じ directory を作る `install -D` や `cp -r` は、先に `mkdir -p` する
+
+### `mise up` が `refusing to install` で止まる
+
+公開から 3 日たっていない版を、別の project が版を指定して入れていると起きる。`mise up` はその版を選んで自分で断り、ほかの tool の lock も元に戻す。「Upgraded」と出ても、使われるのは古い版のまま。
+
+急いで上げるときは、断られた tool を `mise up -x <tool>` で外す。よく起きる `blood` を外したものが `mup`。`config/mise.lock` と `config/locks/` が変わるので commit する。急がなければ、週 1 回の PR を待つ（[版の決め方](architecture.md#版の決め方)）。
 
 ## GitHub CLI
 

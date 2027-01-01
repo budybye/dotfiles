@@ -33,8 +33,9 @@ if [ -f "$here/home/ssh/.ssh/config" ]; then
   chmod go-w "$here/home/ssh/.ssh/config"
 fi
 
-# tool は final hook で入れる。初回導入では /etc/skel 由来の .bashrc / .profile 等を上書きする
+# tool は final hook で入れる。初回導入では /etc/skel 由来の .bashrc / .profile 等を置き換える。元の file は mise が退避する
 args=(bootstrap -y --force-dotfiles --skip tools)
+echo "既にある設定ファイルを置き換えたときは、元の file が ~/.local/state/mise/dotfiles-backups/ に残る"
 if [ -n "${MISE_ENV:-}" ]; then args+=(--save-env); fi
 # 作業場所の mise.toml を混ぜない。mise は ufw の英語の表示を読むので、locale は C にする
 cd "$HOME"
