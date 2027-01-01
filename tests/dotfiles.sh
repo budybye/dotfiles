@@ -60,7 +60,7 @@ fi
 [ ! -e "$min_home/.ssh" ] || fail "MISE_ENV なしなのに .ssh がある"
 echo "ok   最小構成"
 
-echo "== 2. MISE_ENV=ssh（実ファイルは npmrc と authorized_keys だけ）"
+echo "== 2. MISE_ENV=ssh（実ファイルは決めたものだけ）"
 ssh_home="$tmp_root/ssh"
 run_apply "$ssh_home" "ssh"
 
@@ -86,14 +86,25 @@ cmp "$repo/home/ssh/.ssh/authorized_keys" "$ssh_home/.ssh/authorized_keys" || fa
 extra_files="$(find "$ssh_home" -maxdepth 6 -type f \
   ! -path "$ssh_home/.config/npm/npmrc" \
   ! -path "$ssh_home/.ssh/authorized_keys" \
+  ! -path "$ssh_home/.config/gh/hosts.yml" \
+  ! -path "$ssh_home/.config/pi/agent/settings.json" \
   ! -path "$ssh_home/.local/share/mise/*" \
   ! -path "$ssh_home/.local/state/mise/*" \
   ! -path "$ssh_home/.cache/*" \
   -print)"
 if [ -n "$extra_files" ]; then
   echo "$extra_files" >&2
-  fail "npmrc と authorized_keys 以外に実ファイルがある"
+  fail "決めたもの以外に実ファイルがある"
 fi
+
+# リンクのままだと、gh が平文の token を repo に書く
+hosts="$ssh_home/.config/gh/hosts.yml"
+[ ! -L "$hosts" ] || fail "gh の hosts.yml がリンクになっている"
+printf 'github.com:\n    git_protocol: ssh\n    user: someone\n    oauth_token: fake\n' >"$hosts"
+apply "$ssh_home" ssh dot status --missing >/dev/null || fail "gh が書いた項目をずれと言う"
+apply "$ssh_home" ssh dot apply >/dev/null 2>&1
+grep -q 'oauth_token: fake' "$hosts" || fail "適用すると、gh が書いた項目が消える"
+if grep -rq 'oauth_token' "$repo/home"; then fail "gh の token が repo に入った"; fi
 echo "ok   ssh 構成"
 
 echo "== 3. Finder が checkout に .DS_Store を作っても、ずれにならない"

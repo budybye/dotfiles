@@ -1,12 +1,9 @@
 {
-  "defaultModel": "gemini-4-neon",
-  "defaultProvider": "antigravity",
   "compaction": {
     "enabled": true,
     "keepRecentTokens": 22000,
     "reserveTokens": 16384
   },
-  "defaultThinkingLevel": "medium",
   "enabledModels": [
     "anthropic/claude-opus-5-6",
     "cloudflare-workers-ai/@cf/deepseek-ai/deepseek-v4.1-flash-1017",
@@ -33,11 +30,5 @@
   "followUpMode": "all",
   "terminal": {
     "showTerminalProgress": true
-  },
-  "lastChangelogVersion": "1.12.0",
-  "extensionChangelogVersions": {
-    "{\"source\":\"npm:@gotgenes/pi-anthropic-auth\",\"scope\":\"user\"}": "3.9.0",
-    "{\"source\":\"npm:pi-auto-compact\",\"scope\":\"user\"}": "1.4.0",
-    "{\"source\":\"npm:@estebanforge/pi-antigravity-bridge\",\"scope\":\"user\"}": "1.24.1"
   }
 }

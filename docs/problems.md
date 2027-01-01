@@ -57,7 +57,7 @@ project が自分の `MISE_ENV` や `.miserc.toml` を持つと、マシンの�
 
 ## GitHub CLI
 
-token は OS の鍵の保管庫に入る。保管庫が無い所（Docker、CI、VM）では、`~/.config/gh/hosts.yml` に**平文で**書かれる。この file は repo へのリンクなので、commit の前に token が入っていないかを見る。確かめるには `gh auth status`。
+token は OS の鍵の保管庫に入る。保管庫が無い所（Docker、CI、VM）では、`~/.config/gh/hosts.yml` に**平文で**書かれる。この file はリンクではないので、repo には入らない。確かめるには `gh auth status`。
 
 隔離されたアプリや container からは保管庫が見えず、未ログインになる。`GH_TOKEN` を渡す。
 

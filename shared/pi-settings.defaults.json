@@ -1,0 +1,5 @@
+{
+  "defaultProvider": "antigravity",
+  "defaultModel": "gemini-4-neon",
+  "defaultThinkingLevel": "medium"
+}

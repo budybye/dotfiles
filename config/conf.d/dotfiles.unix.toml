@@ -13,6 +13,11 @@ exclude = [
 
 [dotfile_groups.home.entries]
 "~/.config/npm/npmrc" = { mode = "copy", permissions = "0600", create_if_missing = true }
+# アプリが自分の状態も書き込む file。repo に書いた項目だけを持ち、残りはアプリに任せる
+"~/.config/gh/hosts.yml/shared" = { merge = true, permissions = "0600" }
+"~/.config/pi/agent/settings.json/shared" = { merge = true }
+# 無い時だけ書く。使うモデルは、後から pi の中で替える
+"~/.config/pi/agent/settings.json/defaults" = { source = "../../shared/pi-settings.defaults.json", merge = "missing" }
 "~/.config/pi/agent/AGENTS.md" = { source = "../../shared/AGENTS.md" }
 "~/.config/omp/profiles/god/agent/RULES.md" = { source = "../../shared/AGENTS.md" }
 "~/.gemini/AGENTS.md" = { source = "../../shared/AGENTS.md" }
