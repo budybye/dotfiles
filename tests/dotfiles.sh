@@ -121,7 +121,7 @@ if zsh_bin="$(command -v zsh 2>/dev/null)"; then
     XDG_CACHE_HOME="$min_home/.cache" \
     XDG_STATE_HOME="$min_home/.local/state" \
     TERM=xterm-256color \
-    "$zsh_bin" -i -c '
+    "$zsh_bin" --no-globalrcs -i -c '
       typeset -f _zsh_cached_eval >/dev/null || exit 11
       typeset -f vp >/dev/null || exit 12
       [[ ":$PATH:" == *":$HOME/.config/vite-plus/bin:"* ]] || exit 13
