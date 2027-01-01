@@ -23,7 +23,7 @@ jobs:
     # test.yaml は手でも動かせるので、push で始まったものだけをリリースする
     if: ${{ github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event == 'push' }}
     runs-on: ubuntu-26.04
-    timeout-minutes: 10
+    timeout-minutes: 20
     permissions:
       contents: write # リリースを作成するために必要
       actions: write # push.yaml を workflow_dispatch で起動するために必要
@@ -35,6 +35,21 @@ jobs:
           fetch-depth: 0
           # 下の step がタグを push するので、資格情報を残す
           persist-credentials: true
+
+      - name: Lint と秘密の検査も成功したか
+        env:
+          GH_TOKEN: ${{ github.token }}
+          HEAD_SHA: ${{ github.event.workflow_run.head_sha }}
+        run: |
+          for workflow in lint.yaml secrets.yaml; do
+            for _ in $(seq 20); do
+              result="$(gh run list --workflow "$workflow" --commit "$HEAD_SHA" --branch main --event push --limit 1 \
+                --json status,conclusion --jq '.[0] | if .status == "completed" then .conclusion else "終わっていない" end')"
+              [ "$result" = "終わっていない" ] || break
+              sleep 15
+            done
+            [ "$result" = success ] || { echo "::error::$workflow が成功していない: $result。直すか、やり直してから、この workflow を再実行する"; exit 1; }
+          done
 
       - name: Create tag and release
         env:
