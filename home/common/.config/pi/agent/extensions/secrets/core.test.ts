@@ -36,7 +36,23 @@ describe("形で検出する秘密", () => {
 			expect(hidden).not.toBe(text);
 			expect(s.restoreText(hidden)).toBe(text);
 		});
+
+		test(`${name}: 2 回かけても同じ`, () => {
+			const s = make();
+			const once = s.obfuscateText(text);
+			expect(s.obfuscateText(once)).toBe(once);
+		});
 	}
+
+	test("DB のパスワードが環境変数の秘密と重なっても、元に戻せる", () => {
+		for (const password of ["env-secret-value-1234", "pre-env-secret-value-1234"]) {
+			const s = make();
+			const text = `postgres://user:${password}@host/db`;
+			const hidden = s.obfuscateText(text);
+			expect(hidden).not.toContain("env-secret-value-1234");
+			expect(s.restoreText(hidden)).toBe(text);
+		}
+	});
 
 	test("DB URL はパスワードだけを伏せる", () => {
 		expect(make().obfuscateText("postgres://user:Zx9fQ2LmN8vB4tR7@host/db")).toMatch(/^postgres:\/\/user:\$\$DBPASSWORD_[0-9A-F]{12}\$\$@host\/db$/);

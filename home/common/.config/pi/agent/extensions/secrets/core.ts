@@ -22,7 +22,8 @@ const DETECTORS: [label: string, re: RegExp][] = [
 	["SENDGRIDKEY", /\bSG\.[A-Za-z0-9_-]{16,}\.[A-Za-z0-9_-]{16,}/g],
 	["JWT", /\beyJ[A-Za-z0-9_-]+\.eyJ[A-Za-z0-9_-]+\.[A-Za-z0-9_-]{8,}/g],
 	["BEARER", /(?<=\bBearer\s+)[A-Za-z0-9._~+/=-]{20,}/g],
-	["DBPASSWORD", /(?<=\b[a-z][a-z0-9+.-]*:\/\/[^\s:@/]+:)[^\s@/]{8,}(?=@)/gi],
+	// 伏せた後のプレースホルダもパスワードの形に合うので、もう一度伏せないよう除く
+	["DBPASSWORD", /(?<=\b[a-z][a-z0-9+.-]*:\/\/[^\s:@/]+:)(?!\$\$(?:[A-Z0-9]{1,32}_)?[0-9A-F]{12}\$\$@)[^\s@/]{8,}(?=@)/gi],
 ];
 
 export type EnvSecret = { name: string; value: string };
@@ -70,7 +71,11 @@ export class Shroud {
 
 	restoreText(text: string): string {
 		if (!text.includes("$$")) return text;
-		return text.replace(PLACEHOLDER, (match, hash: string) => this.#byHash.get(hash) ?? match);
+		return text.replace(PLACEHOLDER, (match, hash: string) => {
+			const value = this.#byHash.get(hash);
+			// 秘密の一部が別の秘密だと、値の中にもプレースホルダが入っている
+			return value === undefined ? match : this.restoreText(value);
+		});
 	}
 
 	/** 文字列だけを置換した写しを返す。変化がなければ同じ参照を返す。素の配列とオブジェクト以外は触らない。 */
