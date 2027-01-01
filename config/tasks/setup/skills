@@ -13,7 +13,7 @@ entries="$(yq -r '.agents.skills | to_entries | .[] | .key as $repo | .value[] |
 
 # 固定した commit のものが入っていれば飛ばす。記録は skills が書く
 have="$(jq -r '.skills | to_entries[] | .key + "\t" + (.value.commit // "")' "$XDG_STATE_HOME/skills/.skill-lock.json" 2>/dev/null || true)"
-failed=() removed=() high=() todo=() pins=""
+failed=() removed=() high=() unaudited=() todo=() pins=""
 while IFS=$'\t' read -r repo skill; do
   commit="$(awk -v r="$repo" '$1 == r { print $2 }' "$lock")"
   if [ -z "$commit" ]; then failed+=("$repo: $skill (skills.lock に無い。mise run bump で足す)"); continue; fi
@@ -44,7 +44,9 @@ for entry in ${todo[@]+"${todo[@]}"}; do
   if [ ! -d "$cache/$repo.git" ]; then failed+=("$repo: $skill"); continue; fi
   # clone の向き先だけを替える。skills の記録には GitHub の URL が残る。-a zed だと ~/.agents/skills に入り、各 agent への symlink は作られない
   if ! GIT_CONFIG_COUNT=1 GIT_CONFIG_KEY_0="url.$cache/$repo.insteadOf" GIT_CONFIG_VALUE_0="https://github.com/$repo" \
-    skills add "$repo" -s "$skill" -a zed -y -g </dev/null; then failed+=("$repo: $skill"); continue; fi
+    skills add "$repo" -s "$skill" -a zed -y -g </dev/null 2>&1 | tee "$cache/add.log"; then failed+=("$repo: $skill"); continue; fi
+  # skills は CRITICAL なら入れずに失敗する。判定のデータが無いときは、何も言わずに入れる
+  grep -q 'Security Risk Assessments' "$cache/add.log" || unaudited+=("$repo: $skill")
   [ "$scan" -eq 1 ] || continue
   out="$(skillspector scan "$HOME/.agents/skills/$skill" --no-llm 2>&1)" || true
   if [[ "$out" != *"SkillSpector Security Report"* ]]; then
@@ -58,6 +60,7 @@ done
 
 echo "skill: ${#todo[@]} 件を入れ直した"
 if [ "${#removed[@]}" -gt 0 ]; then printf 'CRITICAL なので消した: %s\n' "${removed[@]}"; fi
+if [ "${#unaudited[@]}" -gt 0 ]; then printf '検査データなし (入れた。中身を確かめる): %s\n' "${unaudited[@]}"; fi
 if [ "${#high[@]}" -gt 0 ]; then printf 'HIGH (残した。中身を確かめる): %s\n' "${high[@]}"; fi
 # 失敗を返すと、次の適用でもう一度試す
 if [ "${#failed[@]}" -gt 0 ]; then printf '入らなかった: %s\n' "${failed[@]}" >&2; exit 1; fi
