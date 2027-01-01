@@ -53,6 +53,7 @@ CI、Docker、クラウドの環境には `ssh` を渡さない。だから、SS
 | `scripts/` | `make`、`install.sh`、版の更新（`mise run bump`） |
 | `.github/scripts/` | CI だけ |
 | `tests/` | 手元と CI の検査 |
+| `shared/` | 複数のアプリに同じ中身で配る file |
 
 - 自作のコマンドは `home/common/.local/bin/` に、実行できる状態で commit する
 - Docker の説明は `.devcontainer/README.md`、仮想マシンの説明は `cloud-init/README.md` に書く

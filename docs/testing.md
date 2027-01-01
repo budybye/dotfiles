@@ -24,17 +24,18 @@ mise run lint:config
 ```
 
 - `make check`: `mise dot status` で、配置したファイルの状態を見る。ずれがあっても失敗しない
-- `make test`: `tests/dotfiles.sh` が、作業ツリーの内容を一時的な HOME に配置し、切れたリンク、実行権限、役割ごとの分離を確かめる。package、tool、秘密の復号は対象外で、CI は `make test` を実行しない
+- `make test`: `tests/dotfiles.sh` が、作業ツリーの内容を一時的な HOME に配置し、切れたリンク、実行権限、役割ごとの分離を確かめる。package、tool、秘密の復号は対象外
 - `make verify`: 配置のずれ（`mise dot status --missing`）か、package と OS の設定に適用していない変更（`mise bootstrap plan`）があれば失敗する
 - `make doctor`: ずれの原因と直し方を 1 行ずつ出し、1 件でもあれば失敗する。何も変えない。`make verify` では見えない、未導入の tool、zsh の plugin の版、`server` の sshd と firewall、`rdp` の xrdp も見る（`server` では sudo を使う）
 - `make audit`: `mise audit` で導入中の tool の既知の脆弱性を調べ、1 件でもあれば失敗する（修正版が未公開のものも含む。CI では実行しない）
 - `mise run lint:docs`: 文書のリンク、見出し、パス、コマンド名が実在するか調べる
 - `mise run lint:workflows`: workflow を arbitre、Dockerfile を hadolint で調べる
-- `mise run lint:shell`: 追跡している shell script を shellcheck で調べる。zsh の file は対象外
-- `mise run lint:config`: mise の版（`min_version`）、base image の digest、sheldon の plugin が固定されているかを調べる
+- `mise run lint:shell`: 追跡している shell script を shellcheck で調べる。zsh は構文だけを見る
+- `mise run lint:config`: mise の版（`min_version`）、base image の digest、sheldon の plugin が固定されているか、SSH の公開鍵の写しが揃っているかを調べる
+- `mise run lint:pi`: pi の、秘密を伏せる拡張の test
 - `mise run lint:cloud-init`: `cloud-init/` を公式の schema で調べる。非推奨の書き方も失敗にする。cloud-init と netplan が入った Linux で動かす（macOS では動かない）
 
-`lint:*` は、CI の `lint.yaml` が全 branch の push で動かすものと同じです。
+`make test` と `lint:*` は、CI の `lint.yaml` が全 branch の push で動かすものと同じです。
 
 秘密情報が必要な処理は、CI や共有ログへ passphrase・token を出力しません。
 
@@ -81,7 +82,7 @@ hyperfine -N --warmup 3 --runs 12 "$E -i -c exit" "$E -l -i -c exit" "$E -l -c t
 - キャッシュは `$XDG_CACHE_HOME/zsh/init/`（`.zshrc` の `_zsh_cached_eval`）。実行ファイルが新しいか、mise の installs に新しい版が入ると作り直す。`mise dot apply` のたびに `post-dotfiles` hook が消す。
 - 補完は `$XDG_CACHE_HOME/zsh/completions/_uv`・`_omp`（`_zsh_refresh_completion`）。起動時には作らず、最初のプロンプトの後に更新する。新しい版の補完は次のシェルから効く。`mise dot apply` では消さない。
 - atuin / zoxide の init は `sheldon/plugins.toml` の `zsh-defer` で、最初のプロンプトの後に評価する（vim-mode・fzf より前の順序は変えない）。
-- キャッシュしないもの: `mise activate`（PATH を含む）、`sheldon source`（plugins.toml を含む）、`thefuck --alias`（約 0.06 秒）。
+- キャッシュしないもの: `mise activate`（PATH を含む）、`sheldon source`（plugins.toml を含む）。
 - 残る遅さ: `atuin uuid`（約 0.12 秒、遅延になったが初回のプロンプト直後に走る）、`mise hook-env`、`sheldon source`、`.zlogin` の Node 製の表示。
 
 ## 変更種別ごとの検証
@@ -110,7 +111,7 @@ hyperfine -N --warmup 3 --runs 12 "$E -i -c exit" "$E -l -i -c exit" "$E -l -c t
 | `darwin` | macOS | `make init` と同じ検査 |
 | `lxd` | Ubuntu + LXD | cloud-init が警告なしで終わる、`make init` に要る tool と SSH の公開鍵がある（`.github/scripts/ci-cloud-init.sh`）。その後 `tests/server.sh` で `server` と `docker` の役割を適用し、SSH、firewall、公開 port を見る |
 | `rpi` | Ubuntu arm64 + LXD | `cloud-init/user-data` で同じ検査 |
-| `image` | Docker（amd64、手動で動かしたときだけ） | Full と Slim の image を build し、導入できていない tool が無い（公開しない）。Full は `tests/desktop.sh` で RDP のログイン、日本語入力、音、アプリの起動を見る |
+| `image` | Docker（amd64、手動で動かしたときだけ） | Full と Slim の image を build し、導入できていない tool と、SSH の host 鍵が無い（公開しない）。Slim は SSH で待ち受ける。Full は `tests/desktop.sh` で RDP のログイン、日本語入力、音、アプリの起動を見る |
 | `windows` | Windows（arm64 / `windows-2025`） | `mise bootstrap --dry-run` で Winget の一覧を読める |
 
 `ubuntu` と `darwin` は、最後に `mise dr` を出力します。job の結果には影響しません。`tag.yaml` は `test.yaml` 成功後に tag と release を作って `push.yaml` を起動します。`push.yaml` の日次 schedule は image を公開せず cache を更新するだけです。
@@ -120,7 +121,7 @@ hyperfine -N --warmup 3 --runs 12 "$E -i -c exit" "$E -l -i -c exit" "$E -l -c t
 `main` への push（`test.yaml` の `paths-ignore`: `docs/**`・repo 直下の `*.md`・`README.md`。`*` は `/` を越えないため `home/` 配下の `*.md` は対象外）で次の順に実行する。
 
 1. **`test.yaml`** — ubuntu amd64 / arm64・macOS で `make init`。debian の最小 image でも同じ。LXD は cloud-init の後に `tests/server.sh`、RPi は cloud-init の起動確認、Windows 2 ジョブは `mise bootstrap` の dry run、手動で動かしたときは Docker image の build も行う
-2. **`tag.yaml`** — 上記成功時のみ（`workflow_run`）。対象コミットに semver タグが無ければパッチ +1 の `X.Y.Z`（`MIN_VERSION` のほうが新しければ、その版。major と minor はこれで上げる）を付与し GitHub Release を作成
+2. **`tag.yaml`** — 上記と、同じ commit の `lint.yaml`、`secrets.yaml` が成功した時のみ（`workflow_run`）。対象コミットに semver タグが無ければパッチ +1 の `X.Y.Z`（`MIN_VERSION` のほうが新しければ、その版。major と minor はこれで上げる）を付与し GitHub Release を作成
 3. **`push.yaml`** — semver タグの push 時、または `tag.yaml` 成功後の `workflow_dispatch` で GHCR に build & push（`0.8.123` / `0.8` / `latest`）
 
 補足:

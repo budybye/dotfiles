@@ -56,5 +56,5 @@ make help     # 全ての命令
 | [セキュリティ](docs/security.md) | 秘密の置き場所、脅威、token の差し替え |
 | [困った時](docs/problems.md) | OS やツールの癖と直し方 |
 | [キーと配色](docs/keymap.md) | どの層がどのキーを使うか |
-| [参考リンク](docs/references.md) | 使っているものの公式文書 |
+| [参考リンク](docs/references.md) | 公式文書への入口 |
 | [ROADMAP](ROADMAP.md) | 残りの作業 |

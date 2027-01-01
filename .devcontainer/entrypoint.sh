@@ -30,7 +30,7 @@ start_xrdp_services() {
   $sudo xrdp-sesman && exec $sudo xrdp -n
 }
 
-# error が発生した場合に xrdp サービスを停止
+# xrdp を起動できなかった時に、残った sesman を止める。起動した後は xrdp に exec で置き換わるので動かない
 stop_xrdp_services() {
   # 引数があればそれを、なければ直前の終了ステータスで終了する
   local rc="${1:-$?}"
@@ -122,7 +122,6 @@ done
 
 renew_tls_key
 echo -e "starting xrdp services...\n"
-echo "RDP_PORT is ${RDP_PORT:-3389}"
 
 # SIGKILL/SIGSTOP は trap 不可
 trap "stop_xrdp_services 0" SIGTERM SIGHUP SIGINT

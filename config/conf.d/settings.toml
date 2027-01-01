@@ -10,7 +10,7 @@ minimum_release_age_excludes = [
   "viteplus"
 ]
 
-# ~/.config/mise/mise.lock はリポジトリの mise.lock への symlink。`mise up` の結果は
+# ~/.config/mise はリポジトリの config/ への symlink。`mise up` の結果は
 # リポジトリの差分になる。版を上げるのは週 1 回の bump.yaml で、各マシンは lock の版を入れるだけ。
 lockfile = true
 lockfile_platforms = ["macos-arm64", "linux-x64", "linux-arm64"]

@@ -1,8 +1,9 @@
 # SSH で入る Linux。鍵だけの SSH と firewall。選び方: MISE_ENV=server make init
 
 [bootstrap.packages]
-"apt:openssh-server" = "latest"
-"apt:ufw" = "latest"
+# 削除推奨: config.linux.toml で全ての Linux に入る
+# "apt:openssh-server" = "latest"
+# "apt:ufw" = "latest"
 
 [bootstrap.hooks]
 # 鍵が無いなど、入れなくなる状態なら、sshd の設定を書く前に止まる

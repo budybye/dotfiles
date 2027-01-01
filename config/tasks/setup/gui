@@ -4,7 +4,6 @@ set -euo pipefail
 sudo=""; if [ "$(id -u)" -ne 0 ]; then sudo="sudo"; fi
 
 # Debian には無い
-# 削除推奨: ghostty はもう使わない
 if apt-cache show xubuntu-wallpapers >/dev/null 2>&1 && ! dpkg -s xubuntu-wallpapers >/dev/null 2>&1; then
   $sudo env DEBIAN_FRONTEND=noninteractive apt-get install -y xubuntu-wallpapers
 fi

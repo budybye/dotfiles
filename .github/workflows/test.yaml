@@ -202,7 +202,6 @@ jobs:
           lxc exec ubuntu -- ls -la /home/budybye/dotfiles
           lxc exec ubuntu -- sh -c 'echo "$SHELL"'
           lxc exec ubuntu -- cat /etc/os-release
-          lxc config set core.https_address :8443
       - name: SSH、firewall、Docker の公開範囲
         env:
           MISE_GITHUB_TOKEN: ${{ secrets.MISE_GITHUB_TOKEN }}
@@ -225,4 +224,3 @@ jobs:
           lxc launch ubuntu:26.04 rpi --config=user.user-data="$(cat cloud-init/user-data)"
           bash .github/scripts/ci-cloud-init.sh rpi budybye
           lxc exec rpi -- cat /etc/os-release
-          lxc config set core.https_address :8443

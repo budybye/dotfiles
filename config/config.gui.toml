@@ -30,7 +30,8 @@
 "apt:xdg-utils" = "latest"
 "apt:xfce4" = "latest"
 "apt:xfce4-goodies" = "latest"
-"apt:xsel" = "latest"
+# 削除推奨: config.linux.toml で全ての Linux に入る
+# "apt:xsel" = "latest"
 "apt:zenity" = "latest"
 
 # 有効にするときは # を外す
@@ -54,7 +55,6 @@
 [bootstrap.hooks]
 post-packages = "{{ mise_config_dir }}/tasks/setup/gui"
 
-# 署名鍵は fingerprint で固定する (https://brave.com/signing-keys)。鍵が変わると適用が止まる
 # WhiteSur の theme、icon、壁紙。commit で固定する。履歴が大きいので、中身は使う版だけ取る
 [bootstrap.repos."~/.local/share/themes/WhiteSur-gtk-theme"]
 url = "https://github.com/vinceliuice/WhiteSur-gtk-theme.git"
@@ -76,6 +76,7 @@ url = "https://github.com/vinceliuice/WhiteSur-wallpapers.git"
 ref = "5c1d7ca20b8de0a7efe443792c19e49277262e02"
 filter = "blob:none"
 
+# 署名鍵は fingerprint で固定する (https://brave.com/signing-keys)。鍵が変わると適用が止まる
 [bootstrap.apt.sources.brave-browser]
 uris = "https://brave-browser-apt-release.s3.brave.com"
 suites = "stable"
