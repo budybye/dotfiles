@@ -51,9 +51,13 @@ RUN --mount=type=secret,id=github_token,env=GITHUB_TOKEN \
     if [ "${DOTFILES_REV}" != "unknown" ]; then \
         test "$(git -C dotfiles rev-parse HEAD)" = "${DOTFILES_REV}"; \
     fi
-# package・設定の段（token は渡さない）
+# package・設定の段（token は渡さない）。
+# openssh-server が作る host 鍵は、同じ段で消す。後の段で消しても、image を取得した誰もが前の段から取り出せる。
+# root に切り替えると段が分かれるので、sudo を使う
+# hadolint ignore=DL3004
 RUN export MISE_ENV=gui,docker,rdp && \
-    cd dotfiles && ./install.sh --skip final-hook
+    cd dotfiles && ./install.sh --skip final-hook && \
+    sudo rm -f /etc/ssh/ssh_host_*
 # tool の段（rate limit 回避の token はこの段だけに渡す）
 RUN --mount=type=secret,id=github_token,env=GITHUB_TOKEN \
     export PATH="$HOME/.local/bin:$PATH" MISE_GITHUB_TOKEN="${GITHUB_TOKEN:-}" && \

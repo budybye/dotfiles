@@ -52,6 +52,7 @@ PermitRootLogin no
 UsePAM yes
 SSHD
 
+# host 鍵は image に入れていない。container ごとに作る
 ssh-keygen -A
 /usr/sbin/sshd -t
 exec /usr/sbin/sshd -D -e
