@@ -106,3 +106,32 @@ find "$ds_home" -type d -not -path '*/mise/*' -print | while read -r dir; do ech
 apply "$ds_home" ssh dot status --missing >"$tmp_root/ds.log" 2>&1 || { cat "$tmp_root/ds.log"; fail ".DS_Store をずれと言う"; }
 apply "$ds_home" ssh dot apply >"$tmp_root/ds.log" 2>&1 || { cat "$tmp_root/ds.log"; fail ".DS_Store があると適用が止まる"; }
 echo "ok   .DS_Store"
+
+if zsh_bin="$(command -v zsh 2>/dev/null)"; then
+  echo "== 4. 対話 zsh がエラーなしで起動する"
+  mkdir -p "$min_home/.config/vite-plus/bin"
+  zsh_err="$tmp_root/zsh.err"
+  # ホストの sheldon / mise を拾って外部通信や hook 出力を混ぜないよう、最小 PATH で試す
+  if ! env -i \
+    PATH="/usr/bin:/bin" \
+    HOME="$min_home" \
+    ZDOTDIR="$min_home/.config/zsh" \
+    XDG_CONFIG_HOME="$min_home/.config" \
+    XDG_DATA_HOME="$min_home/.local/share" \
+    XDG_CACHE_HOME="$min_home/.cache" \
+    XDG_STATE_HOME="$min_home/.local/state" \
+    TERM=xterm-256color \
+    "$zsh_bin" -i -c '
+      typeset -f _zsh_cached_eval >/dev/null || exit 11
+      typeset -f vp >/dev/null || exit 12
+      [[ ":$PATH:" == *":$HOME/.config/vite-plus/bin:"* ]] || exit 13
+    ' >/dev/null 2>"$zsh_err"; then
+    cat "$zsh_err" >&2
+    fail "対話 zsh の起動または初期化に失敗した"
+  fi
+  if [ -s "$zsh_err" ]; then
+    cat "$zsh_err" >&2
+    fail "対話 zsh の起動で標準エラー出力が出た"
+  fi
+  echo "ok   対話 zsh"
+fi

@@ -38,4 +38,92 @@ loose="$(awk '
   END { done_() }
 ' home/common/.config/sheldon/plugins.toml)"
 [ -z "$loose" ] || fail "sheldon の plugin に rev がない: $loose"
-echo "ok mise の版、base image の digest、SSH の公開鍵、sheldon の plugin"
+# mise.lock / mise.gui.lock と config/locks/ に孤立したエントリが残っていないか調べる
+python3 - <<'PY'
+import pathlib, re, sys, tomllib
+
+root = pathlib.Path(".")
+declared = set()
+for p in list((root / "config/conf.d").glob("*.toml")) + list((root / "config").glob("config*.toml")):
+    data = tomllib.loads(p.read_text())
+    tools = data.get("tools", {})
+    if isinstance(tools, dict):
+        declared.update(tools.keys())
+
+errors = []
+referenced_locks = set()
+for lock_name in ("config/mise.lock", "config/mise.gui.lock"):
+    text = (root / lock_name).read_text()
+    referenced_locks.update(re.findall(r'path\s*=\s*"(locks/[^"]+)"', text))
+    locked = set(tomllib.loads(text).get("tools", {}).keys())
+    extra = sorted(locked - declared)
+    if extra:
+        errors.append(f"{lock_name} に tools.*.toml に無い tool が残っている: {', '.join(extra)}")
+
+actual_locks = {
+    p.parent.relative_to(root / "config").as_posix()
+    for p in (root / "config/locks").rglob("*")
+    if p.is_file()
+}
+orphans = sorted(actual_locks - referenced_locks)
+missing = sorted(referenced_locks - actual_locks)
+if orphans:
+    errors.append(f"config/locks に lock から参照されない directory がある: {', '.join(orphans)}")
+if missing:
+    errors.append(f"lock が参照する config/locks の directory が無い: {', '.join(missing)}")
+
+# omp の config.yml (fallbackChains) が参照するカスタム provider/model が models.yml に実在するか調べる
+models_path = root / "home/common/.config/omp/profiles/god/agent/models.yml"
+config_path = root / "home/common/.config/omp/profiles/god/agent/config.yml"
+if models_path.exists() and config_path.exists():
+    providers = {}
+    cur = None
+    in_providers = False
+    for line in models_path.read_text().splitlines():
+        if line == "providers:":
+            in_providers = True
+            continue
+        if in_providers and line and not line.startswith(" "):
+            in_providers = False
+        if not in_providers:
+            continue
+        m_prov = re.match(r"^  ([A-Za-z0-9._-]+):\s*$", line)
+        if m_prov:
+            cur = m_prov.group(1)
+            providers[cur] = set()
+            continue
+        m_id = re.match(r"^\s+id:\s*([^\s#]+)", line)
+        if m_id and cur is not None:
+            providers[cur].add(m_id.group(1).strip("'\""))
+
+    builtin = {
+        "anthropic", "openai", "google", "openrouter", "xai", "deepseek",
+        "cloudflare-ai-gateway", "cloudflare-workers-ai", "antigravity",
+        "groq", "mistral", "cerebras", "bedrock", "vertex",
+    }
+    in_fc = False
+    for line in config_path.read_text().splitlines():
+        if re.match(r"^  fallbackChains:\s*$", line):
+            in_fc = True
+            continue
+        if in_fc and re.match(r"^  \S|^\S", line):
+            in_fc = False
+        if not in_fc:
+            continue
+        m_ref = re.match(r"^\s+-\s*([A-Za-z0-9._-]+)/([^\s#]+)", line)
+        if m_ref:
+            prov, model_id = m_ref.group(1), m_ref.group(2)
+            if prov in builtin:
+                continue
+            if prov not in providers:
+                errors.append(f"omp config.yml の fallbackChains が参照する provider '{prov}' が models.yml に無い")
+            elif model_id not in providers[prov]:
+                errors.append(f"omp config.yml の fallbackChains が参照する '{prov}/{model_id}' が models.yml に無い")
+
+if errors:
+    for e in errors:
+        print(f"FAIL {e}", file=sys.stderr)
+    sys.exit(1)
+PY
+
+echo "ok mise の版、base image の digest、SSH の公開鍵、sheldon の plugin、lock 整合、omp 参照"
