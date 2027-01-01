@@ -95,11 +95,9 @@ fi
 
 # ip を表示
 if command -v ipconfig >/dev/null 2>&1; then
-  alias addr="ipconfig getifaddr en0 && wan"
-elif command -v ifconfig >/dev/null 2>&1; then
-  alias addr="ifconfig en0 inet && wan"
+  alias addr="ipconfig getifaddr en0 && curl inet-ip.info"
 elif command -v ip >/dev/null 2>&1; then
-  alias addr="ip addr show en0 && wan"
+  alias addr="ip -4 -br addr show scope global && curl inet-ip.info"
 fi
 
 if command -v python3 >/dev/null 2>&1; then
