@@ -17,7 +17,8 @@ ENV LANGUAGE=ja_JP:ja
 # 以前だけ入れていたもの: byobu, gawk, pwgen, apt-transport-https, software-properties-common
 RUN --mount=type=cache,target=/var/cache/apt,sharing=locked \
     apt-get update -y && \
-    apt-get install -y --no-install-recommends ca-certificates curl git make sudo
+    apt-get install -y --no-install-recommends ca-certificates curl git make sudo && \
+    rm -rf /var/lib/apt/lists/*
 
 # ENTRYPOINT を/usr/bin/にコピーしてシンボリックリンクを作成
 COPY ./run.sh /usr/bin/
@@ -70,18 +71,20 @@ RUN --mount=type=secret,id=github_token,env=GITHUB_TOKEN \
 # openssh-server が作る host 鍵は、同じ段で消す。後の段で消しても、image を取得した誰もが前の段から取り出せる。
 # root に切り替えると段が分かれるので、sudo を使う
 # hadolint ignore=DL3004
-RUN cd dotfiles && ./install.sh --skip final-hook && \
-    sudo rm -f /etc/ssh/ssh_host_*
-# tool の段（rate limit 回避の token はこの段だけに渡す）
+RUN --mount=type=cache,target=/var/cache/apt,sharing=locked \
+    cd dotfiles && ./install.sh --skip final-hook && \
+    sudo rm -f /etc/ssh/ssh_host_* && \
+    sudo apt-get autoremove -y && \
+    sudo rm -rf /var/lib/apt/lists/*
+# tool の段（rate limit 回避の token はこの段だけに渡す）。
+# cache と download は同じ段で消さないと image の layer に残る
 RUN --mount=type=secret,id=github_token,env=GITHUB_TOKEN \
     export PATH="$HOME/.local/bin:$PATH" MISE_GITHUB_TOKEN="${GITHUB_TOKEN:-}" && \
-    mise install -y
+    mise install -y && \
+    mise cache clear && \
+    rm -rf "$HOME/.local/share/mise/downloads" "$HOME/.cache/mise" "$HOME/.cache/uv" "$HOME/.cache/pip" "$HOME/.npm"
 
 USER root
-# build 後の apt cache を削除
-RUN apt-get autoremove -y && \
-    apt-get clean && \
-    rm -rf /var/cache/apt /var/lib/apt/lists/*
 
 EXPOSE 22
 ENTRYPOINT ["entrypoint"]
