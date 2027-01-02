@@ -38,6 +38,8 @@ mise run lint:config
 - `mise run lint:pi`: pi の、秘密を伏せる拡張の test
 - `mise run lint:cloud-init`: `cloud-init/` を公式の schema で調べる。非推奨の書き方も失敗にする。cloud-init と netplan が入った Linux で動かす（macOS では動かない）
 
+agent が変更を実際に動かして証拠を残すときは、`.agents/skills/verify-dotfiles/` の skill を使う。写しの repo と使い捨ての HOME で動かし、本物のマシンは変えない。
+
 `make test` と `lint:*` は、CI の `lint.yaml` が全 branch の push で動かすものと同じです。
 
 秘密情報が必要な処理は、CI や共有ログへ passphrase・token を出力しません。

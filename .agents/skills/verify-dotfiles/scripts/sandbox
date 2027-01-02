@@ -1,0 +1,150 @@
+#!/usr/bin/env bash
+# 写しの repo と使い捨ての HOME で dotfiles を動かし、命令と結果を証拠に残す。使い方は引数なしで出る
+set -euo pipefail
+
+here="$(cd -P -- "$(dirname -- "${BASH_SOURCE[0]}")/../../../.." && pwd -P)" # この checkout
+
+usage() {
+  cat >&2 <<'E'
+sandbox launch [役割,役割]           作って配置し、path を出す (役割は ssh だけ)
+sandbox doctor <path>                動かしてよい状態か調べる。何も変えない
+sandbox run <path> [変数=値...] <命令...>   写しの HOME で動かし、証拠に残す。終了コードはそのまま
+sandbox pty <path> <zsh に打つ行>     login の対話 zsh を端末で開き、1 行打って、画面を証拠に残す
+sandbox clean <path>                 sandbox だけを消す。証拠は残る
+E
+  exit 64
+}
+die() { echo "sandbox: $*" >&2; exit 65; }
+
+# launch が作った物だけを扱う。本物の HOME を渡されても動かない
+open_box() {
+  [ -n "${1:-}" ] || usage
+  [ -f "$1/.dotfiles-verify" ] || die "launch が作った directory ではない: $1"
+  box="$(cd -P -- "$1" && pwd -P)"
+  evidence="$(cat "$box/.dotfiles-verify")"
+}
+
+# 呼んだ側の token と MISE_* を渡さない
+in_box() {
+  (cd "$box/home" && env -i HOME="$box/home" USER="$(id -un)" TERM=xterm-256color LC_ALL=C.UTF-8 \
+    PATH="$box/bin:/usr/bin:/bin:/usr/sbin:/sbin" TMPDIR="$box/tmp" \
+    XDG_CONFIG_HOME="$box/home/.config" XDG_DATA_HOME="$box/home/.local/share" \
+    XDG_CACHE_HOME="$box/home/.cache" XDG_STATE_HOME="$box/home/.local/state" \
+    MISE_CONFIG_DIR="$box/home/.config/mise" MISE_TRUSTED_CONFIG_PATHS="$box" "$@")
+}
+
+# HOME を替えても、package、OS の設定、launchd は本物のマシンに入る。読むだけか、HOME の中で済む命令だけを通す
+guard() {
+  while [[ "${1:-}" == *=* ]]; do shift; done
+  case "${1:-}" in
+    make)
+      shift
+      [ "$#" -gt 0 ] || die "make の target が要る"
+      for t in "$@"; do
+        case "$t" in help | version | check | diff | verify | doctor | test) ;; *) die "make $t は本物のマシンを変えうるので動かさない" ;; esac
+      done ;;
+    mise)
+      case "${2:-} ${3:-}" in
+        "dot "* | "config "* | "ls "* | "doctor "* | "--version "* | "bootstrap plan" | "bootstrap unapply") ;;
+        *) die "mise ${*:2} は本物のマシンを変えうるので動かさない" ;;
+      esac
+      [ "${2:-} ${3:-}" != "bootstrap unapply" ] || [ "${4:-}" = ssh ] || die "外してよい役割は ssh だけ" ;;
+    ls | cat | cmp | diff | grep | readlink | stat | tee | test | mkdir | rm)
+      for a in "${@:2}"; do
+        case "$a" in /* | ~* | *..*) die "sandbox の外に届く path は使えない (HOME からの相対で書く): $a" ;; esac
+      done ;;
+    *) die "通す命令ではない: ${1:-}" ;;
+  esac
+}
+
+record() { # record <名前> <表示する命令> <動かす物...>
+  local name="$1" shown="$2" n out rc=0
+  shift 2
+  n="$(find "$evidence" -type f -name '[0-9]*' | wc -l | tr -d ' ')"
+  out="$(printf '%s/%02d-%s.txt' "$evidence" "$((n + 1))" "$name")"
+  echo "\$ $shown" >"$out"
+  "$@" >"$box/tmp/out" 2>"$box/tmp/err" || rc=$?
+  { echo "--- stdout"; cat "$box/tmp/out"; echo "--- stderr"; cat "$box/tmp/err"; echo "--- exit $rc"; } >>"$out"
+  cat "$box/tmp/out"
+  cat "$box/tmp/err" >&2
+  echo "[証拠: $out]" >&2
+  return "$rc"
+}
+
+cmd="${1:-}"
+[ "$#" -gt 0 ] && shift
+case "$cmd" in
+  launch)
+    roles="${1:-}"
+    case "$roles" in "" | ssh) ;; *) die "sandbox で試せる役割は ssh だけ。ほかは package と OS の設定が要る" ;; esac
+    mise_bin="$(command -v mise)" || die "mise が無い"
+    box="$(mktemp -d "${TMPDIR:-/tmp}/dotfiles-verify.XXXXXX")"
+    box="$(cd -P -- "$box" && pwd -P)"
+    evidence="$here/tmp/verify/$(date +%Y%m%d-%H%M%S)-$$" # tmp は .gitignore にある
+    mkdir -p "$box/home/.config" "$box/bin" "$box/tmp" "$box/repo" "$evidence"
+    echo "$evidence" >"$box/.dotfiles-verify"
+    ln -s "$mise_bin" "$box/bin/mise"
+    if jq_bin="$(mise which jq 2>/dev/null || command -v jq)"; then ln -s "$jq_bin" "$box/bin/jq"; fi
+    # このマシンの役割 (miserc.local.toml) と、証拠は写さない
+    tar -C "$here" --exclude=./.git --exclude=./.jj --exclude=./tmp --exclude=./graphify-out --exclude='*.local.toml' -cf - . | tar -C "$box/repo" -xf -
+    ln -s "$box/repo" "$box/home/dotfiles"
+    ln -s "$box/repo/config" "$box/home/.config/mise"
+    if [ -n "$roles" ]; then printf 'env = ["%s"]\n' "$roles" >"$box/repo/config/miserc.local.toml"; fi
+    record launch "mise dot apply (役割: ${roles:-なし})" in_box mise dot apply >/dev/null || die "配置に失敗した。証拠: $evidence。消す: sandbox clean $box"
+    echo "$box"
+    ;;
+  doctor)
+    open_box "${1:-}"
+    bad=0
+    check() { local what="$1"; shift; if "$@" >/dev/null 2>&1; then echo "ok   $what"; else echo "NG   $what"; bad=1; fi; }
+    # shellcheck disable=SC2329 # check から呼ぶ
+    same_source() { diff -rq -x .git -x .jj -x .DS_Store -x tmp -x graphify-out -x '*.local.toml' -x config.yml.lock "$here" "$box/repo"; }
+    # shellcheck disable=SC2329 # check から呼ぶ
+    only_box_config() { # リンクの先で見る。~/.config/mise が本物を指すと、手前の path では気づけない
+      local p dir paths
+      paths="$(in_box mise config ls --json | "$box/bin/jq" -r '.[].path')" && [ -n "$paths" ] || return 1
+      while read -r p; do
+        dir="$(cd -P -- "$(dirname "$p")" && pwd -P)" || return 1
+        case "$dir/" in "$box"/*) ;; *) return 1 ;; esac
+      done <<<"$paths"
+    }
+    check "mise が動く ($(in_box mise --version 2>/dev/null | head -1))" in_box mise --version
+    check "読む設定は sandbox の物だけ" only_box_config
+    check "配置にずれが無い" in_box mise dot status --missing
+    check "写しが今の checkout と同じ" same_source
+    echo "     証拠: $evidence"
+    exit "$bad"
+    ;;
+  run)
+    open_box "${1:-}"; shift
+    guard "$@"
+    args=("$@") name=""
+    for a in "$@"; do if [[ "$a" != *=* ]]; then name="$a"; break; fi; done
+    for i in "${!args[@]}"; do
+      if [ "${args[$i]}" = make ]; then args=("${args[@]:0:i+1}" -C "$box/repo" "${args[@]:i+1}"); break; fi
+    done
+    record "$name" "$*" in_box "${args[@]}"
+    ;;
+  pty)
+    open_box "${1:-}"; shift
+    [ "$#" -eq 1 ] || usage
+    command -v expect >/dev/null || die "expect が無い"
+    # shellcheck disable=SC2016 # $env と $argv は expect の変数
+    record pty "zsh -l -i に打つ: $1" in_box LINE="$1" expect -c '
+      set timeout 40
+      spawn -noecho zsh -l -i
+      expect -re {\$ |❯ |% } {} timeout { puts "\nprompt が出ない"; exit 70 } eof { puts "\nzsh が終わった"; exit 71 }
+      send -- "$env(LINE); printf \"rc=%s END\\n\" \$?\r"
+      expect -re {rc=[0-9]+ END} {} timeout { puts "\n終わらない"; exit 72 } eof { puts "\nzsh が終わった"; exit 73 }
+      send -- "exit\r"
+      expect eof
+    '
+    ;;
+  clean)
+    open_box "${1:-}"
+    rm -rf "$box"
+    echo "消した: $box"
+    echo "残した証拠: $evidence"
+    ;;
+  *) usage ;;
+esac
