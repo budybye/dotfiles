@@ -118,7 +118,7 @@ rm ~/.config/mise # リンク
 
 - 設定には `latest` と書き、実際の版は lock（`mise.lock`、`mise.gui.lock`、`locks/`）が決める。どのマシンも、CI も、image も、同じ版が入る
 - 各マシンは勝手に版を上げない。週 1 回の `bump.yaml` が PR を作り、CI が通った版だけを入れる。手元では `mise run bump`
-- 公開から 3 日たっていない版は使わない（`minimum_release_age`）。`node`、`pi`、`oh-my-pi`、`viteplus` は除く。公開日を返さない `http:` の tool には効かない
+- 公開から 3 日たっていない版は使わない（`minimum_release_age`）。`blood`、`node`、`pi`、`oh-my-pi`、`viteplus` は除く。公開日を返さない `http:` の tool には効かない
 - mise 本体は `min_version` で決める。`soft` は毎週上がり、古いと警告が出る。`hard` より古いと全ての mise が止まるので、新しい機能が要る時だけ手で上げる
 - 配布された skill も commit で固定する。週 1 回の `bump.yaml` が、3 日以上前の commit に上げる。入っている commit が同じなら入れ直さない
 - project の依存は `mdu` で上げる。書き換えるのは lockfile だけ。`--bump` で範囲も上げ、`--pr` で PR まで作る

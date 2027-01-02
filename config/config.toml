@@ -7,8 +7,6 @@ gs = "git status"
 gc = "git commit"
 # project の依存の lockfile を上げる。待ち期間は tool の minimum_release_age が効かないので、ここで付ける
 mdu = "mise deps upgrade --minimum-release-age 3d"
-# tool を急いで上げる。xrp-blood が新しい blood を入れていると、`mise up` は全体が止まる (docs/problems.md)
-mup = "mise up -x blood"
 
 [hooks]
 enter = "echo '( ´Д`)y━･~~'"

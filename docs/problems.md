@@ -51,9 +51,9 @@ project が自分の `MISE_ENV` や `.miserc.toml` を持つと、マシンの�
 
 ### `mise up` が `refusing to install` で止まる
 
-公開から 3 日たっていない版を、別の project が版を指定して入れていると起きる。`mise up` はその版を選んで自分で断り、ほかの tool の lock も元に戻す。「Upgraded」と出ても、使われるのは古い版のまま。
+公開から 3 日たっていない版を、別の project が版を指定して入れていると起きる。`latest` の tool は、lock を書くときに導入済みの一番新しい版が選ばれ、それを待ち期間の検査が断る。ほかの tool の lock も元に戻るので、「Upgraded」と出ても、使われるのは古い版のまま。
 
-急いで上げるときは、断られた tool を `mise up -x <tool>` で外す。よく起きる `blood` を外したものが `mup`。`config/mise.lock` と `config/locks/` が変わるので commit する。急がなければ、週 1 回の PR を待つ（[版の決め方](architecture.md#版の決め方)）。
+急いで上げるときは、断られた tool を `mise up -x <tool>` で外す。何度も起きる tool は、`blood` のように `minimum_release_age_excludes` に足す。待たずに最新が入るので、配布元を信用できるものだけにする。`config/mise.lock` と `config/locks/` が変わるので commit する。急がなければ、週 1 回の PR を待つ（[版の決め方](architecture.md#版の決め方)）。
 
 ## GitHub CLI
 

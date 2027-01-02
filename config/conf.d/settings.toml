@@ -4,6 +4,7 @@
 minimum_release_age = "3d"
 # 自分で管理・即追従したい tool は除外
 minimum_release_age_excludes = [
+  "blood", # xrp-blood が出たばかりの版を指定して入れる。待つと `mise up` 全体が止まる (docs/problems.md)
   "github:can1357/oh-my-pi",
   "pi",
   "node",
