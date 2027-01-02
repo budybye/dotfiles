@@ -1,0 +1,24 @@
+# 補完を自分で出せる tool。Tab を押した時に、その場所で有効な版から作る。無い command の行は何もしない
+# ここに無い tool は、補完を持たないか、mise (packslip、registry) か Homebrew が出す
+[completions]
+auto-doc = { run = "auto-doc completion zsh", shells = ["zsh"] }
+caddy = { run = "caddy completion zsh", shells = ["zsh"] }
+cargo-binstall = { run = "cargo-binstall --completions zsh", shells = ["zsh"] }
+cf = { run = "cf complete zsh", shells = ["zsh"] }
+checkmake = { run = "checkmake completion zsh", shells = ["zsh"] }
+clive = { run = "clive completion zsh", shells = ["zsh"] }
+coderabbit = { run = "coderabbit completion zsh", shells = ["zsh"] }
+doppler = { run = "doppler completion zsh", shells = ["zsh"] }
+git-lfs = { run = "git-lfs completion zsh", shells = ["zsh"] }
+himalaya = { run = "himalaya completion zsh", shells = ["zsh"] }
+lazyssh = { run = "lazyssh completion zsh", shells = ["zsh"] }
+nono = { run = "nono completion zsh", shells = ["zsh"] }
+omp = { run = "omp completions zsh", shells = ["zsh"] }
+opencli = { run = "opencli completion zsh", shells = ["zsh"] }
+pinact = { run = "pinact completion zsh", shells = ["zsh"] }
+railway = { run = "railway completion zsh", shells = ["zsh"] }
+uv = { run = "uv generate-shell-completion zsh", shells = ["zsh"] }
+vhs = { run = "vhs completion zsh", shells = ["zsh"] }
+wacli = { run = "wacli completion zsh", shells = ["zsh"] }
+wasm-tools = { run = "wasm-tools completion zsh", shells = ["zsh"] }
+witr = { run = "witr completion zsh", shells = ["zsh"] }

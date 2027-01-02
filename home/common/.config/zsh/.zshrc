@@ -70,8 +70,6 @@ zstyle ':completion:*:default' menu select=2
 zstyle ':completion:*' rehash 1
 
 # compdef を使う eval（sheldon 等）より前に compinit を読み込む
-# uv / omp などの補完ファイル（_zsh_refresh_completion が作る）。compinit より前に fpath へ入れる
-fpath=("${XDG_CACHE_HOME:-$HOME/.cache}/zsh/completions" $fpath)
 autoload -Uz compinit
 compinit -C -d "${XDG_CACHE_HOME:-$HOME/.cache}/zsh/zcompdump-${ZSH_VERSION}"
 
@@ -119,22 +117,6 @@ _zsh_cached_eval() {
   source "$file"
 }
 
-# 補完スクリプトを fpath のファイル（_<command>）として保存する。起動時には何も実行せず、
-# 補完が必要になったときに compinit が読む。更新は最初のプロンプトの後（zsh-defer）に行い、
-# 新しい版は次のシェルから効く。$1=ファイル名 $2=command 残り=生成コマンド
-_zsh_refresh_completion() {
-  local bin=${commands[$2]:A}
-  [[ -n $bin ]] || return 0
-  local dir=${XDG_CACHE_HOME:-$HOME/.cache}/zsh/completions
-  _zsh_init_stale $dir/$1 $bin || return 0
-  mkdir -p "$dir"
-  if "${@:3}" > "$dir/$1.tmp" 2>/dev/null && [[ -s $dir/$1.tmp ]]; then
-    mv "$dir/$1.tmp" "$dir/$1"
-  else
-    rm -f "$dir/$1.tmp"
-  fi
-}
-
 # homebrew（出力は ${PATH+:$PATH} 形式で現在の PATH を保つためキャッシュできる）
 if command -v brew > /dev/null 2>&1; then
   _zsh_cached_eval brew brew shellenv
@@ -173,11 +155,8 @@ if command -v thefuck >/dev/null 2>&1; then
   _zsh_later _zsh_cached_eval thefuck thefuck --alias
 fi
 
-# mise / uv / omp / cf の補完は fpath のファイルにして、最初のプロンプトの後に更新する
-_zsh_later _zsh_refresh_completion _mise mise mise completion zsh
-_zsh_later _zsh_refresh_completion _uv uv uv generate-shell-completion zsh
-_zsh_later _zsh_refresh_completion _omp omp omp completions zsh
-_zsh_later _zsh_refresh_completion _cf cf cf complete zsh
+# mise 自身の補完。ほかの tool は ~/.config/mise/conf.d/completions.unix.toml に書く
+_zsh_later _zsh_cached_eval mise-completion mise completion zsh
 
 # Vite+ bin (https://viteplus.dev) — PATH 先頭に prepend する。
 # ~/.config/vite-plus/env の POSIX 文字列展開は、PATH が長い zsh で 2〜7 秒かかるため
