@@ -132,12 +132,21 @@ chezmoi の symlink mode は、template、実行ファイル、暗号化ファ�
 
 引き換えに、mise の不具合で配置、package、tool が同時に止まりうる。版を固定し、CI が通った版にだけ上げる。
 
-### `.env` を確認なしで読む
+### `.env` は自分の場所だけで読む
 
-`env_file = '.env'` は、作業場所と全ての親の `.env` を、確認も絞り込みもなしで読む。知らない repo の `.env` も効く。project の `.env` が何もせずに使えることを優先した（2026-12-29）。採らなかった案は 2 つ。
+どこでも読むのは `~/.env` だけ。project の `.env` は、自分の repo を置くフォルダ（`~/Developer/project` など）の下でだけ、自動で読む。知らない repo は、その外に clone する。
+
+フォルダを足すときは、その直下に `mise.toml` を置いて信頼させる。フォルダ自体が repo なら `mise.local.toml` にし、`.git/info/exclude` に足す。信頼させるまで、その下では mise 経由の tool が失敗する。
+
+```sh
+printf '[settings]\nenv_file = ".env"\n' > ~/Developer/project/mise.toml
+mise trust ~/Developer/project/mise.toml
+```
+
+2027-01-02 までは、グローバルの `env_file = '.env'` で全ての場所の `.env` を読んでいた。知らない repo の `.env` が `DYLD_INSERT_LIBRARIES` などを設定でき、中のコードを動かせるのでやめた。採らなかった案は 2 つ。
 
 - `paranoid = ["env_files"]`（承認制）: `.env` を編集するたびに `mise trust` が要り、それまで mise 経由の tool が全て失敗する
-- `~/.env` だけを名指しで読む: project ごとに設定が要る
+- project ごとに `_.file = ".env"` を書く: 忘れると、bun などは `.env` より先に入っている `~/.env` の値を使い、別の Cloudflare account に deploy しうる
 
 `yes` は設定しない。知らない repo の `mise.toml` まで信頼してしまう。
 

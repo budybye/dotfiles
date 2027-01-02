@@ -66,10 +66,8 @@ cache_prune_age = "1d"
 # disable_default_shorthands = false
 # disable_tools = ['rust']
 
-# cwd と全ての親ディレクトリの .env を環境変数にする（近い .env が勝つ。~/.env は mise run secrets:unlock が
-# secrets/env.age から配置する）。trust 確認も変数の絞り込みも無いので、clone した
-# 未信頼 repo の .env（LD_PRELOAD / NODE_OPTIONS 等）も自動で export される。
-env_file = '.env'
+# env_file = '.env' はここに書かない。clone した知らない repo の .env（DYLD_INSERT_LIBRARIES / NODE_OPTIONS 等）まで
+# 確認なしで効く。自分の repo を置くフォルダの mise.toml に書く (docs/architecture.md)
 
 # auto_env = true
 
@@ -100,3 +98,7 @@ npm.package_manager = "aube"   # 依存まで lock できるのは aube だけ�
 _.path = [
   '~/.local/bin',
 ]
+
+# mise run secrets:unlock が secrets/env.age から置く。無いマシンでは何もしない
+[[env]]
+_.file = '~/.env'

@@ -84,7 +84,7 @@ description: dotfiles セキュリティ — 脅威モデルとレビューチ�
 | GitHub token | ログ・image layer への混入。ローカルの `~/.env` に平文の GitHub PAT が残っている | CI の既存 token、local `gh` fallback。`ARG`/`ENV` に保存しない。PAT の失効・再発行は未実施（ユーザー作業） |
 | devcontainer | ビルド時の秘密混入。公開 Full image の既定認証情報（`CMD ["ubuntu", "ubuntu", "yes"]` = パスワード `ubuntu`、`NOPASSWD:ALL`、`EXPOSE 3389`）。Slim image も同様に `CMD ["ubuntu", "ubuntu", "no"]` = パスワード `ubuntu`、`ubuntu` / 開発ユーザーに `NOPASSWD:ALL`、`EXPOSE 22`（`openssh-server` 入り）。第3引数が `no` でも sudoers で付与される | image の `MISE_ENV` に `ssh` を入れない、Dockerfile に secrets なし（BuildKit secret のみ）。既定パスワードは image 側では未対処で、`make docker-run` / compose は `127.0.0.1` にのみ公開する |
 | 外部アーカイブ | tag drift / API rate limit | age GitHub external を使用しない。cheat・WhiteSur ×4 は `[bootstrap.repos]` の commit、fonts は `setup:gui` の sha256 で固定する。`bump` の対象外なので、上げる時は中身の差分を見て手で書き換える |
-| mise 設定 | cwd より上位の `.env` や設定ファイルの混入 | `trusted_config_paths` は `~/dotfiles` のみ。グローバルの `env_file = '.env'` は設定している（`config/conf.d/settings.toml`。理由は [architecture](architecture.md#env-を確認なしで読む)）。cwd と全ての親ディレクトリの `.env` を trust 確認も変数の絞り込みも無しで読み、`LD_PRELOAD` / `NODE_OPTIONS` 等も export されるため、clone した未信頼 repo の `.env` が緩和なしで効く。`~/.env` は `mise run secrets:unlock` が `secrets/env.age`（age パスフレーズ暗号。公開リポジトリにあり、守るのはパスフレーズのみ）から配置し、mise は dotenv を復号できない。`yes` は設定しない（`paranoid` は無効）。リポジトリ直下 `mise.toml` の `[env] _.file = '.env'` はコメントアウト中 |
+| mise 設定 | cwd より上位の `.env` や設定ファイルの混入 | `trusted_config_paths` は `~/dotfiles` のみ。どこでも読む `.env` は `~/.env` だけ。project の `.env` は、自分の repo を置くフォルダの下でだけ読む（[architecture](architecture.md#env-は自分の場所だけで読む)）。そのフォルダの中では trust 確認も変数の絞り込みも無いので、知らない repo は外に clone する。`~/.env` は `mise run secrets:unlock` が `secrets/env.age`（age パスフレーズ暗号。公開リポジトリにあり、守るのはパスフレーズのみ）から配置し、mise は dotenv を復号できない。`yes` は設定しない（`paranoid` は無効）。リポジトリ直下 `mise.toml` の `[env] _.file = '.env'` はコメントアウト中 |
 | macOS Gatekeeper | 未確認アプリの実行ダイアログ | 緩和なし。`config.macos.toml` の `LSQuarantine = false` で意図的に無効化している |
 
 
@@ -117,7 +117,7 @@ description: dotfiles セキュリティ — 脅威モデルとレビューチ�
 - 公開 Full / Slim image の既定パスワード `ubuntu` と `NOPASSWD:ALL`。image 側では未対処で、`make docker-run` / compose が `127.0.0.1` にのみ公開することでしのいでいる
 - 暗号化済み秘密鍵が公開リポジトリと過去の IPFS mirror に残り、安全性が passphrase の強度だけに依存する（ROADMAP の 1）
 - Dev Container は `privileged` で動く。Docker in Docker に要る。手元の開発用に限る
-- グローバルの `env_file = '.env'` が、trust 確認なしで親ディレクトリの `.env` を読む。残すと決めた（理由は [architecture](architecture.md#env-を確認なしで読む)）
+- `~/Developer` の自分の repo を置くフォルダでは、`.env` を trust 確認なしで読む。知らない repo をその中に clone すると、その `.env` も効く（[architecture](architecture.md#env-は自分の場所だけで読む)）
 - `~/.env` の `XRPL_SEED` が、全ての端末と、そこから動かす AI に見える。残すと決めた。控えがあり、失っても困らない額しか入れない
 
 ## GitHub token を差し替える

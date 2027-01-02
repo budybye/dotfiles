@@ -1,5 +1,5 @@
 # make docker-* の token は、Makefile が ~/.env の MISE_GITHUB_TOKEN から渡す。~/.env は
-# グローバルの env_file = '.env'（config/conf.d/settings.toml）が読むので、ここに [env] は不要。
+# グローバルの [[env]]（config/conf.d/settings.toml）が読むので、ここに [env] は不要。
 # [env]
 # _.file = '.env'
 
