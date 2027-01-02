@@ -260,7 +260,8 @@ atuin = "latest"
 # 削除推奨: もう使わない
 # zellij = "latest"
 zoxide = "latest"
-fnox = "latest"
+# 1.60.0 から main で署名される。mise の registry (jdx/mise#18152) が入った版に上げたら "latest" だけに戻す
+fnox = { version = "latest", workflow = ["release.yml", "release.yml@refs/heads/main"] }
 mr-boxington = "latest"
 # 削除推奨: 役割が重なる（pre-commit を残す）
 # hk = "latest"
