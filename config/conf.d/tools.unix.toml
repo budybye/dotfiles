@@ -246,7 +246,7 @@ gitleaks = "latest" # git系
 # =============================================================================
 # Rust — toolchain & Rust 製 CLI
 # =============================================================================
-rust = "stable"
+rust = { version = "stable", mr_boxington = true } # cargo を mbx に通し、worktree の間でビルド結果を使い回す
 cargo-binstall = "latest"
 usage = "latest"         # jdx/usage (Rust)
 sentry = "latest"        # getsentry/sentry-cli (Rust)
