@@ -243,7 +243,7 @@ url_api = "https://api.github.com/repos/zen-browser/desktop/releases/assets/9309
 
 [[tools."npm:@earendil-works/pi-roam"]]
 version = "1.12.0"
-aube = { path = "locks/mise.gui/npm-earendil-works-pi-roam/1.12.0", digest = "sha256:8f486bbdc991d38761e922c7729bcdae376b98dca7cc20aa4cd55c7f2ccdec76" }
+aube = { path = "locks/mise.gui/npm-earendil-works-pi-roam/1.12.0", digest = "sha256:30ff9b9fd90f4b7f5414e23399ff633ff766c1fcc95c4b861f09e25888e47688" }
 backend = "npm:@earendil-works/pi-roam"
 specifiers = ["latest"]
 
