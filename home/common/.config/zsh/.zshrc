@@ -173,7 +173,8 @@ if command -v thefuck >/dev/null 2>&1; then
   _zsh_later _zsh_cached_eval thefuck thefuck --alias
 fi
 
-# uv / omp / cf の補完は fpath のファイルにして、最初のプロンプトの後に更新する
+# mise / uv / omp / cf の補完は fpath のファイルにして、最初のプロンプトの後に更新する
+_zsh_later _zsh_refresh_completion _mise mise mise completion zsh
 _zsh_later _zsh_refresh_completion _uv uv uv generate-shell-completion zsh
 _zsh_later _zsh_refresh_completion _omp omp omp completions zsh
 _zsh_later _zsh_refresh_completion _cf cf cf complete zsh
