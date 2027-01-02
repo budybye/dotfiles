@@ -37,7 +37,7 @@ OS の分（`config.linux.toml`、`config.macos.toml`、`config.windows.toml`）
 | `docker` | Docker。公開 port はマシンの中だけ |
 | `rdp` | xrdp。TLS だけで、root は入れない |
 | `server` | SSH は鍵だけ、firewall |
-| `ssh` | SSH の設定と公開鍵 |
+| `ssh` | SSH の設定と公開鍵。Mac では、SSH で入れるのも鍵だけ |
 | `appstore` | 自分の Mac だけのアプリ |
 
 CI、Docker、クラウドの環境には `ssh` を渡さない。だから、SSH の設定も公開鍵も配られない。

@@ -2,6 +2,19 @@
 [bootstrap.directories."~/.ssh"]
 mode = "0700"
 
+# リモートログインを有効にしても、パスワードでは入れない。sshd は最初に読んだ値を使うので、macOS の 100-macos.conf より前の名前にする。
+# Linux は server の役割が書く。sshd は接続のたびに起動するので、再起動は要らない
+[bootstrap.files."/etc/ssh/sshd_config.d/050-dotfiles.conf"]
+os = "macos"
+content = """
+PasswordAuthentication no
+KbdInteractiveAuthentication no
+PermitRootLogin no
+"""
+owner = "root"
+group = "wheel"
+mode = "0644"
+
 [dotfile_groups.ssh]
 root = "home/ssh"
 exclude = [".DS_Store", "**/.DS_Store"] # Finder が作る
