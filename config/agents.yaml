@@ -2,6 +2,25 @@ agents:
   # npx skills add https://skills.sh/p/PzP5yAb8IBvF6iZe
   # skills add <owner/repo> -s <skill> -a zed -y -g
   # rosie-skills install <owner/repo> <skill> -a warp -y -g
+  # skills.sh で CRITICAL でも入れるもの。2027-01-02 に指摘と該当箇所を読んで決めた。ほかの CRITICAL は入らない
+  # commit には結び付かない。後の版で指摘が増えても入るので、bump の差分で見る
+  critical_ok:
+    - "GoogleChrome/modern-web-guidance/modern-web-guidance" # 毎回、npm の最新の package を動かす
+    - "alchemy-run/alchemy/alchemy-provider"
+    - "anthropics/skills/skill-creator"
+    - "cloudflare/security-audit-skill/security-audit"
+    - "coderabbitai/skills/coderabbit-autofix"
+    - "mattpocock/skills/triage" # 外部の PR のコードを手元で動かす
+    - "remix-run/remix/remix"
+    - "rivet-dev/skills/rivet-actors"
+    - "rivet-dev/skills/rivet-agentos"
+    - "rivet-dev/skills/rivet-deploy-image"
+    - "rivet-dev/skills/rivet-workflows"
+    - "roble3/cc-blender-skill/blender-export"
+    - "slidevjs/slidev/slidev"
+    - "softaworks/agent-toolkit/dependency-updater" # 確認なしに lock を消すことがある
+    - "tt-a1i/archify/archify"
+    - "voidzero-dev/void/void"
   skills:
     "nanaism/yomiyasu":
      - "yomiyasu"
@@ -91,7 +110,7 @@ agents:
       - "xrpl-dev"
     "peersyst/xrplskills":
       - "xrpl"
-      - "xrpl-standards" # high
+      # - "xrpl-standards" # 外した: 資料のリンクがフィッシングと判定されている (2027-01-02)
       - "xrpl-go"
     "xrplf/xrpl-dev-portal":
       - "xrpl-payments"
@@ -120,8 +139,8 @@ agents:
       - "find-skills"
     "vercel-labs/opensrc":
       - "opensrc"
-    "vercel-labs/agent-skills":
-      - "writing-guidelines"
+    # "vercel-labs/agent-skills":
+    #   - "writing-guidelines" # 外した: 使うたびに最新の指示を取ってきて従うので、commit で固定できない (2027-01-02)
     "vercel-labs/agent-browser":
       - "agent-browser"
     "obra/superpowers":
@@ -136,8 +155,8 @@ agents:
       # - "octocat"
     # "theclaymethod/unslop":
     #   - "unslop" # 外した: CRITICAL と HIGH (2027-01-02)。slop-checker と humanizer で足りる
-    "badlogic/pi-skills":
-      - "transcribe"
+    # "badlogic/pi-skills":
+      # - "transcribe" # 外した: 実行ファイルを checksum なしで取って動かす (2027-01-02)
       # - "youtube-transcript"
     # - "brave-search"
     # - "browser-tools"
@@ -278,8 +297,8 @@ agents:
       - "nuqs"
     "jotaijs/jotai-skills":
       - "jotai"
-    "millionco/react-doctor":
-      - "react-doctor"
+    # "millionco/react-doctor":
+    #   - "react-doctor" # 外した: /doctor が最新の手順を取ってきて全部実行する。CLI は tools.unix.toml に残す (2027-01-02)
     "better-auth/skills":
       - "better-auth-best-practices"
     "tanstack-skills/tanstack-skills":

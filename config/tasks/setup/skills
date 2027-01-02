@@ -10,6 +10,7 @@ export XDG_STATE_HOME="${XDG_STATE_HOME:-$HOME/.local/state}"
 
 entries="$(yq -r '.agents.skills | to_entries | .[] | .key as $repo | .value[] | $repo + "\t" + .' "$list")"
 [ -n "$entries" ] || { echo "$list に skill がない" >&2; exit 1; }
+critical_ok="$(yq -r '.agents.critical_ok // [] | .[]' "$list")"
 
 # 固定した commit のものが入っていれば飛ばす。記録は skills が書く
 have="$(jq -r '.skills | to_entries[] | .key + "\t" + (.value.commit // "")' "$XDG_STATE_HOME/skills/.skill-lock.json" 2>/dev/null || true)"
@@ -43,9 +44,10 @@ for entry in ${todo[@]+"${todo[@]}"}; do
   # GitHub から直に取ると、固定していない最新版が入る
   if [ ! -d "$cache/$repo.git" ]; then failed+=("$repo: $skill"); continue; fi
   # clone の向き先だけを替える。skills の記録には GitHub の URL が残る。-a zed だと ~/.agents/skills に入り、各 agent への symlink は作られない
-  # -y は付けない。CRITICAL でも入ってしまう。代わりの AI_AGENT が無いと、確認を待ち、何も入れずに成功で終わる
+  # -y は CRITICAL でも入れるので、critical_ok にあるものだけに付ける。AI_AGENT が無いと、確認を待ち、何も入れずに成功で終わる
+  yes=(); if grep -qxF "$repo/$skill" <<<"$critical_ok"; then yes=(-y); fi
   if ! AI_AGENT=dotfiles GIT_CONFIG_COUNT=1 GIT_CONFIG_KEY_0="url.$cache/$repo.insteadOf" GIT_CONFIG_VALUE_0="https://github.com/$repo" \
-    skills add "$repo" -s "$skill" -a zed -g </dev/null 2>&1 | tee "$cache/add.log" || ! grep -q 'Installed 1 skill' "$cache/add.log"; then
+    skills add "$repo" -s "$skill" -a zed -g ${yes[@]+"${yes[@]}"} </dev/null 2>&1 | tee "$cache/add.log" || ! grep -q 'Installed 1 skill' "$cache/add.log"; then
     if grep -q SKILLS_AUDIT_BLOCKED "$cache/add.log"; then blocked+=("$repo: $skill"); else failed+=("$repo: $skill"); fi
     continue
   fi
