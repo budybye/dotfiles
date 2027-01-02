@@ -59,9 +59,9 @@ agents:
       - "rivet-agentos"
       - "rivet-secure-exec"
       - "rivet-workflows"
-      - "rivet-dynamic-apps"
+      # - "rivet-dynamic-apps" # 外した: skills.sh の検査 2 つが CRITICAL (2027-01-02)
       - "rivet-deploy-image"
-      - "sandbox-agent"
+      # - "sandbox-agent" # 外した: skills.sh の検査 2 つが CRITICAL (2027-01-02)
       # - "rivet-sandbox-agent" # 削除推奨: sandbox-agent と役割が重なる。配布元にも今は無い
     # "bobmatnyc/claude-mpm-skills":
       # - "drizzle"
@@ -95,8 +95,8 @@ agents:
       - "xrpl-go"
     "xrplf/xrpl-dev-portal":
       - "xrpl-payments"
-      - "xrpl-agent-wallet"
-      - "xrpl-trading"
+      # - "xrpl-agent-wallet" # 外した: 鍵を扱い、CRITICAL (2027-01-02)
+      # - "xrpl-trading" # 外した: 取引を扱い、CRITICAL (2027-01-02)
 
     "softaworks/agent-toolkit":
       - "skill-judge"
@@ -134,8 +134,8 @@ agents:
       - "init"
       - "typescript-magician"
       # - "octocat"
-    "theclaymethod/unslop":
-      - "unslop"
+    # "theclaymethod/unslop":
+    #   - "unslop" # 外した: CRITICAL と HIGH (2027-01-02)。slop-checker と humanizer で足りる
     "badlogic/pi-skills":
       - "transcribe"
       # - "youtube-transcript"
