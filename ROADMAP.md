@@ -35,6 +35,7 @@ description: 残りの作業と順番、終わりの条件
 ## 3. 軽くする
 
 - [x] `.profile` を軽くする。外部コマンドは要る時だけ動かす
+- [ ] skill の導入を `[skills]` に替える試作をする。CRITICAL の skill を止める検査と、データなしの通知は `scripts/bump` に移す
 - [ ] Slim image を小さくする (tool だけで約 13 GB)
 - [ ] CI と image の作成を速くする。CI の LXD は `latest/edge` をやめ、版を固定できるものにする
 
