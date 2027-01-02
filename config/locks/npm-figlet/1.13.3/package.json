@@ -2,6 +2,6 @@
   "name": "mise-npm-install",
   "private": true,
   "dependencies": {
-    "figlet": "1.13.2"
+    "figlet": "1.13.3"
   }
 }

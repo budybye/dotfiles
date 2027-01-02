@@ -236,8 +236,8 @@ packages:
   fast-wrap-ansi@0.2.4:
     resolution: {integrity: sha512-JOeD2reFcbgF7Qz7OXH6wZ+BQUGGJYvMBjYl6wGJHhAe2sLahOawXXMYdoV37pGZnjp/RY5d5XFijOgO20CWMw==}
 
-  hono@5.0.6:
-    resolution: {integrity: sha512-1mYlei4WmYX7vg/+hN1Ok4MLmC2U6quQBOG4xBfwVIuAzmfWMckdF8N7oNqRNZrsGLF7iuhMvvxt660gf/C5SQ==}
+  hono@5.0.7:
+    resolution: {integrity: sha512-YZ0M/t5liB3gN9ik2qzVucEixBVRT/Yv3RL4WrQH+LHD1Bkxk3GKaHJ+eAj+4LtLq+2rA1Ce2tsaO2pNW3e5nQ==}
     engines: {node: '>=22.12.0'}
 
   modern-tar@0.7.7:
@@ -342,7 +342,7 @@ snapshots:
       '@inquirer/select': 5.3.2
       commander: 14.0.3
       esbuild: 0.25.12
-      hono: 5.0.6
+      hono: 5.0.7
     transitivePeerDependencies:
       - '@types/node'
 
@@ -413,7 +413,7 @@ snapshots:
     dependencies:
       fast-string-width: 3.0.2
 
-  hono@5.0.6: {}
+  hono@5.0.7: {}
 
   modern-tar@0.7.7: {}
 

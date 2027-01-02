@@ -225,8 +225,8 @@ packages:
   fast-wrap-ansi@0.2.4:
     resolution: {integrity: sha512-JOeD2reFcbgF7Qz7OXH6wZ+BQUGGJYvMBjYl6wGJHhAe2sLahOawXXMYdoV37pGZnjp/RY5d5XFijOgO20CWMw==}
 
-  figlet@1.13.2:
-    resolution: {integrity: sha512-8ZIa2T1vkK5eyt7CfJbJmoixdhiQ0XoYplCoR0sU/vINkNdCzxTVKH7nYECzMeP9hHF7D4Qb/BFcPMbwcdx1/g==}
+  figlet@1.13.3:
+    resolution: {integrity: sha512-lGn/33WmAAxbIzKgXG6ZvzDxOVrd8nJEsmwsvNrLWHSh7HeDNoR4+1bMAtUpsxVjL9Uzbd6CHCuAVhNmo+ERgA==}
     engines: {node: '>= 17.0.0'}
     hasBin: true
 
@@ -502,7 +502,7 @@ snapshots:
       '@inquirer/prompts': 8.8.2
       boxen: 9.0.0
       commander: 15.1.0
-      figlet: 1.13.2
+      figlet: 1.13.3
       jsonc-parser: 3.3.1
       open: 11.0.4
       ora: 9.4.1
@@ -531,7 +531,7 @@ snapshots:
     dependencies:
       fast-string-width: 3.0.2
 
-  figlet@1.13.2:
+  figlet@1.13.3:
     dependencies:
       commander: 14.0.3
 
