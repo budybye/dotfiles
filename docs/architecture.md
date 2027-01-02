@@ -56,7 +56,7 @@ mise dot apply --prune # 残ったリンクを消す
 
 - 1 つも残さないときは、3 つ目の代わりに `rm ~/dotfiles/config/miserc.local.toml` と `make -C ~/dotfiles apply`
 - package、service、firewall の規則は残る。要らなければ `apt` や `ufw` で消す
-- `server` を外すと、sshd がまたパスワードを受け付けることがある。ログアウトする前に `sudo sshd -T | grep passwordauthentication` で確かめる
+- `server`（Mac では `ssh`）を外すと、sshd がまたパスワードを受け付けることがある。ログアウトする前に `sudo sshd -T | grep passwordauthentication` で確かめる
 
 ### 全て外す
 

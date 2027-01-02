@@ -16,6 +16,9 @@ E
 }
 die() { echo "sandbox: $*" >&2; exit 65; }
 
+# HOME の外に書く設定を残すと、unapply が本物の /etc を消す
+inside_home() { perl -0pe 's/^\[bootstrap\.files\."\/.*?(?=^\[)//msg' "$here/config/config.ssh.toml"; }
+
 # launch が作った物だけを扱う。本物の HOME を渡されても動かない
 open_box() {
   [ -n "${1:-}" ] || usage
@@ -87,6 +90,8 @@ case "$cmd" in
     if jq_bin="$(mise which jq 2>/dev/null || command -v jq)"; then ln -s "$jq_bin" "$box/bin/jq"; fi
     # このマシンの役割 (miserc.local.toml) と、証拠は写さない
     tar -C "$here" --exclude=./.git --exclude=./.jj --exclude=./tmp --exclude=./graphify-out --exclude='*.local.toml' -cf - . | tar -C "$box/repo" -xf -
+    inside_home >"$box/repo/config/config.ssh.toml"
+    if grep -q '^\[bootstrap\.files\."/' "$box/repo/config/config.ssh.toml"; then die "写しに HOME の外へ書く設定が残っている"; fi
     ln -s "$box/repo" "$box/home/dotfiles"
     ln -s "$box/repo/config" "$box/home/.config/mise"
     if [ -n "$roles" ]; then printf 'env = ["%s"]\n' "$roles" >"$box/repo/config/miserc.local.toml"; fi
@@ -98,7 +103,10 @@ case "$cmd" in
     bad=0
     check() { local what="$1"; shift; if "$@" >/dev/null 2>&1; then echo "ok   $what"; else echo "NG   $what"; bad=1; fi; }
     # shellcheck disable=SC2329 # check から呼ぶ
-    same_source() { diff -rq -x .git -x .jj -x .DS_Store -x tmp -x graphify-out -x '*.local.toml' -x config.yml.lock "$here" "$box/repo"; }
+    same_source() {
+      diff -rq -x .git -x .jj -x .DS_Store -x tmp -x graphify-out -x '*.local.toml' -x config.yml.lock -x config.ssh.toml "$here" "$box/repo" &&
+        inside_home | diff -q - "$box/repo/config/config.ssh.toml"
+    }
     # shellcheck disable=SC2329 # check から呼ぶ
     only_box_config() { # リンクの先で見る。~/.config/mise が本物を指すと、手前の path では気づけない
       local p dir paths

@@ -33,6 +33,7 @@ Preconditions:
 ## Gotchas
 
 - `role-saved` は、`launch ssh` が `miserc.local.toml` を先に置いて試している。`make init` がその file を書くところと `role-hint` は、sandbox では動かせない。
+- Mac の `/etc/ssh/sshd_config.d/050-dotfiles.conf` は試せない。`unapply` が本物を消すので、sandbox の写しから外してある。本物は `ls /etc/ssh/sshd_config.d` で見る。
 - `MISE_ENV=ssh` は 1 回だけ効く。次に付けずに `mise dot status --missing` を動かすと、`ssh` の file は見ていない。
 - 先に `authorized_keys` を手で変えると、`unapply` は `nothing to remove for ssh` と言って残す。新しい sandbox で動かす。
 - macOS の `tests/plan.sh` は 2 組だけ。Linux の役割は Linux (CI の `lint.yaml`) でしか試せない。

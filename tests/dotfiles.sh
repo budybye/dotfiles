@@ -17,6 +17,9 @@ trap 'rm -rf "$tmp_root"' EXIT
 mkdir "$tmp_root/repo"
 tar -C "$repo" --exclude=.git --exclude=.jj --exclude='*.local.toml' -cf - . | tar -C "$tmp_root/repo" -xf -
 repo="$tmp_root/repo"
+# HOME の外に書く設定を残すと、役割を外す試験が本物の /etc を消す
+perl -0pi -e 's/^\[bootstrap\.files\."\/.*?(?=^\[)//msg' "$repo/config/config.ssh.toml"
+if grep -q '^\[bootstrap\.files\."/' "$repo/config/config.ssh.toml"; then fail "写しに HOME の外へ書く設定が残っている"; fi
 # mise は、作業場所の上にある .config/mise も読む。HOME の下で動かすと、写しでなく本物の設定を試してしまう
 cd "$tmp_root"
 
